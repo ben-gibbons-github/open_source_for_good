@@ -78,15 +78,11 @@ export type CompanyColorTagsByCompany = Record<string, CompanyTagColor[]>;
 
 export interface ClientSearchSettings {
   query: string;
-  locationText: string;
   resumeText: string;
   uploadedResumeName: string;
   /** false pauses résumé matching without deleting the résumé (the owner, 2026-12-13): searches send no résumé text. Absent reads as true. */
   resumeMatchingEnabled?: boolean;
   userRatingMode: UserRatingMode;
-  includeRemoteJobs: boolean;
-  includeInPersonJobs?: boolean;
-  includeHybridJobs?: boolean;
   /** The sidebar's seniority filter (a level such as 'entry'), or null for any. */
   seniority?: string | null;
   /** Jobs shown under a staffing agency or a job board: shown (the default), hidden, or the only ones shown. */
@@ -96,18 +92,15 @@ export interface ClientSearchSettings {
   scoreWeights: {
     resume: number;
     impact: number;
-    location: number;
     fresh: number;
     audit: number;
     qualityOfLife: number;
-    salary: number;
   };
 }
 
 export interface AddedJobDraft {
   name: string;
   companyName: string;
-  location: string;
   remote: string;
   type: string;
   description: string;
@@ -161,16 +154,13 @@ const COMPANY_TAG_COLORS: CompanyTagColor[] = ['red', 'orange', 'yellow', 'green
 const JOB_STATUS_VALUES: JobStatus[] = ['none', 'applied', 'interviewing', 'accepted', 'rejected'];
 
 /** Bumped when a default weight changes, so saved settings holding the old default read as the new one. */
-const WEIGHTS_VERSION = 5;      // 5 (2026-12-12): the default salary multiplier is 1 (its 0.5 is now a built-in base); a saved 0.5 reads as 1
+const WEIGHTS_VERSION = 5;      // 5 (2026-12-12): a default multiplier changed; older saved weights are read against it
 
 const DEFAULT_CLIENT_SEARCH_SETTINGS: ClientSearchSettings = {
   query: '',
-  locationText: '',
   resumeText: '',
   uploadedResumeName: '',
   userRatingMode: 'none',
-  includeRemoteJobs: true,
-  includeInPersonJobs: true,
   hideApplied: false,
   hideTagColors: [],
   // 1x for every score, from the one shared file the server reads too (server/src/shared/scoreMultipliers.ts); the built-in bases stack on top.
@@ -253,7 +243,6 @@ function normalizeAddedLocalJob(value: unknown): AddedLocalJob | null {
     id,
     name,
     companyName,
-    location: String(raw.location ?? 'Unknown').trim() || 'Unknown',
     remote: String(raw.remote ?? 'Unknown').trim() || 'Unknown',
     type: String(raw.type ?? 'Unknown').trim() || 'Unknown',
     description: String(raw.description ?? '').trim(),
@@ -1310,25 +1299,14 @@ export function loadClientSearchSettings(): ClientSearchSettings {
     const parsedWeights = (data.scoreWeights && typeof data.scoreWeights === 'object')
       ? data.scoreWeights
       : DEFAULT_CLIENT_SEARCH_SETTINGS.scoreWeights;
-    // Settings saved before salary's default became 0.5 (2026-10-17) hold the old default, 0: read it as the new one. Saves
-    // since carry WEIGHTS_VERSION, so a 0 chosen after that stays 0.
-    const savedSalary = toFiniteOrFallback((parsedWeights as Record<string, unknown>).salary, DEFAULT_CLIENT_SEARCH_SETTINGS.scoreWeights.salary);
     const savedVersion = Number((data as Record<string, unknown>).weightsVersion ?? 1);
-    // Settings saved before version 5 hold salary's old default, 0.5, which is now the built-in base: read it as the new default (1).
-    const salary = (savedVersion < 2 && savedSalary === 0) || (savedVersion < 5 && savedSalary === 0.5)
-      ? DEFAULT_CLIENT_SEARCH_SETTINGS.scoreWeights.salary
-      : savedSalary;
 
     return {
       query: String(data.query ?? ''),
-      locationText: String(data.locationText ?? ''),
       resumeText: String(data.resumeText ?? ''),
       uploadedResumeName: String(data.uploadedResumeName ?? ''),
       resumeMatchingEnabled: data.resumeMatchingEnabled === undefined ? true : Boolean(data.resumeMatchingEnabled),
       userRatingMode: toUserRatingMode((data as Record<string, unknown>).userRatingMode, (data as Record<string, unknown>).sortByUserRating),
-      includeRemoteJobs: data.includeRemoteJobs === undefined ? true : Boolean(data.includeRemoteJobs),
-      includeInPersonJobs: data.includeInPersonJobs === undefined ? true : Boolean(data.includeInPersonJobs),
-      includeHybridJobs: data.includeHybridJobs === undefined ? true : Boolean(data.includeHybridJobs),
       seniority: SENIORITY_VALUES.includes(String((data as Record<string, unknown>).seniority)) ? String((data as Record<string, unknown>).seniority) : null,
       middlemen: toMiddlemanFilter((data as Record<string, unknown>).middlemen),
       hideApplied: Boolean((data as Record<string, unknown>).hideApplied),
@@ -1342,11 +1320,9 @@ export function loadClientSearchSettings(): ClientSearchSettings {
           return savedVersion === 3 && saved === 2 ? DEFAULT_CLIENT_SEARCH_SETTINGS.scoreWeights.resume : saved;
         })(),
         impact: toFiniteOrFallback((parsedWeights as Record<string, unknown>).impact, 1),
-        location: toFiniteOrFallback((parsedWeights as Record<string, unknown>).location, 1),
         fresh: toFiniteOrFallback((parsedWeights as Record<string, unknown>).fresh, 1),
         audit: toFiniteOrFallback((parsedWeights as Record<string, unknown>).audit, 1),
         qualityOfLife: toFiniteOrFallback((parsedWeights as Record<string, unknown>).qualityOfLife, 1),
-        salary,
       },
     };
   } catch {
@@ -1412,14 +1388,13 @@ export function exportAllLocalDataAsXml(): string {
   const lines: string[] = [];
   lines.push('<?xml version="1.0" encoding="UTF-8"?>');
   lines.push(`<jobFinderBackup version="1" exportedAt="${xmlEscape(new Date().toISOString())}">`);
-  lines.push(`  <searchSettings includeRemoteJobs="${settings.includeRemoteJobs ? 'true' : 'false'}" includeInPersonJobs="${settings.includeInPersonJobs !== false ? 'true' : 'false'}" userRatingMode="${xmlEscape(settings.userRatingMode)}">`);
+  lines.push(`  <searchSettings userRatingMode="${xmlEscape(settings.userRatingMode)}">`);
   lines.push(`    <query>${xmlEscape(settings.query)}</query>`);
-  lines.push(`    <locationText>${xmlEscape(settings.locationText)}</locationText>`);
   lines.push(`    <resumeText>${xmlEscape(settings.resumeText)}</resumeText>`);
   lines.push(`    <uploadedResumeName>${xmlEscape(settings.uploadedResumeName)}</uploadedResumeName>`);
   lines.push(`    <resumeMatchingEnabled>${settings.resumeMatchingEnabled === false ? 'false' : 'true'}</resumeMatchingEnabled>`);
   lines.push(
-    `    <scoreWeights resume="${settings.scoreWeights.resume}" impact="${settings.scoreWeights.impact}" location="${settings.scoreWeights.location}" fresh="${settings.scoreWeights.fresh}" audit="${settings.scoreWeights.audit}" qualityOfLife="${settings.scoreWeights.qualityOfLife}" salary="${settings.scoreWeights.salary}" />`,
+    `    <scoreWeights resume="${settings.scoreWeights.resume}" impact="${settings.scoreWeights.impact}" fresh="${settings.scoreWeights.fresh}" audit="${settings.scoreWeights.audit}" qualityOfLife="${settings.scoreWeights.qualityOfLife}" />`,
   );
   lines.push('  </searchSettings>');
 
@@ -1481,7 +1456,7 @@ export function exportAllLocalDataAsXml(): string {
       ? ''
       : String(addedJob.userScore);
     lines.push(
-      `    <job id="${xmlEscape(addedJob.id)}" name="${xmlEscape(addedJob.name)}" companyName="${xmlEscape(addedJob.companyName)}" location="${xmlEscape(addedJob.location)}" remote="${xmlEscape(addedJob.remote)}" type="${xmlEscape(addedJob.type)}" sourceUrl="${xmlEscape(addedJob.sourceUrl)}" posted="${xmlEscape(addedJob.posted)}" userScore="${xmlEscape(scoreAttr)}">${xmlEscape(addedJob.description)}</job>`,
+      `    <job id="${xmlEscape(addedJob.id)}" name="${xmlEscape(addedJob.name)}" companyName="${xmlEscape(addedJob.companyName)}" remote="${xmlEscape(addedJob.remote)}" type="${xmlEscape(addedJob.type)}" sourceUrl="${xmlEscape(addedJob.sourceUrl)}" posted="${xmlEscape(addedJob.posted)}" userScore="${xmlEscape(scoreAttr)}">${xmlEscape(addedJob.description)}</job>`,
     );
   }
   lines.push('  </addedJobs>');
@@ -1546,23 +1521,18 @@ export function importAllLocalDataFromXml(xmlText: string): { ok: boolean; messa
     const currentSettings = loadClientSearchSettings();
     const importedSettings: ClientSearchSettings = {
       query: String(searchSettingsNode?.querySelector('query')?.textContent ?? currentSettings.query),
-      locationText: String(searchSettingsNode?.querySelector('locationText')?.textContent ?? currentSettings.locationText),
       resumeText: String(searchSettingsNode?.querySelector('resumeText')?.textContent ?? currentSettings.resumeText),
       uploadedResumeName: String(searchSettingsNode?.querySelector('uploadedResumeName')?.textContent ?? currentSettings.uploadedResumeName),
       resumeMatchingEnabled: parseXmlBoolean(searchSettingsNode?.querySelector('resumeMatchingEnabled')?.textContent, currentSettings.resumeMatchingEnabled !== false),
       userRatingMode: toUserRatingMode(searchSettingsNode?.getAttribute('userRatingMode'), currentSettings.userRatingMode === 'sort'),
-      includeRemoteJobs: parseXmlBoolean(searchSettingsNode?.getAttribute('includeRemoteJobs'), currentSettings.includeRemoteJobs),
-      includeInPersonJobs: parseXmlBoolean(searchSettingsNode?.getAttribute('includeInPersonJobs'), currentSettings.includeInPersonJobs !== false),
       hideApplied: parseXmlBoolean(searchSettingsNode?.getAttribute('hideApplied'), currentSettings.hideApplied),
       hideTagColors: currentSettings.hideTagColors,
       scoreWeights: {
         resume: toFiniteOrFallback(scoreWeightsNode?.getAttribute('resume'), currentSettings.scoreWeights.resume),
         impact: toFiniteOrFallback(scoreWeightsNode?.getAttribute('impact'), currentSettings.scoreWeights.impact),
-        location: toFiniteOrFallback(scoreWeightsNode?.getAttribute('location'), currentSettings.scoreWeights.location),
         fresh: toFiniteOrFallback(scoreWeightsNode?.getAttribute('fresh'), currentSettings.scoreWeights.fresh),
         audit: toFiniteOrFallback(scoreWeightsNode?.getAttribute('audit'), currentSettings.scoreWeights.audit),
         qualityOfLife: toFiniteOrFallback(scoreWeightsNode?.getAttribute('qualityOfLife'), currentSettings.scoreWeights.qualityOfLife),
-        salary: toFiniteOrFallback(scoreWeightsNode?.getAttribute('salary'), currentSettings.scoreWeights.salary),
       },
     };
 
@@ -1711,7 +1681,6 @@ export function importAllLocalDataFromXml(xmlText: string): { ok: boolean; messa
         id: String(jobNode.getAttribute('id') ?? '').trim() || `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
         name,
         companyName,
-        location: String(jobNode.getAttribute('location') ?? 'Unknown').trim() || 'Unknown',
         remote: String(jobNode.getAttribute('remote') ?? 'Unknown').trim() || 'Unknown',
         type: String(jobNode.getAttribute('type') ?? 'Unknown').trim() || 'Unknown',
         sourceUrl,

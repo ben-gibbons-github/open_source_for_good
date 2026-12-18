@@ -5,11 +5,10 @@ import { decodeHaystack, encodeHaystack, type TokenSegment } from './haystack.js
 import { SCORE_LEVELS, type IndexedJobDocument } from './jobDocument.js';
 import { FLAG_CLOSED } from './indexedJobInfo.js';
 import { jobSeniorityCode } from './seniority.js';
-import type { IndexedPay } from '../salary/IndexedPay.js';
 
 // The search index: a separate SQLite file (node:sqlite is built without FTS5, so this one uses
 // better-sqlite3). Every job gets a 64-bit rid = bucket * 2^40 + (1023 - level) * 2^30 + (2^30 - n),
-// so inside a bucket (a country, 'remote', 'multi', 'unknown') rids run from the best AI score down,
+// so inside a bucket (one for every job: there is no location to split them by) rids run from the best AI score down,
 // newest first within a score level. "MATCH ... AND rid in bucket ORDER BY rid LIMIT k" therefore
 // returns the k best-scored matches and stops early. The gaps let jobs be added or moved without
 // renumbering anything else.
@@ -17,7 +16,7 @@ import type { IndexedPay } from '../salary/IndexedPay.js';
 // Besides jobs, the file holds data derived from them (company summaries, search suggestions, the
 // tag cloud), rebuilt after each scrape run so the server never has to walk every job itself.
 
-export const SEARCH_INDEX_SCHEMA_VERSION = '4';
+export const SEARCH_INDEX_SCHEMA_VERSION = '6';
 /** How old a job's last-seen time may get before seeing it again rewrites it (2026-10-06: a 300k re-save had rewritten every row). */
 export const SEEN_REFRESH_MS = 6 * 60 * 60 * 1000;
 /** The triggers that note rows' duplicate-marking changes in dup_dirty (trackDuplicateChanges). */
@@ -60,49 +59,26 @@ export interface IndexedJobRow {
   seen_ms: number;
   title: string;
   company: string;
-  location: string;
-  remote: string;
   type: string;
   source: string | null;
   url: string | null;
   posted: string | null;
-  lat: number | null;
-  lon: number | null;
-  description_country: string | null;
   dup_fp: number | null;
   /** 1 when another indexed row is the same job (see maintenance.ts markDuplicates); search skips it. */
   dup: number;
   /** The job's level for the seniority filter (seniority.ts SENIORITY_CODE), 0 when the posting doesn't say. */
   seniority: number;
-  /** The posting's pay (salary/IndexedPay.ts, 2026-10-17); null when it gave none, or the row predates the columns and
-   * backfillPay hasn't reached it. */
-  pay_min: number | null;
-  pay_max: number | null;
-  pay_currency: string | null;
-  pay_period: string | null;
-  pay_source: string | null;
   haystack: Buffer;
 }
 
 export const JOB_ROW_COLUMNS = `rid, component_id, job_key, bucket_id, level, flags, employer_key, posted_ms, seen_ms, title, company,
-  location, remote, type, source, url, posted, lat, lon, description_country, dup_fp, dup, seniority, pay_min, pay_max, pay_currency,
-  pay_period, pay_source, haystack`;
+  type, source, url, posted, dup_fp, dup, seniority, haystack`;
 
 interface StoredJobRow {
   rid: number;
   bucket_id: number;
   level: number;
   haystack: Buffer;
-}
-
-/** What a job's bucket is worked out from (jobDocument.ts storedJobBucket). */
-export interface BucketedJobRow {
-  rid: number;
-  level: number;
-  company: string;
-  location: string;
-  remote: string;
-  type: string;
 }
 
 const TERM_LOOKUP_CHUNK = 50_000;
@@ -146,14 +122,10 @@ export class SearchIndexStore {
     jobByKey: Database.Statement;
     insertJob: Database.Statement;
     seniorityBatch: Database.Statement;
-    payBatch: Database.Statement;
-    setPay: Database.Statement;
     setSeniority: Database.Statement;
     updateJob: Database.Statement;
     setClosed: Database.Statement;
     moveJob: Database.Statement;
-    rebucketJob: Database.Statement;
-    jobForRebucket: Database.Statement;
     deleteJob: Database.Statement;
     insertFts: Database.Statement;
     deleteFts: Database.Statement;
@@ -204,28 +176,21 @@ export class SearchIndexStore {
       bumpDocCount: this.db.prepare('UPDATE vocab SET doc_count = doc_count + ? WHERE id = ?'),
       jobByKey: this.db.prepare('SELECT rid, bucket_id, level, haystack FROM jobs WHERE job_key = ? AND component_id = ?'),
       insertJob: this.db.prepare(`INSERT INTO jobs (rid, component_id, job_key, bucket_id, level, flags, employer_key, employer_alias_key,
-          posted_ms, seen_ms, content_hash, title, company, location, remote, type, source, url, posted, lat, lon, description_country, dup_fp,
-          seniority, pay_min, pay_max, pay_currency, pay_period, pay_source, haystack)
+          posted_ms, seen_ms, content_hash, title, company, type, source, url, posted, dup_fp,
+          seniority, haystack)
         VALUES (@rid, @componentId, @jobKey, @bucketId, @level, @flags, @employerKey, @employerAliasKey, @postedMs, @seenMs, @contentHash,
-          @title, @company, @location, @remote, @type, @source, @url, @posted, @lat, @lon, @descriptionCountry, @dupFingerprint, @seniority,
-          @payMin, @payMax, @payCurrency, @payPeriod, @paySource, @haystack)`),
+          @title, @company, @type, @source, @url, @posted, @dupFingerprint, @seniority,
+          @haystack)`),
       updateJob: this.db.prepare(`UPDATE jobs SET flags = @flags, employer_key = @employerKey, employer_alias_key = @employerAliasKey,
-          posted_ms = @postedMs, seen_ms = @seenMs, content_hash = @contentHash, title = @title, company = @company, location = @location,
-          remote = @remote, type = @type, source = @source, url = @url, posted = @posted, lat = @lat, lon = @lon,
-          description_country = @descriptionCountry, dup_fp = @dupFingerprint, seniority = @seniority, pay_min = @payMin, pay_max = @payMax,
-          pay_currency = @payCurrency, pay_period = @payPeriod, pay_source = @paySource, haystack = @haystack
+          posted_ms = @postedMs, seen_ms = @seenMs, content_hash = @contentHash, title = @title, company = @company,
+          type = @type, source = @source, url = @url, posted = @posted,
+          dup_fp = @dupFingerprint, seniority = @seniority, haystack = @haystack
         WHERE rid = @rid`),
       seniorityBatch: this.db.prepare('SELECT rid, title FROM jobs WHERE rid > ? ORDER BY rid LIMIT ?'),
       setSeniority: this.db.prepare('UPDATE jobs SET seniority = ? WHERE rid = ? AND seniority = 0'),
-      payBatch: this.db.prepare(`SELECT j.rid, c.name AS componentName, j.job_key AS jobKey FROM jobs j JOIN components c ON c.id = j.component_id
-        WHERE j.rid > ? ORDER BY j.rid LIMIT ?`),
-      setPay: this.db.prepare(`UPDATE jobs SET pay_min = @payMin, pay_max = @payMax, pay_currency = @payCurrency, pay_period = @payPeriod,
-        pay_source = @paySource WHERE rid = @rid`),
       setClosed: this.db.prepare(`UPDATE jobs SET flags = CASE WHEN @closed THEN flags | ${FLAG_CLOSED} ELSE flags & ~${FLAG_CLOSED} END
         WHERE job_key = @jobKey AND component_id = @componentId`),
       moveJob: this.db.prepare('UPDATE jobs SET rid = ?, level = ? WHERE rid = ?'),
-      rebucketJob: this.db.prepare('UPDATE jobs SET rid = ?, bucket_id = ? WHERE rid = ?'),
-      jobForRebucket: this.db.prepare('SELECT rid, bucket_id, level, company, location, remote, type, haystack FROM jobs WHERE rid = ?'),
       touchState: this.db.prepare('SELECT rid, level, content_hash, seen_ms FROM jobs WHERE job_key = ? AND component_id = ?'),
       touchSeen: this.db.prepare('UPDATE jobs SET seen_ms = ? WHERE rid = ?'),
       // The page count goes in the SQL: FTS5 wants an integer, and bound JS numbers arrive as REAL.
@@ -269,15 +234,10 @@ export class SearchIndexStore {
         content_hash INTEGER NOT NULL,
         title TEXT NOT NULL,
         company TEXT NOT NULL,
-        location TEXT NOT NULL,
-        remote TEXT NOT NULL,
         type TEXT NOT NULL,
         source TEXT,
         url TEXT,
         posted TEXT,
-        lat REAL,
-        lon REAL,
-        description_country TEXT,
         dup_fp INTEGER,
         dup INTEGER NOT NULL DEFAULT 0,
         seniority INTEGER NOT NULL DEFAULT 0,
@@ -296,11 +256,7 @@ export class SearchIndexStore {
         employer_key TEXT NOT NULL UNIQUE,
         name TEXT NOT NULL,
         job_count INTEGER NOT NULL,
-        remote_count INTEGER NOT NULL,
-        hybrid_count INTEGER NOT NULL,
-        onsite_count INTEGER NOT NULL,
-        sample_titles TEXT NOT NULL,
-        locations TEXT NOT NULL
+        sample_titles TEXT NOT NULL
       );
       CREATE VIRTUAL TABLE IF NOT EXISTS employers_fts USING fts5(body, content='', contentless_delete=1,
         tokenize='unicode61 remove_diacritics 2');
@@ -317,16 +273,6 @@ export class SearchIndexStore {
     // whole table to find them, holding the server for about two minutes (2026-10-17). Built once (one read of the table).
     this.db.exec('CREATE INDEX IF NOT EXISTS jobs_reset_for_rebuild ON jobs (rid) WHERE content_hash = 0');
     this.trackDuplicateChanges(!bulk);
-    // Pay (2026-10-17): the same, filled by backfillPay from the stored postings.
-    if (!columns.has('pay_min')) {
-      for (const [column, type] of [['pay_min', 'REAL'], ['pay_max', 'REAL'], ['pay_currency', 'TEXT'], ['pay_period', 'TEXT'], ['pay_source', 'TEXT']]) {
-        this.db.exec(`ALTER TABLE jobs ADD COLUMN ${column} ${type}`);
-      }
-      // A new index's rows all get their pay when written: nothing to backfill.
-      if (this.db.prepare('SELECT 1 FROM jobs LIMIT 1').get() === undefined) {
-        this.db.prepare("INSERT OR REPLACE INTO meta (key, value) VALUES ('pay_backfill_done', '1')").run();
-      }
-    }
   }
 
   /**
@@ -362,27 +308,6 @@ export class SearchIndexStore {
     const found = this.db.prepare(`SELECT count(*) FROM sqlite_master WHERE type = 'trigger' AND name IN (${DUPLICATE_TRIGGERS.map(() => '?').join(', ')})`)
       .pluck().get(...DUPLICATE_TRIGGERS) as number;
     return found === DUPLICATE_TRIGGERS.length;
-  }
-
-  /** Whether every row has had its pay filled from its stored posting (rows written since get it when written). */
-  payBackfilled(): boolean {
-    return this.getMeta('pay_backfill_done') === '1';
-  }
-
-  /** The next `batch` rows for backfillPay, after the last one done (meta pay_backfill_rid); [] once done. */
-  payBackfillRows(batch: number): Array<{ rid: number; componentName: string; jobKey: string }> {
-    if (this.payBackfilled()) return [];
-    const after = Number(this.getMeta('pay_backfill_rid') ?? 0);
-    return this.statements.payBatch.all(after, batch) as Array<{ rid: number; componentName: string; jobKey: string }>;
-  }
-
-  /** Stores pay for backfilled rows and moves the cursor past `lastRid` (or marks it done when nothing was left). */
-  storePay(rows: ReadonlyArray<{ rid: number } & IndexedPay>, lastRid: number | null): void {
-    this.db.transaction(() => {
-      for (const row of rows) this.statements.setPay.run(row);
-      if (lastRid === null) this.setMeta('pay_backfill_done', '1');
-      else this.setMeta('pay_backfill_rid', String(lastRid));
-    })();
   }
 
   /** Whether every row has had its seniority worked out (rows indexed since the filter came get it when written). */
@@ -740,34 +665,6 @@ export class SearchIndexStore {
         const rid = this.allocateRid(ridBucketId(row.rid), level);
         this.statements.deleteFts.run(row.rid);
         this.statements.moveJob.run(rid, level, row.rid);
-        this.statements.insertFts.run(rid, texts[index]);
-      });
-      this.flushCounters();
-    });
-    this.onFtsWrite?.();
-    return moves.length;
-  }
-
-  /**
-   * Moves jobs to the bucket bucketFor gives them now (after the location rules changed), keeping
-   * their score level. Rows are re-read here, so jobs re-saved or moved since they were picked are
-   * judged on what's stored now; rids no longer in the index are skipped.
-   */
-  moveToBuckets(rids: readonly number[], bucketFor: (row: BucketedJobRow) => string): number {
-    const moves: Array<{ row: BucketedJobRow & StoredJobRow; bucketId: number }> = [];
-    for (const rid of rids) {
-      const row = this.statements.jobForRebucket.get(rid) as (BucketedJobRow & StoredJobRow) | undefined;
-      if (!row) continue;
-      const bucketId = this.ensureBucket(bucketFor(row));
-      if (bucketId !== row.bucket_id) moves.push({ row, bucketId });
-    }
-    if (moves.length === 0) return 0;
-    const texts = this.searchTexts(moves.map((move) => move.row.haystack));
-    this.write(() => {
-      moves.forEach(({ row, bucketId }, index) => {
-        const rid = this.allocateRid(bucketId, row.level);
-        this.statements.deleteFts.run(row.rid);
-        this.statements.rebucketJob.run(rid, bucketId, row.rid);
         this.statements.insertFts.run(rid, texts[index]);
       });
       this.flushCounters();

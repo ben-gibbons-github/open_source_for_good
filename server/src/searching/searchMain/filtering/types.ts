@@ -4,9 +4,6 @@ import type { MiddlemanFilter, SearchLogFlags, SearchPayload, UserRatingMode } f
 export type { SearchLogFlags, SearchPayload }
 
 export interface SearchFilterAndMatchResult {
-  includeRemoteJobs: boolean
-  includeInPersonJobs: boolean
-  includeHybridJobs: boolean
   userRatingMode: UserRatingMode
   promptVersionFilter: string
   hiddenJobUrls: Set<string>
@@ -39,9 +36,6 @@ export interface RunFilteringInput {
 }
 
 export interface FilteringContext {
-  includeRemoteJobs: boolean
-  includeInPersonJobs: boolean
-  includeHybridJobs: boolean
   includeClosedJobs: boolean
   /** Staffing agencies and job boards shown as the employer: kept, left out, or the only jobs kept. */
   middlemen: MiddlemanFilter
@@ -49,7 +43,6 @@ export interface FilteringContext {
   seniorityLevels: number[]
   userRatingMode: UserRatingMode
   promptVersionFilter: string
-  sourceSearchCountry: string | null
   preserveRatedBeyondLimit: boolean
   companyRatingMap: Map<string, number>
   ratedCompanies: Set<string>

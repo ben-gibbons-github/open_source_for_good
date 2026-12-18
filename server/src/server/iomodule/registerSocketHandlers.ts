@@ -7,7 +7,6 @@ import type { ScrapedJob } from '../../scraping/core/ScrapedJob.js'
 import { registerRerollAiDebugHandler } from '../RerollAiDebug.js'
 import { registerSearchSocketOn } from './ioOnSearch.js'
 import { registerSearchSuggestionsSocketOn } from './ioOnSearchSuggestions.js'
-import { registerLocationsSearchSocketOn } from './ioOnLocationsSearch.js'
 import { registerEmployerSearchSocketOn } from './ioOnEmployerSearch.js'
 import { registerCompanyJobsSearchSocketOn } from './ioOnCompanyJobsSearch.js'
 import { registerJobGetSocketOn } from './ioOnJobGet.js'
@@ -57,7 +56,6 @@ export function registerSocketHandlers(options: RegisterSocketHandlersOptions): 
   registerEmployerSourcesSocketOn({ socket })
 
   registerSearchSuggestionsSocketOn({ socket })
-  registerLocationsSearchSocketOn({ socket })
   registerDisconnectSocketOn({ socket })
 
   registerRerollAiDebugHandler(socket, {

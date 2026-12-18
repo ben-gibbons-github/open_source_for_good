@@ -11,9 +11,6 @@ export default defineConfig({
 		setupFiles: ['src/testSetup/databases.setup.ts'],
 		exclude: [
 			...configDefaults.exclude,
-			'src/salary/EmployerPayRange.test.ts',
-			'src/salary/SalaryEstimator.test.ts',
-			'src/salary/SalaryScore.test.ts',
 			'src/scraping/aggregators/NewSources.test.ts',
 			'src/scraping/miscScrapers/ArtJobsAPI.test.ts',
 			'src/searchIndex/searchIndex.test.ts',
@@ -44,7 +41,6 @@ export default defineConfig({
 			'src/searching/scorecard/ScoringLockTray6.test.ts',
 			'src/searching/scorecard/ScoringVersions.test.ts',
 			'src/searching/scorecard/TrayMatchesScore.test.ts',
-			'src/utils/Tests.test.ts',
 		],
 	},
 });

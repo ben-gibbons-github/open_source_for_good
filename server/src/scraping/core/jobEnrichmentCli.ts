@@ -1,18 +1,16 @@
 import 'dotenv/config';
 
 import { getCacheDb } from '../../database/connection.js';
-import { isMetaTagsEnabled, isSalaryEnrichmentEnabled, reenrichScrapedJob, stripJobEnrichment } from './JobEnrichment.js';
+import { isMetaTagsEnabled, reenrichScrapedJob, stripJobEnrichment } from './JobEnrichment.js';
 import type { ScrapedJob } from './ScrapedJob.js';
 
 /**
- * Adds or removes salary and meta tags on the jobs already in the jobs DB. New scrapes add them as
+ * Adds or removes meta tags on the jobs already in the jobs DB. New scrapes add them as
  * they save; this catches up the rest. Run it with the server stopped.
  *
- *   npm run job-enrichment -- backfill              salaries from descriptions, seniority from titles, ...
- *   npm run job-enrichment -- strip                 remove what enrichment added (meta tags, parsed pay)
- *   npm run job-enrichment -- strip --meta          only the meta tags
- *   npm run job-enrichment -- strip --salary        only parsed pay and salary_source
- *   ... --dry-run                                   count what would change, write nothing
+ *   npm run job-enrichment -- backfill              seniority from titles, experience from descriptions, ...
+ *   npm run job-enrichment -- strip                 remove what enrichment added (meta tags)
+ *  *   ... --dry-run                                   count what would change, write nothing
  */
 const CHUNK = 2_000;
 
@@ -25,7 +23,6 @@ function canonical(value: unknown): string {
 
 interface Options {
   mode: 'backfill' | 'strip';
-  salary: boolean;
   meta: boolean;
   dryRun: boolean;
 }
@@ -33,19 +30,17 @@ interface Options {
 function parseArgs(argv: string[]): Options {
   const mode = argv[0];
   if (mode !== 'backfill' && mode !== 'strip') {
-    throw new Error('Usage: npm run job-enrichment -- backfill|strip [--salary] [--meta] [--dry-run]');
+    throw new Error('Usage: npm run job-enrichment -- backfill|strip [--dry-run]');
   }
-  const onlySalary = argv.includes('--salary');
-  const onlyMeta = argv.includes('--meta');
-  return { mode, salary: onlySalary || !onlyMeta, meta: onlyMeta || !onlySalary, dryRun: argv.includes('--dry-run') };
+  return { mode, meta: true, dryRun: argv.includes('--dry-run') };
 }
 
 function main(): void {
   const options = parseArgs(process.argv.slice(2));
   if (options.mode === 'backfill') {
-    // Backfill follows the same switches as saving; only the parts asked for are touched (the others stay as stored).
-    if (!(options.salary && isSalaryEnrichmentEnabled()) && !(options.meta && isMetaTagsEnabled())) {
-      console.log('Nothing to backfill: the parts asked for have their switches (JOB_SALARY_ENRICHMENT_ENABLED, JOB_META_TAGS_ENABLED) off.');
+    // Backfill follows the same switch as saving.
+    if (!isMetaTagsEnabled()) {
+      console.log('Nothing to backfill: JOB_META_TAGS_ENABLED is off.');
       return;
     }
   }
@@ -57,7 +52,6 @@ function main(): void {
   let lastId = 0;
   let seen = 0;
   let changed = 0;
-  let withSalary = 0;
   let withMeta = 0;
   for (;;) {
     const rows = select.all(lastId, CHUNK) as Array<{ id: number; payload_json: string }>;
@@ -76,11 +70,10 @@ function main(): void {
       }
       if (options.mode === 'backfill') {
         // Worked-out pay and tags are recomputed, so a backfill also applies improved rules.
-        reenrichScrapedJob(job, { salary: options.salary, meta: options.meta });
+        reenrichScrapedJob(job, { meta: options.meta });
       } else {
-        stripJobEnrichment(job, { salary: options.salary, meta: options.meta });
+        stripJobEnrichment(job, { meta: options.meta });
       }
-      if (job.salary_source) withSalary += 1;
       if (job.meta?.length) withMeta += 1;
       if (canonical(job) !== before) updates.push([JSON.stringify(job), row.id]);
     }
@@ -100,7 +93,7 @@ function main(): void {
     }
   }
   console.log(`[JobEnrichment] ${options.mode}${options.dryRun ? ' (dry run)' : ''} done: ${seen.toLocaleString()} jobs, ${changed.toLocaleString()} ${options.dryRun ? 'would change' : 'changed'}; `
-    + `${withSalary.toLocaleString()} with a salary, ${withMeta.toLocaleString()} with meta tags (${Math.round((Date.now() - started) / 1000)}s).`);
+    + `${withMeta.toLocaleString()} with meta tags (${Math.round((Date.now() - started) / 1000)}s).`);
 }
 
 main();

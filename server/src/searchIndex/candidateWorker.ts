@@ -6,8 +6,8 @@ import { candidatePrefetch, SearchIndexQuery, type CandidateSearchResult } from 
 import { SearchIndexStore } from './SearchIndexStore.js';
 
 export type CandidateRequest =
-  | { id: number; op: 'find'; file: string; gen: number; query: string; homeCountry: string | null; limit: number; seniorityLevels: readonly number[] }
-  | { id: number; op: 'resume'; file: string; gen: number; titles: readonly string[]; homeCountry: string | null; limit: number; seniorityLevels: readonly number[]; phrase: readonly string[] };
+  | { id: number; op: 'find'; file: string; gen: number; query: string; limit: number; seniorityLevels: readonly number[] }
+  | { id: number; op: 'resume'; file: string; gen: number; titles: readonly string[]; limit: number; seniorityLevels: readonly number[]; phrase: readonly string[] };
 export type CandidateReply = { id: number; result: CandidateSearchResult } | { id: number; error: string };
 
 let store: SearchIndexStore | null = null;
@@ -25,8 +25,8 @@ parentPort!.on('message', (request: CandidateRequest) => {
       startHelpers(request.file);
     }
     const result = request.op === 'resume'
-      ? query.findResumeCandidates(request.titles, request.homeCountry, request.limit, request.seniorityLevels, request.phrase)
-      : query.findCandidates(request.query, request.homeCountry, request.limit, false, request.seniorityLevels);
+      ? query.findResumeCandidates(request.titles, request.limit, request.seniorityLevels, request.phrase)
+      : query.findCandidates(request.query, request.limit, false, request.seniorityLevels);
     parentPort!.postMessage({ id: request.id, result } satisfies CandidateReply);
   } catch (error) {
     parentPort!.postMessage({ id: request.id, error: error instanceof Error ? error.message : String(error) } satisfies CandidateReply);

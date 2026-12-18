@@ -1,5 +1,4 @@
 import { jobSeniorityCode } from './seniority.js';
-import { indexedPayOf } from '../salary/IndexedPay.js';
 import type { ScrapedJob } from '../scraping/core/ScrapedJob.js';
 import type { ScrapedEmployer } from '../scraping/core/ScrapedEmployer.js';
 import { canonicalEmployerName, employerHasAnyAiData } from '../scraping/core/EmployerNameAlias.js';
@@ -7,30 +6,19 @@ import { buildCrossSourceFingerprint } from '../scraping/core/CrossSourceDedupe.
 import { compactDescriptionText, sanitizeJobDescription } from '../scraping/core/ScrapeDescriptionUtils.js';
 import { stripContactDetails } from '../scraping/core/ContactDetails.js';
 import { isClosedJobPage } from '../scraping/core/pageSignals/PageSignalsStore.js';
-import { hidesForMinimumWage } from '../salary/MinimumWage.js';
 import { repairGenericCachedJobTitles } from '../scraping/miscScrapers/CacheJobTitleRepair.js';
 import { getEffectiveUnifiedCompanyAiScores } from '../searching/SearchCompanyAiUnified.js';
 import { FILLER_TOKENS } from '../searching/FillerTokens.js';
-import { detectCountryFromLocation, getJobLocations, isHybridJob, isRemoteJob } from '../searching/searchDistance/SearchDistance.js';
-import { detectCountryFromTextValue } from '../searching/searchDistance/country.js';
-import { isPurelyRemoteJob } from '../searching/searchDistance/remote.js';
-import {
-  FLAG_BELOW_MINIMUM_PAY, FLAG_CLOSED, FLAG_DESCRIPTION_HYBRID, FLAG_DESCRIPTION_REMOTE, FLAG_HYBRID, FLAG_JOB_AUDIT, FLAG_JOB_IMPACT, FLAG_NO_DESCRIPTION, FLAG_REMOTE,
-} from './indexedJobInfo.js';
+import { FLAG_CLOSED, FLAG_JOB_AUDIT, FLAG_JOB_IMPACT, FLAG_NO_DESCRIPTION } from './indexedJobInfo.js';
 import { detectLanguage, documentTerms, lowerWords, type StemLanguage } from './searchText.js';
-import { descriptionSaysHybrid, descriptionSaysRemote } from '../scraping/core/remoteFromText.js';
 
-export { FLAG_HYBRID, FLAG_REMOTE } from './indexedJobInfo.js';
-
-// What the search index stores about one job: where it lives (bucket = its country, or 'remote' /
-// 'multi' / 'unknown'), its AI score level (index order), filter flags, the few fields search ranks
-// by (title, company, location, ...), and its terms. Full postings stay in the jobs DB; a search
+// What the search index stores about one job: its bucket (one for every job: software has no location to split them by),
+// its AI score level (index order), filter flags, the few fields search ranks
+// by (title, company, ...), and its terms. Full postings stay in the jobs DB; a search
 // loads them only for the page it returns.
 
 export const SCORE_LEVELS = 1024;
-export const REMOTE_BUCKET = 'remote';
-export const MULTI_BUCKET = 'multi';
-export const UNKNOWN_BUCKET = 'unknown';
+export const ALL_BUCKET = 'all';
 // Same caps as the in-memory haystack (JobTokenRecord.ts): search terms from the first 800 characters
 // of each field, resume-matching terms from up to 6,000.
 const SEARCH_FIELD_CAP = 800;
@@ -58,7 +46,6 @@ export interface IndexedJobDocument {
   /** Hash of the fields the document is built from: an unchanged job only needs its last-seen time updated. */
   contentHash: number;
   bucket: string;
-  country: string | null;
   level: number;
   flags: number;
   employerKey: string;
@@ -89,23 +76,10 @@ export interface IndexedJobDocument {
 export interface IndexedJobFields {
   title: string;
   company: string;
-  location: string;
-  remote: string;
   type: string;
   source: string | null;
   url: string | null;
   posted: string | null;
-  /** Coordinates the source itself provided (geocoded ones come from the location cache). */
-  lat: number | null;
-  lon: number | null;
-  /** Country named in the description, kept only when the job's own location names none. */
-  descriptionCountry: string | null;
-  /** The posting's pay (salary/IndexedPay.ts), so the ranking scores the pay the tile shows (2026-10-17). */
-  payMin: number | null;
-  payMax: number | null;
-  payCurrency: string | null;
-  payPeriod: string | null;
-  paySource: string | null;
 }
 
 /**
@@ -125,12 +99,9 @@ export function prepareIndexedJob(componentName: string, job: ScrapedJob): Scrap
 
 /** 32-bit FNV-1a over the fields a job's index document is built from. */
 export function jobContentHash(job: ScrapedJob): number {
-  const text = [job.name, job.company_name, job.location, job.remote, job.type, job.posted, job.description, (job.tags ?? []).join('\u0001'),
-    job.source, job.location_lat, job.location_lon, job.audit_number, job.impact_number, job.audit_text]
-    .map((value) => String(value ?? '')).join('\u0000')
-    // Pay isn't in the document, but whether it hides the job is (FLAG_BELOW_MINIMUM_PAY): a job it hides hashes apart,
-    // so a change either way re-indexes the job, and every other job keeps the hash it had.
-    + (hidesForMinimumWage(job) ? '\u0000below-minimum-pay' : '');
+  const text = [job.name, job.company_name, job.type, job.posted, job.description, (job.tags ?? []).join('\u0001'),
+    job.source, job.audit_number, job.impact_number, job.audit_text]
+    .map((value) => String(value ?? '')).join('\u0000');
   let hash = 0x811c9dc5;
   for (let index = 0; index < text.length; index += 1) {
     hash ^= text.charCodeAt(index);
@@ -175,17 +146,6 @@ function languageHint(componentName: string, job: ScrapedJob): StemLanguage | nu
   return 'english';
 }
 
-const countryByLocation = new Map<string, string | null>();
-function countryOf(location: string): string | null {
-  let country = countryByLocation.get(location);
-  if (country === undefined) {
-    country = detectCountryFromLocation(location);
-    if (countryByLocation.size >= 500_000) countryByLocation.clear();
-    countryByLocation.set(location, country);
-  }
-  return country;
-}
-
 /** 0..1: mean of the employer's impact, quality-of-life and audit scores; 0 until it has AI data. */
 export function employerAiScore(employer: ScrapedEmployer | null | undefined): number {
   if (!employer || !employerHasAnyAiData(employer)) return 0;
@@ -199,31 +159,6 @@ export function scoreLevel(aiScore: number): number {
   return Math.max(0, Math.min(SCORE_LEVELS - 1, Math.round(aiScore * (SCORE_LEVELS - 1))));
 }
 
-function validCoordinate(value: unknown): number | null {
-  return typeof value === 'number' && Number.isFinite(value) ? value : null;
-}
-
-/** Meta key: the location rules (LOCATION_SCORING_VERSION) the index's buckets were assigned under. */
-export const BUCKET_RULES_META = 'bucket_rules';
-
-/** A job's bucket and (with one country) its country; `located` carries its employer, for the location fallback. */
-function jobBucket(located: ScrapedJob): { bucket: string; country: string | null } {
-  const countries = new Set<string>();
-  for (const location of getJobLocations(located)) {
-    const country = countryOf(location);
-    if (country) countries.add(country);
-  }
-  const [onlyCountry] = countries;
-  if (countries.size === 1) return { bucket: onlyCountry, country: onlyCountry };
-  return { bucket: countries.size > 1 ? MULTI_BUCKET : isPurelyRemoteJob(located) ? REMOTE_BUCKET : UNKNOWN_BUCKET, country: null };
-}
-
-/** The bucket an indexed job belongs in under the current location rules (see maintenance.ts rebucketJobs). */
-export function storedJobBucket(row: { company: string; location: string; remote: string; type: string }, employer: ScrapedEmployer | null): string {
-  const job = { company_name: row.company, location: row.location, remote: row.remote, type: row.type, scrapedEmployer: employer ?? undefined };
-  return jobBucket(job as ScrapedJob).bucket;
-}
-
 /** `job` must already be prepared (prepareIndexedJob). */
 export function buildIndexedJobDocument(
   componentName: string,
@@ -232,10 +167,6 @@ export function buildIndexedJobDocument(
   employer: ScrapedEmployer | null | undefined,
   contentHash = jobContentHash(job),
 ): IndexedJobDocument {
-  // Location fallback comes from the employer record, as in search scoring.
-  const located: ScrapedJob = employer && job.scrapedEmployer !== employer ? { ...job, scrapedEmployer: employer } : job;
-  const { bucket, country } = jobBucket(located);
-
   const company = String(job.company_name ?? '').trim();
   const title = String(job.name ?? '');
   const description = String(job.description ?? '');
@@ -252,28 +183,17 @@ export function buildIndexedJobDocument(
   const postedMs = Date.parse(postedText);
   const hasPostedMs = Number.isFinite(postedMs);
   const sourceUrl = String(job.source_url ?? '');
-  const lat = validCoordinate(job.location_lat);
-  const lon = validCoordinate(job.location_lon);
-  const hasSourceCoordinates = lat !== null && lon !== null && !(lat === 0 && lon === 0);
-  // The job's own locations name no country: search falls back to the description (detectJobCountry).
-  const ownLocationCountry = getJobLocations({ ...job, scrapedEmployer: undefined }).some((location) => countryOf(location) !== null);
   const fingerprint = buildCrossSourceFingerprint(job);
 
-  const flags = (isRemoteJob(located) ? FLAG_REMOTE : 0)
-    | (isHybridJob(located) ? FLAG_HYBRID : 0)
-    | (descriptionSaysRemote(description) ? FLAG_DESCRIPTION_REMOTE : 0)
-    | (descriptionSaysHybrid(description) ? FLAG_DESCRIPTION_HYBRID : 0)
-    | (description.trim().length === 0 ? FLAG_NO_DESCRIPTION : 0)
+  const flags = (description.trim().length === 0 ? FLAG_NO_DESCRIPTION : 0)
     | (Number(job.audit_number ?? 0) > 0 || String(job.audit_text ?? '').trim().length > 0 ? FLAG_JOB_AUDIT : 0)
     | (Number(job.impact_number ?? 0) > 0 ? FLAG_JOB_IMPACT : 0)
-    | (isClosedJobPage(String(job.source_url ?? '')) ? FLAG_CLOSED : 0)
-    | (hidesForMinimumWage(job) ? FLAG_BELOW_MINIMUM_PAY : 0);
+    | (isClosedJobPage(String(job.source_url ?? '')) ? FLAG_CLOSED : 0);
 
   return {
     jobKey,
     contentHash,
-    bucket,
-    country,
+    bucket: ALL_BUCKET,
     level: scoreLevel(employerAiScore(employer)),
     flags,
     employerKey: company.toLowerCase(),
@@ -282,16 +202,10 @@ export function buildIndexedJobDocument(
     fields: {
       title,
       company: String(job.company_name ?? ''),
-      location: String(job.location ?? ''),
-      remote: String(job.remote ?? ''),
       type: String(job.type ?? ''),
       source: String(job.source ?? '') === componentName ? null : String(job.source ?? ''),
       url: jobKey === `url:${sourceUrl.trim().toLowerCase()}` && sourceUrl === sourceUrl.trim().toLowerCase() ? null : sourceUrl,
       posted: hasPostedMs ? null : postedText,
-      lat: hasSourceCoordinates ? lat : null,
-      lon: hasSourceCoordinates ? lon : null,
-      descriptionCountry: ownLocationCountry ? null : detectCountryFromTextValue(`${description} ${job.type}`),
-      ...indexedPayOf(job),
     },
     dupFingerprint: fingerprint ? hash53(fingerprint) : null,
     seniority: jobSeniorityCode(job, description),

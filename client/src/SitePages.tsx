@@ -177,26 +177,6 @@ function SourcesContent({ info, failed, onOpenContact }: { info: SiteInfo | null
       <h2>Job boards and APIs that invite reuse</h2>
       <CreditList credits={credits.filter((credit) => credit.kind === 'partner')} />
 
-      <h2>Pay estimates</h2>
-      <p>
-        When a US job doesn't post its pay, we estimate it from public data: wages by occupation and state from the{' '}
-        <a href="https://www.bls.gov/oes/" target="_blank" rel="noreferrer">U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics</a>{' '}
-        (May 2025; public domain), and job titles from the{' '}
-        <a href="https://www.onetcenter.org/database.html" target="_blank" rel="noreferrer">O*NET 31.0 Database</a> by the U.S. Department
-        of Labor, Employment and Training Administration (USDOL/ETA), used under the{' '}
-        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> license. USDOL/ETA has not
-        approved, endorsed or tested these estimates. Outside the US, from the{' '}
-        <a href="https://ilostat.ilo.org/" target="_blank" rel="noreferrer">International Labour Organization's ILOSTAT</a> earnings by occupation
-        group (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>), job titles in other
-        languages from the European Commission's{' '}
-        <a href="https://esco.ec.europa.eu/" target="_blank" rel="noreferrer">ESCO classification</a>, BLS's occupation crosswalks,
-        the European Central Bank's euro reference rates, and, for Taiwan, the Ministry of Labor's{' '}
-        <a href="https://data.gov.tw/dataset/41685" target="_blank" rel="noreferrer">Occupational Wage Survey</a> (Open Government
-        Data License, version 1), and for Hong Kong, the{' '}
-        <a href="https://www.censtatd.gov.hk/en/scode210.html" target="_blank" rel="noreferrer">Census and Statistics Department</a>'s
-        earnings statistics.
-      </p>
-
       <h2>Summaries name no one</h2>
       <p>
         Employer summaries never name a person or give personal details about anyone: a named person is shown by their role
@@ -367,7 +347,7 @@ function PrivacyContent({ info, onOpenContact }: { info: SiteInfo | null; onOpen
 
       <h2>What stays in your browser</h2>
       <p>
-        Your résumé, your last search (keywords and location), your saved jobs and employers, notes, job statuses and
+        Your résumé, your last search (keywords), your saved jobs and employers, notes, job statuses and
         the hints you've dismissed are kept in your browser's local storage on your device, never in an account of
         ours. Clearing this site's data in your browser removes all of it.
       </p>
@@ -393,17 +373,6 @@ function PrivacyContent({ info, onOpenContact }: { info: SiteInfo | null; onOpen
           we'll delete yours.
         </li>
         <li>The site's fonts are served from our own server, not Google's.</li>
-        <li>
-          Places you type in the location box go from our server to Open-Meteo's place search (and postcodes to
-          Zippopotam.us) to suggest matching places, and the place you search in goes to a geocoding service
-          (OpenStreetMap's Nominatim, or Open-Meteo when it doesn't answer) to find where it is. Only the place's name
-          is sent, nothing about you.
-        </li>
-        <li>
-          If you let your browser share your location, its coordinates go to OpenStreetMap's Nominatim service to find
-          the name of your town, which becomes your search location. Nothing else is sent, and you can type a place
-          instead.
-        </li>
       </ul>
 
       <h2>People named in job postings</h2>
@@ -432,7 +401,7 @@ function LegalContent({ onOpen, v11 }: { onOpen: (page: SitePage) => void; v11: 
     <a href={`/${page}`} onClick={(event) => { event.preventDefault(); onOpen(page) }}>{label}</a>
   )
   const email = <a href={`mailto:${CORRECTIONS_EMAIL}`}>{CORRECTIONS_EMAIL}</a>
-  // A link into a section (/legal#estimated-pay, /legal#own-data: the scorecards' sources link there) opens at it.
+  // A link into a section (/legal#own-data: the scorecards' sources link there) opens at it.
   useEffect(() => {
     const id = window.location.hash.slice(1)
     if (!/^[a-z][a-z-]*$/.test(id)) return
@@ -446,55 +415,10 @@ function LegalContent({ onOpen, v11 }: { onOpen: (page: SitePage) => void; v11: 
         <strong>{SCORING_DISCLAIMER_TITLE}:</strong> {SCORING_DISCLAIMER}
       </p>
 
-      <h2 id="estimated-pay">Estimated pay</h2>
-      <p>
-        Pay marked "est." isn't from the employer. For US jobs that post no pay, we match the job title to an occupation,
-        take that occupation's wages in the job's state (or nationally) from U.S. Bureau of Labor Statistics data, and pick
-        the range that fits the role's seniority. When the employer posts pay on its other jobs, the estimate is scaled to
-        its pay level. Tested on US jobs that do post pay, the typical gap was about 22%, and half of the estimates were within
-        25%: closer for hourly and frontline roles, less close for sales (commission isn't included) and senior leadership.
-        Shorthand in titles is read as the words it stands for ("Asst Store Mgr"), and a store's place and number after the
-        title are left out. Treat it as a guide, and check the posting or ask the employer. Each estimate carries the version
-        of the method that made it (shown when you hover over it): version 2, from October 2026, for US jobs.
-      </p>
-      <p>
-        Outside the US (version 11, October 2026), an ad from EURES, the European job network, takes the occupation the
-        national employment service filed it under (in ESCO, the EU's occupation list, which gives its international occupation
-        group). Otherwise we match the title, in the country's own languages too, to an occupation and its international
-        occupation group. A title that matches nothing is tried again without what ads add around the
-        occupation (gender endings such as “/in” or “(m/w/d)”, hours, and where or for whom), counting only an exact match, or by
-        the occupation a compound word ends in (a “Fachverkäufer” is a “Verkäufer”). German ads that name the Federal
-        Employment Agency's own occupation in brackets are matched by it first, and Taiwanese titles in Chinese are matched to the
-        occupations of Taiwan's wage survey, whose own average pay they then get. An ad from Taiwan's public job bank, which files
-        every ad under one of its own occupations, takes the occupation most of that category's ads match, unless its title
-        names another kind of work that category's ads often do (a salon's “設計師” is a hairstylist, not a product
-        designer). We then start from that country's average
-        earnings for the group, from the International Labour Organization (Taiwan's from its Ministry of Labor's
-        Occupational Wage Survey, Hong Kong's from its Census and Statistics Department; where none publishes them, the country's average for the skill level or for all
-        employees), in the country's currency: where the ILO gives a figure in euros,
-        it's converted at the European Central Bank's average rate for that year. Each occupation then gets its usual share of the group's pay, taken from US data, and the range for
-        the role's seniority. In 19 countries whose figures we added in version 11 (Jordan, Ecuador, Panama, Bosnia and
-        Herzegovina, Honduras, El Salvador and others), few ads post pay in the local currency to check against, and where
-        they do the estimates are about 40-50% off the posted pay at the median, against about 20% in Europe: treat them as
-        rough. Each country's level is then set by the pay its own job ads on this site post: national surveys
-        and job ads differ (some countries' ads state the collective agreement's minimum, and surveys count bonuses). Tested
-        on jobs in other countries that post pay, with each country's level set from a separate half of its ads, the typical
-        gap was about 22%, and over half of the estimates were within 25%. Trades, service and office jobs were closest
-        (about 15%) and professionals furthest (about 29%). It covers about 76% of those jobs; the rest have titles no
-        classification matches well, or are in countries without published earnings.
-      </p>
-      <p>
-        The same comparison sets an employer's Pay answer on its Quality of Life scorecard. Where at least five of its US
-        job ads post pay and together show its level clearly, the answer is the middle of those ads' pay against the market
-        pay for the same work (sales jobs aren't counted, since their posted pay leaves out commission). Otherwise the AI's
-        answer stands only if the source it cites compares the employer's pay with what others pay for the same work:
-        employee ratings of pay, or remarks that pay is low or good, don't count, and the answer is left as not covered.
-      </p>
-
       <h2>How jobs are scored</h2>
       <p>
-        A job's Overall Fit combines up to six scores, weighted by the sliders you set: Resume (how closely the posting
-        matches the résumé you loaded), Location (how far it is from where you're searching), Fresh (how recently it was
+        A job's Overall Fit combines up to five scores, weighted by the sliders you set: Resume (how closely the posting
+        matches the résumé you loaded), Fresh (how recently it was
         posted), and three scores about the employer: Impact, Quality of Life and Org Health.
       </p>
       <p>

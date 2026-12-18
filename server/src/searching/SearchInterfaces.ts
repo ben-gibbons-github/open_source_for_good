@@ -1,6 +1,5 @@
 import type { CitationSource } from './scorecard/EmployerScorecardStore.js'
 import type { ScrapedJob } from '../scraping/core/ScrapedJob.js'
-import type { LocationScoreDebugInfo } from './searchDistance/SearchDistance.js'
 import type { EmployerImpactCategory } from './EmployerImpactCategory.js'
 
 /**
@@ -9,12 +8,9 @@ import type { EmployerImpactCategory } from './EmployerImpactCategory.js'
 export interface ScoreWeights {
   resume: number
   impact: number
-  location: number
   fresh: number
   audit: number
   qualityOfLife: number
-  /** 2026-10-15: pay's weight; absent or 0 leaves salary out of the search (SalaryScore.ts). */
-  salary?: number
 }
 
 /**
@@ -25,7 +21,6 @@ export interface SearchLogFlags {
   query?: boolean
   resume?: boolean
   impact?: boolean
-  location?: boolean
   fresh?: boolean
   audit?: boolean
 }
@@ -46,8 +41,6 @@ export interface UserRatingsPayload {
 export interface AddedJobPayload {
   name?: string
   company_name?: string
-  location?: string
-  remote?: string
   type?: string
   description?: string
   source_url?: string
@@ -64,11 +57,7 @@ export type MiddlemanFilter = 'include' | 'exclude' | 'only'
 export interface SearchPayload {
   query?: string
   resumeText?: string
-  locationText?: string
   promptVersionFilter?: string
-  includeRemoteJobs?: boolean
-  includeInPersonJobs?: boolean
-  includeHybridJobs?: boolean
   /** Show jobs whose posting has closed (page gone); left out by default. */
   includeClosedJobs?: boolean
   /**
@@ -86,13 +75,8 @@ export interface SearchPayload {
   userRatingFilter?: UserRatingFilterPayload
   start?: number
   end?: number
-  location?: string
   resume?: object
   scoreWeights?: ScoreWeights
-  /** 2026-10-15: keep only jobs whose pay (posted, else estimated) is inside this band, US dollars a year. */
-  salaryBand?: { minUsd?: number; maxUsd?: number }
-  /** 2026-12-15: how pay becomes a score: 'curved' (default) or 'flat' (2 points per $1k, no ceiling). */
-  salaryModel?: 'curved' | 'flat'
   searchLogFlags?: SearchLogFlags
   hiddenJobUrls?: string[]
   hiddenCompanies?: string[]
@@ -108,14 +92,9 @@ export interface SearchPayload {
 export interface JobScores {
   resume: number
   impact: number
-  location: number
   fresh: number
   audit: number
   qualityOfLife: number
-  /** 0-1 from the job's pay, set only when the search weighs salary or bands it (SalaryScore.ts). */
-  salary?: number
-  /** The salary score is from the job's estimated pay, not posted pay. */
-  salaryEstimated?: boolean
 }
 
 /**
@@ -156,7 +135,6 @@ export interface SearchAiCoverage {
   auditPercent: number
   impactPercent: number
   qualityOfLifePercent: number
-  geocodedPercent: number
   totalMatched: number
 }
 
@@ -170,8 +148,6 @@ export interface SearchResultMeta {
   aiCoverage: SearchAiCoverage
   scoreDistribution: SearchScoreBucket[]
   appliedFilters: {
-    includeRemoteJobs: boolean
-    includeInPersonJobs: boolean
     userRatingMode: UserRatingMode
     promptVersionFilter: string | null
   }
@@ -180,9 +156,6 @@ export interface SearchResultMeta {
 
 export interface SearchDebugInfo {
   cacheHit?: boolean
-  userLat: number | null
-  userLon: number | null
-  locationText: string
   query: string
   totalJobsInput: number
   totalJobsVisible: number
@@ -190,16 +163,9 @@ export interface SearchDebugInfo {
   timings: {
     filterMs: number
     queryMatchMs: number
-    userGeocodeMs: number
-    // geocoding
-    jobGeocodeMs: number
-    jobGeoHadCoords: number
-    jobGeoNewlyGeocoded: number
-    jobGeoSkipped: number
     // scoring breakdown
     scoreTotalMs: number
     scoreResumeMs: number
-    scoreLocationMs: number
     scoreFreshnessMs: number
     scoreAuditMs: number
     scoreQolMs: number
@@ -212,7 +178,6 @@ export interface SearchDebugInfo {
   exclusions: {
     hiddenByUrl: number
     hiddenByCompany: number
-    remoteJobsFiltered: number
     userRatingFiltered: number
     promptVersionFiltered: number
     userRatingFilterMode: string
@@ -227,12 +192,11 @@ export interface RankedJobWrapper {
   job: ScrapedJob
   scores: JobScores
   totalScore: number
-  /** 2026-10-16: the total on the 0-1 scale (totalScore over the search's weights as the server applies them, salary and the
-   * layer's factors included), so a tile shows the total the ranking used. */
+  /** 2026-10-16: the total on the 0-1 scale (totalScore over the search's weights as the server applies them), so a tile shows the total the ranking used. */
   totalNormalized?: number
   /** 2026-10-17 (the owner: "a total score calculation popover for when you hover the total"): the total's parts, each
    * score with the weight the ranking gave it (the visitor's weight times the layer's factor), so the job tray can show
-   * the sum. `assumed` marks a salary counted at the page's median (no pay known); `bonus` is a job the visitor added. */
+   * the sum. `assumed` is unused now; `bonus` is a job the visitor added. */
   totalParts?: { parts: Array<{ key: string; score: number; weight: number; assumed?: boolean }>; bonus?: number }
   debug_flag?: string
   aiPayload?: JobAiPayload
@@ -240,9 +204,6 @@ export interface RankedJobWrapper {
   isEligibleForEmployerImpactBadges?: boolean
   employerImpactBadgeEligibilityReason?: string
   debugInfo?: {
-    lat: number | null
-    lon: number | null
-    location: LocationScoreDebugInfo
     promptVersion: string
     aiPrompt?: string
     aiCacheKey?: string

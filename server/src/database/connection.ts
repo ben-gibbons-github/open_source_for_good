@@ -53,28 +53,6 @@ export function getCacheDb(): DatabaseSync {
 			updated_at_ms INTEGER NOT NULL
 		);
 
-		CREATE TABLE IF NOT EXISTS location_search_cache (
-			query_key TEXT NOT NULL,
-			result_index INTEGER NOT NULL,
-			value TEXT NOT NULL,
-			label TEXT NOT NULL,
-			country TEXT,
-			state TEXT,
-			display_label TEXT NOT NULL,
-			lat REAL NOT NULL,
-			lng REAL NOT NULL,
-			updated_at_ms INTEGER NOT NULL,
-			PRIMARY KEY(query_key, result_index)
-		);
-
-		CREATE TABLE IF NOT EXISTS location_latlon_cache (
-			location_key TEXT PRIMARY KEY,
-			lat REAL NOT NULL,
-			lon REAL NOT NULL,
-			is_hardcoded INTEGER NOT NULL DEFAULT 0,
-			updated_at_ms INTEGER NOT NULL
-		);
-
 		CREATE TABLE IF NOT EXISTS scraped_employer_cache (
 			employer_key TEXT PRIMARY KEY,
 			name TEXT NOT NULL,

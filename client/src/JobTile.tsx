@@ -1,4 +1,3 @@
-import LocationList from './LocationList';
 import React, { useEffect, useState } from 'react';
 import ReactDOM from 'react-dom';
 import JobTileDropdown from './JobTileDropdown';
@@ -9,7 +8,7 @@ import { EMPLOYER_IMPACT_CATEGORY_LABELS, EMPLOYER_IMPACT_CATEGORY_SYMBOLS, type
 import Icon from './Icon';
 import { getScoreTone } from './scoreTone';
 import { getScoreColors } from './scoreColors';
-import { SOURCE_CREDITS, sourceCreditForJob } from './sourceCredits';
+import { sourceCreditForJob } from './sourceCredits';
 import { withCitations, type CitationSource } from './citationText';
 import AdzunaCredit from './AdzunaCredit';
 import { ORG_HEALTH, ORG_HEALTH_DEFINITION } from './scoreNames';
@@ -17,20 +16,14 @@ import HoverTip from './HoverTip';
 import MiddlemanBadge, { type MiddlemanKind } from './MiddlemanBadge';
 import LiveHiddenX from './LiveHiddenX';
 import { citationSourcesOf } from './citationStandIns';
-import { payForVisitor, useExchangeRates, usePayDisplay, type ExchangeRates, type PayDisplay } from './currency';
 
 
 interface JobScores {
   resume: number;
   impact: number;
-  location: number;
   fresh: number;
   audit: number;
   qualityOfLife: number;
-  /** 0-1 from the job's pay, when the search weighs salary or bands it (server SalaryScore.ts). */
-  salary?: number;
-  /** That salary score is from the job's estimated pay. */
-  salaryEstimated?: boolean;
 }
 
 interface JobAiPayload {
@@ -69,7 +62,6 @@ interface RankedJobWrapper {
   job?: {
     name?: string;
     company_name?: string;
-    location?: string;
     remote?: string;
     description?: string;
     /** `description` is only part of the posting: its page doesn't offer the full text to job search engines. */
@@ -79,32 +71,6 @@ interface RankedJobWrapper {
     source?: string;
     source_url?: string;
     posted?: string | Date;
-    salary_min?: number;
-    salary_max?: number;
-    salary_currency?: string;
-    salary_period?: string;
-    salary_is_estimated?: boolean;
-    /** Where the pay came from: the source's own field, the description, or an estimate. */
-    salary_source?: 'posted' | 'description' | 'estimated' | 'ai_estimate';
-    /** Our estimate from public wage data when the posting gives no pay (the server's salary/SalaryEstimates.ts). */
-    salary_estimate?: {
-      /** Outside the US: which ILOSTAT figure the estimate rests on, and its year. */
-      figure?: 'group' | 'skill' | 'total' | 'occupation' | 'region';
-      figureYear?: number;
-      /** Which version of the pay estimates made it ('1' from 2026-09-30). */
-      version?: string;
-      min: number;
-      max: number;
-      mid: number;
-      currency: string;
-      period: 'hour' | 'year';
-      occupation: string;
-      area: string;
-      level: string;
-      employerFactor?: number;
-      employerJobs?: number;
-      credit: string;
-    };
     /** Metadata tags: strings or [key, value] pairs (seniority, skills, ...). */
     meta?: Array<string | [string, string]>;
     /** The employer shown is a staffing agency or a job board (the server's MiddlemanEmployers.ts). */
@@ -120,7 +86,7 @@ interface RankedJobWrapper {
   };
   scores?: JobScores;
   totalScore?: number;
-  /** The total on the 0-1 scale as the server ranked it (salary and the layer's weight factors included), 2026-10-16. */
+  /** The total on the 0-1 scale as the server ranked it (the layer's weight factors included), 2026-10-16. */
   totalNormalized?: number;
   /** The total's parts as the server ranked it (2026-10-17), for the job tray's total hover. */
   totalParts?: TotalParts;
@@ -132,21 +98,6 @@ interface RankedJobWrapper {
   debugInfo?: {
     lat: number | null;
     lon: number | null;
-    location: {
-      userLat: number | null;
-      userLon: number | null;
-      jobLat: number | null;
-      jobLon: number | null;
-      matchedLocation: string | null;
-      locationFallback: string | null;
-      userCountry: string | null;
-      jobCountry: string | null;
-      countryPenalty: string;
-      distanceKm: number | null;
-      distanceMiles: number | null;
-      locationScore: number;
-      calculation: string;
-    };
     promptVersion: string;
     aiPrompt?: string;
     aiCacheKey?: string;
@@ -190,8 +141,6 @@ interface JobTileProps {
   isHiddenCompany?: boolean;
   resumeId?: string;
   resumeText?: string;
-  /** The visitor's location, for the job tray's location score breakdown (2026-10-17). */
-  locationText?: string;
   resumeDisplayName?: string;
   selectedResumeIds?: string[];
   resumeCatalogById?: Record<string, ResumeCatalogEntry>;
@@ -221,7 +170,6 @@ interface JobTileProps {
   onSaveUserCreatedJobDetails?: (sourceUrl: string, updates: {
     name: string;
     companyName: string;
-    location: string;
     remote: string;
     type: string;
     description: string;
@@ -229,7 +177,6 @@ interface JobTileProps {
   scoreWeights?: {
     resume: number;
     impact: number;
-    location: number;
     fresh: number;
     audit: number;
     qualityOfLife: number;
@@ -250,7 +197,7 @@ const ScoreText: React.FC<{
   tooltip?: string;
   /** Shown as a warning: red text, wrapped tooltip. */
   warning?: boolean;
-  /** The text may wrap inside its tile (a location list); the others stay on one line. */
+  /** The text may wrap inside its tile; the others stay on one line. */
   wrap?: boolean;
   children: React.ReactNode;
 }> = ({ score, label, tooltip, warning = false, wrap = false, children }) => {
@@ -269,10 +216,6 @@ const ScoreText: React.FC<{
       {children}
     </HoverTip>
   );
-};
-
-const formatDetectedCountry = (country: string | null): string => {
-  return country?.replace(/\b\w/g, (character) => character.toUpperCase()) ?? 'not detected';
 };
 
 const getPreview = (value: string, maxLength = 160): string => {
@@ -319,19 +262,6 @@ const getUserScoreBand = (score: number): 'blue' | 'green' | 'yellow' | 'red' =>
   if (score >= 60) return 'green';
   if (score >= 40) return 'yellow';
   return 'red';
-};
-
-// The job's own fields (location, remote, type) decide first; the description only when they say nothing (2026-10-18: a job
-// marked remote showed "(hybrid)" because its description said "hybrid cloud"). As the server's isHybridJob.
-const REMOTE_WORDS = /\bremote\b|\banywhere\b|\bdistributed\b|work from home|\bwfh\b/;
-const resolveWorkArrangement = (job: RankedJobWrapper['job']): 'remote' | 'hybrid' | 'in-person' => {
-  const own = [job?.location, job?.remote, job?.type].map((value) => String(value ?? '').toLowerCase()).join(' ');
-  if (/\bhybrid\b/.test(own)) return 'hybrid';
-  if (REMOTE_WORDS.test(own)) return 'remote';
-  const description = String(job?.description ?? '').toLowerCase();
-  if (/\bhybrid\b/.test(description)) return 'hybrid';
-  if (REMOTE_WORDS.test(description)) return 'remote';
-  return 'in-person';
 };
 
 const getSourceHost = (sourceUrl?: string): string => {
@@ -407,147 +337,6 @@ const parseValidDate = (value: string | Date | undefined): Date | null => {
   return Number.isFinite(parsed.getTime()) ? parsed : null;
 };
 
-type SalaryJob = NonNullable<RankedJobWrapper['job']> | undefined;
-
-const isEstimatedSalary = (job: SalaryJob): boolean =>
-  Boolean(job?.salary_is_estimated) || job?.salary_source === 'estimated' || job?.salary_source === 'ai_estimate';
-
-/**
- * The job with our estimated pay in the salary fields when it posts none (marked as an estimate, so it shows "est."):
- * pay an employer or another site gave always wins.
- */
-const withEstimatedSalary = (job: SalaryJob): SalaryJob => {
-  const estimate = job?.salary_estimate;
-  const hasPay = (typeof job?.salary_min === 'number' && job.salary_min > 0) || (typeof job?.salary_max === 'number' && job.salary_max > 0);
-  if (!job || !estimate || hasPay) return job;
-  return { ...job, salary_min: estimate.min, salary_max: estimate.max, salary_currency: estimate.currency, salary_period: estimate.period, salary_source: 'ai_estimate' };
-};
-
-/** What our estimate is based on, for its hover text. */
-const salaryEstimateNote = (job: SalaryJob): string | undefined => {
-  const estimate = job?.salary_estimate;
-  const hasPay = (typeof job?.salary_min === 'number' && job.salary_min > 0) || (typeof job?.salary_max === 'number' && job.salary_max > 0);
-  if (!estimate || hasPay) return undefined;
-  const where = estimate.area === 'US' ? 'the US' : estimate.area;
-  const employer = estimate.employerFactor
-    ? ` Adjusted to this employer's posted pay on ${estimate.employerJobs ?? 'other'} other job${estimate.employerJobs === 1 ? '' : 's'} (×${estimate.employerFactor}).`
-    : '';
-  const version = estimate.version ? ` (Pay estimate v${estimate.version}.)` : '';
-  // Outside the US: which of the country's figures it rests on (python/world_wages.py).
-  const figure = estimate.figure
-    ? estimate.figure === 'occupation'
-      ? ` From ${where}'s survey of the occupation's average pay${estimate.figureYear ? ` (${estimate.figureYear})` : ''}.`
-      : ` From ${where}'s average earnings ${estimate.figure === 'group' ? "in the occupation's group" : estimate.figure === 'skill' ? "at the occupation's skill level" : estimate.figure === 'region' ? "in neighbouring countries (this country has no data of its own)" : 'of all employees'}${estimate.figureYear ? ` (${estimate.figureYear})` : ''}.`
-    : '';
-  return `Estimated for ${estimate.occupation || 'this occupation'} (${estimate.level} level) in ${where}.${figure}${employer} ${estimate.credit}${version}`;
-};
-
-/** Where a tile's pay comes from: the employer's posting, or an estimate (ours, or the job site's). */
-const salaryOrigin = (job: SalaryJob): { kind: 'employer' | 'estimate'; title: string; detail?: string } => {
-  const ours = salaryEstimateNote(job);
-  if (ours) return { kind: 'estimate', title: 'Estimated from public salary data', detail: ours };
-  if (isEstimatedSalary(job)) {
-    const site = (job?.source && SOURCE_CREDITS[job.source]?.label) || 'the job site';
-    return { kind: 'estimate', title: `Estimated by ${site}`, detail: 'Not pay posted by the employer.' };
-  }
-  if (job?.salary_source === 'description') return { kind: 'employer', title: "Salary from the employer's posting", detail: 'Found in the job description.' };
-  return { kind: 'employer', title: "Salary from the employer's posting" };
-};
-
-/** The tile's pay, coloured by where it comes from, with a hover note saying which. */
-const SalaryText: React.FC<{ job: SalaryJob; label: string; scores?: JobScores }> = ({ job, label, scores }) => {
-  const origin = salaryOrigin(job);
-  const scoreLine = typeof scores?.salary === 'number'
-    ? `Salary score ${Math.round(scores.salary * 100)}/100${scores.salaryEstimated ? ', from the estimated pay' : ''}`
-    : '';
-  return (
-    <HoverTip
-      className={`jc-salary jc-salary--${origin.kind}`}
-      tabIndex={0}
-      aria-label={`${label}. ${origin.title}.${origin.detail ? ` ${origin.detail}` : ''}`}
-      tipClassName="hover-tip--salary"
-      tip={<><strong>{origin.title}</strong>{origin.detail && <span>{origin.detail}</span>}{scoreLine && <span>{scoreLine}</span>}</>}
-    >
-      {label}
-    </HoverTip>
-  );
-};
-
-const salaryBounds = (job: SalaryJob): { min: number | null; max: number | null } => ({
-  min: typeof job?.salary_min === 'number' && job.salary_min > 0 ? job.salary_min : null,
-  max: typeof job?.salary_max === 'number' && job.salary_max > 0 ? job.salary_max : null,
-});
-
-/** "$120K", "£45K", "$18.50": short amounts in the posting's currency. */
-const formatSalaryShort = (amount: number, currency: string | undefined): string => {
-  const compact = amount >= 10_000;
-  try {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: currency || 'USD',
-      notation: compact ? 'compact' : 'standard',
-      maximumFractionDigits: compact || Number.isInteger(amount) ? 0 : 2,
-    }).format(amount);
-  } catch {
-    return compact ? `$${Math.round(amount / 1000)}K` : `$${Math.round(amount).toLocaleString('en-US')}`;
-  }
-};
-
-const SALARY_PERIOD_SHORT: Array<[RegExp, string]> = [
-  [/month|mo\b/i, '/mo'],
-  [/week|wk/i, '/wk'],
-  [/day/i, '/day'],
-  [/hour|hr/i, '/hr'],
-];
-
-/** The tile's pay: "$120K - $150K", "$25/hr", "Up to £30K", with "est." for estimates. */
-const formatSalaryShortRange = (job: SalaryJob): string | null => {
-  const { min, max } = salaryBounds(job);
-  if (min === null && max === null) return null;
-  const format = (amount: number) => formatSalaryShort(amount, job?.salary_currency);
-  const range = min !== null && max !== null
-    ? (min === max ? format(min) : `${format(min)} - ${format(max)}`)
-    : min !== null ? `From ${format(min)}` : `Up to ${format(max as number)}`;
-  const suffix = SALARY_PERIOD_SHORT.find(([pattern]) => pattern.test(job?.salary_period ?? ''))?.[1] ?? '';
-  return `${range}${suffix}${isEstimatedSalary(job) ? ' est.' : ''}`;
-};
-
-const SALARY_PERIOD_SUFFIXES: Array<[RegExp, string]> = [
-  [/year|annual|yr/i, '/ yr'],
-  [/month|mo\b/i, '/ mo'],
-  [/week|wk/i, '/ wk'],
-  [/day/i, '/ day'],
-  [/hour|hr/i, '/ hr'],
-];
-
-/** Full salary range for the detail drawer, e.g. "$225,000 – $245,000 / yr". */
-const formatSalaryRange = (job: SalaryJob): string | null => {
-  const { min, max } = salaryBounds(job);
-  if (min === null && max === null) return null;
-
-  let format = (amount: number) => `$${Math.round(amount).toLocaleString('en-US')}`;
-  try {
-    const formatter = new Intl.NumberFormat('en-US', { style: 'currency', currency: job?.salary_currency || 'USD', maximumFractionDigits: 0 });
-    format = (amount: number) => formatter.format(amount);
-  } catch {
-    // Unknown currency code: keep the plain "$" formatter.
-  }
-
-  const range = min !== null && max !== null
-    ? (min === max ? format(min) : `${format(min)} – ${format(max)}`)
-    : min !== null ? `From ${format(min)}` : `Up to ${format(max as number)}`;
-  const suffix = SALARY_PERIOD_SUFFIXES.find(([pattern]) => pattern.test(job?.salary_period ?? ''))?.[1];
-  return `${range}${suffix ? ` ${suffix}` : ''}${isEstimatedSalary(job) ? ' (est.)' : ''}`;
-};
-
-/** A pay label with the pay in the visitor's currency (and as a yearly amount, if they chose) beside it (currency.ts). */
-const withVisitorCurrency = (label: string | null, job: SalaryJob, rates: ExchangeRates | null, short: boolean, display: PayDisplay): string | null => {
-  if (!label) return label;
-  const { min, max } = salaryBounds(job);
-  const converted = payForVisitor(min, max, job?.salary_currency, job?.salary_period, rates, { short, display });
-  return converted ? `${label} (${converted})` : label;
-};
-
 const JobTile: React.FC<JobTileProps> = ({
   wrapper,
   isUserCreatedJob,
@@ -555,7 +344,6 @@ const JobTile: React.FC<JobTileProps> = ({
   isHiddenCompany,
   resumeId,
   resumeText,
-  locationText,
   resumeDisplayName,
   selectedResumeIds,
   resumeCatalogById,
@@ -587,8 +375,6 @@ const JobTile: React.FC<JobTileProps> = ({
   searchDebugEnabled,
   variant = 'card',
 }) => {
-  const exchangeRates = useExchangeRates();
-  const payDisplay = usePayDisplay();
   const job = wrapper?.job;
   const scores = wrapper?.scores;
   const totalScore = wrapper?.totalScore;
@@ -598,10 +384,10 @@ const JobTile: React.FC<JobTileProps> = ({
 
   // Normalize the total score to the same 0-1 scale used by the category scores.
   const sumOfWeights = scoreWeights
-    ? scoreWeights.resume + scoreWeights.impact + scoreWeights.location +
-      scoreWeights.fresh + scoreWeights.audit + scoreWeights.qualityOfLife + ((scoreWeights as { salary?: number }).salary ?? 0)
+    ? scoreWeights.resume + scoreWeights.impact +
+      scoreWeights.fresh + scoreWeights.audit + scoreWeights.qualityOfLife
     : 6
-  // 2026-10-16: the server's own normalized total when it sends one (this sum leaves out salary and the layer's factors).
+  // 2026-10-16: the server's own normalized total when it sends one (this sum leaves out the layer's factors).
   const normalizedTotalScore = typeof wrapper?.totalNormalized === 'number'
     ? wrapper.totalNormalized
     : (totalScore !== undefined && sumOfWeights > 0)
@@ -724,7 +510,6 @@ const JobTile: React.FC<JobTileProps> = ({
   const qualityOfLifeTooltip = resolvedQualityOfLifeSummary
     ? `Quality-of-life summary: ${getPreview(resolvedQualityOfLifeSummary, 170)}`
     : 'No quality of life summary available yet. Score the employer to fill in quality of life details.';
-  const locationTooltip = `Job location: ${String(job?.location ?? 'Unknown')}. Location score reflects alignment with your selected location.`;
   const auditTooltip = resolvedAuditText
     ? `${ORG_HEALTH} (${ORG_HEALTH_DEFINITION.replace(/, from cited public sources\.$/, '').toLowerCase()}): ${getPreview(resolvedAuditText, 170)}`
     : `No ${ORG_HEALTH} summary available yet. Score the employer to fill it in.`;
@@ -861,32 +646,21 @@ const JobTile: React.FC<JobTileProps> = ({
 
   const isHero = variant === 'hero';
   const hasResume = String(resumeText ?? '').trim().length > 0;
-  const workArrangement = resolveWorkArrangement(job);
-  const place = String(job?.location ?? '').trim();
-  const salaryLabel = withVisitorCurrency(formatSalaryShortRange(withEstimatedSalary(job)), withEstimatedSalary(job), exchangeRates, true, payDisplay);
   const toggleSaved = () => onToggleHighlightJob?.(job?.source_url);
-
-  const renderLocation = () => (
-    <ScoreText score={scores?.location} label="Location" wrap>
-      <LocationList text={place} />{place && ' '}({workArrangement})
-    </ScoreText>
-  );
 
   const renderHeroMeta = () => (
     <p className="jc__hero-meta">
       <span>{job?.company_name || 'Company Name'}</span>
       <MiddlemanBadge kind={job?.middleman} className="jc__middleman" />
-      <span className="jc__meta-separator" aria-hidden="true"> • </span>{renderLocation()}
       {job?.type && <><span className="jc__meta-separator" aria-hidden="true"> • </span><span>{job.type}</span></>}
-      {salaryLabel && <><span className="jc__meta-separator" aria-hidden="true"> • </span><SalaryText job={job} label={salaryLabel} scores={scores} /></>}
     </p>
   );
 
-  // Four headline pills. Location stands in for Resume until a resume is uploaded so the grid stays full.
+  // Four headline pills. Freshness stands in for Resume until a resume is uploaded so the grid stays full.
   const scorePills: Array<{ key: string; label: string; score: number | undefined; tooltip: string; section?: string }> = scores ? [
     hasResume
       ? { key: 'resume', label: 'Resume', score: scores.resume, tooltip: resumeTooltip }
-      : { key: 'location', label: 'Location', score: scores.location, tooltip: locationTooltip },
+      : { key: 'fresh', label: 'Fresh', score: scores.fresh, tooltip: 'How recently this was posted.' },
     { key: 'impact', label: 'Impact', score: displayedImpactScore, tooltip: impactTooltip, section: 'impact' },
     { key: 'qol', label: 'QoL', score: displayedQualityOfLifeScore, tooltip: qualityOfLifeTooltip, section: 'qol' },
     { key: 'audit', label: ORG_HEALTH, score: displayedAuditScore, tooltip: auditTooltip, section: 'audit' },
@@ -1080,17 +854,6 @@ const JobTile: React.FC<JobTileProps> = ({
             <path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm.75 10.5h-1.5v-5h1.5v5zm0-6.5h-1.5V3.5h1.5V5z"/>
           </svg>
           <div className="job-debug-icon__tooltip">
-            <div className="job-debug-icon__prompt-label job-debug-icon__prompt-label--first">Distance from user search</div>
-            <div className="job-debug-icon__row"><span>user lat / lon</span><span>{typeof debugInfo.location.userLat === 'number' && typeof debugInfo.location.userLon === 'number' ? `${debugInfo.location.userLat.toFixed(5)}, ${debugInfo.location.userLon.toFixed(5)}` : '—'}</span></div>
-            <div className="job-debug-icon__row"><span>job lat / lon</span><span>{typeof debugInfo.location.jobLat === 'number' && typeof debugInfo.location.jobLon === 'number' ? `${debugInfo.location.jobLat.toFixed(5)}, ${debugInfo.location.jobLon.toFixed(5)}` : '—'}</span></div>
-            {debugInfo.location.matchedLocation && <div className="job-debug-icon__row"><span>matched location</span><span>{debugInfo.location.matchedLocation}</span></div>}
-            {debugInfo.location.locationFallback && <div className="job-debug-icon__row"><span>fallback location</span><span>{debugInfo.location.locationFallback}</span></div>}
-            <div className="job-debug-icon__row"><span>job country</span><span>{formatDetectedCountry(debugInfo.location.jobCountry)}</span></div>
-            <div className="job-debug-icon__row"><span>search country</span><span>{formatDetectedCountry(debugInfo.location.userCountry)}</span></div>
-            <div className="job-debug-icon__row"><span>country weighting</span><span>{debugInfo.location.countryPenalty}</span></div>
-            <div className="job-debug-icon__row"><span>distance</span><span>{typeof debugInfo.location.distanceMiles === 'number' && typeof debugInfo.location.distanceKm === 'number' ? `${debugInfo.location.distanceMiles.toFixed(1)} mi / ${debugInfo.location.distanceKm.toFixed(1)} km` : 'not calculated'}</span></div>
-            <div className="job-debug-icon__row"><span>location score</span><span>{debugInfo.location.locationScore.toFixed(4)}</span></div>
-            <div className="job-debug-icon__calculation">{debugInfo.location.calculation}</div>
             <div className="job-debug-icon__row"><span>prompt version</span><span>{debugInfo.promptVersion}</span></div>
             {debugInfo.aiCacheKey && (
               <div className="job-debug-icon__row" style={{ alignItems: 'flex-start' }}>
@@ -1209,8 +972,6 @@ const JobTile: React.FC<JobTileProps> = ({
           <p className="jc__company">
             <strong>{job?.company_name || 'Company Name'}</strong>
             <MiddlemanBadge kind={job?.middleman} className="jc__middleman" />
-            <span className="jc__dot" aria-hidden="true" />{renderLocation()}
-            {salaryLabel && <><span className="jc__dot" aria-hidden="true" /><SalaryText job={job} label={salaryLabel} scores={scores} /></>}
           </p>
 
           <div className="jc__body">
@@ -1253,8 +1014,6 @@ const JobTile: React.FC<JobTileProps> = ({
           jobSource={job?.source}
           companyName={job?.company_name}
           middleman={job?.middleman}
-          location={job?.location}
-          workArrangement={workArrangement}
           jobType={job?.type}
           remote={job?.remote}
           jobDescription={job?.description}
@@ -1262,18 +1021,12 @@ const JobTile: React.FC<JobTileProps> = ({
           jobSummary={job?.ai_summary}
           freshnessLabel={freshnessLabel}
           freshnessWarning={staleTooltip}
-          salaryLabel={withVisitorCurrency(formatSalaryRange(withEstimatedSalary(job)), withEstimatedSalary(job), exchangeRates, false, payDisplay)}
-          salaryTip={salaryOrigin(job)}
           totalScore={normalizedTotalScore}
           totalParts={wrapper?.totalParts}
-          locationText={locationText}
           resumeScore={scores?.resume}
           impactScore={displayedImpactScore}
           qualityOfLifeScore={displayedQualityOfLifeScore}
-          locationScore={scores?.location}
           freshScore={scores?.fresh}
-          salaryScore={scores?.salary}
-          salaryEstimated={scores?.salaryEstimated}
           auditScore={displayedAuditScore}
           jobStatusRecord={jobStatusRecord}
           impactSummary={resolvedImpactSummary}

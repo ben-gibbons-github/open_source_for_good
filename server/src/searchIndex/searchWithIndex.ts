@@ -28,7 +28,7 @@ export interface IndexCandidates {
   limit: number;
 }
 
-// Fetched beyond the cap so filters (remote/in-person, hidden jobs...) still leave a full set.
+// Fetched beyond the cap so filters (hidden jobs...) still leave a full set.
 const OVERFETCH = 1.2;
 
 /** Light jobs for candidates, with their query match counts. */
@@ -51,8 +51,8 @@ export function toLightJobs(store: SearchIndexStore, candidates: SearchCandidate
 }
 
 /** Null when no index is available. */
-// The candidates a search's words, country and seniority levels select (2026-10-17: 2-3 s a search, redone for every
-// change of weights, salary or résumé): the last few, for 5 minutes. Light jobs are built from them afresh each time, so
+// The candidates a search's words and seniority levels select (2026-10-17: 2-3 s a search, redone for every
+// change of weights or résumé): the last few, for 5 minutes. Light jobs are built from them afresh each time, so
 // no search's scoring leaks into another's.
 const CANDIDATE_CACHE_MS = 5 * 60_000
 // 2026-11-03: two (was four): each entry is ~60,000 candidate rows and the server's footprint reached 9.8 GB with the machine swapping.
@@ -67,7 +67,7 @@ interface CandidatePlan {
   limit: number
 }
 
-function planCandidates(query: string, homeCountry: string | null, seniorityLevels: readonly number[], resumeText: string): CandidatePlan | null {
+function planCandidates(query: string, seniorityLevels: readonly number[], resumeText: string): CandidatePlan | null {
   const index = getSearchIndex();
   if (!index) return null;
   // With a résumé and no words, the résumé picks half the candidates: jobs titled as it fits best (titlePools.ts).
@@ -77,7 +77,7 @@ function planCandidates(query: string, homeCountry: string | null, seniorityLeve
     : [];
   // The headline's occupation words: jobs holding all of them come first (titlePools.headlinePhrase, 2026-10-17).
   const phrase = titles.length > 0 ? headlinePhrase(index.store, resumeText) : [];
-  const cacheKey = JSON.stringify([titles, phrase, titles.length > 0 ? '' : query, homeCountry, seniorityLevels])
+  const cacheKey = JSON.stringify([titles, phrase, titles.length > 0 ? '' : query, seniorityLevels])
   return { index, titles, phrase, cacheKey, limit: Math.round(SEARCH_CANDIDATE_LIMIT * OVERFETCH) }
 }
 
@@ -97,7 +97,7 @@ function rememberResult(plan: CandidatePlan, result: CandidateSearchResult): voi
   while (candidateCache.size > CANDIDATE_CACHE_ENTRIES) candidateCache.delete(candidateCache.keys().next().value!)
 }
 
-function finishCandidates(plan: CandidatePlan, query: string, homeCountry: string | null, ratedCompanyKeys: ReadonlySet<string>,
+function finishCandidates(plan: CandidatePlan, query: string, ratedCompanyKeys: ReadonlySet<string>,
   seniorityLevels: readonly number[], result: CandidateSearchResult, started: number): IndexCandidates {
   const { index, titles, phrase } = plan
   const rated = ratedCompanyKeys.size > 0 ? index.query.findEmployerCandidates(query, [...ratedCompanyKeys], seniorityLevels) : [];
@@ -107,34 +107,33 @@ function finishCandidates(plan: CandidatePlan, query: string, homeCountry: strin
   const { jobs, matchInfo } = toLightJobs(index.store, all);
 
   console.log(
-    `[SearchIndex] query="${query}"${titles.length > 0 ? ` résumé titles=${titles.join(',')}${phrase.length > 0 ? ` headline=${phrase.join(' ')}` : ''}` : ''} country=${homeCountry ?? '-'}${seniorityLevels.length > 0 ? ` seniority=${seniorityLevels.join(',')}` : ''} words=${result.words.length} candidates=${result.candidates.length} ` +
+    `[SearchIndex] query="${query}"${titles.length > 0 ? ` résumé titles=${titles.join(',')}${phrase.length > 0 ? ` headline=${phrase.join(' ')}` : ''}` : ''}${seniorityLevels.length > 0 ? ` seniority=${seniorityLevels.join(',')}` : ''} words=${result.words.length} candidates=${result.candidates.length} ` +
     `rated=${rated.length} select=${selectedMs.toFixed(0)}ms total=${(performance.now() - started).toFixed(0)}ms stages=${JSON.stringify(result.stages)}`,
   );
   return { jobs, matchInfo, limit: SEARCH_CANDIDATE_LIMIT };
 }
 
-function selectOnMainThread(plan: CandidatePlan, query: string, homeCountry: string | null, seniorityLevels: readonly number[]): CandidateSearchResult {
+function selectOnMainThread(plan: CandidatePlan, query: string, seniorityLevels: readonly number[]): CandidateSearchResult {
   return plan.titles.length > 0
-    ? plan.index.query.findResumeCandidates(plan.titles, homeCountry, plan.limit, seniorityLevels, plan.phrase)
-    : plan.index.query.findCandidates(query, homeCountry, plan.limit, false, seniorityLevels);
+    ? plan.index.query.findResumeCandidates(plan.titles, plan.limit, seniorityLevels, plan.phrase)
+    : plan.index.query.findCandidates(query, plan.limit, false, seniorityLevels);
 }
 
 export function collectIndexCandidates(
   query: string,
-  homeCountry: string | null,
   ratedCompanyKeys: ReadonlySet<string>,
   seniorityLevels: readonly number[] = [],
   resumeText = '',
 ): IndexCandidates | null {
   const started = performance.now();
-  const plan = planCandidates(query, homeCountry, seniorityLevels, resumeText)
+  const plan = planCandidates(query, seniorityLevels, resumeText)
   if (!plan) return null;
   let result = cachedResult(plan)
   if (!result) {
-    result = selectOnMainThread(plan, query, homeCountry, seniorityLevels)
+    result = selectOnMainThread(plan, query, seniorityLevels)
     rememberResult(plan, result)
   }
-  return finishCandidates(plan, query, homeCountry, ratedCompanyKeys, seniorityLevels, result, started);
+  return finishCandidates(plan, query, ratedCompanyKeys, seniorityLevels, result, started);
 }
 
 // The store handles seen so far, numbered: the worker reopens its connection when the number changes (a rebuilt index file).
@@ -155,14 +154,13 @@ const inFlight = new Map<string, Promise<CandidateSearchResult>>()
  */
 export async function collectIndexCandidatesAsync(
   query: string,
-  homeCountry: string | null,
   ratedCompanyKeys: ReadonlySet<string>,
   seniorityLevels: readonly number[] = [],
   resumeText = '',
 ): Promise<IndexCandidates | null> {
-  if (!indexWorkerEnabled()) return collectIndexCandidates(query, homeCountry, ratedCompanyKeys, seniorityLevels, resumeText)
+  if (!indexWorkerEnabled()) return collectIndexCandidates(query, ratedCompanyKeys, seniorityLevels, resumeText)
   const started = performance.now();
-  const plan = planCandidates(query, homeCountry, seniorityLevels, resumeText)
+  const plan = planCandidates(query, seniorityLevels, resumeText)
   if (!plan) return null;
   let result = cachedResult(plan)
   if (!result) {
@@ -171,11 +169,11 @@ export async function collectIndexCandidatesAsync(
       const gen = generationOf(plan.index.store)
       const file = SEARCH_INDEX_FILE
       selecting = (plan.titles.length > 0
-        ? selectInWorker({ op: 'resume', file, gen, titles: plan.titles, homeCountry, limit: plan.limit, seniorityLevels, phrase: plan.phrase })
-        : selectInWorker({ op: 'find', file, gen, query, homeCountry, limit: plan.limit, seniorityLevels }))
+        ? selectInWorker({ op: 'resume', file, gen, titles: plan.titles, limit: plan.limit, seniorityLevels, phrase: plan.phrase })
+        : selectInWorker({ op: 'find', file, gen, query, limit: plan.limit, seniorityLevels }))
         .catch((error) => {
           console.warn('[SearchIndex] The candidate worker failed for this search; using the main thread:', error instanceof Error ? error.message : error)
-          return selectOnMainThread(plan, query, homeCountry, seniorityLevels)
+          return selectOnMainThread(plan, query, seniorityLevels)
         })
         .finally(() => { inFlight.delete(plan.cacheKey) })
       inFlight.set(plan.cacheKey, selecting)
@@ -183,5 +181,5 @@ export async function collectIndexCandidatesAsync(
     result = await selecting
     rememberResult(plan, result)
   }
-  return finishCandidates(plan, query, homeCountry, ratedCompanyKeys, seniorityLevels, result, started);
+  return finishCandidates(plan, query, ratedCompanyKeys, seniorityLevels, result, started);
 }

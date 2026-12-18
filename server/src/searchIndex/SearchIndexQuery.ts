@@ -1,16 +1,14 @@
 import type Database from 'better-sqlite3';
 import { FILLER_TOKENS } from '../searching/FillerTokens.js';
 import { decodeHaystack, haystackOffsets } from './haystack.js';
-import { REMOTE_BUCKET } from './jobDocument.js';
 import { foldAccents, lowerWords, queryWords } from './searchText.js';
 import { compactName, matchingCompanies, type CompanyNameMatch } from './companyNameMatch.js';
 import { bucketRidRange, JOB_ROW_COLUMNS, levelRidRange, ridBucketId, ridScoreRank, type IndexedJobRow, type SearchIndexStore } from './SearchIndexStore.js';
 import { getHiddenComponents } from '../scraping/core/SourceCompliance.js';
 
 // Candidate search over the index. Candidates come in this order until the limit is reached:
-//   1. the user's country + remote jobs with no country, stepping down by how many query words match
-//      (all words, then at least N-1, ..., then any word), best AI score first within each step;
-//   2. every other bucket, the same way.
+//   every bucket, stepping down by how many query words match (all words, then at least N-1, ..., then any word),
+//   best AI score first within each step.
 // Each candidate carries how many query words it matches overall, in its title, and exactly (unstemmed)
 // in its title; final ranking orders by exact title matches, title matches, total matches, then the
 // usual scores.
@@ -282,21 +280,18 @@ export class SearchIndexQuery {
     return changed ? words.join(' ') : '';
   }
 
-  /** Buckets in search order: the user's country and country-less remote, then the rest by size. */
-  private bucketOrder(homeCountry: string | null): { home: number[]; elsewhere: number[] } {
+  /** Every bucket with jobs, the largest first. */
+  private bucketOrder(): number[] {
     const now = Date.now();
     if (!this.bucketSizes || now - this.bucketSizes.atMs > 10 * 60_000) {
       const sizes = new Map<number, number>();
       for (const { id, size } of this.bucketSizesQuery.all() as Array<{ id: number; size: number }>) sizes.set(id, Number(size));
       this.bucketSizes = { atMs: now, sizes };
     }
-    const home = [homeCountry ? this.store.bucketIdOf(homeCountry) : undefined, this.store.bucketIdOf(REMOTE_BUCKET)]
-      .filter((id): id is number => id !== undefined);
-    const elsewhere = [...this.bucketSizes.sizes]
-      .filter(([id, size]) => size > 0 && !home.includes(id))
+    return [...this.bucketSizes.sizes]
+      .filter(([, size]) => size > 0)
       .sort((a, b) => b[1] - a[1])
       .map(([id]) => id);
-    return { home, elsewhere };
   }
 
   /** Best-scored rids from several buckets (merged by score level), skipping ones already taken. */
@@ -425,18 +420,18 @@ export class SearchIndexQuery {
   /**
    * Candidates for a search with a résumé and no words (2026-10-06, python/experiments/2026-10-06_resume_candidates.ipynb):
    * up to half the limit from jobs holding any of `titleWords` (the title words whose keyword pools the résumé holds most
-   * of: titlePools.resumeTitleWords), in the home country first, then the top jobs as a search with no words has them.
+   * of: titlePools.resumeTitleWords), then the top jobs as a search with no words has them.
    * Without it, a résumé-only search ranked only the top jobs, and an occupation they hold few of (a plumber's, a bus
    * driver's) had little to find. `phrase` (2026-10-17, titlePools.headlinePhrase): the headline's occupation words; jobs
    * holding all of them come first, up to a quarter of the limit.
    */
-  findResumeCandidates(titleWords: readonly string[], homeCountry: string | null, limit = SEARCH_CANDIDATE_LIMIT,
+  findResumeCandidates(titleWords: readonly string[], limit = SEARCH_CANDIDATE_LIMIT,
     levels: readonly number[] = [], phrase: readonly string[] = []): CandidateSearchResult {
     const formsOf = (word: string) => (queryWords(word, FILLER_TOKENS)[0]?.forms ?? []).filter((form) => this.store.termId(form, false) !== undefined)
     const groups = titleWords.map(formsOf).filter((forms) => forms.length > 0);
     const phraseGroups = phrase.map(formsOf).filter((forms) => forms.length > 0);
     const allPhrase = phraseGroups.length > 0 ? phraseGroups.map(ftsGroup).join(' AND ') : null;
-    const { home, elsewhere } = this.bucketOrder(homeCountry);
+    const buckets = this.bucketOrder();
     const order: number[] = [];
     const taken = new Set<number>();
     const stages: CandidateSearchStage[] = [];
@@ -451,10 +446,10 @@ export class SearchIndexQuery {
       stages.push({ stage, found: rids.length, ms: Number((performance.now() - started).toFixed(1)) });
     };
     const anyTitle = groups.length > 0 ? groups.map(ftsGroup).join(' OR ') : null;
-    for (const [scope, bucketIds] of [['home', home], ['elsewhere', elsewhere]] as const) {
-      if (allPhrase) run(`${scope}: résumé's headline`, allPhrase, bucketIds, Math.max(order.length, Math.floor(limit * PHRASE_SHARE)));
-      if (anyTitle) run(`${scope}: résumé's titles`, anyTitle, bucketIds, Math.max(order.length, Math.floor(limit / 2)));
-      run(`${scope}: top jobs`, null, bucketIds, limit);
+    for (const bucketIds of [buckets]) {
+      if (allPhrase) run(`résumé's headline`, allPhrase, bucketIds, Math.max(order.length, Math.floor(limit * PHRASE_SHARE)));
+      if (anyTitle) run(`résumé's titles`, anyTitle, bucketIds, Math.max(order.length, Math.floor(limit / 2)));
+      run(`top jobs`, null, bucketIds, limit);
     }
     const rows = order.length > 0 ? this.loadRows(order) : [];
     return { words: groups, candidates: this.toCandidates(rows, order, []), stages };
@@ -464,10 +459,10 @@ export class SearchIndexQuery {
    * `levels`: the seniority filter (seniority.ts codes; [] for any level). Only jobs at those levels are candidates: the
    * index answers it (jobs.seniority), so a search for entry-level jobs still fills its candidate set.
    */
-  findCandidates(query: string, homeCountry: string | null, limit = SEARCH_CANDIDATE_LIMIT, retried = false,
+  findCandidates(query: string, limit = SEARCH_CANDIDATE_LIMIT, retried = false,
     levels: readonly number[] = []): CandidateSearchResult {
     const { words, resolved, joined } = this.resolveWords(query);
-    const { home, elsewhere } = this.bucketOrder(homeCountry);
+    const buckets = this.bucketOrder();
     const order: number[] = [];
     const taken = new Set<number>();
     const stages: CandidateSearchStage[] = [];
@@ -491,11 +486,11 @@ export class SearchIndexQuery {
       if (retried) return null;
       const compact = query.replace(/\s+/g, '');
       if (compact !== query.trim()) {
-        const result = this.findCandidates(compact, homeCountry, limit, true, levels);
+        const result = this.findCandidates(compact, limit, true, levels);
         if (result.candidates.length > 0) return result;
       }
       const split = this.splitRunTogether(query);
-      return split ? this.findCandidates(split, homeCountry, limit, true, levels) : null;
+      return split ? this.findCandidates(split, limit, true, levels) : null;
     };
     if (hasText && words.length === 0 && !joined && companyKeys.size === 0) return retryCompact() ?? { words, candidates: [], stages };
     // Jobs of companies named like the query, however it's spaced, before any word match.
@@ -510,19 +505,19 @@ export class SearchIndexQuery {
       }
       stages.push({ stage: `company name (${companyKeys.size})`, found: rids.length, ms: Number((performance.now() - started).toFixed(1)) });
     }
-    for (const [scope, bucketIds] of [['home', home], ['elsewhere', elsewhere]] as const) {
+    for (const bucketIds of [buckets]) {
       if (!hasText) {
-        run(`${scope}: top jobs`, null, bucketIds);
+        run(`top jobs`, null, bucketIds);
         continue;
       }
       if (words.length === 0 && joined) {
-        run(`${scope}: joined words`, ftsGroup(joined.forms), bucketIds);
+        run(`joined words`, ftsGroup(joined.forms), bucketIds);
         continue;
       }
       if (words.length === 0) continue;
       for (let required = words.length; required >= 1; required -= 1) {
         const expression = atLeastExpression(words, required);
-        run(`${scope}: ${required}/${words.length} words`, required === words.length && joined ? `(${expression}) OR ${ftsGroup(joined.forms)}` : expression, bucketIds);
+        run(`${required}/${words.length} words`, required === words.length && joined ? `(${expression}) OR ${ftsGroup(joined.forms)}` : expression, bucketIds);
       }
     }
 

@@ -44,7 +44,7 @@ export default function ModifierPopover({ anchor, title, children, clearLabel, o
     const onDown = (event: PointerEvent) => {
       const target = event.target as Node
       if (ref.current?.contains(target) || anchor.contains(target)) return
-      // The salary estimates warning is a dialog over the page (GenericPopover): a press in it isn't a press outside.
+      // A dialog over the page (GenericPopover): a press in it isn't a press outside.
       if ((target as HTMLElement).closest?.('.generic-popover-overlay')) return
       onClose()
     }

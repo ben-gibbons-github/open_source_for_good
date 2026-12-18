@@ -1,7 +1,6 @@
 import type { ScrapedJob } from '../../scraping/core/ScrapedJob.js'
 import { getOrCreateEmployer } from '../../scraping/core/ScrapedEmployerCache.js'
 import { getEmployerImpactCategoriesForJob } from '../EmployerImpactCategoryStore.js'
-import { deriveEmployerLocation } from './EmployerLocation.js'
 import type { EmployerRecord } from './EmployerSearchInterfaces.js'
 
 function normalizeCompanyName(value: string | undefined | null): string {
@@ -35,15 +34,10 @@ function buildIndex(jobs: ScrapedJob[]): EmployerRecord[] {
   const records: EmployerRecord[] = []
   for (const [key, companyJobs] of groups) {
     const employer = getOrCreateEmployer(companyJobs[0])
-    const location = deriveEmployerLocation(companyJobs, employer.location_fallback ?? '')
     records.push({
       name: displayNameByKey.get(key) ?? employer.name,
       jobs: companyJobs,
       employer,
-      locationLabel: location.label,
-      locationLat: location.lat,
-      locationLon: location.lon,
-      locationIsFallback: location.isFallback,
       employerImpactCategories: getEmployerImpactCategoriesForJob({ company_name: displayNameByKey.get(key) }),
     })
   }

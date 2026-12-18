@@ -1,10 +1,8 @@
 import type { ScrapedJob } from '../../scraping/core/ScrapedJob.js'
 import { normalizePromptVersionFilter } from '../searchMain/helpers.js'
-import { geocodeUserLocation } from '../searchDistance/geocode.js'
 import { isEmployerImpactCategory, type EmployerImpactCategory } from '../EmployerImpactCategory.js'
 import { getEmployerIndex } from './buildEmployerIndex.js'
 import { scoreEmployer, withPageDetails } from './scoreEmployer.js'
-import { isHybridJob, isRemoteJob } from '../searchDistance/remote.js'
 import type { EmployerRecord, EmployerSearchPayload, EmployerSearchResult, RankedEmployerWrapper } from './EmployerSearchInterfaces.js'
 import { isIndexServing, searchIndexedEmployers } from '../../searchIndex/indexServer.js'
 import { isRedFlagHidden } from '../scorecard/RedFlagHiding.js'
@@ -34,7 +32,7 @@ export function getEmployerBadgeSlotRank(
 
 /**
  * The employer-search analogue of SearchMain: a dedicated, isolated pathway for the "Companies" tab.
- * Employers are scored on 4 metrics (Impact, Quality of Life, Audit, Location) — no resume match or
+ * Employers are scored on 3 metrics (Impact, Quality of Life, Audit) — no resume match or
  * freshness, since neither concept applies to a company as a whole.
  */
 class SearchEmployers {
@@ -47,13 +45,6 @@ class SearchEmployers {
     const queryTerms = employerQueryTerms(rawQuery)
 
     const hiddenCompanies = new Set((payload.hiddenCompanies ?? []).map((name) => normalizeCompanyName(name)))
-    const locationText = typeof payload.locationText === 'string' ? payload.locationText : ''
-    const userLocation = locationText.trim().length > 0 ? await geocodeUserLocation(locationText) : null
-    const userLat = userLocation?.lat ?? null
-    const userLon = userLocation?.lon ?? null
-    const includeRemoteJobs = payload.includeRemoteJobs !== false
-    const includeInPersonJobs = payload.includeInPersonJobs !== false
-    const includeHybridJobs = payload.includeHybridJobs !== false
     const promptVersionFilter = normalizePromptVersionFilter(payload.promptVersionFilter)
 
     const index = getEmployerIndex(jobs)
@@ -61,11 +52,10 @@ class SearchEmployers {
       !hiddenCompanies.has(normalizeCompanyName(record.name))
       && !isRedFlagHidden(record.name)
       && employerMatchesQuery(record, queryTerms)
-      && record.jobs.some((job) => (isHybridJob(job) ? includeHybridJobs : isRemoteJob(job) ? includeRemoteJobs : includeInPersonJobs))
       && (!promptVersionFilter || record.employer.promptVersion === promptVersionFilter)
     ))
 
-    const scored: RankedEmployerWrapper[] = matchedRecords.map((record) => scoreEmployer(record, userLat, userLon, payload.scoreWeights))
+    const scored: RankedEmployerWrapper[] = matchedRecords.map((record) => scoreEmployer(record, payload.scoreWeights))
     const jobsByEmployer = new Map(matchedRecords.map((record) => [record.name, record.jobs]))
     scored.sort((a, b) => b.totalScore - a.totalScore)
 

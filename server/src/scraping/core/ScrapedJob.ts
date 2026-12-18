@@ -1,4 +1,3 @@
-import type { JobSalaryEstimate } from '../../salary/SalaryEstimates.js';
 import { ScrapedEmployer } from "./ScrapedEmployer.js";
 import type { SalarySource } from "./JobEnrichment.js";
 import type { JobMetaTag } from "./JobMetaTags.js";
@@ -42,8 +41,6 @@ export interface ScrapedJob {
   /** 'job page': the description came from the job's own page (its JobPosting markup) or its source's own details call (Oracle's
    * requisition details), the source's list giving only a stub; a later list's stub doesn't replace it. */
   description_source?: 'job page';
-  /** Our estimate from public wage data, added to jobs a search returns when they post no pay; never stored. */
-  salary_estimate?: JobSalaryEstimate;
   /** ISO timestamp of the most recent scrape that produced this record. */
   last_scraped_at?: string;
   impact_number: number;

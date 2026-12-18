@@ -1,8 +1,8 @@
 # Open Source for Good
 
-A portal for finding open source issues that welcome new contributors: open, unassigned issues that maintainers have labelled `good first issue` or `help wanted`.
+A portal for finding open source projects (git repositories) that welcome new contributors: active public projects with open issues that maintainers have labelled `good first issue` or `help wanted`.
 It is a sister project of **Job Search for Good** (`../job_finder_super`) and **Volunteering for Good** (`../volunteering_for_good`) and uses their framework: a polite,
-policy-bound crawler, a search index and API, ranking, and a React client. What it searches is different: issues, read through GitHub's official REST search API.
+policy-bound crawler, a search index and API, ranking, and a React client. What it searches is different: projects, read through GitHub's official REST repository-search API.
 
 - **Start here:** [OPEN_SOURCE.md](OPEN_SOURCE.md): what was copied, what is new, what is kept and not kept, how it was verified, what is still open.
 - **Scraping rules:** [ScrapingPolicy.md](ScrapingPolicy.md) and [ScraperCompliance.md](ScraperCompliance.md).
@@ -22,3 +22,11 @@ placeholder. Optionally set `OPEN_SOURCE_GITHUB_TOKEN` (raises GitHub's search l
 cd server && npx tsc --noEmit -p . && npx vitest run     # type-check and tests
 cd client && npx tsc -p tsconfig.app.json --noEmit && npx vite build
 ```
+
+## About the crawler (OpenSourceForGoodBot)
+
+`OpenSourceForGoodBot` is this project's crawler. It lists public open source projects (git repositories) that have open `good first issue` or `help wanted` issues, so newcomers can find a place to start.
+
+- It reads only GitHub's official REST API (repository search), never github.com pages, and obeys the API's rate-limit headers (10 search requests a minute without a token).
+- It keeps a project's name, link, description, language, topics, licence, star count and last push date. It reads no issues, and stores no user names, e-mail addresses or @mentions.
+- Problems or questions: open an issue on this repository.

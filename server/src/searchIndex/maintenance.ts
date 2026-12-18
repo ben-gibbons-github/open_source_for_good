@@ -1,13 +1,12 @@
 import { getSourceTier } from '../scraping/core/CrossSourceDedupe.js';
 import { getJobStalenessPolicy, getUnseenStaleAfterMs, type JobStalenessPolicy } from '../scraping/core/JobStaleness.js';
-import { DUPLICATE_STATE_META, ridBucketId, type BucketedJobRow, type SearchIndexStore } from './SearchIndexStore.js';
+import { DUPLICATE_STATE_META, type SearchIndexStore } from './SearchIndexStore.js';
 
 // Index-wide passes that replace what the server used to do over its in-memory job pool:
-//   - rebucketJobs: after the location rules change, moves jobs to the bucket (country) they now get
 //   - markDuplicates: flags rows the pool would have dropped (the same URL in two components; the
 //     same role re-listed by a less authoritative source), so search, counts and queues skip them
 //   - scanIndex: one chunked walk over every kept row, feeding collectors (company summaries and
-//     suggestions, corpus counts, AI and classification queues, geocoding, debug coverage).
+//     suggestions, corpus counts, AI and classification queues, debug coverage).
 // Both read in chunks and yield between them, so a server keeps answering requests meanwhile.
 
 // 2026-10-17 (the server optimizer): a start-up profile had 20,000-row duplicate chunks and 1,000-row scan chunks holding
@@ -15,8 +14,6 @@ import { DUPLICATE_STATE_META, ridBucketId, type BucketedJobRow, type SearchInde
 // keeps every step short. The walks, their order and the rows changed are the same at any chunk size.
 const DUPLICATE_SCAN_CHUNK = 5_000;
 const SCAN_CHUNK = 250;
-const REBUCKET_SCAN_CHUNK = 5_000;
-const REBUCKET_MOVE_CHUNK = 250;
 
 function yieldToEventLoop(): Promise<void> {
   return new Promise<void>((resolve) => setImmediate(resolve));
@@ -54,7 +51,7 @@ export interface DuplicateSummary {
 }
 
 // Incremental marking (2026-10-17, the server optimizer; the owner approved it: "5: yes"). The full pass walks both
-// indexes of the whole table (~8.5M rows, 14.8 GB file) at every start, scrape pass and geocoding run. A row's flag
+// indexes of the whole table (~8.5M rows, 14.8 GB file) at every start, scrape pass. A row's flag
 // depends only on its URL group (rows with its job key) and its fingerprint group (rows with its dup_fp, and each of
 // their URL groups), so after the triggers in SearchIndexStore.trackDuplicateChanges note what changed, re-marking the
 // URL groups of the keys noted and the fingerprint groups of the fingerprints noted (and of every row in those URL
@@ -359,43 +356,6 @@ async function markDuplicatesIncremental(store: SearchIndexStore, ranking: Compo
   };
 }
 
-export interface RebucketSummary {
-  checked: number;
-  moved: number;
-  ms: number;
-}
-
-/**
- * Moves every job whose bucket under the current location rules (bucketFor) differs from the one it
- * was indexed into, duplicates included. Buckets are fixed when a job is indexed, and unchanged jobs
- * aren't re-indexed when scraped again, so without this a change to country detection would only
- * reach new postings.
- */
-export async function rebucketJobs(store: SearchIndexStore, bucketFor: (row: BucketedJobRow) => string): Promise<RebucketSummary> {
-  const started = Date.now();
-  const readChunk = store.db.prepare(`SELECT rid, level, company, location, remote, type FROM jobs
-    WHERE rid > ? ORDER BY rid LIMIT ${REBUCKET_SCAN_CHUNK}`);
-  const misplaced: number[] = [];
-  let checked = 0;
-  let lastRid = -1;
-  for (;;) {
-    const rows = readChunk.all(lastRid) as BucketedJobRow[];
-    if (rows.length === 0) break;
-    lastRid = rows[rows.length - 1].rid;
-    for (const row of rows) {
-      if (bucketFor(row) !== store.bucketNameOf(ridBucketId(row.rid))) misplaced.push(row.rid);
-    }
-    checked += rows.length;
-    await yieldToEventLoop();
-  }
-  let moved = 0;
-  for (let start = 0; start < misplaced.length; start += REBUCKET_MOVE_CHUNK) {
-    moved += store.moveToBuckets(misplaced.slice(start, start + REBUCKET_MOVE_CHUNK), bucketFor);
-    await yieldToEventLoop();
-  }
-  return { checked, moved, ms: Date.now() - started };
-}
-
 /** One kept (non-duplicate) job as index scans see it. */
 export interface IndexScanRow {
   rid: number;
@@ -404,15 +364,11 @@ export interface IndexScanRow {
   employer_key: string;
   company: string;
   title: string;
-  location: string;
-  remote: string;
   type: string;
   source: string | null;
   flags: number;
   posted_ms: number | null;
   seen_ms: number;
-  lat: number | null;
-  lon: number | null;
 }
 
 export interface IndexScanContext {
@@ -446,8 +402,8 @@ export async function scanIndex(store: SearchIndexStore, collectors: readonly In
   const policy = getJobStalenessPolicy();
   const unseenAfterMs = getUnseenStaleAfterMs();
   const nowMs = Date.now();
-  const readChunk = store.db.prepare(`SELECT rid, component_id, job_key, employer_key, company, title, location, remote, type, source, flags,
-    posted_ms, seen_ms, lat, lon FROM jobs WHERE rid > ? AND dup = 0 ORDER BY rid LIMIT ${SCAN_CHUNK}`);
+  const readChunk = store.db.prepare(`SELECT rid, component_id, job_key, employer_key, company, title, type, source, flags,
+    posted_ms, seen_ms FROM jobs WHERE rid > ? AND dup = 0 ORDER BY rid LIMIT ${SCAN_CHUNK}`);
   let lastRid = -1;
   let count = 0;
   for (;;) {

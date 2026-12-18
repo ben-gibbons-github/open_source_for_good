@@ -246,7 +246,7 @@ export const SOURCE_POLICY_CHECKED_ON = CHECKED;
  */
 export const LICENSED_SOURCES: ReadonlySet<string> = new Set([
   'EURES', 'Platsbanken', 'TaiwanJobs', 'TeachingVacancies', 'USAJobs', 'FranceTravail', 'CalCareers',
-  'NAV', 'Adzuna', 'Jooble', 'JoobleV2', 'Reed', 'Himalayas', 'Remotive', 'JobicyRSS', 'ArbeitNow', 'GetOnBoard', 'RemoteOK', 'GitHubIssues',
+  'NAV', 'Adzuna', 'Jooble', 'JoobleV2', 'Reed', 'Himalayas', 'Remotive', 'JobicyRSS', 'ArbeitNow', 'GetOnBoard', 'RemoteOK', 'GitHubProjects',
 ]);
 
 export function isLicensedSource(componentName: string): boolean {

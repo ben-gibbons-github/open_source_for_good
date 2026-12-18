@@ -30,7 +30,7 @@ export interface NormalizedPortalJob {
   tags?: string[];
   /** Metadata tags (see JobMetaTags.ts). */
   meta?: JobMetaTag[];
-  /** Coordinates when the source provides them; otherwise background geocoding fills them in. */
+  /** Coordinates a source provides: kept as stored data only, nothing reads them. */
   lat?: number;
   lon?: number;
 }
@@ -78,8 +78,8 @@ function toScrapedJob(source: string, job: NormalizedPortalJob, lat: number, lon
   return {
     name: repairMojibake(job.title || '') || 'Unknown Role',
     company_name: repairMojibake(job.company || '') || 'Unknown Company',
-    location: job.location || 'Remote',
-    remote: job.remote || 'Unknown',
+    location: job.location || '',
+    remote: job.remote || '',
     location_lat: Number.isFinite(job.lat) ? Number(job.lat) : lat,
     location_lon: Number.isFinite(job.lon) ? Number(job.lon) : lon,
     description: sanitizeJobDescription(repairMojibake(job.description || '')),
@@ -117,8 +117,7 @@ export async function normalizeJobsWithCoordinates(
   source: string,
   jobs: NormalizedPortalJob[],
 ): Promise<ScrapedJob[]> {
-  // Keep ingestion non-blocking: do not wait on network geocoding during scraping.
-  // Missing coordinates are backfilled later by background geocoding.
+  // Nothing is geocoded: this portal has no location system (software has no location). The name is kept for the many scrapers that call it.
   return jobs.map((job) => toScrapedJob(source, job, 0, 0));
 }
 

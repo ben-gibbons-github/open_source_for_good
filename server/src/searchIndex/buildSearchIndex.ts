@@ -12,8 +12,7 @@ import { TagCloudCounter } from '../server/TagCloud.js';
 import { getScraperComponentNames } from '../scraping/core/main/ScrapeJobMain.js';
 import { DerivedDataCollector } from './indexCollectors.js';
 import { componentRanking, markDuplicates, scanIndex } from './maintenance.js';
-import { BUCKET_RULES_META, buildIndexedJobDocument, jobContentHash, prepareIndexedJob } from './jobDocument.js';
-import { LOCATION_SCORING_VERSION } from '../searching/searchDistance/constants.js';
+import { buildIndexedJobDocument, jobContentHash, prepareIndexedJob } from './jobDocument.js';
 import { SEARCH_INDEX_FILE } from './searchIndexRuntime.js';
 import { SearchIndexStore } from './SearchIndexStore.js';
 import { getBlockedSource } from '../scraping/core/SourceCompliance.js';
@@ -87,7 +86,6 @@ console.log(`[SearchIndexBuild] Derived data: ${derived.employers} companies, ${
 // SEARCH_INDEX_VACUUM=false skips the VACUUM: it writes a full temporary copy of the index (~15 GB), more than the disk had
 // free on 2026-10-17; a fresh build has little free space to reclaim.
 if (process.env.SEARCH_INDEX_VACUUM?.trim().toLowerCase() !== 'false') store.compact();
-store.setMeta(BUCKET_RULES_META, LOCATION_SCORING_VERSION);
 store.setMeta('built_at', new Date().toISOString());
 store.setMeta('jobs', String(indexed));
 store.close();

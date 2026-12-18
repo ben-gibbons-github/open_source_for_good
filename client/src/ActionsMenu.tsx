@@ -1,49 +1,8 @@
 import { useRef, type ChangeEvent, type CSSProperties, type RefObject } from 'react'
 import { type InsightsPopoverKey } from './usePinnedHoverPopover'
 import { type AddedJobDraft, type CompanyTagColor, type UserRatingMode } from './ClientSaveLoad'
-import { currencyChoices, setPayDisplay, useExchangeRates, usePayDisplay, visitorCurrency } from './currency'
 import { openReport } from './ReportDialog'
 import { setTheme, useTheme, type ThemeChoice } from './theme'
-
-/**
- * Pay in the visitor's currency, and as a yearly amount (the owner's ask, 2026-10-06: "normalize currency... fold that
- * currency menu into our existing upper right options menu"). The choice stays in this browser (currency.ts).
- */
-function PaySettings() {
-  const display = usePayDisplay()
-  const rates = useExchangeRates()
-  const browserCurrency = visitorCurrency()
-  return (
-    <>
-      <label className="insights-actions-menu__select-row">
-        <span className="insights-actions-menu__select-label">Show pay in</span>
-        <select
-          className="insights-actions-menu__select"
-          value={display.currency}
-          onChange={(event) => setPayDisplay({ ...display, currency: event.target.value })}
-        >
-          <option value="auto">Your currency{browserCurrency ? ` (${browserCurrency})` : ''}</option>
-          <option value="off">As posted (no conversion)</option>
-          {currencyChoices(rates).map(([code, name]) => (
-            <option key={code} value={code}>{code} · {name}</option>
-          ))}
-        </select>
-      </label>
-      <label
-        className="insights-actions-menu__checkbox-row"
-        title="A year counts 2,080 hours (40 a week), 260 days, 52 weeks or 12 months. Converted at the European Central Bank's reference rates, as a guide."
-      >
-        <input
-          type="checkbox"
-          className="insights-actions-menu__checkbox"
-          checked={display.yearly}
-          onChange={(event) => setPayDisplay({ ...display, yearly: event.target.checked })}
-        />
-        <span>Also show hourly, weekly and monthly pay as a yearly amount</span>
-      </label>
-    </>
-  )
-}
 
 /** Light or dark (a visitor's ask, 2026-10-08); the choice stays in this browser (theme.ts). */
 function ThemeSetting() {
@@ -149,7 +108,6 @@ export default function ActionsMenu({
       >
         <div className="insights-actions-menu">
           <ThemeSetting />
-          <PaySettings />
           {hiddenCount > 0 && (
             <label className="insights-actions-menu__checkbox-row">
               <input

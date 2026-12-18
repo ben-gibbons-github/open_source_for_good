@@ -1,9 +1,9 @@
 // One score weight's slider, the same in the search popover (PriorityToggles.tsx), the sidebar's Score weights
-// (ScoreWeightSliders.tsx) and its Salary section (SalaryPanel.tsx). 2026-10-17 (the owner: "Change all the slider
+// (ScoreWeightSliders.tsx). 2026-10-17 (the owner: "Change all the slider
 // increments to 0.25. Make the weights popover sliders look & work like the sliders in the search popover: the text, the
 // increments of 0.25"): one row, label, a thin filled track from off to 4x in quarters, and the level in words with its
 // multiple. It moves its own draft while dragged and sends the weight when let go (a search a change). A blocked slider
-// (salary before the estimates warning, resume match without a resume) doesn't move: a press calls onBlockedPress.
+// (resume match without a resume) doesn't move: a press calls onBlockedPress.
 import React, { useEffect, useState } from 'react'
 import './PriorityToggles.css'
 

@@ -24,8 +24,8 @@ const EXAMPLES = 12
 
 function probeContext(): FilteringContext {
   return {
-    includeRemoteJobs: true, includeInPersonJobs: true, includeHybridJobs: true, includeClosedJobs: true, middlemen: 'include',
-    seniorityLevels: [], userRatingMode: 'none', promptVersionFilter: '', sourceSearchCountry: null,
+    includeClosedJobs: true, middlemen: 'include',
+    seniorityLevels: [], userRatingMode: 'none', promptVersionFilter: '',
     preserveRatedBeyondLimit: false, companyRatingMap: new Map(), ratedCompanies: new Set(), hiddenJobUrls: new Set(), hiddenCompanies: new Set(),
   }
 }

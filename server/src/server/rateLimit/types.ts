@@ -3,7 +3,6 @@ export type RateLimitEventName =
   | 'search'
   | 'search:auditAll'
   | 'search:suggestions'
-  | 'locations:search'
   | 'job:audit'
   | 'employers:search'
   | 'company:jobs'

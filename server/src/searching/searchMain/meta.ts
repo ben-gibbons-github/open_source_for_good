@@ -14,7 +14,6 @@ export function createCacheHitMeta(input: {
   cachedSize: number
   hitMs: number
   debugEnabled: boolean
-  locationText: string
   query: string
   userRatingMode: string
 }): SearchResultMeta {
@@ -23,7 +22,6 @@ export function createCacheHitMeta(input: {
     cachedSize,
     hitMs,
     debugEnabled,
-    locationText,
     query,
     userRatingMode,
   } = input
@@ -31,14 +29,8 @@ export function createCacheHitMeta(input: {
   const zeroTimings: SearchDebugInfo['timings'] = {
     filterMs: 0,
     queryMatchMs: 0,
-    userGeocodeMs: 0,
-    jobGeocodeMs: 0,
-    jobGeoHadCoords: 0,
-    jobGeoNewlyGeocoded: 0,
-    jobGeoSkipped: cachedSize,
     scoreTotalMs: 0,
     scoreResumeMs: 0,
-    scoreLocationMs: 0,
     scoreFreshnessMs: 0,
     scoreAuditMs: 0,
     scoreQolMs: 0,
@@ -53,10 +45,7 @@ export function createCacheHitMeta(input: {
     debugInfo: debugEnabled
       ? {
         cacheHit: true,
-        userLat: null,
-        userLon: null,
-        locationText,
-        query,
+            query,
         totalJobsInput: 0,
         totalJobsVisible: 0,
         totalJobsMatched: cachedSize,
@@ -64,7 +53,6 @@ export function createCacheHitMeta(input: {
         exclusions: {
           hiddenByUrl: 0,
           hiddenByCompany: 0,
-          remoteJobsFiltered: 0,
           userRatingFiltered: 0,
           promptVersionFiltered: 0,
           userRatingFilterMode: userRatingMode,
@@ -78,14 +66,9 @@ export function createCacheHitMeta(input: {
 export function createSearchMeta(input: {
   wrappers: RankedJobWrapper[]
   scoreWeights?: ScoreWeights
-  includeRemoteJobs: boolean
-  includeInPersonJobs: boolean
   userRatingMode: UserRatingMode
   promptVersionFilter: string
   debugEnabled: boolean
-  userLat: number | null
-  userLon: number | null
-  locationText: string
   query: string
   jobs: ScrapedJob[]
   jobsForSearch: ScrapedJob[]
@@ -94,14 +77,8 @@ export function createSearchMeta(input: {
   hiddenCompanies: Set<string>
   filterMs: number
   queryMatchMs: number
-  userGeocodeMs: number
-  jobGeocodeMs: number
-  jobGeoHadCoords: number
-  jobGeoNewlyGeocoded: number
-  jobGeoSkipped: number
   scoreTotalMs: number
   scoreResumeMs: number
-  scoreLocationMs: number
   scoreFreshnessMs: number
   scoreAuditMs: number
   scoreQolMs: number
@@ -113,14 +90,9 @@ export function createSearchMeta(input: {
   const {
     wrappers,
     scoreWeights,
-    includeRemoteJobs,
-    includeInPersonJobs,
     userRatingMode,
     promptVersionFilter,
     debugEnabled,
-    userLat,
-    userLon,
-    locationText,
     query,
     jobs,
     jobsForSearch,
@@ -129,14 +101,8 @@ export function createSearchMeta(input: {
     hiddenCompanies,
     filterMs,
     queryMatchMs,
-    userGeocodeMs,
-    jobGeocodeMs,
-    jobGeoHadCoords,
-    jobGeoNewlyGeocoded,
-    jobGeoSkipped,
     scoreTotalMs,
     scoreResumeMs,
-    scoreLocationMs,
     scoreFreshnessMs,
     scoreAuditMs,
     scoreQolMs,
@@ -150,9 +116,7 @@ export function createSearchMeta(input: {
     aiCoverage: buildSearchAiCoverage(wrappers),
     scoreDistribution: buildScoreDistribution(wrappers, scoreWeights),
     appliedFilters: {
-      includeRemoteJobs,
-      includeInPersonJobs,
-      userRatingMode,
+          userRatingMode,
       promptVersionFilter: promptVersionFilter || null,
     },
     debugInfo: debugEnabled
@@ -170,24 +134,15 @@ export function createSearchMeta(input: {
         }
 
         return {
-          userLat,
-          userLon,
-          locationText,
-          query,
+                query,
           totalJobsInput: jobs.length,
           totalJobsVisible: matched.length,
           totalJobsMatched: matched.length,
           timings: {
             filterMs: Number(filterMs.toFixed(2)),
             queryMatchMs: Number(queryMatchMs.toFixed(2)),
-            userGeocodeMs: Number(userGeocodeMs.toFixed(2)),
-            jobGeocodeMs: Number(jobGeocodeMs.toFixed(2)),
-            jobGeoHadCoords,
-            jobGeoNewlyGeocoded,
-            jobGeoSkipped,
             scoreTotalMs: Number(scoreTotalMs.toFixed(2)),
             scoreResumeMs: Number(scoreResumeMs.toFixed(2)),
-            scoreLocationMs: Number(scoreLocationMs.toFixed(2)),
             scoreFreshnessMs: Number(scoreFreshnessMs.toFixed(2)),
             scoreAuditMs: Number(scoreAuditMs.toFixed(2)),
             scoreQolMs: Number(scoreQolMs.toFixed(2)),
@@ -199,8 +154,7 @@ export function createSearchMeta(input: {
           exclusions: {
             hiddenByUrl,
             hiddenByCompany,
-            remoteJobsFiltered: 0,
-            userRatingFiltered: 0,
+              userRatingFiltered: 0,
             promptVersionFiltered: 0,
             userRatingFilterMode: userRatingMode,
             queryMismatch: 0,

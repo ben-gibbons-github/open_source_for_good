@@ -1,15 +1,13 @@
-import { auditWeightOf, freshWeightOf, impactWeightOf, locationWeightOf, qualityOfLifeWeightOf, resumeWeightOf, salaryWeightOf } from './resumeWeight.js'
+import { auditWeightOf, freshWeightOf, impactWeightOf, qualityOfLifeWeightOf, resumeWeightOf } from './resumeWeight.js'
 import { applyResumeStretch, rememberedStretch, stretchResumeScores } from './resumeStretch.js'
 import type { ScrapedJob } from '../../scraping/core/ScrapedJob.js'
 import { clearActiveOperation, setActiveOperation } from '../../server/ServerActivityTracker.js'
 import { getEmployerBadgeEligibility } from '../../utils/EmployerBadgeEligibility.js'
 import type { JobAiPayload, RankedJobWrapper, SearchLogFlags, SearchPayload, UserRatingMode } from '../SearchInterfaces.js'
-import { getLocationScoreDebugInfo } from '../searchDistance/SearchDistance.js'
 import { getEmployerImpactCategoriesForJob } from '../EmployerImpactCategoryStore.js'
 import { isEmployerImpactCategory, type EmployerImpactCategory } from '../EmployerImpactCategory.js'
 import { tokenize } from '../SearchResumeMatch.js'
 import { calculateIndividualScores, type ScoreTimings } from '../SearchUtils.js'
-import { addSalaryToTotals, estimateBudget, inSalaryBand, isSalaryScoringEnabled, jobSalaryScore, salaryBandOf, salaryModelOf } from '../../salary/SalaryScore.js'
 import { buildJobAiLookupKey, getEffectiveUserRating, getJobDebugFlag } from './helpers.js'
 import { buildJobAiPayload } from './metrics.js'
 import type { QueryMatchCounts } from './filtering/types.js'
@@ -28,9 +26,6 @@ export function rankSearchResults(input: {
   searchPayload: SearchPayload
   logFlags: SearchLogFlags
   resumeText: string
-  locationText: string
-  userLat: number | null
-  userLon: number | null
   debugEnabled: boolean
   userRatingMode: UserRatingMode
   companyRatingMap: Map<string, number>
@@ -47,9 +42,6 @@ export function rankSearchResults(input: {
     searchPayload,
     logFlags,
     resumeText,
-    locationText,
-    userLat,
-    userLon,
     debugEnabled,
     userRatingMode,
     companyRatingMap,
@@ -60,19 +52,11 @@ export function rankSearchResults(input: {
   const scoreRankStart = performance.now()
   const precomputedResumeTokens = resumeText.length > 0 ? Array.from(new Set(tokenize(resumeText))) : []
   const scoringTimings: ScoreTimings | undefined = debugEnabled
-    ? { resumeMs: 0, locationMs: 0, freshnessMs: 0, auditMs: 0, qolMs: 0, impactMs: 0 }
+    ? { resumeMs: 0, freshnessMs: 0, auditMs: 0, qolMs: 0, impactMs: 0 }
     : undefined
 
   setActiveOperation(`search:score (${preFilteredJobs.length} jobs)`)
   const scoreMapStart = performance.now()
-  // 2026-10-15: salary counts only when the search weighs it or bands it; otherwise nothing below runs.
-  const salaryWeight = isSalaryScoringEnabled() ? salaryWeightOf(searchPayload.scoreWeights) : 0
-  const salaryBand = isSalaryScoringEnabled() ? salaryBandOf(searchPayload.salaryBand) : null
-  // A band needs every job's pay, so its filter gets a longer allowance for new estimates (they're kept for later searches).
-  const bandBudget = salaryBand ? estimateBudget(1000) : null
-  const salaryJobs = salaryBand && bandBudget
-    ? preFilteredJobs.filter((job) => inSalaryBand(jobSalaryScore(job, bandBudget), salaryBand))
-    : preFilteredJobs
   // A job's AI payload is its employer record's (buildJobAiPayload reads nothing else of the job), and the jobs of one
   // employer share one record here (toLightJobs' memo): built once per record for this ranking (2026-10-17, the server
   // optimizer: ~250 ms a search for 50,000 jobs). Nothing below awaits, so every job sees the same stores, as before; the
@@ -86,16 +70,15 @@ export function rankSearchResults(input: {
     aiPayloadByEmployer.set(employer, payload)
     return payload
   }
-  const unsortedWrappers = salaryJobs
+  const unsortedWrappers = preFilteredJobs
     .map((job) => {
-      const scores = calculateIndividualScores(job, resumeText, locationText, userLat, userLon, logFlags, precomputedResumeTokens, scoringTimings)
+      const scores = calculateIndividualScores(job, resumeText, logFlags, precomputedResumeTokens, scoringTimings)
       const addedJobBonus = job.source === 'AddedByUser'
         ? Math.max(0.45, Number.isFinite(job.audit_number) ? Number(job.audit_number) / 100 : 0.45)
         : 0
       const totalScore =
         (scores.resume ?? 0) * resumeWeightOf(searchPayload.scoreWeights) +
         (scores.impact ?? 0) * impactWeightOf(searchPayload.scoreWeights) +
-        (scores.location ?? 0) * locationWeightOf(searchPayload.scoreWeights) +
         (scores.fresh ?? 0) * freshWeightOf(searchPayload.scoreWeights) +
         (scores.audit ?? 0) * auditWeightOf(searchPayload.scoreWeights) +
         (scores.qualityOfLife ?? 0) * qualityOfLifeWeightOf(searchPayload.scoreWeights) +
@@ -113,9 +96,6 @@ export function rankSearchResults(input: {
         employerImpactBadgeEligibilityReason: badgeEligibility.reason,
         debugInfo: debugEnabled
           ? {
-            lat: typeof job.location_lat === 'number' ? job.location_lat : null,
-            lon: typeof job.location_lon === 'number' ? job.location_lon : null,
-            location: getLocationScoreDebugInfo(userLat, userLon, job, locationText),
             promptVersion: job.scrapedEmployer?.promptVersion?.trim() || '1.0',
             aiPrompt: job.scrapedEmployer?.aiPrompt,
             aiCacheKey: buildJobAiLookupKey(job),
@@ -123,17 +103,12 @@ export function rankSearchResults(input: {
           : undefined,
       } satisfies RankedJobWrapper
     })
-  // Résumé scores relative to the search's best match (resumeStretch.ts); before the pay estimates, which go highest first.
+  // Résumé scores relative to the search's best match (resumeStretch.ts); 
   if (resumeStretch === 'search') stretchResumeScores(unsortedWrappers, resumeText, resumeWeightOf(searchPayload.scoreWeights))
   else applyResumeStretch(unsortedWrappers, rememberedStretch(resumeText), resumeWeightOf(searchPayload.scoreWeights))
-  if (salaryWeight > 0) addSalaryToTotals(unsortedWrappers, salaryWeight, salaryModelOf(searchPayload.salaryModel))
   const weights = searchPayload.scoreWeights
-  const weightSum = resumeWeightOf(weights) + impactWeightOf(weights) + locationWeightOf(weights) + freshWeightOf(weights)
-    + auditWeightOf(weights) + qualityOfLifeWeightOf(weights) + salaryWeight
-  const knownSalaries = salaryWeight > 0
-    ? unsortedWrappers.map((wrapper) => wrapper.scores.salary).filter((score): score is number => typeof score === 'number').sort((a, b) => a - b)
-    : []
-  const medianSalary = knownSalaries.length > 0 ? knownSalaries[Math.floor(knownSalaries.length / 2)] : 0.5
+  const weightSum = resumeWeightOf(weights) + impactWeightOf(weights) + freshWeightOf(weights)
+    + auditWeightOf(weights) + qualityOfLifeWeightOf(weights)
   for (const wrapper of unsortedWrappers) {
     (wrapper as RankedJobWrapper).totalNormalized = weightSum > 0 ? Math.max(0, Math.min(1, wrapper.totalScore / weightSum)) : 0
     // The same sum, part by part, for the job tray's total popover.
@@ -142,15 +117,9 @@ export function rankSearchResults(input: {
       { key: 'resume', score: scores.resume ?? 0, weight: resumeWeightOf(weights) },
       { key: 'impact', score: scores.impact ?? 0, weight: impactWeightOf(weights) },
       { key: 'qualityOfLife', score: scores.qualityOfLife ?? 0, weight: qualityOfLifeWeightOf(weights) },
-      { key: 'location', score: scores.location ?? 0, weight: locationWeightOf(weights) },
       { key: 'fresh', score: scores.fresh ?? 0, weight: freshWeightOf(weights) },
       { key: 'audit', score: scores.audit ?? 0, weight: auditWeightOf(weights) },
     ]
-    if (salaryWeight > 0) {
-      parts.push(typeof scores.salary === 'number'
-        ? { key: 'salary', score: scores.salary, weight: salaryWeight }
-        : { key: 'salary', score: medianSalary, weight: salaryWeight, assumed: true })
-    }
     const bonus = wrapper.job.source === 'AddedByUser'
       ? Math.max(0.45, Number.isFinite(wrapper.job.audit_number) ? Number(wrapper.job.audit_number) / 100 : 0.45)
       : 0

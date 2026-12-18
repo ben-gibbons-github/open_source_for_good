@@ -708,7 +708,7 @@ function storedJobPage(row: { rowid: number; job_key: string; url: unknown; comp
 // give no description at all (Workday's gives its requisition ID, "JR-0109169"; JazzHR, ADP, Taleo, SuccessFactors and
 // others an empty one), about 1.8 million stored jobs. The page checks (pageSignals/) read each job's page anyway, and
 // where it offers the posting to search engines as JobPosting markup, its description fills the stub
-// (description_source 'job page'): pay and tags are worked out again from it, and a later scrape whose list brings only
+// (description_source 'job page'): tags are worked out again from it, and a later scrape whose list brings only
 // the stub keeps it. The page's markup is also what lets the whole text be shown (DescriptionDisplay.ts).
 export const STUB_DESCRIPTION_CHARS = 120;
 
@@ -757,7 +757,7 @@ export function jobFilledFromPage(job: ScrapedJob, description: string, title: s
 }
 
 /**
- * Fills a stored job's stub description with the one its page gave (pageSignals/): pay and tags worked out again, contact
+ * Fills a stored job's stub description with the one its page gave (pageSignals/): tags worked out again, contact
  * details taken out. Returns the job as stored and its last-seen time (for the search index), or null when the stored
  * description isn't a stub or the page's is no longer.
  */

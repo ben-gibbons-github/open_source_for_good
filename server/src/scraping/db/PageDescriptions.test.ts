@@ -24,11 +24,10 @@ describe('descriptions from the job page (pageSignals/)', () => {
     expect(sameJobTitle('Cashier', '')).toBe(false)
   })
 
-  it("fills a stub with the page's description, works its pay out again, and marks where it came from", () => {
+  it("fills a stub with the page's description, and marks where it came from", () => {
     const filled = jobFilledFromPage(workdayJob(), page, 'Senior Engineering Program Manager')
     expect(filled?.description).toBe(page)
     expect(filled?.description_source).toBe('job page')
-    expect(filled?.salary_min).toBe(150000)
   })
 
   it('leaves alone a job with a real description, a page whose posting is another job, and a page with only a stub', () => {

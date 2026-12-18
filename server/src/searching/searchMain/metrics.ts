@@ -1,4 +1,4 @@
-import { auditWeightOf, freshWeightOf, impactWeightOf, locationWeightOf, qualityOfLifeWeightOf, resumeWeightOf, salaryWeightOf } from './resumeWeight.js'
+import { auditWeightOf, freshWeightOf, impactWeightOf, qualityOfLifeWeightOf, resumeWeightOf } from './resumeWeight.js'
 import type { ScrapedJob } from '../../scraping/core/ScrapedJob.js'
 import { employerHasSummary, type EmployerSummaryField } from '../../scraping/core/EmployerNameAlias.js'
 import { getEffectiveUnifiedCompanyAiScores } from '../SearchCompanyAiUnified.js'
@@ -84,17 +84,11 @@ export function buildSearchAiCoverage(wrappers: RankedJobWrapper[]): SearchAiCov
   const auditCount = wrappers.filter((wrapper) => wrapper.aiPayload?.audit?.hasData === true).length
   const impactCount = wrappers.filter((wrapper) => wrapper.aiPayload?.impact?.hasData === true).length
   const qualityOfLifeCount = wrappers.filter((wrapper) => wrapper.aiPayload?.qualityOfLife?.hasData === true).length
-  const geocodedCount = wrappers.filter((wrapper) => {
-    const lat = Number(wrapper.job.location_lat)
-    const lon = Number(wrapper.job.location_lon)
-    return Number.isFinite(lat) && Number.isFinite(lon)
-  }).length
 
   return {
     auditPercent: toPercent(auditCount, totalMatched),
     impactPercent: toPercent(impactCount, totalMatched),
     qualityOfLifePercent: toPercent(qualityOfLifeCount, totalMatched),
-    geocodedPercent: toPercent(geocodedCount, totalMatched),
     totalMatched,
   }
 }
@@ -105,14 +99,12 @@ export function buildScoreDistribution(
 ): SearchScoreBucket[] {
   const buckets = new Map<number, number>()
   // The same sum the ranking totals (ranking.ts), from the one shared base (server/src/shared/scoreMultipliers.ts); a search that
-  // sends no weights counts every score at the default multiplier and leaves salary out: 2 + 1 + 2 + 1 + 1 + 1 = 8.
+  // sends no weights counts every score at the default multiplier : 2 + 1 + 1 + 1 + 1 = 6.
   const sumOfWeights = resumeWeightOf(scoreWeights)
     + impactWeightOf(scoreWeights)
-    + locationWeightOf(scoreWeights)
     + freshWeightOf(scoreWeights)
     + auditWeightOf(scoreWeights)
     + qualityOfLifeWeightOf(scoreWeights)
-    + salaryWeightOf(scoreWeights)
 
   for (const wrapper of wrappers) {
     const totalScore = Number(wrapper.totalScore ?? 0)

@@ -71,7 +71,6 @@ export default class SearchCache {
       cachedSize: cached.size,
       hitMs,
       debugEnabled,
-      locationText: String(searchPayload.locationText ?? ''),
       query: rawQuery,
       userRatingMode: String(searchPayload.userRatingMode ?? 'none'),
     })

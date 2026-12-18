@@ -2,18 +2,14 @@ import { createElement, useEffect, useMemo, useState } from 'react'
 
 interface SearchLoadingBarProps {
   isVisible: boolean
-  hasSearchLocation: boolean
   hasSearchResume: boolean
   /** No longer shown (2026-10-18: the owner had the counts, the estimate and the "Searching" ping removed); kept so callers needn't change. */
   candidateCount?: number
 }
 
-function buildSearchStatusLines(hasSearchLocation: boolean, hasSearchResume: boolean): string[] {
+function buildSearchStatusLines(hasSearchResume: boolean): string[] {
   return [
     'Filtering jobs by query',
-    hasSearchLocation ? 'Geocoding user coordinates' : 'Preparing global search scope',
-    hasSearchLocation ? 'Excluding jobs outside user country' : 'Keeping worldwide candidates in scope',
-    'Geocoding job coordinates',
     hasSearchResume ? 'Resume based matching (Resume, Impact)' : 'Your priorities (Impact, QoL)',
     'Ranking highest compatibility scores',
   ]
@@ -26,10 +22,10 @@ const GHOST_LINES = [
   ['search-loading-ghost__line--title', 'search-loading-ghost__line--company', 'search-loading-ghost__line--wide', 'search-loading-ghost__line--medium', 'search-loading-ghost__line--body-wide', 'search-loading-ghost__line--body-short', 'search-loading-ghost__line--tag-medium'],
 ]
 
-export default function SearchLoadingBar({ isVisible, hasSearchLocation, hasSearchResume }: SearchLoadingBarProps) {
+export default function SearchLoadingBar({ isVisible, hasSearchResume }: SearchLoadingBarProps) {
   const steps = useMemo(
-    () => buildSearchStatusLines(hasSearchLocation, hasSearchResume),
-    [hasSearchLocation, hasSearchResume],
+    () => buildSearchStatusLines(hasSearchResume),
+    [hasSearchResume],
   )
 
   const [visibleStepCount, setVisibleStepCount] = useState(1)

@@ -105,7 +105,6 @@ import scrapedEmployerCache from './ScrapedEmployerCache.js';
 import { gatherLegacyAIData } from './GatherLegacyAIData.js';
 import { logScrapeQualityFlags } from './ScrapeJobAudit.js';
 import { startBackgroundAiEnrichmentJobs } from '../utils/BackgroundAiEnrichment.js';
-import { startBackgroundGeocodeJobs } from '../utils/BackgroundGeocode.js';
 import {
   loadComponentJobs,
   readCachesNeedUpdatingRequests,
@@ -137,10 +136,6 @@ function isCacheOnlyModeEnabled(): boolean {
   return isSqlOnlyCacheLoadingEnabled()
     || process.env.CACHE_ONLY_SCRAPING === '1'
     || process.env.CACHE_ONLY_SCRAPING === 'true';
-}
-
-function shouldRunBackgroundGeocodeInCurrentEnv(): boolean {
-  return process.env.NODE_ENV !== 'production';
 }
 
 function shouldRunBackgroundAiInCurrentEnv(): boolean {
@@ -747,12 +742,6 @@ export async function scrapeJobsMain(): Promise<{ jobs: ScrapedJob[]; scrapeLoad
     }
 
     logScrapeQualityFlags(dedupedJobs);
-
-    if (shouldRunBackgroundGeocodeInCurrentEnv()) {
-      startBackgroundGeocodeJobs(dedupedJobs);
-    } else {
-      console.log('[BackgroundGeocode] Skipped startup geocoding in production.');
-    }
 
     const employerDatastore = new Map<string, ScrapedEmployer>();
     for (const cachedEmployer of scrapedEmployerCache.getAllCachedEmployers()) {

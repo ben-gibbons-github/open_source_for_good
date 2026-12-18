@@ -22,7 +22,7 @@ export interface ReportTarget {
 const CATEGORIES: Record<ReportKind, Array<[string, string]>> = {
   job: [
     ['wrong_information', 'Something in this job is wrong'], ['job_closed', 'The job has closed or been filled'],
-    ['wrong_pay', 'The pay is wrong'], ['wrong_employer', 'The employer is wrong'], ['wrong_location', 'The location is wrong'],
+    ['wrong_pay', 'The pay is wrong'], ['wrong_employer', 'The employer is wrong'],
     ['scam_or_fake', 'It looks like a scam or a fake job'], ['offensive', 'It is offensive or discriminatory'], ['other', 'Something else'],
   ],
   employer: [

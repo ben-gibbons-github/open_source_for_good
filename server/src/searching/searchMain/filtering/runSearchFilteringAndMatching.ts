@@ -2,13 +2,9 @@ import type { ScrapedJob } from '../../../scraping/core/ScrapedJob.js'
 import { clearActiveOperation, setActiveOperation } from '../../../server/ServerActivityTracker.js'
 import { jobMatchesQuery, type QueryMatchTelemetry } from '../../SearchUtils.js'
 import { hasAnyUserRating, mergeAddedJobs, sanitizeAddedJobs } from '../helpers.js'
-import {
-  LARGE_MATCH_COUNTRY_FILTER_MIN_KEEP,
-  LARGE_MATCH_COUNTRY_FILTER_THRESHOLD,
-  QUERY_MATCH_LIMIT,
-} from './constants.js'
+import { QUERY_MATCH_LIMIT } from './constants.js'
 import { buildFilteringContext } from './buildContext.js'
-import { isEligibleJob, matchesPromptVersionFilter, matchesSourceSearchCountry } from './predicates.js'
+import { isEligibleJob, matchesPromptVersionFilter } from './predicates.js'
 import type {
   RunFilteringInput,
   SearchFilterAndMatchResult,
@@ -50,12 +46,8 @@ export async function runSearchFilteringAndMatching(
   const context = buildFilteringContext(input)
   setupSectionMs.buildContext += performance.now() - contextStart
   const {
-    includeRemoteJobs,
-    includeInPersonJobs,
-    includeHybridJobs,
     userRatingMode,
     promptVersionFilter,
-    sourceSearchCountry,
     preserveRatedBeyondLimit,
     companyRatingMap,
     ratedCompanies,
@@ -82,7 +74,6 @@ export async function runSearchFilteringAndMatching(
     promptVersion: 0,
     matchLimit: 0,
     collectMatch: 0,
-    sourceCountry: 0,
     mergeAdded: 0,
   }
 
@@ -108,15 +99,13 @@ export async function runSearchFilteringAndMatching(
   // order, as light jobs); otherwise the whole pool is scanned. Loaded lazily so the default path
   // never touches it.
   const indexCandidates = String(process.env.SEARCH_BACKEND ?? '').trim().toLowerCase() === 'index'
-    ? await (await import('../../../searchIndex/searchWithIndex.js')).collectIndexCandidatesAsync(rawQuery, sourceSearchCountry, ratedCompanies, context.seniorityLevels,
+    ? await (await import('../../../searchIndex/searchWithIndex.js')).collectIndexCandidatesAsync(rawQuery, ratedCompanies, context.seniorityLevels,
       typeof searchPayload.resumeText === 'string' ? searchPayload.resumeText : '')
     : null
   const scanJobs = indexCandidates?.jobs ?? jobs
   const matchLimit = indexCandidates?.limit ?? QUERY_MATCH_LIMIT
 
   const matched: ScrapedJob[] = []
-  const largeMatchCountryFilteredJobs: ScrapedJob[] = []
-  const locationCountryCache = new Map<string, string | null>()
   let matchedWithinLimitCount = 0
 
   for (const job of scanJobs) {
@@ -175,17 +164,10 @@ export async function runSearchFilteringAndMatching(
       matchedWithinLimitCount += 1
     }
     sectionTotalsMs.collectMatch += performance.now() - collectStart
-
-    const sourceCountryStart = performance.now()
-    if (matchesSourceSearchCountry(job, sourceSearchCountry, isUserRated, locationCountryCache)) {
-      largeMatchCountryFilteredJobs.push(job)
-    }
-    sectionTotalsMs.sourceCountry += performance.now() - sourceCountryStart
   }
 
   const mergeAddedStart = performance.now()
   const matchedWithAdded = mergeAddedJobs(matched, addedJobs)
-  const largeMatchCountryFilteredWithAdded = mergeAddedJobs(largeMatchCountryFilteredJobs, addedJobs)
   sectionTotalsMs.mergeAdded += performance.now() - mergeAddedStart
 
   const queryMatchMs = performance.now() - filterStart
@@ -214,15 +196,11 @@ export async function runSearchFilteringAndMatching(
         promptVersion: Number(sectionTotalsMs.promptVersion.toFixed(2)),
         matchLimit: Number(sectionTotalsMs.matchLimit.toFixed(2)),
         collectMatch: Number(sectionTotalsMs.collectMatch.toFixed(2)),
-        sourceCountry: Number(sectionTotalsMs.sourceCountry.toFixed(2)),
         mergeAdded: Number(sectionTotalsMs.mergeAdded.toFixed(2)),
         total: Number(filterMs.toFixed(2)),
         inputJobs: jobs.length,
         matchedBeforeAdded: matched.length,
         matchedAfterAdded: matchedWithAdded.length,
-        countryFilteredBeforeAdded: largeMatchCountryFilteredJobs.length,
-        countryFilteredAfterAdded: largeMatchCountryFilteredWithAdded.length,
-        locationCountryCacheSize: locationCountryCache.size,
         excludedByQuery: exclusionCounts.query,
         excludedByEligibility: exclusionCounts.eligibility,
         excludedByRatingMode: exclusionCounts.ratingMode,
@@ -239,8 +217,6 @@ export async function runSearchFilteringAndMatching(
       rawQuery,
       'parsed terms:',
       queryTerms,
-      'locationText:',
-      searchPayload.locationText,
       'resumeText length:',
       typeof searchPayload.resumeText === 'string' ? searchPayload.resumeText.length : 'N/A',
       'hiddenExclusionsEnabled:',
@@ -260,32 +236,9 @@ export async function runSearchFilteringAndMatching(
     )
   }
 
-  const preFilteredJobs = matchedWithAdded.length >= LARGE_MATCH_COUNTRY_FILTER_THRESHOLD
-    && sourceSearchCountry
-    && largeMatchCountryFilteredWithAdded.length < LARGE_MATCH_COUNTRY_FILTER_MIN_KEEP
-    ? matchedWithAdded
-    : largeMatchCountryFilteredWithAdded
-
-  if (logSearchMain && matchedWithAdded.length >= LARGE_MATCH_COUNTRY_FILTER_THRESHOLD) {
-    console.log(
-      '[SearchMain] large-match country filter:',
-      'matched=',
-      matchedWithAdded.length,
-      'sourceSearchCountry=',
-      sourceSearchCountry,
-      'remaining=',
-      preFilteredJobs.length,
-      'dropped=',
-      matchedWithAdded.length - preFilteredJobs.length,
-      'fallbackApplied=',
-      preFilteredJobs === matchedWithAdded,
-    )
-  }
+  const preFilteredJobs = matchedWithAdded
 
   return {
-    includeRemoteJobs,
-    includeInPersonJobs,
-    includeHybridJobs,
     userRatingMode,
     promptVersionFilter,
     hiddenJobUrls,

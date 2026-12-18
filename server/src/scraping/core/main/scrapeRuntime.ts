@@ -15,10 +15,6 @@ function isCacheOnlyModeEnabled(): boolean {
     || process.env.CACHE_ONLY_SCRAPING === 'true';
 }
 
-export function shouldRunBackgroundGeocodeInCurrentEnv(): boolean {
-  return process.env.NODE_ENV !== 'production';
-}
-
 export function shouldRunBackgroundAiInCurrentEnvironment(): boolean {
   return BACKGROUND_AI_KICKOFF_ENABLED || BACKGROUND_AI_STARTUP_ENABLED;
 }

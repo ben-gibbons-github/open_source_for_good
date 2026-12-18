@@ -23,11 +23,6 @@
   background: linear-gradient(115deg, #eefaf4 0%, #ffffff 55%);
 }
 
-.setup-banner--location {
-  border-color: #cdd8f8;
-  background: #f1f5ff;
-}
-
 .setup-banner__close {
   position: absolute;
   top: 14px;
@@ -70,12 +65,6 @@
   background: var(--cat-green-bg);
 }
 
-.setup-banner--location .setup-banner__icon {
-  color: var(--cat-blue-fg);
-  border: 1px solid #d7e0fb;
-  background: var(--white);
-}
-
 .setup-banner__body {
   min-width: 0;
   flex: 1;
@@ -109,11 +98,6 @@
   background: var(--cat-green-bg);
 }
 
-.setup-banner--location .setup-banner__pill {
-  color: var(--cat-blue-fg);
-  background: var(--cat-blue-bg);
-}
-
 .setup-banner__desc {
   margin: 0 0 8px;
   color: var(--ink-2);
@@ -137,10 +121,6 @@
 
 .setup-banner--resume .setup-banner__fine {
   color: var(--cat-green-fg);
-}
-
-.setup-banner--location .setup-banner__fine {
-  color: var(--cat-blue-fg);
 }
 
 .setup-banner__actions {
@@ -191,14 +171,6 @@
 
 .setup-banner--resume .setup-banner__cta:hover {
   background: #005a52;
-}
-
-.setup-banner--location .setup-banner__cta {
-  background: var(--ink);
-}
-
-.setup-banner--location .setup-banner__cta:hover {
-  background: #283044;
 }
 
 @media (max-width: 900px) {

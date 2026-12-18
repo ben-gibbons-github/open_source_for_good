@@ -5,19 +5,17 @@ import { afterEach, describe, expect, it } from 'vitest';
 import type { ScrapedEmployer } from '../scraping/core/ScrapedEmployer.js';
 import type { ScrapedJob } from '../scraping/core/ScrapedJob.js';
 import { FILLER_TOKENS } from '../searching/FillerTokens.js';
-import { detectJobCountry } from '../searching/searchDistance/locationParts.js';
-import { isHybridJob, isRemoteJob } from '../searching/searchDistance/remote.js';
 import { getJobFreshnessScore } from '../searching/SearchFreshness.js';
 import { readStoredSuggestions } from './derivedData.js';
 import { decodeHaystack, encodeHaystack, haystackOffsets } from './haystack.js';
 import { CorpusCollector, DerivedDataCollector, EmployerQueueCollector } from './indexCollectors.js';
 import { EmployerDirectory } from './indexedEmployers.js';
-import { FLAG_BELOW_MINIMUM_PAY, getIndexedJobInfo } from './indexedJobInfo.js';
+import { getIndexedJobInfo } from './indexedJobInfo.js';
 import { lightJobFromRow } from './indexedJobs.js';
 import { isEligibleJob } from '../searching/searchMain/filtering/predicates.js';
 import { scoreIndexedResume } from './indexedResumeScore.js';
-import { buildIndexedJobDocument, employerAiScore, jobContentHash, prepareIndexedJob, scoreLevel, storedJobBucket } from './jobDocument.js';
-import { componentRanking, markDuplicates, rebucketJobs, scanIndex, type IndexScanContext, type IndexScanRow } from './maintenance.js';
+import { buildIndexedJobDocument, employerAiScore, jobContentHash, prepareIndexedJob, scoreLevel } from './jobDocument.js';
+import { componentRanking, markDuplicates, scanIndex, type IndexScanContext, type IndexScanRow } from './maintenance.js';
 import { SearchIndexQuery } from './SearchIndexQuery.js';
 import { JOB_ROW_COLUMNS, SEEN_REFRESH_MS, SearchIndexStore, type IndexedJobRow } from './SearchIndexStore.js';
 import { detectLanguage, foldAccents, lowerWords, queryTermGroups } from './searchText.js';
@@ -99,9 +97,9 @@ describe('Chinese, Japanese and Korean text', () => {
     const store = tempStore();
     index(store, [[job({ name: '正看護師（日勤）', company_name: '医療法人 さくら会', location: '東京都千代田区, Japan', description: '病棟での看護業務全般をお任せします。' }), null]]);
     const query = new SearchIndexQuery(store);
-    expect(query.findCandidates('看護師', 'japan').candidates).toHaveLength(1);
-    expect(query.findCandidates('病棟 日勤', 'japan').candidates).toHaveLength(1);
-    expect(query.findCandidates('薬剤師', 'japan').candidates.filter((candidate) => candidate.matchedTerms === 2)).toHaveLength(0);
+    expect(query.findCandidates('看護師').candidates).toHaveLength(1);
+    expect(query.findCandidates('病棟 日勤').candidates).toHaveLength(1);
+    expect(query.findCandidates('薬剤師').candidates.filter((candidate) => candidate.matchedTerms === 2)).toHaveLength(0);
   });
 });
 
@@ -116,33 +114,30 @@ describe('haystack encoding', () => {
 });
 
 describe('search index store and candidates', () => {
-  it('returns all-word matches first, home country first, best AI score first', () => {
+  it('returns all-word matches first, best AI score first', () => {
     const store = tempStore();
     const strong = employer('Strong Co', 90);
     const weak = employer('Weak Co', 20);
     index(store, [
-      [job({ name: 'Registered Nurse', company_name: 'Weak Co', location: 'Austin, TX' }), weak],
-      [job({ name: 'Registered Nurse', company_name: 'Strong Co', location: 'Denver, CO' }), strong],
-      [job({ name: 'Nurse Assistant', company_name: 'Strong Co', location: 'Boston, MA' }), strong],
-      [job({ name: 'Registered Nurse', company_name: 'Strong Co', location: 'Berlin, Germany' }), strong],
-      [job({ name: 'Registered Nurse', company_name: 'Nobody Yet', location: 'Remote', remote: 'Remote' }), null],
+      [job({ name: 'Registered Nurse', company_name: 'Weak Co' }), weak],
+      [job({ name: 'Registered Nurse', company_name: 'Strong Co' }), strong],
+      [job({ name: 'Nurse Assistant', company_name: 'Strong Co' }), strong],
+      [job({ name: 'Registered Nurse', company_name: 'Nobody Yet' }), null],
     ]);
     const query = new SearchIndexQuery(store);
-    const result = query.findCandidates('registered nurse', 'united states');
+    const result = query.findCandidates('registered nurse');
 
     expect(result.words).toHaveLength(2);
-    expect(result.candidates.map((candidate) => [candidate.matchedTerms, store.bucketNameOf(candidate.row.bucket_id)])).toEqual([
-      [2, 'united states'],
-      [2, 'united states'],
-      [2, 'remote'],
-      [1, 'united states'],
-      [2, 'germany'],
+    expect(result.candidates.map((candidate) => [candidate.row.company, candidate.matchedTerms])).toEqual([
+      ['Strong Co', 2],
+      ['Weak Co', 2],
+      ['Nobody Yet', 2],
+      ['Strong Co', 1],
     ]);
     const [first, second] = result.candidates;
     expect(first.row.rid).toBeLessThan(second.row.rid);
-    expect(first.row.company).toBe('Strong Co');
     expect(first.matchedTitleTerms).toBe(2);
-    expect(result.stages.map((stage) => stage.stage)).toEqual(['home: 2/2 words', 'home: 1/2 words', 'elsewhere: 2/2 words', 'elsewhere: 1/2 words']);
+    expect(result.stages.map((stage) => stage.stage)).toEqual(['2/2 words', '1/2 words']);
   });
 
   it('finds a name written as one word from its parts, and retries a search that finds nothing without spaces', () => {
@@ -158,7 +153,7 @@ describe('search index store and candidates', () => {
     // "zero homes": the one-word company counts as both words typed ("zero" alone is a filler), ahead of
     // a job matching "homes".
     // (Candidates within a step come in score order; the final ranking sorts by words matched.)
-    const result = query.findCandidates('Zero Homes', 'united states');
+    const result = query.findCandidates('Zero Homes');
     expect(result.candidates.map((candidate) => [candidate.row.company, candidate.matchedTerms])
       .sort((left, right) => Number(right[1]) - Number(left[1]))).toEqual([
       ['Zerohomes', 2],
@@ -166,11 +161,11 @@ describe('search index store and candidates', () => {
     ]);
 
     // Neither word is indexed on its own, but together they are: found through the joined word.
-    expect(query.findCandidates('data lake', 'united states').candidates.map((candidate) => candidate.row.company)).toEqual(['Datalake']);
+    expect(query.findCandidates('data lake').candidates.map((candidate) => candidate.row.company)).toEqual(['Datalake']);
     // Nothing matches as typed ("zer ohomes"): retried without the space.
-    expect(query.findCandidates('zer ohomes', 'united states').candidates.map((candidate) => candidate.row.company)).toEqual(['Zerohomes']);
+    expect(query.findCandidates('zer ohomes').candidates.map((candidate) => candidate.row.company)).toEqual(['Zerohomes']);
     // A single word is never joined with anything.
-    expect(query.findCandidates('homes', 'united states').candidates.map((candidate) => candidate.row.company)).toEqual(['Build Right']);
+    expect(query.findCandidates('homes').candidates.map((candidate) => candidate.row.company)).toEqual(['Build Right']);
   });
 
   it('finds a company however its name is spaced, first, and splits unknown run-together words when nothing matches', async () => {
@@ -191,7 +186,7 @@ describe('search index store and candidates', () => {
     const query = new SearchIndexQuery(store);
     // The companies ranked first: the most exact-title-level matches (a company named like the query counts as all).
     const top = (text: string) => {
-      const candidates = query.findCandidates(text, 'united states').candidates;
+      const candidates = query.findCandidates(text).candidates;
       const best = Math.max(...candidates.map((candidate) => candidate.matchedExactTitleTerms));
       return candidates.filter((candidate) => candidate.matchedExactTitleTerms === best).map((candidate) => candidate.row.company).sort();
     };
@@ -206,7 +201,7 @@ describe('search index store and candidates', () => {
     // Known words and short ones are left alone, and nonsense still finds nothing.
     expect(query.splitRunTogether('metals')).toBe('');
     expect(query.splitRunTogether('kobol')).toBe('');
-    expect(query.findCandidates('zzqxwvut', 'united states').candidates).toEqual([]);
+    expect(query.findCandidates('zzqxwvut').candidates).toEqual([]);
 
     // The Companies tab: companies named like the query first, however it's spaced.
     const directory = new EmployerDirectory(store);
@@ -224,10 +219,10 @@ describe('search index store and candidates', () => {
       [job({ name: 'Infirmière de nuit', company_name: 'Klinik', location: 'Lyon, France', description: 'Nous recherchons une infirmière pour le service de nuit avec votre équipe.' }), owner],
     ]);
     const query = new SearchIndexQuery(store);
-    expect(query.findCandidates('Pflegekraft', 'germany').candidates).toHaveLength(1);
-    expect(query.findCandidates('infirmier', 'france').candidates).toHaveLength(1);
-    expect(query.findCandidates('glaciologist', 'germany').candidates).toHaveLength(0);
-    expect(query.findCandidates('', 'germany').candidates.map((candidate) => candidate.matchedTerms)).toEqual([0, 0]);
+    expect(query.findCandidates('Pflegekraft').candidates).toHaveLength(1);
+    expect(query.findCandidates('infirmier').candidates).toHaveLength(1);
+    expect(query.findCandidates('glaciologist').candidates).toHaveLength(0);
+    expect(query.findCandidates('').candidates.map((candidate) => candidate.matchedTerms)).toEqual([0, 0]);
   });
 
   it('updates in place, moves on score changes, rescores employers and removes jobs', () => {
@@ -235,23 +230,23 @@ describe('search index store and candidates', () => {
     const posting = job({ name: 'Data Analyst', company_name: 'Late Scored Inc', location: 'Austin, TX', posted: '2026-09-20' });
     index(store, [[posting, null]]);
     const query = new SearchIndexQuery(store);
-    const [unscored] = query.findCandidates('analyst', 'united states').candidates;
+    const [unscored] = query.findCandidates('analyst').candidates;
 
     index(store, [[{ ...posting, description: 'SQL and dashboards' }, null]]);
-    const [updated] = query.findCandidates('dashboards', 'united states').candidates;
+    const [updated] = query.findCandidates('dashboards').candidates;
     expect(updated.row.rid).toBe(unscored.row.rid);
-    expect(query.findCandidates('analyst', 'united states').candidates).toHaveLength(1);
+    expect(query.findCandidates('analyst').candidates).toHaveLength(1);
 
     const scored = employer('Late Scored Inc', 80);
     const moved = store.rescoreEmployer('late scored inc', '', () => scoreLevel(employerAiScore(scored)));
     expect(moved).toBe(1);
-    const [rescored] = query.findCandidates('analyst', 'united states').candidates;
+    const [rescored] = query.findCandidates('analyst').candidates;
     expect(rescored.row.rid).toBeLessThan(unscored.row.rid);
     expect(rescored.row.title).toBe('Data Analyst');
-    expect(query.findCandidates('dashboards', 'united states').candidates).toHaveLength(1);
+    expect(query.findCandidates('dashboards').candidates).toHaveLength(1);
 
     expect(store.remove('Test', [jobKey(posting)])).toBe(1);
-    expect(query.findCandidates('analyst', 'united states').candidates).toHaveLength(0);
+    expect(query.findCandidates('analyst').candidates).toHaveLength(0);
     expect(store.countJobs()).toBe(0);
   });
 
@@ -264,35 +259,11 @@ describe('search index store and candidates', () => {
     expect(store.markClosed('Test', [key], true)).toBe(1);
     const light = rows(store).map((row) => lightJobFromRow(store, row, new Map()));
     expect(light.filter((j) => j.is_closed).map((j) => j.source_url)).toEqual(['https://example.com/closing']);
-    const context = { includeRemoteJobs: true, includeInPersonJobs: true, includeHybridJobs: true, includeClosedJobs: false, hiddenJobUrls: new Set<string>(), hiddenCompanies: new Set<string>() } as never;
+    const context = { includeClosedJobs: false, hiddenJobUrls: new Set<string>(), hiddenCompanies: new Set<string>() } as never;
     expect(light.filter((j) => isEligibleJob(j, context)).map((j) => j.source_url)).toEqual(['https://example.com/open']);
     expect(light.filter((j) => isEligibleJob(j, { ...(context as object), includeClosedJobs: true } as never))).toHaveLength(2);
     expect(store.markClosed('Test', [key], false)).toBe(1);
     expect(rows(store).every((row) => !lightJobFromRow(store, row, new Map()).is_closed)).toBe(true);
-  });
-
-  it('marks a full-time job whose posted pay is far below the minimum wage, leaves it out of searches, and hashes it apart', () => {
-    const store = tempStore();
-    const pay = { salary_min: 400, salary_period: 'month', salary_currency: 'USD' } as const;
-    const fair = job({ name: 'Driver', source_url: 'https://example.com/fair', salary_min: 4000, salary_period: 'month', salary_currency: 'USD', salary_source: 'posted' });
-    const low = job({ name: 'Driver', source_url: 'https://example.com/low', ...pay, salary_source: 'posted' });
-    const misread = job({ name: 'Driver', source_url: 'https://example.com/misread', ...pay, salary_source: 'description' });
-    index(store, [[fair, null], [low, null], [misread, null]]);
-    const light = rows(store).map((row) => lightJobFromRow(store, row, new Map()));
-    const context = { includeRemoteJobs: true, includeInPersonJobs: true, includeHybridJobs: true, includeClosedJobs: false, hiddenJobUrls: new Set<string>(), hiddenCompanies: new Set<string>() } as never;
-    expect(light.filter((j) => isEligibleJob(j, context)).map((j) => j.source_url).sort())
-      .toEqual(['https://example.com/fair', 'https://example.com/misread']);
-    // Pay isn't part of the hash, but whether it hides the job is: a change either way indexes the job again.
-    expect(jobContentHash(misread)).toBe(jobContentHash(fair));
-    expect(jobContentHash(low)).not.toBe(jobContentHash(fair));
-    // Its pay put right: indexed again (the hash changed), and found again.
-    const stored = rows(store).find((row) => lightJobFromRow(store, row, new Map()).source_url === 'https://example.com/low')!;
-    expect(stored.flags & FLAG_BELOW_MINIMUM_PAY).not.toBe(0);
-    const corrected = { ...low, salary_min: 4000 };
-    const entry = { jobKey: stored.job_key, contentHash: jobContentHash(corrected), level: stored.level, seenMs: stored.seen_ms };
-    expect(store.touchUnchanged('Test', [entry]).has(stored.job_key)).toBe(true);
-    index(store, [[corrected, null]]);
-    expect(rows(store).map((row) => lightJobFromRow(store, row, new Map())).filter((j) => isEligibleJob(j, context))).toHaveLength(3);
   });
 
   it('leaves FTS merging to mergeStep, reporting each write', () => {
@@ -302,14 +273,14 @@ describe('search index store and candidates', () => {
     for (let n = 0; n < 6; n += 1) index(store, [[job({ name: `Welder ${n}`, company_name: 'Forge Co' }), null]]);
     expect(writes).toBe(6);
     const query = new SearchIndexQuery(store);
-    const before = query.findCandidates('welder', 'united states').candidates.map((candidate) => candidate.row.rid);
+    const before = query.findCandidates('welder').candidates.map((candidate) => candidate.row.rid);
 
     // Six one-job writes leave six b-trees; merging combines them, then has nothing left to do.
     expect(store.mergeStep()).toBe(true);
     let steps = 1;
     while (store.mergeStep()) steps += 1;
     expect(steps).toBeLessThan(10);
-    expect(query.findCandidates('welder', 'united states').candidates.map((candidate) => candidate.row.rid)).toEqual(before);
+    expect(query.findCandidates('welder').candidates.map((candidate) => candidate.row.rid)).toEqual(before);
     expect(before).toHaveLength(6);
   });
 
@@ -355,7 +326,7 @@ describe('search index store and candidates', () => {
       [job({ name: 'Account Executive', company_name: 'Books Co' }), owner],
       [job({ name: 'Project Accountant', company_name: 'Books Co' }), owner],
     ]);
-    const candidates = new SearchIndexQuery(store).findCandidates('accountant', 'united states').candidates;
+    const candidates = new SearchIndexQuery(store).findCandidates('accountant').candidates;
     expect(candidates).toHaveLength(2);
     const exact = Object.fromEntries(candidates.map((candidate) => [candidate.matchedExactTitleTerms, candidate.matchedTitleTerms]));
     expect(exact).toEqual({ 0: 1, 1: 1 });
@@ -375,12 +346,12 @@ describe('search index store and candidates', () => {
 });
 
 describe('light jobs', () => {
-  it('rebuild the ranking fields and read description signals from the index', () => {
+  it('rebuild the ranking fields from the index', () => {
     const store = tempStore();
     const posting = job({
-      name: '<b>Nurse</b> &amp; Carer', company_name: 'Qwzx Vorpal Care', location: 'Unknown', remote: 'Unknown', type: 'Full-time',
+      name: '<b>Nurse</b> &amp; Carer', company_name: 'Qwzx Vorpal Care', type: 'Full-time',
       source_url: 'https://Example.com/Jobs/1', posted: '2026-09-20T10:00:00.000Z',
-      description: 'A hybrid role based in Germany, partly remote.', location_lat: 52.5, location_lon: 13.4,
+      description: 'A role on the care team.',
     });
     index(store, [[posting, null]]);
     const [row] = rows(store);
@@ -391,11 +362,7 @@ describe('light jobs', () => {
     expect(light.source).toBe('Test');
     expect(light.posted).toBe('2026-09-20T10:00:00.000Z');
     expect(light.description).toBe('');
-    expect([light.location_lat, light.location_lon]).toEqual([52.5, 13.4]);
     expect(light.scrapedEmployer?.name).toBe('Qwzx Vorpal Care');
-    expect(isHybridJob(light)).toBe(true);
-    expect(isRemoteJob(light)).toBe(false);
-    expect(detectJobCountry(light)).toBe('germany');
     expect(getIndexedJobInfo(light)?.jobKey).toBe('url:https://example.com/jobs/1');
   });
 
@@ -434,28 +401,6 @@ describe('light jobs', () => {
 });
 
 describe('maintenance', () => {
-  it('moves jobs indexed under older location rules to the bucket they get now, keeping their score level', async () => {
-    const store = tempStore();
-    const owner = employer('Hopital Co', 70);
-    const lyon = job({ name: 'Registered Nurse', company_name: 'Hopital Co', location: 'Lyon', description: 'Night shifts on the ward.' });
-    const doc = buildIndexedJobDocument('Test', prepareIndexedJob('Test', lyon), jobKey(lyon), owner, jobContentHash(lyon));
-    // Indexed before "Lyon" was known to be in France.
-    store.upsert('Test', [{ doc: { ...doc, bucket: 'unknown' }, seenMs: Date.now() }]);
-    index(store, [[job({ name: 'Registered Nurse', company_name: 'Hopital Co', location: 'Austin, TX' }), owner]]);
-    const query = new SearchIndexQuery(store);
-    expect(query.findCandidates('nurse', 'france').candidates.map((candidate) => store.bucketNameOf(candidate.row.bucket_id))).toEqual(['unknown', 'united states']);
-
-    const summary = await rebucketJobs(store, (row) => storedJobBucket(row, null));
-    expect(summary).toMatchObject({ checked: 2, moved: 1 });
-    const [moved, other] = query.findCandidates('nurse', 'france').candidates;
-    expect(store.bucketNameOf(moved.row.bucket_id)).toBe('france');
-    expect(moved.row).toMatchObject({ title: 'Registered Nurse', location: 'Lyon', level: doc.level });
-    expect(store.bucketNameOf(other.row.bucket_id)).toBe('united states');
-    // Its search terms moved with it.
-    expect(query.findCandidates('ward', 'france').candidates.map((candidate) => candidate.row.rid)).toEqual([moved.row.rid]);
-    expect((await rebucketJobs(store, (row) => storedJobBucket(row, null))).moved).toBe(0);
-  });
-
   it('flags same-URL copies and cross-source re-listings, never jobs of one component', async () => {
     const store = tempStore();
     const shared = 'https://jobs.example.com/42';
@@ -477,8 +422,8 @@ describe('maintenance', () => {
       { name: 'Greenhouse', job_key: `url:${shared}` },
     ]);
     const query = new SearchIndexQuery(store);
-    expect(query.findCandidates('nurse practitioner', 'united states').candidates.map((candidate) => candidate.componentName)).toEqual(['Workday', 'Workday']);
-    expect(query.findCandidates('data engineer', 'united states').candidates.map((candidate) => candidate.componentName)).toEqual(['Lever']);
+    expect(query.findCandidates('nurse practitioner').candidates.map((candidate) => candidate.componentName)).toEqual(['Workday', 'Workday']);
+    expect(query.findCandidates('data engineer').candidates.map((candidate) => candidate.componentName)).toEqual(['Lever']);
 
     // A second pass changes nothing.
     expect((await markDuplicates(store, componentRanking(['Lever', 'Greenhouse', 'Workday', 'Adzuna']))).changed).toBe(0);
@@ -511,9 +456,8 @@ describe('maintenance', () => {
 
     const directory = new EmployerDirectory(store);
     const found = await directory.search({ query: 'robot' });
-    expect(found.matched.map((wrapper) => [wrapper.employer.name, wrapper.employer.jobCount, wrapper.employer.hasRemoteJobs])).toEqual([['Acme Robotics', 2, true]]);
+    expect(found.matched.map((wrapper) => [wrapper.employer.name, wrapper.employer.jobCount])).toEqual([['Acme Robotics', 2]]);
     expect((await directory.search({ query: '' })).size).toBe(2);
-    expect((await directory.search({ query: '', includeInPersonJobs: false, includeHybridJobs: false })).matched.map((wrapper) => wrapper.employer.name)).toEqual(['Acme Robotics']);
   });
 });
 

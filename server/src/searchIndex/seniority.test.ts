@@ -77,7 +77,7 @@ describe('the seniority filter in the search index', () => {
     ]);
     const query = new SearchIndexQuery(store);
     const titles = (levels: number[], text = 'accountant') =>
-      query.findCandidates(text, 'united states', 100, false, levels).candidates.map((candidate) => candidate.row.title).sort();
+      query.findCandidates(text, 100, false, levels).candidates.map((candidate) => candidate.row.title).sort();
     expect(titles([SENIORITY_CODE.entry])).toEqual(['Accountant', 'Junior Accountant']);
     expect(titles([SENIORITY_CODE.senior])).toEqual(['Senior Accountant']);
     expect(titles([SENIORITY_CODE.intern, SENIORITY_CODE.entry], '')).toEqual(['Accountant', 'Accounting Intern', 'Junior Accountant']);

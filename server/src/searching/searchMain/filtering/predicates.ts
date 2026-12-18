@@ -1,12 +1,10 @@
 import type { ScrapedJob } from '../../../scraping/core/ScrapedJob.js'
-import { detectCountryFromLocation, getJobLocations, isHybridJob, isRemoteJob } from '../../searchDistance/SearchDistance.js'
 import { normalizeExactCompanyName, normalizeExactUrl } from '../helpers.js'
 import type { FilteringContext } from './types.js'
 import { getIndexedJobInfo } from '../../../searchIndex/indexedJobInfo.js'
 import { jobSeniorityCode } from '../../../searchIndex/seniority.js'
 import { isRedFlagHidden } from '../../scorecard/RedFlagHiding.js'
 import { middlemanFor } from '../../../scraping/core/MiddlemanEmployers.js'
-import { isHiddenForPay } from '../../../salary/MinimumWage.js'
 
 export function isEligibleJob(job: ScrapedJob, context: FilteringContext): boolean {
   const sourceUrl = normalizeExactUrl(job.source_url)
@@ -25,11 +23,6 @@ export function isEligibleJob(job: ScrapedJob, context: FilteringContext): boole
     return false
   }
 
-  // A full-time job posting pay far below its country's minimum wage (MinimumWage.ts; the owner's ask, 2026-10-08).
-  if (isHiddenForPay(job)) {
-    return false
-  }
-
   // Employers with serious red flags are left out of the live site (RedFlagHiding.ts; the owner's decision, 2026-10-03).
   if (isRedFlagHidden(job.scrapedEmployer?.name ?? job.company_name) || isRedFlagHidden(job.company_name)) {
     return false
@@ -45,18 +38,6 @@ export function isEligibleJob(job: ScrapedJob, context: FilteringContext): boole
   // The seniority filter: the index already chose its candidates by level (jobs.seniority); jobs from the pool are read here.
   const levels = context.seniorityLevels ?? []
   if (levels.length > 0 && !getIndexedJobInfo(job) && !levels.includes(jobSeniorityCode(job, String(job.description ?? '')))) {
-    return false
-  }
-
-  if (isHybridJob(job)) {
-    return context.includeHybridJobs
-  }
-
-  if (!context.includeRemoteJobs && isRemoteJob(job)) {
-    return false
-  }
-
-  if (!context.includeInPersonJobs && !isRemoteJob(job)) {
     return false
   }
 
@@ -91,39 +72,4 @@ export function matchesPromptVersionFilter(job: ScrapedJob, promptVersionFilter:
 
   const promptVersion = String(job.scrapedEmployer?.promptVersion ?? '').trim() || '1.0'
   return promptVersion === promptVersionFilter
-}
-
-export function matchesSourceSearchCountry(
-  job: ScrapedJob,
-  sourceSearchCountry: string | null,
-  isUserRated: boolean,
-  locationCountryCache: Map<string, string | null>,
-): boolean {
-  if (!sourceSearchCountry) {
-    return true
-  }
-
-  if (isUserRated) {
-    return true
-  }
-
-  const locations = getJobLocations(job)
-  const knownCountries: string[] = []
-
-  for (const location of locations) {
-    if (!locationCountryCache.has(location)) {
-      locationCountryCache.set(location, detectCountryFromLocation(location))
-    }
-
-    const country = locationCountryCache.get(location)
-    if (country !== null && country !== undefined) {
-      knownCountries.push(country)
-    }
-  }
-
-  if (knownCountries.length === 0) {
-    return true
-  }
-
-  return knownCountries.includes(sourceSearchCountry)
 }

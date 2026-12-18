@@ -16,7 +16,6 @@ const TAG_COLOR_OPTIONS: Array<{ color: CompanyTagColor; label: string; bg: stri
 interface Job {
   name?: string;
   company_name?: string;
-  location?: string;
   remote?: string;
   description?: string;
   type?: string;
@@ -147,7 +146,6 @@ const JobTileDropdown: React.FC<JobTileDropdownProps> = ({
   const handleCopyDeepResearchPrompt = async () => {
     const company = job?.company_name || 'Unknown Company';
     const title = job?.name || 'Unknown Role';
-    const location = job?.location || 'Unknown Location';
     const remote = job?.remote || '';
     const url = job?.source_url || '';
     const sourceLabel = getSourceLabel(job?.source_url);
@@ -161,7 +159,7 @@ const JobTileDropdown: React.FC<JobTileDropdownProps> = ({
 ## Role Details
 - **Company:** ${company}
 - **Title:** ${title}
-- **Location:** ${location}${remoteNote}${urlNote}
+${remoteNote}${urlNote}
 
 ## Job Description (for context)
 ${description}
@@ -189,7 +187,6 @@ Please investigate the following and provide a structured report:
 
 5. **Role Legitimacy**
    - Does this job posting appear genuine? Any signals it could be a ghost listing, scam, or role already filled?
-   - Is the listed location consistent with the company's known offices?
 
 6. **Red Flags Summary**
    - List any significant concerns I should investigate further before applying.
@@ -208,7 +205,6 @@ Be direct and honest. Do not soften negative findings.`;
   const handleCopyDeepReseachJobTemplate = async () => {
     const company = job?.company_name || 'Unknown Company';
     const title = job?.name || 'Unknown Role';
-    const location = job?.location || 'Unknown Location';
     const remote = job?.remote || '';
     const url = job?.source_url || '';
     const sourceLabel = getSourceLabel(job?.source_url);
@@ -256,7 +252,7 @@ ${resumeText}
 ## Role Details
 - **Company:** ${company}
 - **Title:** ${title}
-- **Location:** ${location}${remoteNote}${urlNote}
+${remoteNote}${urlNote}
 
 ## Job Description
 ${description}

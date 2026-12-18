@@ -1,17 +1,13 @@
 import type { ScrapedJob } from '../../scraping/core/ScrapedJob.js'
 import type { RankedJobWrapper, ScoreWeights } from '../SearchInterfaces.js'
-import { withSalaryScores } from '../../salary/SalaryScore.js'
-import { geocodeUserLocation } from '../searchDistance/geocode.js'
 import { rankSearchResults } from '../searchMain/ranking.js'
 import type { EmployerImpactCategory } from '../EmployerImpactCategory.js'
-import { isHybridJob, isRemoteJob } from '../searchDistance/remote.js'
 import { getEmployerRecordByName } from './buildEmployerIndex.js'
 import { hydrateWrappers } from '../../searchIndex/indexedJobs.js'
 import { getIndexedEmployerRecord, indexedCompanyJobs, isIndexServing } from '../../searchIndex/indexServer.js'
 import { scoreEmployer, withPageDetails } from './scoreEmployer.js'
 import type { RankedEmployerWrapper } from './EmployerSearchInterfaces.js'
 import { isRedFlagHidden } from '../scorecard/RedFlagHiding.js'
-import { isHiddenForPay } from '../../salary/MinimumWage.js'
 
 /**
  * A dedicated pathway for "show me everything this one employer has posted" — the view opened by
@@ -23,11 +19,7 @@ import { isHiddenForPay } from '../../salary/MinimumWage.js'
 export interface CompanyJobsPayload {
   companyName?: string
   resumeText?: string
-  locationText?: string
   scoreWeights?: ScoreWeights
-  includeRemoteJobs?: boolean
-  includeInPersonJobs?: boolean
-  includeHybridJobs?: boolean
   /** Show its jobs whose posting has closed (page gone); left out by default. */
   includeClosedJobs?: boolean
   hiddenJobUrls?: string[]
@@ -53,7 +45,7 @@ function normalizeCompanyName(value: string | undefined | null): string {
 
 /** Every word of the query in the job's text (the in-memory backend's search within an employer). */
 function matchesEveryWord(job: ScrapedJob, query: string): boolean {
-  const text = [job.name, job.company_name, job.location, job.remote, job.type, job.description]
+  const text = [job.name, job.company_name, job.type, job.description]
     .map((value) => String(value ?? '').toLowerCase()).join(' ')
   return query.toLowerCase().split(/\s+/).filter(Boolean).every((word) => text.includes(word))
 }
@@ -67,9 +59,6 @@ class SearchCompanyJobs {
     }
 
     const hiddenJobUrls = new Set((payload.hiddenJobUrls ?? []).map((url) => String(url ?? '').trim()))
-    const includeRemoteJobs = payload.includeRemoteJobs !== false
-    const includeInPersonJobs = payload.includeInPersonJobs !== false
-    const includeHybridJobs = payload.includeHybridJobs !== false
     const includeClosedJobs = payload.includeClosedJobs === true
     // SEARCH_BACKEND=index: the company's jobs come from the search index (light jobs; the returned
     // page gets full postings).
@@ -78,8 +67,6 @@ class SearchCompanyJobs {
       normalizeCompanyName(job.company_name) === companyKey
       && !hiddenJobUrls.has(String(job.source_url ?? '').trim())
       && (includeClosedJobs || !job.is_closed)
-      && !isHiddenForPay(job)
-      && (isHybridJob(job) ? includeHybridJobs : isRemoteJob(job) ? includeRemoteJobs : includeInPersonJobs)
     )
     const viewJobs = (indexServing ? indexedCompanyJobs(companyKey) : jobs).filter(inView)
     const query = typeof payload.query === 'string' ? payload.query.trim() : ''
@@ -90,11 +77,9 @@ class SearchCompanyJobs {
         : viewJobs.filter((job) => matchesEveryWord(job, query))
 
     const resumeText = typeof payload.resumeText === 'string' ? payload.resumeText : ''
-    const locationText = typeof payload.locationText === 'string' ? payload.locationText : ''
-    const userLocation = locationText.trim().length > 0 ? await geocodeUserLocation(locationText) : null
     const employerRecord = indexServing ? await getIndexedEmployerRecord(payload.companyName ?? '') : getEmployerRecordByName(jobs, payload.companyName ?? '')
     const employer = employerRecord
-      ? await withPageDetails(scoreEmployer(employerRecord, userLocation?.lat ?? null, userLocation?.lon ?? null, payload.scoreWeights), companyJobs)
+      ? await withPageDetails(scoreEmployer(employerRecord, payload.scoreWeights), companyJobs)
       : null
 
     const { sortedByUserRatingWrappers } = rankSearchResults({
@@ -105,9 +90,6 @@ class SearchCompanyJobs {
       },
       logFlags: {},
       resumeText,
-      locationText,
-      userLat: userLocation?.lat ?? null,
-      userLon: userLocation?.lon ?? null,
       debugEnabled: false,
       userRatingMode: 'none',
       companyRatingMap: new Map(),
@@ -119,7 +101,7 @@ class SearchCompanyJobs {
     const displayName = viewJobs[0]?.company_name?.trim() || payload.companyName?.trim() || ''
 
     return {
-      matched: withSalaryScores(hydrateWrappers(shouldReturnWholeSet ? sortedByUserRatingWrappers : sortedByUserRatingWrappers.slice(start, end))),
+      matched: hydrateWrappers(shouldReturnWholeSet ? sortedByUserRatingWrappers : sortedByUserRatingWrappers.slice(start, end)),
       size: sortedByUserRatingWrappers.length,
       totalBeforeQuery: viewJobs.length,
       companyName: displayName,

@@ -9,12 +9,6 @@ import { computeWeightedEmployerConcentrationStats, unweightedJobs, type Weighte
 import { average, clampScoreValue, countTextWords, summarizeScore } from './scoreSummary.js'
 import type { ServerDebugCoverageStats } from './types.js'
 
-function isGeocoded(job: ScrapedJob): boolean {
-  return Number.isFinite(job.location_lat)
-    && Number.isFinite(job.location_lon)
-    && !(job.location_lat === 0 && job.location_lon === 0)
-}
-
 function hasAuditScore(job: ScrapedJob): boolean {
   const employer = job.scrapedEmployer
   return Number(employer?.ai_score ?? 0) > 0
@@ -130,7 +124,7 @@ export function computeServerDebugCoverageStats(jobs: ScrapedJob[], scrapeLoad: 
 
 /**
  * Coverage over weighted jobs: each entry stands for `count` jobs sharing what these stats look at
- * (company, employer record, source, description presence, coordinates). SEARCH_BACKEND=index passes
+ * (company, employer record, source, description presence. SEARCH_BACKEND=index passes
  * one entry per such group instead of every job.
  */
 export function computeWeightedServerDebugCoverageStats(jobs: WeightedJobs<ScrapedJob>, scrapeLoad: ScrapeLoadDebugStats): ServerDebugCoverageStats {
@@ -151,7 +145,6 @@ export function computeWeightedServerDebugCoverageStats(jobs: WeightedJobs<Scrap
   const classificationCompanies = new Set<string>()
   const eligibleForBadgeCompanies = new Set<string>()
   let missingDescriptionCount = 0
-  let geocodedCount = 0
   const sourceCounts = new Map<string, number>()
   const missingDescriptionSourceCounts = new Map<string, number>()
   const debugStatusCounts = new Map<string, number>()
@@ -186,7 +179,6 @@ export function computeWeightedServerDebugCoverageStats(jobs: WeightedJobs<Scrap
       const sourceLabel = String(job.source ?? '').trim() || 'Unknown'
       missingDescriptionSourceCounts.set(sourceLabel, (missingDescriptionSourceCounts.get(sourceLabel) ?? 0) + count)
     }
-    if (isGeocoded(job)) geocodedCount += count
 
     const sourceLabel = String(job.source ?? '').trim() || 'Unknown'
     sourceCounts.set(sourceLabel, (sourceCounts.get(sourceLabel) ?? 0) + count)
@@ -236,8 +228,6 @@ export function computeWeightedServerDebugCoverageStats(jobs: WeightedJobs<Scrap
     missingDescriptionCount,
     missingDescriptionPct: pct(missingDescriptionCount),
     missingDescriptionSources,
-    geocodedCount,
-    geocodedPct: pct(geocodedCount),
     scrapeLoad,
     sourceBreakdown,
     debugStatuses,

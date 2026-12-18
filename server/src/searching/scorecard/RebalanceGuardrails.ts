@@ -282,8 +282,8 @@ export function outputPathValues(employer: ScrapedEmployer, answers: Record<stri
   const stored = scoreScorecard(config, answers as never)
   const job = buildJobAiPayload({ scrapedEmployer: employer } as unknown as ScrapedJob)
   const jobValues = { audit: job?.audit.score ?? 0, impact: job?.impact.score ?? 0, qualityOfLife: job?.qualityOfLife.score ?? 0 }
-  const record = { name: employer.name, jobs: [], employer, locationLabel: '', locationLat: null, locationLon: null, locationIsFallback: false, employerImpactCategories: [] } as unknown as EmployerRecord
-  const card = employerScores(record, null, null)
+  const record = { name: employer.name, jobs: [], employer, employerImpactCategories: [] } as unknown as EmployerRecord
+  const card = employerScores(record)
   const cardValues = { audit: card.audit * 100, impact: card.impact * 100, qualityOfLife: card.qualityOfLife * 100 }
   return {
     'medals.tray': { audit: tray.audit.final, impact: tray.impact.final, qualityOfLife: tray.qualityOfLife.final },

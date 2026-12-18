@@ -20,8 +20,6 @@ export interface ServerDebugCoverageStats {
     count: number
     pct: number
   }>
-  geocodedCount: number
-  geocodedPct: number
   scrapeLoad: ScrapeLoadDebugStats
   sourceBreakdown: Array<{
     label: string
@@ -165,12 +163,6 @@ export function summarizeScore(values: number[]): ServerScoreAggregate {
     : 0
 
   return { avg, distribution }
-}
-
-function isGeocoded(job: ScrapedJob): boolean {
-  return Number.isFinite(job.location_lat)
-    && Number.isFinite(job.location_lon)
-    && !(job.location_lat === 0 && job.location_lon === 0)
 }
 
 function hasAuditScore(job: ScrapedJob): boolean {
@@ -377,7 +369,6 @@ export function computeServerDebugCoverageStats(jobs: ScrapedJob[], scrapeLoad: 
   let withImpactScoreCount = 0
   let withQolScoreCount = 0
   let missingDescriptionCount = 0
-  let geocodedCount = 0
   const sourceCounts = new Map<string, number>()
   const missingDescriptionSourceCounts = new Map<string, number>()
   const debugStatusCounts = new Map<string, number>()
@@ -391,7 +382,6 @@ export function computeServerDebugCoverageStats(jobs: ScrapedJob[], scrapeLoad: 
       const sourceLabel = String(job.source ?? '').trim() || 'Unknown'
       missingDescriptionSourceCounts.set(sourceLabel, (missingDescriptionSourceCounts.get(sourceLabel) ?? 0) + 1)
     }
-    if (isGeocoded(job)) geocodedCount += 1
 
     const sourceLabel = String(job.source ?? '').trim() || 'Unknown'
     sourceCounts.set(sourceLabel, (sourceCounts.get(sourceLabel) ?? 0) + 1)
@@ -423,8 +413,6 @@ export function computeServerDebugCoverageStats(jobs: ScrapedJob[], scrapeLoad: 
     missingDescriptionCount,
     missingDescriptionPct: pct(missingDescriptionCount),
     missingDescriptionSources,
-    geocodedCount,
-    geocodedPct: pct(geocodedCount),
     scrapeLoad,
     sourceBreakdown,
     debugStatuses,

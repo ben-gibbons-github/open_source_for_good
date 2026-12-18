@@ -1,7 +1,6 @@
 import type { ScrapedJob } from '../scraping/core/ScrapedJob.js'
 import type { JobScores, SearchLogFlags } from './SearchInterfaces.js'
 import { getJobFreshnessScore } from './SearchFreshness.js'
-import { calculateLocationScore } from './searchDistance/SearchDistance.js'
 import { calculateResumeScore } from './SearchResumeMatch.js'
 import { getTokenRepositorySize, internToken, lookupToken } from './TokenRepository.js'
 import { getJobTokenRecord, peekJobTokenRecord, recordHasSearchToken } from './JobTokenRecord.js'
@@ -91,14 +90,10 @@ export function sortJobsByCompanyQuality(jobs: ScrapedJob[]): void {
  * 
  * @param job - The job to score
  * @param resumeText - User's resume text
- * @param locationText - User's location text
- * @param userLat - User's latitude (or null if not available)
- * @param userLon - User's longitude (or null if not available)
- * @returns JobScores object with resume, impact, location, freshness, and audit scores
+ * @returns JobScores object with resume, impact, freshness, and audit scores
  */
 export interface ScoreTimings {
   resumeMs: number
-  locationMs: number
   freshnessMs: number
   auditMs: number
   qolMs: number
@@ -108,9 +103,6 @@ export interface ScoreTimings {
 export function calculateIndividualScores(
   job: ScrapedJob,
   resumeText: string,
-  locationText: string,
-  userLat: number | null,
-  userLon: number | null,
   logFlags: SearchLogFlags = {},
   precomputedResumeTokens?: string[],
   timingAcc?: ScoreTimings
@@ -122,11 +114,6 @@ export function calculateIndividualScores(
   t = timingAcc !== undefined ? performance.now() : 0
   const resumeScore = calculateResumeScore(job, resumeText, logFlags.resume === true, precomputedResumeTokens)
   if (timingAcc !== undefined) timingAcc.resumeMs += performance.now() - t
-
-  // Location score (based on distance and remote status)
-  t = timingAcc !== undefined ? performance.now() : 0
-  const locationScore = calculateLocationScore(userLat, userLon, job, locationText, logFlags.location === true)
-  if (timingAcc !== undefined) timingAcc.locationMs += performance.now() - t
 
   // Freshness score
   t = timingAcc !== undefined ? performance.now() : 0
@@ -156,7 +143,6 @@ export function calculateIndividualScores(
       company: job.company_name,
       resumeScore,
       impactScore,
-      locationScore,
       freshnessScore,
       auditScore,
       qualityOfLifeScore,
@@ -166,7 +152,6 @@ export function calculateIndividualScores(
   return {
     resume: resumeScore,
     impact: impactScore,
-    location: locationScore,
     fresh: freshnessScore,
     audit: auditScore,
     qualityOfLife: qualityOfLifeScore,
@@ -176,7 +161,7 @@ export function calculateIndividualScores(
 /**
  * Check if a job matches all query terms
  * 
- * Searches across job name, company, location, description, type, source, URL,
+ * Searches across job name, company, description, type, source, URL,
  * posting date, AI summary, red flags, and tags
  * 
  * @param job - The job to check

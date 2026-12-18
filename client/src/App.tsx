@@ -5,14 +5,13 @@ import JobTile from './JobTile'
 import EmployerTile, { type RankedEmployerWrapper } from './EmployerTile'
 import Pagination from './Pagination'
 import SearchTextEntry, { type SearchModifier } from './SearchTextEntry'
-import LocationPopover from './LocationPopover'
 import { type ScoreWeights } from './ScoreWeightSliders'
 import { snapScoreWeights } from './priorityLevels'
 import ScoredCoveragePopover from './ScoredCoveragePopover'
 import { DEFAULT_SCORE_WEIGHTS, SLIDERS } from './scoreWeightDefaults'
 import { EMPLOYER_IMPACT_CATEGORIES, EMPLOYER_IMPACT_CATEGORY_SYMBOLS, type EmployerImpactCategory } from './EmployerImpactCategory'
 import Sidebar, { SENIORITY_OPTIONS } from './Sidebar'
-import { MIDDLEMAN_OPTIONS, TAG_COLOR_LABELS, workArrangementLabel } from './filterLabels'
+import { MIDDLEMAN_OPTIONS, TAG_COLOR_LABELS } from './filterLabels'
 import Icon from './Icon'
 import BrandLeaf from './BrandLeaf'
 import { extractTextFromFile, resumeReadNotice } from './ResumeReader'
@@ -34,11 +33,8 @@ import { SCORING_DISCLAIMER } from './scoringDisclaimer'
 import { type TagCloudEntry } from './TagCloudPanel'
 import ActionsMenu from './ActionsMenu'
 import UserNotesStatsPanel from './UserNotesStatsPanel'
-import { loadSalaryBand, loadSalaryModel, salaryBandLabel, saveSalaryBand, saveSalaryModel, type SalaryBand, type SalaryModel } from './salaryBand'
-import { SalaryAgreementHost } from './salaryAgreement'
 import PriorityToggles from './PriorityToggles'
 import ScoreWeightSliders from './ScoreWeightSliders'
-import SalaryPanel from './SalaryPanel'
 import { ChoiceList } from './ModifierPopover'
 import './PriorityToggles.css'
 import { weightTags } from './prioritySwitches'
@@ -113,14 +109,8 @@ const ROUTE_TITLES: Record<AppRoute, string> = {
 
 interface ClientSearchPayload {
   query: string
-  /** 2026-10-15: keep only jobs whose pay (posted, else estimated) is in this band (salaryBand.ts). */
-  salaryBand?: SalaryBand
   resumeText: string
-  locationText: string
   promptVersionFilter?: string
-  includeRemoteJobs: boolean
-  includeInPersonJobs: boolean
-  includeHybridJobs: boolean
   /** Jobs whose posting has closed (their page is gone): left out unless the menu's "Show closed jobs" is on. */
   includeClosedJobs?: boolean
   /** The sidebar's seniority filter: only jobs at this level (server searchIndex/seniority.ts). */
@@ -145,7 +135,6 @@ interface ClientSearchPayload {
   addedJobs?: Array<{
     name: string
     company_name: string
-    location: string
     remote: string
     type: string
     description: string
@@ -183,8 +172,6 @@ interface ServerDebugCoverageStats {
     count: number
     pct: number
   }>
-  geocodedCount: number
-  geocodedPct: number
   scrapeLoad: {
     jobsFromCacheCount: number
     jobsFromCachePct: number
@@ -343,26 +330,6 @@ interface ServerDebugCoverageStats {
   }
 }
 
-interface ReverseGeocodeAddress {
-  city?: string
-  town?: string
-  village?: string
-  county?: string
-  state?: string
-  country?: string
-}
-
-async function reverseGeocodeBrowserPosition(position: GeolocationPosition): Promise<string> {
-  const { latitude, longitude } = position.coords
-  const response = await fetch(
-    `https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&lat=${latitude}&lon=${longitude}`,
-  )
-  const data = (await response.json()) as { address?: ReverseGeocodeAddress }
-  const address = data.address ?? {}
-  const place = address.city || address.town || address.village || address.county
-  return [place, address.state, address.country].filter(Boolean).join(', ')
-}
-
 interface ServerConfigPayload {
   auditEnabled?: boolean
   totalJobs?: number
@@ -434,15 +401,12 @@ function buildPageHash(page: number): string {
 }
 
 // Seeds from the current hash's own params so an open job (job/section, set by JobTile) survives a
-// search-text or location change instead of being silently dropped and closing the job drawer.
-function buildSearchHash(baseHash: string, queryText: string, locationText: string): string {
+// search-text change instead of being silently dropped and closing the job drawer.
+function buildSearchHash(baseHash: string, queryText: string): string {
   const params = getHashSearchParams(typeof window === 'undefined' ? '' : window.location.hash)
   const normalizedQuery = queryText.trim()
-  const normalizedLocation = locationText.trim()
   if (normalizedQuery) params.set('q', normalizedQuery)
   else params.delete('q')
-  if (normalizedLocation) params.set('loc', normalizedLocation)
-  else params.delete('loc')
   params.delete('page')
   const search = params.toString()
   return `${baseHash || '#/jobs'}${search ? `?${search}` : ''}`
@@ -507,16 +471,16 @@ function writeStringArrayCache(cacheKey: string, entries: string[]): void {
   window.localStorage.setItem(cacheKey, JSON.stringify(entries))
 }
 
-function readDismissedSetupBanners(): { resume: boolean; location: boolean } {
+function readDismissedSetupBanners(): { resume: boolean } {
   if (typeof window === 'undefined') {
-    return { resume: false, location: false }
+    return { resume: false }
   }
 
   try {
-    const parsed = JSON.parse(window.localStorage.getItem(DISMISSED_SETUP_BANNERS_KEY) ?? '{}') as Partial<{ resume: boolean; location: boolean }>
-    return { resume: Boolean(parsed.resume), location: Boolean(parsed.location) }
+    const parsed = JSON.parse(window.localStorage.getItem(DISMISSED_SETUP_BANNERS_KEY) ?? '{}') as Partial<{ resume: boolean }>
+    return { resume: Boolean(parsed.resume) }
   } catch {
-    return { resume: false, location: false }
+    return { resume: false }
   }
 }
 
@@ -531,13 +495,9 @@ const savedSettings = loadClientSearchSettings()
 
 const hasSavedSearchParameters = Boolean(
   savedSettings.query.trim()
-  || savedSettings.locationText.trim()
   || savedSettings.resumeText.trim()
   || savedSettings.uploadedResumeName.trim()
   || savedSettings.userRatingMode !== 'none'
-  || !savedSettings.includeRemoteJobs
-  || savedSettings.includeInPersonJobs === false
-  || savedSettings.includeHybridJobs === false
   || (savedSettings.middlemen ?? 'include') !== 'include'
   || savedSettings.hideApplied
   || savedSettings.hideTagColors.length > 0
@@ -691,7 +651,6 @@ function App() {
   const [isResumeMatchingEnabled, setIsResumeMatchingEnabled] = useState(savedSettings.resumeMatchingEnabled !== false)
   const matchedResumeText = isResumeMatchingEnabled ? resumeText : ''
   const [uploadedResumeName, setUploadedResumeName] = useState(savedSettings.uploadedResumeName)
-  const [locationText, setLocationText] = useState(savedSettings.locationText)
   const [query, setQuery] = useState(savedSettings.query)
   const [routeSearchQueries, setRouteSearchQueries] = useState<Record<AppRoute, string>>({ ...EMPTY_ROUTE_QUERIES, jobs: savedSettings.query })
   const [employerDetailSearchQuery, setEmployerDetailSearchQuery] = useState('')
@@ -713,10 +672,6 @@ function App() {
   const [searchStart, setSearchStart] = useState(() => (getPageFromHash() - 1) * DEFAULT_ITEMS_PER_PAGE)
   const [searchEnd, setSearchEnd] = useState(() => getPageFromHash() * DEFAULT_ITEMS_PER_PAGE)
   const [scoreWeights, setScoreWeights] = useState<ScoreWeights>(() => snapScoreWeights(savedSettings.scoreWeights))
-  const [salaryBand, setSalaryBand] = useState<SalaryBand | null>(() => loadSalaryBand())
-  useEffect(() => { saveSalaryBand(salaryBand) }, [salaryBand])
-  const [salaryModel, setSalaryModel] = useState<SalaryModel>(() => loadSalaryModel())
-  useEffect(() => { saveSalaryModel(salaryModel) }, [salaryModel])
   const [prioritizedEmployerImpactCategory, setPrioritizedEmployerImpactCategory] = useState<EmployerImpactCategory | null>(() => getCategoryFromHash() ?? loadPrioritizedEmployerImpactCategory())
   const [auditResults, setAuditResults] = useState<Record<string, { auditScore: number; auditText: string; error?: string }>>({})
   const [auditEnabled, setAuditEnabled] = useState(false)
@@ -748,18 +703,12 @@ function App() {
   const [userCreatedJobsByDay, setUserCreatedJobsByDay] = useState<Record<string, number>>(() => loadUserCreatedJobsDailyActivity())
   const [dailyScoreBreakdownByDay, setDailyScoreBreakdownByDay] = useState<DailyScoreBreakdownByDay>(() => loadDailyScoreBreakdownByDay())
   const [userRatingMode, setUserRatingMode] = useState<UserRatingMode>(savedSettings.userRatingMode)
-  const [includeRemoteJobs, setIncludeRemoteJobs] = useState(savedSettings.includeRemoteJobs)
-  const [includeInPersonJobs, setIncludeInPersonJobs] = useState(savedSettings.includeInPersonJobs ?? true)
-  const [includeHybridJobs, setIncludeHybridJobs] = useState(savedSettings.includeHybridJobs ?? true)
   const [seniority, setSeniority] = useState<string | null>(savedSettings.seniority ?? null)
   const [middlemanFilter, setMiddlemanFilter] = useState<MiddlemanFilter>(savedSettings.middlemen ?? 'include')
   const [hideApplied, setHideApplied] = useState(savedSettings.hideApplied)
   const [hideTagColors, setHideTagColors] = useState<import('./ClientSaveLoad').CompanyTagColor[]>(savedSettings.hideTagColors)
   const [searchDebugInfo, setSearchDebugInfo] = useState<{
     cacheHit?: boolean
-    userLat: number | null
-    userLon: number | null
-    locationText: string
     query: string
     totalJobsInput: number
     totalJobsVisible: number
@@ -767,14 +716,8 @@ function App() {
     timings?: {
       filterMs: number
       queryMatchMs: number
-      userGeocodeMs: number
-      jobGeocodeMs: number
-      jobGeoHadCoords: number
-      jobGeoNewlyGeocoded: number
-      jobGeoSkipped: number
       scoreTotalMs: number
       scoreResumeMs: number
-      scoreLocationMs: number
       scoreFreshnessMs: number
       scoreAuditMs: number
       scoreQolMs: number
@@ -801,7 +744,6 @@ function App() {
   const sitePage = useSitePage()
   const scoreMatrix = useScoreMatrix()
   const [recalculateNonce, setRecalculateNonce] = useState(0)
-  const [isLocationPopoverOpen, setIsLocationPopoverOpen] = useState(false)
   const [isResumePopoverOpen, setIsResumePopoverOpen] = useState(false)
   const [isRefineSearchHintDismissed, setIsRefineSearchHintDismissed] = useState(readRefineSearchHintDismissed)
   const [dismissedSetupBanners, setDismissedSetupBanners] = useState(readDismissedSetupBanners)
@@ -848,7 +790,6 @@ function App() {
       setActiveCompanyName(nextCompanyName)
       const params = getHashSearchParams()
       const queryParam = params.get('q')
-      const locationParam = params.get('loc')
       if (nextRoute === 'companies' && nextCompanyName) {
         if (companyChanged) setEmployerDetailSearchQuery('')
       } else if (queryParam !== null) {
@@ -861,9 +802,6 @@ function App() {
           setQuery('')
         }
         setRouteSearchQueries((prev) => ({ ...prev, [nextRoute]: '' }))
-      }
-      if (locationParam !== null) {
-        setLocationText(locationParam)
       }
     }
     window.addEventListener('hashchange', handleRouteChange)
@@ -903,10 +841,8 @@ function App() {
     window.location.hash = buildPageHash(safePage)
   }
 
-  // The mobile bar's links, as the sidebar builds its own (the location carries over).
-  const mobileRouteHref = (route: string): string => (
-    `#/${route}${locationText.trim() ? `?${new URLSearchParams({ loc: locationText.trim() }).toString()}` : ''}`
-  )
+  // The mobile bar's links, as the sidebar builds its own.
+  const mobileRouteHref = (route: string): string => `#/${route}`
 
   const handleTextSearch = (nextQuery: string) => {
     if (activeRoute === 'jobs') {
@@ -921,7 +857,7 @@ function App() {
       return
     }
     setRouteSearchQueries((prev) => ({ ...prev, [activeRoute]: nextQuery }))
-    window.location.hash = buildSearchHash(getHashBase(), nextQuery, locationText)
+    window.location.hash = buildSearchHash(getHashBase(), nextQuery)
   }
 
   const handleOpenEmployer = (companyName: string) => {
@@ -986,69 +922,6 @@ function App() {
     const search = params.toString()
     window.location.hash = `#/companies${search ? `?${search}` : ''}`
   }
-
-  const handleLocationSelect = (nextLocationText: string) => {
-    setLocationText(nextLocationText)
-    window.location.hash = buildSearchHash(getHashBase(), routeSearchQueries[activeRoute] ?? '', nextLocationText)
-  }
-
-  const handleIncludeRemoteJobsChange = (value: boolean) => {
-    setIncludeRemoteJobs(value)
-    if (!value && !includeInPersonJobs && !includeHybridJobs) {
-      setIncludeInPersonJobs(true)
-    }
-  }
-
-  const handleIncludeInPersonJobsChange = (value: boolean) => {
-    if (!value && !includeRemoteJobs && !includeHybridJobs) {
-      setIncludeInPersonJobs(true)
-      return
-    }
-    setIncludeInPersonJobs(value)
-  }
-
-  const handleIncludeHybridJobsChange = (value: boolean) => {
-    if (!value && !includeRemoteJobs && !includeInPersonJobs) {
-      setIncludeInPersonJobs(true)
-      return
-    }
-    setIncludeHybridJobs(value)
-  }
-
-  useEffect(() => {
-    const hasSavedLocation = savedSettings.locationText.trim().length > 0
-    const hasUrlLocation = getHashSearchParams().has('loc')
-    if (hasSavedLocation || hasUrlLocation || !('geolocation' in navigator)) {
-      return
-    }
-
-    let cancelled = false
-
-    navigator.geolocation.getCurrentPosition(
-      async (position) => {
-        try {
-          const detectedLocation = await reverseGeocodeBrowserPosition(position)
-          if (!cancelled && detectedLocation.trim().length > 0) {
-            setLocationText((current) => {
-              if (current.trim().length > 0) {
-                return current
-              }
-              window.location.hash = buildSearchHash(getHashBase(), routeSearchQueries[activeRoute] ?? '', detectedLocation)
-              return detectedLocation
-            })
-          }
-        } catch (error) {
-          console.warn('Failed to detect startup location:', error)
-        }
-      },
-      () => {},
-      { timeout: 10000 },
-    )
-
-    return () => {
-      cancelled = true
-    }
-  }, [])
 
   useEffect(() => {
     const onSearchResults = (response: { results: any[]; total: number; meta?: JobDistributionMeta; error?: string; isInitialResponse?: boolean; aiPayloads?: Record<string, unknown> }) => {
@@ -1292,21 +1165,17 @@ function App() {
   useEffect(() => {
     saveClientSearchSettings({
       query,
-      locationText,
       resumeText,
       uploadedResumeName,
       resumeMatchingEnabled: isResumeMatchingEnabled,
       userRatingMode,
-      includeRemoteJobs,
-      includeInPersonJobs,
-      includeHybridJobs,
       seniority,
       middlemen: middlemanFilter,
       hideApplied,
       hideTagColors,
       scoreWeights,
     })
-  }, [query, locationText, resumeText, uploadedResumeName, isResumeMatchingEnabled, userRatingMode, includeRemoteJobs, includeInPersonJobs, includeHybridJobs, seniority, middlemanFilter, hideApplied, hideTagColors, scoreWeights])
+  }, [query, resumeText, uploadedResumeName, isResumeMatchingEnabled, userRatingMode, seniority, middlemanFilter, hideApplied, hideTagColors, scoreWeights])
 
   useEffect(() => {
     savePrioritizedEmployerImpactCategory(prioritizedEmployerImpactCategory)
@@ -1397,7 +1266,6 @@ function App() {
       addedJobs.map((job) => ({
         name: job.name,
         company_name: job.companyName,
-        location: job.location,
         remote: job.remote,
         type: job.type,
         description: job.description,
@@ -1415,7 +1283,7 @@ function App() {
 
   const logSearchLaunch = (
     launchType: 'search' | 'searchWithCommand',
-    payload: Pick<ClientSearchPayload, 'query' | 'locationText' | 'start' | 'end' | 'includeRemoteJobs' | 'includeInPersonJobs' | 'includeHybridJobs' | 'userRatingMode'> & {
+    payload: Pick<ClientSearchPayload, 'query' | 'start' | 'end' | 'userRatingMode'> & {
       command?: SearchCommand
       hiddenJobUrls?: string[]
       hiddenCompanies?: string[]
@@ -1428,12 +1296,8 @@ function App() {
       reason,
       query: payload.query,
       queryLength: payload.query.trim().length,
-      locationText: payload.locationText,
       start: payload.start,
       end: payload.end,
-      includeRemoteJobs: payload.includeRemoteJobs,
-      includeInPersonJobs: payload.includeInPersonJobs,
-      includeHybridJobs: payload.includeHybridJobs,
       userRatingMode: payload.userRatingMode,
       hiddenJobCount: payload.hiddenJobUrls?.length ?? 0,
       hiddenCompanyCount: payload.hiddenCompanies?.length ?? 0,
@@ -1493,19 +1357,13 @@ function App() {
       const payload: ClientSearchPayload = {
         query,
         resumeText: effectiveResumeText,
-        locationText,
         ...(searchDebugEnabled && selectedPromptVersion ? { promptVersionFilter: selectedPromptVersion } : {}),
-        includeRemoteJobs,
-        includeInPersonJobs,
-        includeHybridJobs,
         userRatingMode,
         ...(userRatingMode !== 'none' ? { userRatings: userRatingsPayload } : {}),
         ...(userRatingFilter ? { userRatingFilter } : {}),
         start: searchStart,
         end: searchEnd,
         scoreWeights,
-        ...(salaryBand ? { salaryBand } : {}),
-        ...(salaryModel === 'flat' ? { salaryModel } : {}),
         hiddenJobUrls: showHiddenJobs ? [] : hiddenJobUrls,
         hiddenCompanies: derivedHiddenCompanies,
         prioritizedEmployerImpactCategory,
@@ -1554,10 +1412,6 @@ function App() {
         queryLength: payload.query.trim().length,
         start: payload.start,
         end: payload.end,
-        locationText: payload.locationText,
-        includeRemoteJobs: payload.includeRemoteJobs,
-        includeInPersonJobs: payload.includeInPersonJobs,
-        includeHybridJobs: payload.includeHybridJobs,
         includeClosedJobs: payload.includeClosedJobs === true,
         userRatingMode: payload.userRatingMode,
         hiddenJobCount: payload.hiddenJobUrls.length,
@@ -1637,7 +1491,7 @@ function App() {
     }
     const settleTimer = window.setTimeout(() => emitSearch('settingsSettled'), SEARCH_SETTLE_MS)
     return () => window.clearTimeout(settleTimer)
-  }, [recalculateNonce, query, resumeText, isResumeMatchingEnabled, uploadedResumeName, isResumeLoading, isSocketConnected, locationText, searchDebugEnabled, selectedPromptVersion, includeRemoteJobs, includeInPersonJobs, includeHybridJobs, seniority, middlemanFilter, showHiddenJobs, showClosedJobs, hideApplied, hideTagColors, userRatingMode, searchStart, searchEnd, itemsPerPage, scoreWeights, salaryBand, salaryModel, hiddenJobUrls, hiddenCompanies, prioritizedEmployerImpactCategory, addedJobsSearchPayload])
+  }, [recalculateNonce, query, resumeText, isResumeMatchingEnabled, uploadedResumeName, isResumeLoading, isSocketConnected, searchDebugEnabled, selectedPromptVersion, seniority, middlemanFilter, showHiddenJobs, showClosedJobs, hideApplied, hideTagColors, userRatingMode, searchStart, searchEnd, itemsPerPage, scoreWeights, hiddenJobUrls, hiddenCompanies, prioritizedEmployerImpactCategory, addedJobsSearchPayload])
 
   useEffect(() => {
     if (!activeJobRouteId || !isSocketConnected) {
@@ -1655,7 +1509,6 @@ function App() {
     socket.emit('job:get', {
       sourceUrl: activeJobRouteId,
       resumeText: matchedResumeText,
-      locationText,
       scoreWeights,
       prioritizedEmployerImpactCategory,
     }, (response: { result?: any | null; error?: string }) => {
@@ -1689,11 +1542,7 @@ function App() {
       socket.emit('company:jobs', {
         companyName: activeCompanyName,
         resumeText: matchedResumeText,
-        locationText,
         scoreWeights,
-        includeRemoteJobs,
-        includeInPersonJobs,
-        includeHybridJobs,
         ...(showClosedJobs ? { includeClosedJobs: true } : {}),
         hiddenJobUrls: showHiddenJobs ? [] : hiddenJobUrls,
         prioritizedEmployerImpactCategory,
@@ -1724,10 +1573,6 @@ function App() {
 
     socket.emit('employers:search', {
       query: routeSearchQueries.companies,
-      locationText,
-      includeRemoteJobs,
-      includeInPersonJobs,
-      includeHybridJobs,
       scoreWeights,
       ...(searchDebugEnabled && selectedPromptVersion ? { promptVersionFilter: selectedPromptVersion } : {}),
       start: searchStart,
@@ -1760,25 +1605,19 @@ function App() {
     }
     const settleTimer = window.setTimeout(run, SEARCH_SETTLE_MS)
     return () => window.clearTimeout(settleTimer)
-  }, [activeRoute, activeCompanyName, employerDetailSearchQuery, isSocketConnected, routeSearchQueries.companies, locationText, includeRemoteJobs, includeInPersonJobs, includeHybridJobs, searchStart, searchEnd, scoreWeights, hiddenJobUrls, hiddenCompanies, showHiddenJobs, showClosedJobs, hideTagColors, companyColorTagsByCompany, searchDebugEnabled, selectedPromptVersion, prioritizedEmployerImpactCategory, resumeText, isResumeMatchingEnabled])
+  }, [activeRoute, activeCompanyName, employerDetailSearchQuery, isSocketConnected, routeSearchQueries.companies, searchStart, searchEnd, scoreWeights, hiddenJobUrls, hiddenCompanies, showHiddenJobs, showClosedJobs, hideTagColors, companyColorTagsByCompany, searchDebugEnabled, selectedPromptVersion, prioritizedEmployerImpactCategory, resumeText, isResumeMatchingEnabled])
 
   const handleRunAuditAllInSearch = () => {
     const payload: ClientSearchPayload = {
       query,
       resumeText: matchedResumeText,
-      locationText,
       ...(searchDebugEnabled && selectedPromptVersion ? { promptVersionFilter: selectedPromptVersion } : {}),
-      includeRemoteJobs,
-      includeInPersonJobs,
-      includeHybridJobs,
       userRatingMode,
       ...(userRatingMode !== 'none' ? { userRatings: userRatingsPayload } : {}),
       ...(userRatingFilter ? { userRatingFilter } : {}),
       start: searchStart,
       end: searchEnd,
       scoreWeights,
-      ...(salaryBand ? { salaryBand } : {}),
-        ...(salaryModel === 'flat' ? { salaryModel } : {}),
       hiddenJobUrls: showHiddenJobs ? [] : hiddenJobUrls,
       hiddenCompanies: showHiddenJobs ? [] : hiddenCompanies,
       prioritizedEmployerImpactCategory,
@@ -1827,11 +1666,11 @@ function App() {
     }
 
     const headers = [
-      'Title', 'Company', 'Location', 'Remote', 'Type', 'Source URL', 'Posted',
+      'Title', 'Company', 'Remote', 'Type', 'Source URL', 'Posted',
       'Job Status', 'Status Changed At',
       'Company Tags',
       'Total Score',
-      'Score: Resume', 'Score: Impact', 'Score: Location', 'Score: Freshness', 'Score: Org Health', 'Score: Quality of Life',
+      'Score: Resume', 'Score: Impact', 'Score: Freshness', 'Score: Org Health', 'Score: Quality of Life',
       'User Rating (Job)', 'User Notes (Job)',
       'Company Rating', 'Company Notes',
       'AI Org Health Score', 'AI Org Health Record Weighting (%)', 'AI Org Health Summary', 'AI Org Health Record Summary',
@@ -1870,7 +1709,6 @@ function App() {
       return [
         csvCell(job.name),
         csvCell(job.company_name),
-        csvCell(job.location),
         csvCell(job.remote),
         csvCell(job.type),
         csvCell(sourceUrl),
@@ -1881,7 +1719,6 @@ function App() {
         csvCell(totalScoreDisplay),
         csvCell(fmtScore(scores.resume)),
         csvCell(fmtScore(scores.impact)),
-        csvCell(fmtScore(scores.location)),
         csvCell(fmtScore(scores.fresh)),
         csvCell(fmtScore(scores.audit)),
         csvCell(fmtScore(scores.qualityOfLife)),
@@ -1983,7 +1820,6 @@ function App() {
         `        qol_score=${toScore(qolScoreRaw)},`,
         `        audit_score=${toScore(auditScoreRaw)},`,
         `        title="${pyString(job.name)}",`,
-        `        location="${pyString(job.location)}",`,
         `        source_url="${pyString(job.source_url)}",`,
         `        source="${pyString(job.source)}",`,
         '        description=(',
@@ -2034,14 +1870,10 @@ function App() {
 
     setQuery(importedSettings.query)
     setRouteSearchQueries((prev) => ({ ...prev, jobs: importedSettings.query }))
-    setLocationText(importedSettings.locationText)
-    setResumeText(importedSettings.resumeText)
+        setResumeText(importedSettings.resumeText)
     setUploadedResumeName(importedSettings.uploadedResumeName)
     setIsResumeMatchingEnabled(importedSettings.resumeMatchingEnabled !== false)
     setUserRatingMode(importedSettings.userRatingMode)
-    setIncludeRemoteJobs(importedSettings.includeRemoteJobs)
-    setIncludeInPersonJobs(importedSettings.includeInPersonJobs ?? true)
-    setIncludeHybridJobs(importedSettings.includeHybridJobs ?? true)
     setSeniority(importedSettings.seniority ?? null)
     setMiddlemanFilter(importedSettings.middlemen ?? 'include')
     setScoreWeights(snapScoreWeights(importedSettings.scoreWeights))
@@ -2100,7 +1932,6 @@ function App() {
       return
     }
 
-    const normalizedLocation = draft.location.trim() || 'Unknown'
     const normalizedRemote = draft.remote.trim() || 'Unknown'
     const normalizedType = draft.type.trim() || 'Unknown'
     const normalizedDescription = draft.description.trim()
@@ -2114,7 +1945,6 @@ function App() {
       id: generatedId,
       name: normalizedName,
       companyName: normalizedCompany,
-      location: normalizedLocation,
       remote: normalizedRemote,
       type: normalizedType,
       description: normalizedDescription,
@@ -2141,7 +1971,6 @@ function App() {
     updates: {
       name: string
       companyName: string
-      location: string
       remote: string
       type: string
       description: string
@@ -2163,7 +1992,6 @@ function App() {
         ...job,
         name: updates.name.trim() || job.name,
         companyName: updates.companyName.trim() || job.companyName,
-        location: updates.location.trim() || 'Unknown',
         remote: updates.remote.trim() || 'Unknown',
         type: updates.type.trim() || 'Unknown',
         description: updates.description.trim(),
@@ -2465,7 +2293,6 @@ function App() {
     const searchableText = [
       wrapper?.job?.name,
       wrapper?.job?.company_name,
-      wrapper?.job?.location,
       wrapper?.job?.remote,
       wrapper?.job?.type,
       wrapper?.job?.description,
@@ -2651,7 +2478,7 @@ function App() {
       'VOLUNTEERING FOR GOOD DEBUG STATS',
       '',
       `Total jobs in database: ${totalJobsInDb.toLocaleString()}`,
-      `Coverage: audit ${globalDebugCoverage.withAuditScoreCount.toLocaleString()} (${globalDebugCoverage.withAuditScorePct.toFixed(1)}%), impact ${globalDebugCoverage.withImpactScoreCount.toLocaleString()} (${globalDebugCoverage.withImpactScorePct.toFixed(1)}%), qol ${globalDebugCoverage.withQolScoreCount.toLocaleString()} (${globalDebugCoverage.withQolScorePct.toFixed(1)}%), badge-eligible ${globalDebugCoverage.eligibleForBadgeCount.toLocaleString()} (${globalDebugCoverage.eligibleForBadgePct.toFixed(1)}%), classification ${globalDebugCoverage.withClassificationCount.toLocaleString()} (${globalDebugCoverage.withClassificationPct.toFixed(1)}% of eligible), missing descriptions ${globalDebugCoverage.missingDescriptionCount.toLocaleString()} (${globalDebugCoverage.missingDescriptionPct.toFixed(1)}%), geocoded ${globalDebugCoverage.geocodedCount.toLocaleString()} (${globalDebugCoverage.geocodedPct.toFixed(1)}%)`,
+      `Coverage: audit ${globalDebugCoverage.withAuditScoreCount.toLocaleString()} (${globalDebugCoverage.withAuditScorePct.toFixed(1)}%), impact ${globalDebugCoverage.withImpactScoreCount.toLocaleString()} (${globalDebugCoverage.withImpactScorePct.toFixed(1)}%), qol ${globalDebugCoverage.withQolScoreCount.toLocaleString()} (${globalDebugCoverage.withQolScorePct.toFixed(1)}%), badge-eligible ${globalDebugCoverage.eligibleForBadgeCount.toLocaleString()} (${globalDebugCoverage.eligibleForBadgePct.toFixed(1)}%), classification ${globalDebugCoverage.withClassificationCount.toLocaleString()} (${globalDebugCoverage.withClassificationPct.toFixed(1)}% of eligible), missing descriptions ${globalDebugCoverage.missingDescriptionCount.toLocaleString()} (${globalDebugCoverage.missingDescriptionPct.toFixed(1)}%)`,
     ]
 
     if (scrapeLoad) {
@@ -2864,7 +2691,7 @@ function App() {
 
   const renderJobTile = (wrapper: any, variant: 'card' | 'hero') => (
     <JobTile
-      key={wrapper.job?.name + wrapper.job?.location + wrapper.job?.company_name + wrapper.job?.source_url + matchedResumeText + variant}
+      key={wrapper.job?.name + wrapper.job?.company_name + wrapper.job?.source_url + matchedResumeText + variant}
       variant={variant}
       wrapper={wrapper}
       isHiddenJob={isHiddenWrapper(wrapper)}
@@ -2878,7 +2705,6 @@ function App() {
       onRerollAiRequest={searchDebugEnabled ? handleRerollAiRequest : undefined}
       auditResultOverride={wrapper.job?.source_url ? auditResults[wrapper.job.source_url] : undefined}
       impactResultOverride={wrapper.job?.source_url ? impactResults[wrapper.job.source_url] : undefined}
-      locationText={locationText}
       scoreWeights={scoreWeights}
       qualityOfLifeResultOverride={wrapper.job?.source_url ? qualityOfLifeResults[wrapper.job.source_url] : undefined}
       onHideJob={handleHideJob}
@@ -2948,18 +2774,17 @@ function App() {
   const hiddenItemsCount = interactedJobList.filter(isHiddenWrapper).length
   const availableTagColors = Array.from(new Set(Object.values(companyColorTagsByCompany).flat()))
   const hasResumeForHint = Boolean(resumeText.trim() || uploadedResumeName.trim())
-  const hasLocationForHint = Boolean(locationText.trim())
-  const hasDismissedSetupPrompts = dismissedSetupBanners.resume && dismissedSetupBanners.location
+  const hasDismissedSetupPrompts = dismissedSetupBanners.resume
   const shouldShowRefineSearchHint = activeRoute === 'jobs'
     && !activeSearchText.trim()
     && !prioritizedEmployerImpactCategory
-    && (hasResumeForHint && hasLocationForHint || hasDismissedSetupPrompts)
+    && (hasResumeForHint || hasDismissedSetupPrompts)
     && !isRefineSearchHintDismissed
 
   // Every search modifier that's on, as a removable chip in the search bar (the owner's ask, 2026-10-10: "Show all applied
   // search modifiers in the search bar (weights, tags, seniority, agency)"): those the current search uses, as the sidebar shows them.
   const usesEmployerWeights = activeRoute === 'companies' && !activeCompanyName
-  const weightKeys: Array<keyof ScoreWeights> = usesEmployerWeights ? ['impact', 'location', 'audit', 'qualityOfLife', 'salary'] : SLIDERS.map((slider) => slider.key)
+  const weightKeys: Array<keyof ScoreWeights> = usesEmployerWeights ? ['impact', 'audit', 'qualityOfLife'] : SLIDERS.map((slider) => slider.key)
   // One changed weight is a tag named as its score with its multiple; two or more are one "Weights" tag (the owner,
   // 2026-10-17). Every tag opens its settings when clicked (ModifierPopover.tsx).
   const changedWeightTags = weightTags(scoreWeights, weightKeys)
@@ -2969,35 +2794,12 @@ function App() {
       weights={scoreWeights}
       onChange={setScoreWeights}
       hasResume={hasResumeForWeights}
-      hasLocation={locationText.trim().length > 0}
       mode={usesEmployerWeights ? 'employers' : 'jobs'}
       inBubble
     />
   )
-  const workArrangement = workArrangementLabel(includeRemoteJobs, includeInPersonJobs, includeHybridJobs)
   const hiddenTagColors = hideTagColors.filter((color) => availableTagColors.includes(color))
   const searchModifiers: SearchModifier[] = [
-    {
-      key: 'work', icon: 'business_center', label: workArrangement || 'All arrangements', active: Boolean(workArrangement),
-      title: `Work arrangement: ${[includeRemoteJobs && 'remote', includeInPersonJobs && 'in person', includeHybridJobs && 'hybrid'].filter(Boolean).join(', ')}`,
-      removeLabel: 'Show every work arrangement',
-      onRemove: () => {
-        setIncludeRemoteJobs(true)
-        setIncludeInPersonJobs(true)
-        setIncludeHybridJobs(true)
-      },
-      editor: (
-        <div className="modifier-checks">
-          {([['Remote', includeRemoteJobs, handleIncludeRemoteJobsChange], ['In person', includeInPersonJobs, handleIncludeInPersonJobsChange], ['Hybrid', includeHybridJobs, handleIncludeHybridJobsChange]] as const).map(([label, checked, onToggle]) => (
-            <label key={label} className={`modifier-choice${checked ? ' modifier-choice--on' : ''}`}>
-              <input type="checkbox" checked={checked} onChange={(event) => onToggle(event.target.checked)} />
-              <span>{label}</span>
-            </label>
-          ))}
-        </div>
-      ),
-      editorWidth: 240,
-    },
     // One key for the weights tag, single or several, so its open settings stay open as weights change.
     // At the defaults, a Weights entry that shows only while its settings are open.
     ...(changedWeightTags.length > 0 ? changedWeightTags : [{ id: 'weights', label: 'Prioritize', keys: [] as Array<keyof ScoreWeights>, level: undefined }]).map((tag) => ({
@@ -3016,24 +2818,6 @@ function App() {
       editor: weightSliders(),
       editorWidth: 400,
     })),
-    {
-      key: 'salaryBand', icon: 'payments', active: Boolean(salaryBand),
-      label: salaryBand ? salaryBandLabel(salaryBand) : 'Any salary',
-      title: 'Salary range (posted pay, else an estimate)', removeLabel: 'Remove the salary range', onRemove: () => setSalaryBand(null),
-      editor: (
-        <SalaryPanel
-          key={`${scoreWeights.salary}|${salaryBand?.minUsd ?? ''}|${salaryBand?.maxUsd ?? ''}|${salaryModel}`}
-          model={salaryModel}
-          onModelChange={setSalaryModel}
-          weight={scoreWeights.salary}
-          onWeightChange={(salary) => setScoreWeights({ ...scoreWeights, salary })}
-          band={salaryBand}
-          onBandChange={setSalaryBand}
-          hideReset
-        />
-      ),
-      editorWidth: 380,
-    },
     ...(!usesEmployerWeights ? [{
       key: 'seniority', icon: 'school', active: Boolean(seniority),
       label: seniority ? SENIORITY_OPTIONS.find((option) => option.value === seniority)?.label ?? seniority : 'Any seniority',
@@ -3090,8 +2874,6 @@ function App() {
         hiddenCount={hiddenItemsCount}
         activeRoute={activeRoute}
         isEmployerDetail={Boolean(activeCompanyName)}
-        locationText={locationText}
-        onSelectLocation={handleLocationSelect}
         uploadedResumeName={uploadedResumeName}
         resumeText={resumeText}
         isResumeLoading={isResumeLoading}
@@ -3101,14 +2883,7 @@ function App() {
         onResumeClear={onResumeClear}
         resumeMatchingEnabled={isResumeMatchingEnabled}
         onResumeMatchingChange={setIsResumeMatchingEnabled}
-        includeRemoteJobs={includeRemoteJobs}
-        includeInPersonJobs={includeInPersonJobs}
-        includeHybridJobs={includeHybridJobs}
-        onIncludeRemoteJobsChange={handleIncludeRemoteJobsChange}
-        onIncludeInPersonJobsChange={handleIncludeInPersonJobsChange}
-        onIncludeHybridJobsChange={handleIncludeHybridJobsChange}
         hasResume={Boolean(resumeText.trim() || uploadedResumeName.trim())}
-        hasLocation={Boolean(locationText.trim())}
         seniority={seniority}
         onSeniorityChange={setSeniority}
         middlemen={middlemanFilter}
@@ -3117,10 +2892,6 @@ function App() {
         onCategoryChange={setPrioritizedEmployerImpactCategory}
         scoreWeights={scoreWeights}
         onScoreWeightsChange={setScoreWeights}
-        salaryBand={salaryBand}
-        onSalaryBandChange={setSalaryBand}
-        salaryModel={salaryModel}
-        onSalaryModelChange={setSalaryModel}
         availableTagColors={availableTagColors}
         hideTagColors={hideTagColors}
         onHideTagColorsChange={setHideTagColors}
@@ -3148,7 +2919,7 @@ function App() {
               className={`topbar__inner${!hasTextQuery && isJobsRoute ? ' topbar__inner--needs-text' : ''}`}
             aria-label="Primary search controls"
           >
-            <a className="topbar__brand" href={mobileRouteHref('jobs')} aria-label="Open Source for Good: issues">
+            <a className="topbar__brand" href={mobileRouteHref('jobs')} aria-label="Open Source for Good: projects">
               <BrandLeaf />
             </a>
             {activeRoute === 'companies' && activeCompanyName && (
@@ -3180,22 +2951,9 @@ function App() {
                     weights={scoreWeights}
                     onChange={setScoreWeights}
                     hasResume={uploadedResumeName.trim().length > 0 && matchedResumeText.trim().length > 0}
-                    hasLocation={locationText.trim().length > 0}
                     onNeedResume={() => setIsResumePopoverOpen(true)}
-                    onNeedLocation={() => setIsLocationPopoverOpen(true)}
                   />
                 ) : undefined}
-              />
-              <LocationPopover
-                locationText={locationText}
-                onSelectLocation={handleLocationSelect}
-                includeRemoteJobs={includeRemoteJobs}
-                includeInPersonJobs={includeInPersonJobs}
-                onIncludeRemoteJobsChange={handleIncludeRemoteJobsChange}
-                onIncludeInPersonJobsChange={handleIncludeInPersonJobsChange}
-                isOpen={isLocationPopoverOpen}
-                onOpenChange={setIsLocationPopoverOpen}
-                isEnabled={isSearchRoute}
               />
               {shouldShowRefineSearchHint && (
                 <div className="topbar-refine-hint" role="status">
@@ -3296,10 +3054,8 @@ function App() {
           {activeRoute === 'jobs' && (
             <DiscoverSetupBanners
               hasResume={uploadedResumeName.trim().length > 0 && resumeText.trim().length > 0}
-              hasLocation={locationText.trim().length > 0}
               totalJobsInDb={totalJobsInDb}
               onOpenResume={() => setIsResumePopoverOpen(true)}
-              onOpenLocation={() => setIsLocationPopoverOpen(true)}
               onDismissedChange={setDismissedSetupBanners}
             />
           )}
@@ -3310,7 +3066,7 @@ function App() {
           <summary className="app-debug-pane__summary">
             <span className="app-debug-pane__summary-title">Debug stats</span>
             <span className="app-debug-pane__summary-meta">
-              {sourceBreakdown.length.toLocaleString()} sources · audit {globalDebugCoverage.withAuditScorePct.toFixed(1)}% jobs / {globalDebugCoverage.withAuditCompanyPct.toFixed(1)}% companies · impact {globalDebugCoverage.withImpactScorePct.toFixed(1)}% jobs / {globalDebugCoverage.withImpactCompanyPct.toFixed(1)}% companies · qol {globalDebugCoverage.withQolScorePct.toFixed(1)}% jobs / {globalDebugCoverage.withQolCompanyPct.toFixed(1)}% companies · badge-eligible {globalDebugCoverage.eligibleForBadgePct.toFixed(1)}% jobs / {globalDebugCoverage.eligibleForBadgeCompanyPct.toFixed(1)}% companies · classification {globalDebugCoverage.withClassificationPct.toFixed(1)}% of eligible jobs / {globalDebugCoverage.withClassificationCompanyPct.toFixed(1)}% of eligible companies · missing descriptions {globalDebugCoverage.missingDescriptionPct.toFixed(1)}% · geocoded {globalDebugCoverage.geocodedPct.toFixed(1)}%
+              {sourceBreakdown.length.toLocaleString()} sources · audit {globalDebugCoverage.withAuditScorePct.toFixed(1)}% jobs / {globalDebugCoverage.withAuditCompanyPct.toFixed(1)}% companies · impact {globalDebugCoverage.withImpactScorePct.toFixed(1)}% jobs / {globalDebugCoverage.withImpactCompanyPct.toFixed(1)}% companies · qol {globalDebugCoverage.withQolScorePct.toFixed(1)}% jobs / {globalDebugCoverage.withQolCompanyPct.toFixed(1)}% companies · badge-eligible {globalDebugCoverage.eligibleForBadgePct.toFixed(1)}% jobs / {globalDebugCoverage.eligibleForBadgeCompanyPct.toFixed(1)}% companies · classification {globalDebugCoverage.withClassificationPct.toFixed(1)}% of eligible jobs / {globalDebugCoverage.withClassificationCompanyPct.toFixed(1)}% of eligible companies · missing descriptions {globalDebugCoverage.missingDescriptionPct.toFixed(1)}%
             </span>
           </summary>
           <div className="app-debug-pane__content">
@@ -3327,8 +3083,7 @@ function App() {
               qol {globalDebugCoverage.withQolScoreCount.toLocaleString()} ({globalDebugCoverage.withQolScorePct.toFixed(1)}%) ·
               badge-eligible {globalDebugCoverage.eligibleForBadgeCount.toLocaleString()} ({globalDebugCoverage.eligibleForBadgePct.toFixed(1)}%) ·
               classification {globalDebugCoverage.withClassificationCount.toLocaleString()} ({globalDebugCoverage.withClassificationPct.toFixed(1)}% of eligible) ·
-              missing descriptions {globalDebugCoverage.missingDescriptionCount.toLocaleString()} ({globalDebugCoverage.missingDescriptionPct.toFixed(1)}%) ·
-              geocoded {globalDebugCoverage.geocodedCount.toLocaleString()} ({globalDebugCoverage.geocodedPct.toFixed(1)}%)
+              missing descriptions {globalDebugCoverage.missingDescriptionCount.toLocaleString()} ({globalDebugCoverage.missingDescriptionPct.toFixed(1)}%)
             </p>
             {scrapeLoad && (
               <p className="app-debug-counts app-debug-counts--secondary">
@@ -3532,7 +3287,7 @@ function App() {
                           <tr>
                             <th scope="col">#</th>
                             <th scope="col">Employer</th>
-                            <th scope="col">Issues</th>
+                            <th scope="col">Projects</th>
                             <th scope="col">Share</th>
                             <th scope="col">Cumulative</th>
                           </tr>
@@ -3559,7 +3314,6 @@ function App() {
       )}
           </div>
       <ReportDialogHost />
-      <SalaryAgreementHost />
       <GenericPopover
         isOpen={isDebugTextPopoverOpen}
         onClose={() => setIsDebugTextPopoverOpen(false)}
@@ -3596,7 +3350,6 @@ function App() {
 
           <SearchLoadingBar
             isVisible={activeRoute === 'companies' ? isEmployerSearching : activeRoute !== 'saved-employers' && isSearching}
-            hasSearchLocation={Boolean(locationText.trim())}
             hasSearchResume={Boolean(resumeText.trim() || uploadedResumeName)}
             candidateCount={totalItems}
           />
@@ -3612,14 +3365,7 @@ function App() {
                 {searchDebugInfo.cacheHit && (
                   <span className="search-debug-panel__badge search-debug-panel__badge--cached">⚡ CACHED</span>
                 )}
-                <span className="search-debug-panel__item">
-                  user: {searchDebugInfo.userLat !== null ? `lat ${searchDebugInfo.userLat.toFixed(4)}` : 'lat —'}{', '}
-                  {searchDebugInfo.userLon !== null ? `lon ${searchDebugInfo.userLon.toFixed(4)}` : 'lon —'}
-                </span>
-                <span className="search-debug-panel__sep">|</span>
                 <span className="search-debug-panel__item">query: &quot;{searchDebugInfo.query}&quot;</span>
-                <span className="search-debug-panel__sep">|</span>
-                <span className="search-debug-panel__item">location: &quot;{searchDebugInfo.locationText || '—'}&quot;</span>
                 <span className="search-debug-panel__sep">|</span>
                 <span className="search-debug-panel__item">input: {searchDebugInfo.totalJobsInput}</span>
                 <span className="search-debug-panel__sep">|</span>
@@ -3632,14 +3378,8 @@ function App() {
                     <span className="search-debug-panel__section-label">timings (ms):</span>
                     <span className="search-debug-panel__timing" title="Hidden/remote/rating filters">filter: {t.filterMs}</span>
                     <span className="search-debug-panel__timing" title="Text query matching">query: {t.queryMatchMs}</span>
-                    <span className="search-debug-panel__timing" title="Geocoding user location">user-geo: {t.userGeocodeMs}</span>
-                    <span className="search-debug-panel__timing" title={`Geocoding job locations — had coords: ${t.jobGeoHadCoords}, newly geocoded: ${t.jobGeoNewlyGeocoded}, skipped: ${t.jobGeoSkipped}`}>job-geo: {t.jobGeocodeMs}</span>
-                    <span className="search-debug-panel__timing search-debug-panel__timing--geo-detail" title="Jobs that already had valid coordinates">geo-had: {t.jobGeoHadCoords}</span>
-                    <span className="search-debug-panel__timing search-debug-panel__timing--geo-detail" title="Jobs that were newly geocoded this search">geo-new: {t.jobGeoNewlyGeocoded}</span>
-                    <span className="search-debug-panel__timing search-debug-panel__timing--geo-detail" title="Jobs skipped for geocoding (remote / no location / no user coords)">geo-skip: {t.jobGeoSkipped}</span>
                     <span className="search-debug-panel__timing" title="Total time scoring all jobs (excludes sort)">score: {t.scoreTotalMs}</span>
                     <span className="search-debug-panel__timing search-debug-panel__timing--score-detail" title="Resume match scoring">s-resume: {t.scoreResumeMs}</span>
-                    <span className="search-debug-panel__timing search-debug-panel__timing--score-detail" title="Location/distance scoring">s-loc: {t.scoreLocationMs}</span>
                     <span className="search-debug-panel__timing search-debug-panel__timing--score-detail" title="Freshness scoring">s-fresh: {t.scoreFreshnessMs}</span>
                     <span className="search-debug-panel__timing search-debug-panel__timing--score-detail" title="Audit scoring">s-audit: {t.scoreAuditMs}</span>
                     <span className="search-debug-panel__timing search-debug-panel__timing--score-detail" title="Quality of life scoring">s-qol: {t.scoreQolMs}</span>
@@ -3769,7 +3509,7 @@ function App() {
                     : activeRoute === 'saved'
                     ? "You haven't saved any jobs yet. Bookmark a job from Jobs to see it here."
                     : hasTextQuery
-                      ? 'No jobs matched this search. Try a different keyword or location.'
+                      ? 'No jobs matched this search. Try a different keyword.'
                       : 'Search for a job title, company, or skill to get started.'}
                 </p>
               )}
@@ -3786,7 +3526,7 @@ function App() {
           )}
 
           <footer className="app-legal-footer">
-            <p>Open source issues and project descriptions are aggregated from public sources for informational and analytical purposes. All trademarks and company names belong to their respective owners.</p>
+            <p>Open source project descriptions are aggregated from public sources for informational and analytical purposes. All trademarks and company names belong to their respective owners.</p>
             <p>
               {SCORING_DISCLAIMER}{' '}
               <a

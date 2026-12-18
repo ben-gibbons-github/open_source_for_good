@@ -25,11 +25,8 @@ import { registerSearchApi } from './server/api/searchApi.js'
 import { registerSiteInfoApi } from './server/api/siteInfoApi.js'
 import { registerReportsApi } from './server/api/reportsApi.js'
 import { registerIOModule } from './server/iomodule/IOModule.js'
-import { onBackgroundGeocodeComplete } from './utils/BackgroundGeocode.js'
 import { SEARCH_INDEX_FILE } from './searchIndex/searchIndexPaths.js'
 import { getIndexCorpusSummary, getIndexCoverageStats, getIndexTagCloud, isIndexServing } from './searchIndex/indexServer.js'
-import { isSalaryEstimatesEnabled } from './salary/SalaryEstimates.js'
-import { getSalaryEstimator } from './salary/SalaryEstimator.js'
 import { fillLegalTexts, warmRedFlags } from './searching/scorecard/RedFlagHiding.js'
 import { exitOnScoringVersionMismatch } from './searching/scorecard/ScoringVersions.js'
 import { refuseLaunchWithoutLegalChecks } from './searching/scorecard/LegalChecks.js'
@@ -208,23 +205,6 @@ const io = new Server(httpServer, {
   perMessageDeflate: { threshold: 1024 },
 })
 
-onBackgroundGeocodeComplete(() => {
-  // With SEARCH_BACKEND=index the index maintenance pass refreshes coverage after geocoding.
-  if (isIndexServing()) {
-    return
-  }
-  const liveCoverage = recomputeDebugCoverageStats(true)
-  if (!liveCoverage) {
-    return
-  }
-
-  DEBUG_COVERAGE_STATS = liveCoverage
-  io.emit('server:debugCoverage', withLiveCacheIoSummary(liveCoverage))
-  console.log(
-    `[DebugCoverage] Refreshed after background geocode: geocoded=${liveCoverage.geocodedCount}/${JOBS.length} (${liveCoverage.geocodedPct}%)`,
-  )
-})
-
 // Open the search index if one has been built, so it follows employer AI scores from the start
 // (with the in-memory pool it is only kept current; SEARCH_BACKEND=index serves from it).
 if (existsSync(SEARCH_INDEX_FILE)) {
@@ -271,8 +251,6 @@ httpServer.listen(PORT, '0.0.0.0', () => {
 // `npm run scoring-versions -- apply`'s job; the server's own polling applied them into refused writes (marking them applied
 // while the employer record kept its old scorecard) and blocked searches for tens of seconds moving jobs in the search index.
 if (isLlmBatchAsyncEnabled()) console.log('[AiBatch] This server does not apply batch answers (it never records to the employer database); `cd server && npm run scoring-versions -- apply` does.')
-// The salary estimator's title index takes a second or so to build: done a little after start-up, not on a first search.
-if (isSalaryEstimatesEnabled()) setTimeout(() => { getSalaryEstimator() }, 20_000).unref()
 // Employer scorecards scored before the scoring last changed: scored again from their stored answers (free).
 // First, scorecards saved before 9.2.4 keep their cited legal item's longer text, which the hide rule reads (RedFlagHiding.ts).
 setTimeout(() => {

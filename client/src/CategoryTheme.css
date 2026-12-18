@@ -36,7 +36,6 @@
 .jc--hero .jc__title { color: var(--theme-ink); }
 .jc--hero .jc__company { color: var(--theme-ink-2); }
 .jc--hero .jc__company strong { color: var(--theme-ink); }
-.jc--hero .jc__company .jc__employer-location { color: var(--ink-2); }
 
 /* The Save Role and Apply Now buttons. */
 .jc__hero-actions .jc-btn { color: var(--theme-btn-soft-ink); background: var(--theme-btn-soft); }

@@ -8,9 +8,7 @@ interface PriorityTogglesProps {
   weights: ScoreWeights
   onChange: (weights: ScoreWeights) => void
   hasResume?: boolean
-  hasLocation?: boolean
   onNeedResume?: () => void
-  onNeedLocation?: () => void
 }
 
 export default function PriorityToggles(props: PriorityTogglesProps) {

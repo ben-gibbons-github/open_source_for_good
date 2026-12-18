@@ -4,18 +4,16 @@ import type { ScoreWeights } from './ScoreWeightSliders'
 import { DEFAULT_SCORE_WEIGHTS, SLIDERS } from './scoreWeightDefaults'
 import { ORG_HEALTH } from './scoreNames'
 
-export type PrioritySwitchId = 'impact' | 'match' | 'near' | 'fresh' | 'org' | 'orgHealth' | 'qol' | 'salary'
+export type PrioritySwitchId = 'impact' | 'match' | 'fresh' | 'org' | 'orgHealth' | 'qol'
 
 export interface PrioritySwitch { id: PrioritySwitchId; keys: Array<keyof ScoreWeights>; label: string; title: string }
 
-// In reading order of the 3-column grid; high salary sits bottom right (the owner, 2026-10-15).
+// In reading order of the 3-column grid.
 export const PRIORITY_SWITCHES: PrioritySwitch[] = [
   { id: 'impact', keys: ['impact'], label: 'High impact roles', title: 'Impact weight' },
   { id: 'match', keys: ['resume'], label: 'Match resume', title: 'Resume match weight' },
-  { id: 'near', keys: ['location'], label: 'Nearby roles', title: 'Location weight' },
   { id: 'fresh', keys: ['fresh'], label: 'Fresh postings', title: 'Freshness weight' },
   { id: 'org', keys: ['audit', 'qualityOfLife'], label: 'High quality organization', title: `${ORG_HEALTH} and Quality of Life weights` },
-  { id: 'salary', keys: ['salary'], label: 'High salary', title: 'Salary weight' },
 ]
 
 export const PRIORITY_ON_ABOVE = 0.5
@@ -36,7 +34,7 @@ export const priorityWeight = (weights: ScoreWeights, keys: Array<keyof ScoreWei
 
 export const isPriorityOn = (weights: ScoreWeights, entry: PrioritySwitch) => priorityWeight(weights, entry.keys) > PRIORITY_ON_ABOVE
 
-/** The switches whose state differs from the default weights' (salary off, the rest on). */
+/** The switches whose state differs from the default weights' (all on by default). */
 export const changedPriorities = (weights: ScoreWeights) =>
   PRIORITY_SWITCHES.filter((entry) => isPriorityOn(weights, entry) !== isPriorityOn(DEFAULT_SCORE_WEIGHTS, entry))
 

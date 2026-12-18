@@ -12,8 +12,6 @@ import type {
   SearchScoreBucket,
   RankedJobWrapper,
 } from '../SearchInterfaces.js'
-import { geocodeUserLocation } from '../searchDistance/SearchDistance.js'
-import { setActiveOperation, clearActiveOperation } from '../../server/ServerActivityTracker.js'
 import { buildSearchFingerprint } from './fingerprint.js'
 import { boundedSearchPayload } from './helpers.js'
 import { runSearchFilteringAndMatching } from './filtering/runSearchFilteringAndMatching.js'
@@ -21,8 +19,6 @@ import { rankSearchResults } from './ranking.js'
 import { createSearchMeta } from './meta.js'
 import SearchCache from './SearchCache.js'
 import { hydrateWrappers } from '../../searchIndex/indexedJobs.js'
-import { withSalaryEstimates } from '../../salary/SalaryEstimates.js'
-import { salaryModelOf, withSalaryScores } from '../../salary/SalaryScore.js'
 import { logDevTiming } from '../../utils/DevProfiler.js'
 import scrapedEmployerCache from '../../scraping/core/ScrapedEmployerCache.js'
 
@@ -105,7 +101,7 @@ class SearchMain {
           }),
         )
         console.log(`[SearchMain] cache hit (${cacheHit.hitMs}ms) query="${rawQuery}" returning ${cacheHit.matched.length}/${cacheHit.size}`)
-        return { matched: withSalaryScores(withSalaryEstimates(withDebugPrompts(hydrateWrappers(cacheHit.matched), debugEnabled)), undefined, salaryModelOf(searchPayload.salaryModel)), size: cacheHit.size, meta: cacheHit.meta }
+        return { matched: withDebugPrompts(hydrateWrappers(cacheHit.matched), debugEnabled), size: cacheHit.size, meta: cacheHit.meta }
       }
     }
     markSection('cacheLookup', cacheLookupStart)
@@ -123,8 +119,6 @@ class SearchMain {
     )
     markSection('filtering', filteringStart)
     const {
-      includeRemoteJobs,
-      includeInPersonJobs,
       userRatingMode,
       promptVersionFilter,
       hiddenJobUrls,
@@ -139,23 +133,6 @@ class SearchMain {
     } = filtering
 
     const resumeText = typeof searchPayload.resumeText === 'string' ? searchPayload.resumeText : ''
-    const locationText = typeof searchPayload.locationText === 'string' ? searchPayload.locationText : ''
-
-    // Geocode user location
-    const userGeocodeStart = performance.now()
-    setActiveOperation(`search:userGeocode ("${locationText}")`)
-    const userLocCoords = locationText.length > 0 ? await geocodeUserLocation(locationText, logFlags.location === true) : null
-    const userLat = userLocCoords?.lat ?? null
-    const userLon = userLocCoords?.lon ?? null
-
-    const userGeocodeMs = performance.now() - userGeocodeStart
-    markSection('userGeocode', userGeocodeStart)
-    clearActiveOperation('search:userGeocode')
-
-    if (logSearchMain) {
-      console.log('User location geocoded to:', userLocCoords, 'for location text:', locationText)
-    }
-    // return { matched: [], size: matched.length }
 
     const rankingStart = performance.now()
     const ranked = rankSearchResults({
@@ -163,9 +140,6 @@ class SearchMain {
       searchPayload,
       logFlags,
       resumeText,
-      locationText,
-      userLat,
-      userLon,
       debugEnabled,
       userRatingMode,
       companyRatingMap,
@@ -190,14 +164,9 @@ class SearchMain {
       ? createSearchMeta({
         wrappers: sortedByUserRatingWrappers,
         scoreWeights: searchPayload.scoreWeights,
-        includeRemoteJobs,
-        includeInPersonJobs,
         userRatingMode,
         promptVersionFilter,
         debugEnabled,
-        userLat,
-        userLon,
-        locationText,
         query: rawQuery,
         jobs,
         jobsForSearch,
@@ -206,14 +175,8 @@ class SearchMain {
         hiddenCompanies,
         filterMs,
         queryMatchMs,
-        userGeocodeMs,
-        jobGeocodeMs: 0,
-        jobGeoHadCoords: 0,
-        jobGeoNewlyGeocoded: 0,
-        jobGeoSkipped: preFilteredJobs.length,
         scoreTotalMs,
         scoreResumeMs: scoringTimings?.resumeMs ?? 0,
-        scoreLocationMs: scoringTimings?.locationMs ?? 0,
         scoreFreshnessMs: scoringTimings?.freshnessMs ?? 0,
         scoreAuditMs: scoringTimings?.auditMs ?? 0,
         scoreQolMs: scoringTimings?.qolMs ?? 0,
@@ -227,13 +190,10 @@ class SearchMain {
           auditPercent: 0,
           impactPercent: 0,
           qualityOfLifePercent: 0,
-          geocodedPercent: 0,
           totalMatched: sortedByUserRatingWrappers.length,
         },
         scoreDistribution: [],
         appliedFilters: {
-          includeRemoteJobs,
-          includeInPersonJobs,
           userRatingMode,
           promptVersionFilter: promptVersionFilter || null,
         },
@@ -242,12 +202,10 @@ class SearchMain {
 
     const paginationStart = performance.now()
     const shouldReturnWholeSet = start < 0 || end < 0 || end <= start
-    // SEARCH_BACKEND=index ranks light jobs; the page returned gets the full postings, and estimated pay where none is
-    // posted (salary/SalaryEstimates.ts).
-    // 2026-10-16: and each job's salary score, weighed or not, so every salary hover can show it (SalaryScore.ts).
-    const sliced = withSalaryScores(withSalaryEstimates(withDebugPrompts(hydrateWrappers(shouldReturnWholeSet
+    // SEARCH_BACKEND=index ranks light jobs; the page returned gets the full postings.
+    const sliced = withDebugPrompts(hydrateWrappers(shouldReturnWholeSet
       ? sortedByUserRatingWrappers
-      : sortedByUserRatingWrappers.slice(start, end)), debugEnabled)), undefined, salaryModelOf(searchPayload.salaryModel))
+      : sortedByUserRatingWrappers.slice(start, end)), debugEnabled)
     markSection('pagination', paginationStart)
 
     const cacheStoreStart = performance.now()
@@ -276,7 +234,7 @@ class SearchMain {
     }
 
     console.log(
-      `[SearchMain] phases (ms): filter=${filterMs.toFixed(1)} queryMatch=${queryMatchMs.toFixed(1)} userGeocode=${userGeocodeMs.toFixed(1)} jobGeocode=0.0 scoreRank=${scoreRankMs.toFixed(1)} userRatingSort=${userRatingSortMs.toFixed(1)} | total=${totalMs.toFixed(1)} | input=${jobs.length} visible=${matched.length} matched=${matched.length} query="${rawQuery}"`,
+      `[SearchMain] phases (ms): filter=${filterMs.toFixed(1)} queryMatch=${queryMatchMs.toFixed(1)} scoreRank=${scoreRankMs.toFixed(1)} userRatingSort=${userRatingSortMs.toFixed(1)} | total=${totalMs.toFixed(1)} | input=${jobs.length} visible=${matched.length} matched=${matched.length} query="${rawQuery}"`,
     )
 
     if (logSearchMain) {

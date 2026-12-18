@@ -6,16 +6,14 @@ import { getEffectiveUnifiedCompanyAiScores } from '../SearchCompanyAiUnified.js
 // later step (stemming, lookups, the log lines that quote it) as long, and the log flags, meant for the debug view,
 // printed a line for each ranked job (up to 50,000 a search) for any visitor who set them.
 export const MAX_QUERY_CHARS = 200
-export const MAX_LOCATION_CHARS = 200
 export const MAX_RESUME_CHARS = 50_000
 
-/** The payload as the search reads it: query, place and résumé cut to their limits, and log flags only on a debug server. */
+/** The payload as the search reads it: query and résumé cut to their limits, and log flags only on a debug server. */
 export function boundedSearchPayload(payload: SearchPayload, debugEnabled: boolean): SearchPayload {
   const cut = (value: unknown, limit: number) => (typeof value === 'string' && value.length > limit ? value.slice(0, limit) : value)
   return {
     ...payload,
     query: cut(payload.query, MAX_QUERY_CHARS) as SearchPayload['query'],
-    locationText: cut(payload.locationText, MAX_LOCATION_CHARS) as SearchPayload['locationText'],
     resumeText: cut(payload.resumeText, MAX_RESUME_CHARS) as SearchPayload['resumeText'],
     searchLogFlags: debugEnabled ? payload.searchLogFlags : undefined,
   }
@@ -141,8 +139,8 @@ export function sanitizeAddedJobs(raw: unknown): ScrapedJob[] {
     jobs.push({
       name,
       company_name: companyName,
-      location: String(obj.location ?? 'Unknown').trim() || 'Unknown',
-      remote: String(obj.remote ?? 'Unknown').trim() || 'Unknown',
+      location: '',
+      remote: '',
       location_lon: 0,
       location_lat: 0,
       description: String(obj.description ?? '').trim(),

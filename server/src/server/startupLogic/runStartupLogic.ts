@@ -6,7 +6,6 @@ import { shouldScrapeInCurrentEnv } from '../../scraping/core/main/scrapeRuntime
 import { msUntilNextScrapePass, recordScrapePassStart, repeatScrapePasses, scrapePassIntervalMs, scrapePassPauseMs } from './repeatScrapePasses.js';
 import { buildScrapeLoadDebugStats } from '../../scraping/core/ScrapeDebugTelemetry.js';
 import { backfillClosedJobs, purgeDisallowedJobs } from '../../scraping/db/SourcePurge.js';
-import { backfillBelowMinimumPay } from '../../salary/MinimumWageBackfill.js';
 import { renameStoredEmployerJobs, startEmployerRenamesWatch } from '../../scraping/core/EmployerRenames.js';
 import { startMiddlemenWatch, unlinkStoredMiddlemanJobs } from '../../scraping/core/MiddlemanEmployers.js';
 import { startPageSignalsCheck } from '../../scraping/core/pageSignals/PageSignalsCheck.js';
@@ -16,8 +15,6 @@ import { getIndexCoverageStats, getIndexTagCloud, runIndexMaintenance, startInde
 import { getSearchSuggestionCount, rebuildSearchSuggestions } from '../../searching/searchSuggestions/SearchSuggestion.js';
 import { sortJobsByCompanyQuality } from '../../searching/SearchUtils.js';
 import { warmLlmAnswerCache } from '../../llms/LLMCache.js';
-import { warmLocationSearchCache } from '../../searching/locationSearch/LocationSearchCache.js';
-import { getCacheSize as getLocationLatLonCacheSize, initializeCache as initializeLocationLatLonCache } from '../../utils/NameToLonLatCache.js';
 import { buildTagCloud } from '../TagCloud.js';
 import type { TagCloudEntry } from '../TagCloud.js';
 import { computeServerDebugCoverageStats } from '../../utils/debugStats/DebugStats.js';
@@ -60,18 +57,13 @@ export async function runStartupLogic(options: RunStartupLogicOptions): Promise<
   ]);
 
   const llmRows = await warmLlmAnswerCache();
-  const locationSearchQueries = await warmLocationSearchCache();
-  await initializeLocationLatLonCache();
 
   const scrapedEmployerCacheModule = sideEffectLoads[0] as { default?: { size?: number } };
   const scrapedEmployerCount = Number(scrapedEmployerCacheModule.default?.size ?? 0);
-  const locationLatLonCount = getLocationLatLonCacheSize();
 
   console.log(
     `[Startup] Cache warmup complete -> ` +
     `llm_answer_cache=${llmRows} | ` +
-    `location_search_cache(queries)=${locationSearchQueries} | ` +
-    `location_latlon_cache=${locationLatLonCount} | ` +
     `scraped_employer_cache=${scrapedEmployerCount}`,
   );
 
@@ -96,9 +88,6 @@ export async function runStartupLogic(options: RunStartupLogicOptions): Promise<
   startMiddlemenWatch();
   // Jobs whose pages were found gone before page checks marked closed postings: marked once, in the background.
   void backfillClosedJobs().catch((error) => console.error('[Startup] Marking closed jobs failed:', error));
-  // Full-time jobs whose posted pay is far below their country's minimum wage are hidden (MinimumWage.ts): the jobs stored
-  // before the rule are marked once, in the background.
-  void backfillBelowMinimumPay().catch((error) => console.error('[Startup] Marking jobs hidden for their pay failed:', error));
   // Then, in the background, each job's page is read for noindex, Content-Signal and employer terms,
   // and NAV's ads are kept current as its terms require.
   startPageSignalsCheck();

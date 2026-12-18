@@ -1,4 +1,3 @@
-import { detectCountryFromLocation } from '../../searchDistance/SearchDistance.js'
 import {
   buildUserRatingMap,
   normalizeExactCompanyName,
@@ -43,14 +42,9 @@ export function buildFilteringContext(input: RunFilteringInput): FilteringContex
     )
     : new Set<string>()
 
-  const includeRemoteJobs = searchPayload.includeRemoteJobs !== false
-  const includeInPersonJobs = searchPayload.includeInPersonJobs !== false
-  const includeHybridJobs = searchPayload.includeHybridJobs !== false
   const includeClosedJobs = searchPayload.includeClosedJobs === true
   const middlemen = searchPayload.middlemen === 'exclude' || searchPayload.middlemen === 'only' ? searchPayload.middlemen : 'include'
   const seniorityLevels = seniorityCodesFromPayload(searchPayload.seniority)
-  const locationText = typeof searchPayload.locationText === 'string' ? searchPayload.locationText : ''
-  const sourceSearchCountry = detectCountryFromLocation(locationText)
   const promptVersionFilter = normalizePromptVersionFilter(searchPayload.promptVersionFilter)
 
   const preserveRatedBeyondLimit =
@@ -59,15 +53,11 @@ export function buildFilteringContext(input: RunFilteringInput): FilteringContex
     companyRatingMap.size > 0
 
   return {
-    includeRemoteJobs,
-    includeInPersonJobs,
-    includeHybridJobs,
     includeClosedJobs,
     middlemen,
     seniorityLevels,
     userRatingMode,
     promptVersionFilter,
-    sourceSearchCountry,
     preserveRatedBeyondLimit,
     companyRatingMap,
     ratedCompanies,

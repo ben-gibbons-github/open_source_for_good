@@ -44,7 +44,7 @@ import RadancyScraper from '../../ats/Radancy.js';
 import HiringThingScraper from '../../ats/HiringThing.js';
 import SoftgardenScraper from '../../ats/Softgarden.js';
 import EmployerSitesScraper from '../../ats/EmployerSites.js';
-import GitHubIssuesScraper from '../../opensource/GitHubIssues.js';
+import GitHubProjectsScraper from '../../opensource/GitHubProjects.js';
 import IdealistScraper from '../../aggregators/Idealist.js';
 import ApplicantProScraper from '../../ats/ApplicantPro.js';
 import SymplrScraper from '../../ats/Symplr.js';
@@ -168,7 +168,6 @@ import HackerNewsWhoIsHiringScraper from '../../aggregators/HackerNewsWhoIsHirin
 import scrapedEmployerCache from '../ScrapedEmployerCache.js';
 import { logScrapeQualityFlags } from '../ScrapeJobAudit.js';
 import { startBackgroundAiEnrichmentJobs } from '../../../utils/BackgroundAiEnrichment.js';
-import { startBackgroundGeocodeJobs } from '../../../utils/BackgroundGeocode.js';
 import {
   loadComponentJobs,
   readCachesNeedUpdatingRequests,
@@ -215,7 +214,6 @@ import {
   logScraperEnvDiagnostics,
   normalizeEmployerName,
   shouldRunBackgroundAiInCurrentEnvironment as shouldRunBackgroundAiInCurrentEnv,
-  shouldRunBackgroundGeocodeInCurrentEnv,
   shouldScrapeInCurrentEnv,
 } from './scrapeRuntime.js';
 import type { ScrapeJobsOptions, ScrapeJobsProgress } from './scrapeTypes.js';
@@ -424,8 +422,8 @@ const BASE_SCRAPER_COMPONENTS: ScraperComponent[] = [
     timeoutMs: 60 * 60 * 1000,
   },
   {
-    name: 'GitHubIssues',
-    scrapeJobs: () => new GitHubIssuesScraper().scrapeJobs(),
+    name: 'GitHubProjects',
+    scrapeJobs: () => new GitHubProjectsScraper().scrapeJobs(),
     // Open issues marked good-first-issue / help-wanted, read through GitHub's REST search API at its rate limit (10 requests a minute without a token).
     timeoutMs: 90 * 60 * 1000,
   },
@@ -1142,12 +1140,6 @@ export async function scrapeJobsMain(options: ScrapeJobsOptions = {}): Promise<{
   const dedupedJobs = crossSource.jobs;
 
   logScrapeQualityFlags(dedupedJobs);
-
-  if (shouldRunBackgroundGeocodeInCurrentEnv()) {
-    startBackgroundGeocodeJobs(dedupedJobs);
-  } else {
-    console.log('[BackgroundGeocode] Skipped startup geocoding in production.');
-  }
 
   const employerDatastore = new Map<string, ScrapedEmployer>();
   // Spellings of one company share a single employer object (the one with AI data

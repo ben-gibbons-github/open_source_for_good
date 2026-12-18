@@ -1,12 +1,9 @@
 import type { ScrapedJob } from '../scraping/core/ScrapedJob.js';
 import { getSourceTier } from '../scraping/core/CrossSourceDedupe.js';
 import { isUnnamedEmployer } from '../scraping/core/UnnamedEmployer.js';
-import { hasGenericOrMissingLocation, parseJobLocations } from '../searching/searchDistance/locationParts.js';
-import { isPurelyRemoteJob } from '../searching/searchDistance/remote.js';
-import { hasCachedLocation } from '../utils/NameToLonLatCache.js';
 import { DerivedDataBuilder } from './derivedData.js';
 import { FLAG_JOB_AUDIT, FLAG_JOB_IMPACT, FLAG_NO_DESCRIPTION } from './indexedJobInfo.js';
-import { applyCachedCoordinates, resolveEmployer, resolveRankingEmployer, type EmployerMemo } from './indexedJobs.js';
+import { resolveEmployer, type EmployerMemo } from './indexedJobs.js';
 import type { ComponentRanking, IndexScanCollector, IndexScanContext, IndexScanRow } from './maintenance.js';
 
 // What each index maintenance scan collects (see maintenance.ts scanIndex).
@@ -111,15 +108,15 @@ function scanRowAsJob(row: IndexScanRow, employer: ScrapedJob['scrapedEmployer']
   return {
     name: row.title,
     company_name: row.company,
-    location: row.location,
-    remote: row.remote,
+    location: '',
+    remote: '',
     type: row.type,
     source: row.source ?? '',
     source_url: '',
     posted: '',
     description: '',
-    location_lat: row.lat ?? NaN,
-    location_lon: row.lon ?? NaN,
+    location_lat: 0,
+    location_lon: 0,
     impact_number: 0,
     audit_number: 0,
     audit_text: '',
@@ -129,39 +126,11 @@ function scanRowAsJob(row: IndexScanRow, employer: ScrapedJob['scrapedEmployer']
 }
 
 /**
- * Locations background geocoding still has to look up: the distinct (effective) locations of jobs
- * that need coordinates (no usable source coordinates, or several locations) and aren't purely remote.
- */
-export class GeocodeCollector implements IndexScanCollector {
-  private readonly checked = new Set<string>();
-  private readonly pending = new Set<string>();
-
-  constructor(private readonly memo: EmployerMemo) {}
-
-  add(row: IndexScanRow): void {
-    const generic = hasGenericOrMissingLocation({ location: row.location } as ScrapedJob);
-    const effective = generic ? String(resolveRankingEmployer(row.company, this.memo).location_fallback ?? '').trim() : row.location.trim();
-    if (!effective || this.checked.has(effective)) return;
-    const locations = parseJobLocations(effective);
-    const hasSourceCoordinates = row.lat !== null && row.lon !== null && !(row.lat === 0 && row.lon === 0);
-    if ((hasSourceCoordinates && locations.length <= 1) || isPurelyRemoteJob(scanRowAsJob(row, undefined))) return;
-    this.checked.add(effective);
-    if (locations.some((location) => !hasCachedLocation(location))) this.pending.add(effective);
-  }
-
-  /** One stand-in job per location to look up (geocodeJobLocations resolves each location once). */
-  result(): ScrapedJob[] {
-    return [...this.pending].map((location) => ({ ...scanRowAsJob({ location, remote: '', type: '', title: '', company: '', source: null, lat: null, lon: null } as IndexScanRow, undefined) }));
-  }
-}
-
-/**
  * Debug coverage (SEARCH_DEBUG_ENABLED): jobs grouped by what the coverage stats read — company and
- * its employer record, source, description presence, legacy per-job AI fields, coordinates.
+ * its employer record, source, description presence, legacy per-job AI fields.
  */
 export class CoverageCollector implements IndexScanCollector {
   private readonly groups = new Map<string, { job: ScrapedJob; count: number }>();
-  private readonly geocodedByLocation = new Map<string, boolean>();
 
   constructor(private readonly memo: EmployerMemo) {}
 
@@ -171,15 +140,7 @@ export class CoverageCollector implements IndexScanCollector {
     const jobAudit = (row.flags & FLAG_JOB_AUDIT) !== 0;
     const jobImpact = (row.flags & FLAG_JOB_IMPACT) !== 0;
     const employer = resolveEmployer(row.company, this.memo);
-    const locationKey = `${row.lat ?? ''},${row.lon ?? ''},${row.location}|${employer.location_fallback ?? ''}`;
-    let geocoded = this.geocodedByLocation.get(locationKey);
-    if (geocoded === undefined) {
-      const job = scanRowAsJob(row, employer);
-      applyCachedCoordinates(job);
-      geocoded = Number.isFinite(job.location_lat) && Number.isFinite(job.location_lon) && !(job.location_lat === 0 && job.location_lon === 0);
-      if (this.geocodedByLocation.size < 1_000_000) this.geocodedByLocation.set(locationKey, geocoded);
-    }
-    const key = `${row.company.trim().toLowerCase()}\u0000${source}\u0000${hasDescription ? 1 : 0}${jobAudit ? 1 : 0}${jobImpact ? 1 : 0}${geocoded ? 1 : 0}`;
+    const key = `${row.company.trim().toLowerCase()}\u0000${source}\u0000${hasDescription ? 1 : 0}${jobAudit ? 1 : 0}${jobImpact ? 1 : 0}`;
     const group = this.groups.get(key);
     if (group) {
       group.count += 1;
@@ -190,8 +151,6 @@ export class CoverageCollector implements IndexScanCollector {
     job.description = hasDescription ? '-' : '';
     job.audit_number = jobAudit ? 1 : 0;
     job.impact_number = jobImpact ? 1 : 0;
-    job.location_lat = geocoded ? 1 : NaN;
-    job.location_lon = geocoded ? 1 : NaN;
     this.groups.set(key, { job, count: 1 });
   }
 

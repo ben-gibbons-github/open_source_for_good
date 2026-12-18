@@ -36,7 +36,6 @@ export class Top100Search {
 
     const payload: SearchPayload = {
       query: '',
-      locationText: '',
       resumeText: '',
       start: 0,
       end: this.limit,

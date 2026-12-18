@@ -108,7 +108,7 @@ export const TERMS_DOCUMENTS: Record<string, TermsDocument> = {
   'reed-policies': { url: 'https://www.reed.co.uk/policies', title: 'Reed policies and terms' },
   'himalayas-api': { url: 'https://himalayas.app/api', title: 'Himalayas API' },
   'himalayas-terms': { url: 'https://himalayas.app/terms', title: 'Himalayas Terms' },
-  'github-api-terms': { url: 'https://docs.github.com/en/site-policy/github-terms/github-terms-of-service', title: 'GitHub Terms of Service (API Terms)', manualReason: 'the text only renders in a browser; to be read by the owner before the first scrape' },
+  'github-api-terms': { url: 'https://docs.github.com/en/site-policy/github-terms/github-terms-of-service', title: 'GitHub Terms of Service (API Terms)', manualReason: 'the text only renders in a browser; read by the owner and recorded in the GitHubProjects entry on 2026-12-17' },
   'remotive-api': { url: 'https://raw.githubusercontent.com/remotive-io/remote-jobs-api/master/README.md', title: 'Remotive Remote Jobs API', extract: 'text' },
   'remoteok-api': { url: 'https://remoteok.com/api', title: 'Remote OK API legal notice', extract: 'remoteok-api' },
   'remoteok-legal': { url: 'https://remoteok.com/legal', title: 'Remote OK legal' },
@@ -291,9 +291,9 @@ export const SOURCE_TERMS: Record<string, SourceTermsReview> = {
     noTermsFound: true,
     conditions: ['robots.txt and Content-Signal of each site', "noindex and the employer's terms checked on every job page", 'only pages with JobPosting markup', 'one page at a time per site', 'link to the posting'],
   },
-  GitHubIssues: {
+  GitHubProjects: {
     documents: ['github-api-terms'],
-    finding: "Open issues that maintainers marked as welcoming newcomers, read through GitHub's official REST search API, which GitHub documents for building tools. GitHub's Terms of Service (API Terms) and its API rate limits apply. PENDING THE OWNER'S READING before the first scrape: the terms page renders only in a browser, so the exact clauses on automated use and on republishing issue text are not yet recorded here. Until then the source keeps to the least it needs: title, link, repository, labels, language and a short excerpt; no issue author, commenter, assignee, e-mail address or @mention is kept.",
+    finding: "Git projects (repositories) with open issues that maintainers marked as welcoming newcomers (good-first-issues / help-wanted-issues), read through GitHub's official REST repository-search API. Read 2026-12-17 from the GitHub Terms of Service, effective 2026-04-27 (pasted by the owner; the full text is not stored here). Section H (API Terms) applies: abuse or excessively frequent requests may suspend API access; API tokens may not be shared to exceed rate limits; the API may not be used to download data \"for spamming purposes, including ... selling GitHub users' personal information, such as to recruiters, headhunters, and job boards\"; GitHub offers paid subscription access for high-throughput use or resale of its Service. Section D.8: the Terms \"do not restrict lawful access to or use of the contents of public repositories by third parties\". Section D.9 (AI-training reciprocity) does not apply: nothing here trains an AI system on GitHub content. The unit is the project, not the issue: we keep only the repository's name, link, description excerpt (600 characters, e-mail addresses and @mentions stripped), language, topics, licence, star count and last push date; no issue, issue author, commenter or assignee is read or kept, so no user's personal information is collected. Each project links back to its page on GitHub. Owner's decision 2026-12-17: allowed. The portal lists issues and repositories, not users, so section H's personal-information clause is not engaged, and it is not resale of GitHub's Service.",
     conditions: ['official API only, never github.com pages', "our crawler's own User-Agent and robots.txt through scraperFetch", "the API's rate-limit headers are obeyed (10 search requests a minute without a token)", 'no personal data kept', 'link back to the issue on GitHub'],
   },
   Radancy: {

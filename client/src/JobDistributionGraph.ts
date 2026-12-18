@@ -11,15 +11,11 @@ export interface JobDistributionMeta {
     auditPercent: number
     impactPercent: number
     qualityOfLifePercent: number
-    geocodedPercent: number
     totalMatched: number
   }
   scoreDistribution: JobDistributionBucket[]
   debugInfo?: {
     cacheHit?: boolean
-    userLat: number | null
-    userLon: number | null
-    locationText: string
     query: string
     totalJobsInput: number
     totalJobsVisible: number
@@ -27,14 +23,8 @@ export interface JobDistributionMeta {
     timings?: {
       filterMs: number
       queryMatchMs: number
-      userGeocodeMs: number
-      jobGeocodeMs: number
-      jobGeoHadCoords: number
-      jobGeoNewlyGeocoded: number
-      jobGeoSkipped: number
       scoreTotalMs: number
       scoreResumeMs: number
-      scoreLocationMs: number
       scoreFreshnessMs: number
       scoreAuditMs: number
       scoreQolMs: number
@@ -94,11 +84,6 @@ export default function JobDistributionGraph({ meta }: JobDistributionGraphProps
         'span',
         { className: 'job-distribution-graph__coverage-item' },
         `QoL ${formatPercent(Number(meta.aiCoverage?.qualityOfLifePercent ?? 0))}`,
-      ),
-      createElement(
-        'span',
-        { className: 'job-distribution-graph__coverage-item' },
-        `Geocoded ${formatPercent(Number(meta.aiCoverage?.geocodedPercent ?? 0))}`,
       ),
       createElement(
         'span',

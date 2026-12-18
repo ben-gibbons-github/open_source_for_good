@@ -182,7 +182,7 @@
 .priority-sliders__more:hover { border-color: #c9d0ea; background: #eceefc; }
 .priority-sliders__more:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
 
-/* The same sliders in the sidebar's Score weights and Salary sections (WeightSlider.tsx): no popover padding, a note row
+/* The same sliders in the sidebar's Score weights section (WeightSlider.tsx): no popover padding, a note row
    under a slider when it has one. */
 .priority-sliders--panel { padding: 0; row-gap: 6px; }
 .priority-slider__note { grid-column: 1 / -1; margin-top: -4px; font-size: 11px; line-height: 1.35; color: var(--muted); }

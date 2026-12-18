@@ -5,7 +5,6 @@ export type RateLimitEventName =
   | 'search'
   | 'search:auditAll'
   | 'search:suggestions'
-  | 'locations:search'
   | 'job:audit'
 
 interface LeakyBucketConfig {
@@ -34,10 +33,6 @@ const SOCKET_RATE_LIMITS: Record<RateLimitEventName, LeakyBucketConfig> = {
   'search:suggestions': {
     capacity: Number(process.env.SOCKET_RATE_LIMIT_SUGGESTIONS_CAPACITY ?? 30),
     leakPerSecond: Number(process.env.SOCKET_RATE_LIMIT_SUGGESTIONS_LEAK_PER_SECOND ?? 4),
-  },
-  'locations:search': {
-    capacity: Number(process.env.SOCKET_RATE_LIMIT_LOCATION_CAPACITY ?? 25),
-    leakPerSecond: Number(process.env.SOCKET_RATE_LIMIT_LOCATION_LEAK_PER_SECOND ?? 3),
   },
   'job:audit': {
     capacity: Number(process.env.SOCKET_RATE_LIMIT_JOB_AUDIT_CAPACITY ?? 8),

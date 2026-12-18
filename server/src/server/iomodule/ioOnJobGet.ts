@@ -3,23 +3,20 @@ import type { Socket } from 'socket.io';
 import type { ScrapedJob } from '../../scraping/core/ScrapedJob.js';
 import type { RankedJobWrapper, ScoreWeights } from '../../searching/SearchInterfaces.js';
 import type { EmployerImpactCategory } from '../../searching/EmployerImpactCategory.js';
-import { geocodeUserLocation } from '../../searching/searchDistance/geocode.js';
 import { rankSearchResults } from '../../searching/searchMain/ranking.js';
 import { hydrateWrappers } from '../../searchIndex/indexedJobs.js';
 import { findIndexedJobByUrl, isIndexServing } from '../../searchIndex/indexServer.js';
 import { isRedFlagHidden } from '../../searching/scorecard/RedFlagHiding.js';
-import { isHiddenForPay } from '../../salary/MinimumWage.js';
 import {
   callbackRateLimitError,
   consumeLeakyBucket,
   emitRateLimitError,
 } from '../rateLimit/RateLimit.js';
-import { MAX_LOCATION_CHARS, MAX_RESUME_CHARS } from '../../searching/searchMain/helpers.js';
+import { MAX_RESUME_CHARS } from '../../searching/searchMain/helpers.js';
 
 export interface JobGetPayload {
   sourceUrl?: string;
   resumeText?: string;
-  locationText?: string;
   scoreWeights?: ScoreWeights;
   prioritizedEmployerImpactCategory?: EmployerImpactCategory | null;
 }
@@ -57,16 +54,13 @@ export function registerJobGetSocketOn(options: RegisterJobGetSocketOnOptions): 
         : isIndexServing()
           ? findIndexedJobByUrl(sourceUrl) ?? undefined
           : getJobs().find((candidate) => String(candidate.source_url ?? '').trim() === sourceUrl);
-      // A direct link to a job of an employer with serious red flags finds nothing on the live site (RedFlagHiding.ts), nor
-      // one to a job hidden for its pay (MinimumWage.ts).
-      if (!job || isRedFlagHidden(job.scrapedEmployer?.name ?? job.company_name) || isRedFlagHidden(job.company_name) || isHiddenForPay(job)) {
+      // A direct link to a job of an employer with serious red flags finds nothing on the live site (RedFlagHiding.ts).
+      if (!job || isRedFlagHidden(job.scrapedEmployer?.name ?? job.company_name) || isRedFlagHidden(job.company_name)) {
         callback?.({ result: null, error: 'Job not found' });
         return;
       }
 
       const resumeText = typeof payload.resumeText === 'string' ? payload.resumeText.slice(0, MAX_RESUME_CHARS) : '';
-      const locationText = typeof payload.locationText === 'string' ? payload.locationText.slice(0, MAX_LOCATION_CHARS) : '';
-      const userLocation = locationText.trim().length > 0 ? await geocodeUserLocation(locationText) : null;
       const { sortedByUserRatingWrappers } = rankSearchResults({
         preFilteredJobs: [job],
         searchPayload: {
@@ -75,9 +69,6 @@ export function registerJobGetSocketOn(options: RegisterJobGetSocketOnOptions): 
         },
         logFlags: {},
         resumeText,
-        locationText,
-        userLat: userLocation?.lat ?? null,
-        userLon: userLocation?.lon ?? null,
         debugEnabled: false,
         userRatingMode: 'none',
         companyRatingMap: new Map(),

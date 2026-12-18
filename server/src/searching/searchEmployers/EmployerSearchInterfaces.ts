@@ -1,4 +1,3 @@
-import type { EmployerPayRange } from '../../salary/EmployerPayRange.js'
 import type { CitationSource } from '../scorecard/EmployerScorecardStore.js'
 import type { ScrapedJob } from '../../scraping/core/ScrapedJob.js'
 import type { ScrapedEmployer } from '../../scraping/core/ScrapedEmployer.js'
@@ -7,18 +6,14 @@ import type { ScoreWeights } from '../SearchInterfaces.js'
 
 /**
  * A dedicated search pathway for browsing employers rather than individual jobs (the "Companies" tab).
- * Deliberately separate from SearchInterfaces.ts / SearchMain — employers are scored on 4 metrics
- * (Impact, Quality of Life, Audit, Location) instead of the 6 used for job search, and have no
+ * Deliberately separate from SearchInterfaces.ts / SearchMain — employers are scored on 3 metrics
+ * (Impact, Quality of Life, Audit) instead of the 5 used for job search, and have no
  * resume-match or freshness concept of their own.
  */
 
 export interface EmployerSearchPayload {
   /** Matched against the employer name. */
   query?: string
-  locationText?: string
-  includeRemoteJobs?: boolean
-  includeInPersonJobs?: boolean
-  includeHybridJobs?: boolean
   scoreWeights?: ScoreWeights
   promptVersionFilter?: string
   start?: number
@@ -27,14 +22,11 @@ export interface EmployerSearchPayload {
   prioritizedEmployerImpactCategory?: EmployerImpactCategory | null
 }
 
-/** One employer's 0–1 component scores. Mirrors JobScores but with only the 4 employer-level metrics. */
+/** One employer's 0–1 component scores. Mirrors JobScores but with only the employer-level metrics. */
 export interface EmployerScores {
   impact: number
   qualityOfLife: number
   audit: number
-  location: number
-  /** 0-1 from the mean of its posted pay, when the search weighs salary (SalaryScore.ts). */
-  salary?: number
 }
 
 export interface EmployerAiPayload {
@@ -58,24 +50,18 @@ export interface EmployerAiPayload {
 
 /**
  * One employer grouped from the master job list: every job posted by that company, plus the shared
- * AI-scored ScrapedEmployer record and a location derived per EmployerLocation.ts's rules.
+ * AI-scored ScrapedEmployer record.
  */
 export interface EmployerRecord {
   name: string
   jobs: ScrapedJob[]
   employer: ScrapedEmployer
-  locationLabel: string
-  locationLat: number | null
-  locationLon: number | null
-  /** true when locationLabel came from the employer's AI-provided fallback rather than a real job posting. */
-  locationIsFallback: boolean
   employerImpactCategories: EmployerImpactCategory[]
   /**
    * SEARCH_BACKEND=index: the job facts scoreEmployer reads, precomputed (`jobs` is then empty).
    */
   summary?: {
     jobCount: number
-    hasRemoteJobs: boolean
     sampleJobTitles: string[]
   }
 }
@@ -84,14 +70,9 @@ export interface EmployerRecord {
 export interface RankedEmployerWrapper {
   employer: {
     name: string
-    locationLabel: string
-    locationIsFallback: boolean
-    hasRemoteJobs: boolean
     jobCount: number
     /** Sample job titles at this employer, for a quick preview before opening its job list. */
     sampleJobTitles: string[]
-    /** The pay its jobs offer, posted or estimated (salary/EmployerPayRange.ts): for the page sent only. */
-    payRange?: EmployerPayRange
   }
   scores: EmployerScores
   totalScore: number

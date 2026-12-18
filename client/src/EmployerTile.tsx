@@ -1,4 +1,3 @@
-import LocationList from './LocationList';
 import React from 'react';
 import { EMPLOYER_IMPACT_CATEGORY_LABELS, EMPLOYER_IMPACT_CATEGORY_SYMBOLS, type EmployerImpactCategory } from './EmployerImpactCategory';
 import type { CompanyTagColor } from './ClientSaveLoad';
@@ -9,7 +8,6 @@ import { citedSourcesIn, withCitations, type CitationSource } from './citationTe
 import SourcesDisclosure from './SourcesDisclosure';
 import { ReadMoreSummary } from './ReadMore';
 import AiProvenance, { SummaryFoot } from './AiProvenance';
-import { formatPayRange, payRangeTitle, type EmployerPayRange } from './payRange';
 import { ORG_HEALTH, ORG_HEALTH_DEFINITION } from './scoreNames';
 import ScoreMatrixLink from './ScoreMatrixLink';
 import HoverTip from './HoverTip';
@@ -17,7 +15,6 @@ import type { ScorecardScoreName } from './employerScorecard';
 import LiveHiddenX from './LiveHiddenX';
 import ReaderGradeTag from './ReaderGradeTag';
 import EmployerReviewLinks from './EmployerReviewLinks';
-import { payForVisitor, useExchangeRates, usePayDisplay } from './currency';
 import EmployerTileMenu from './EmployerTileMenu';
 import { openReport } from './ReportDialog'
 
@@ -49,20 +46,13 @@ function CitedSummary({ summary, sources, keyPrefix, employerName, evaluatedAt }
 export interface RankedEmployerWrapper {
   employer: {
     name: string;
-    locationLabel: string;
-    locationIsFallback: boolean;
-    hasRemoteJobs: boolean;
     jobCount: number;
     sampleJobTitles: string[];
-    payRange?: EmployerPayRange;
   };
   scores: {
     impact: number;
     qualityOfLife: number;
     audit: number;
-    location: number;
-    /** 0-1 from the mean of its posted pay, when the search weighs salary (server SalaryScore.ts). */
-    salary?: number;
   };
   totalScore: number;
   aiPayload?: {
@@ -110,7 +100,6 @@ const EmployerTile: React.FC<EmployerTileProps> = ({ wrapper, onOpen, variant = 
     { key: 'impact', label: 'Impact', score: aiScore(scores.impact, wrapper.aiPayload?.impact), tooltip: 'How much positive impact this employer’s work has, as scored by AI.' },
     { key: 'qol', label: 'QoL', score: aiScore(scores.qualityOfLife, wrapper.aiPayload?.qualityOfLife), tooltip: 'Employee quality-of-life score, as scored by AI.' },
     { key: 'audit', label: ORG_HEALTH, score: aiScore(scores.audit, wrapper.aiPayload?.audit), tooltip: `${ORG_HEALTH}: ${ORG_HEALTH_DEFINITION.replace(/\.$/, '').toLowerCase()}, as scored by AI.` },
-    { key: 'location', label: 'Location', score: scores.location, tooltip: 'How close this employer’s primary location is to your searched location.' },
   ];
 
   const categoryBadges = employerImpactCategories
@@ -118,22 +107,6 @@ const EmployerTile: React.FC<EmployerTileProps> = ({ wrapper, onOpen, variant = 
     .filter((badge) => Boolean(badge.symbol && badge.label));
 
   const jobCountLabel = employer.jobCount === 1 ? '1 open role' : `${employer.jobCount.toLocaleString()} open roles`;
-  const payRange = employer.payRange;
-  const exchangeRates = useExchangeRates();
-  const payDisplay = usePayDisplay();
-  const payConverted = payRange ? payForVisitor(payRange.min, payRange.max, payRange.currency, payRange.period, exchangeRates, { short: false, display: payDisplay }) : null;
-  const payLabel = payRange ? (
-    // The owner's ask (2026-10-05): hovering an employer's pay says it is the salary range of its roles.
-    <HoverTip
-      className={`jc-salary jc-salary--${payRange.estimated ? 'estimate' : 'employer'} jc__employer-pay`}
-      tabIndex={0}
-      aria-label={`${formatPayRange(payRange)}. Salary range of roles. ${payRangeTitle(payRange)}`}
-      tipClassName="hover-tip--salary"
-      tip={<><strong>Salary range of roles</strong><span>{payRangeTitle(payRange)}</span>{typeof wrapper.scores?.salary === 'number' && <span>Salary score {Math.round(wrapper.scores.salary * 100)}/100, from the mean of its posted pay</span>}</>}
-    >
-      {formatPayRange(payRange)}{payConverted && ` (${payConverted})`}
-    </HoverTip>
-  ) : null;
   const companyTagLabels: Record<CompanyTagColor, string> = {
     red: 'Red', orange: 'Orange', yellow: 'Yellow', green: 'Green', blue: 'Blue', purple: 'Purple',
   };
@@ -163,12 +136,6 @@ const EmployerTile: React.FC<EmployerTileProps> = ({ wrapper, onOpen, variant = 
             <div className="jc__employer-icon" aria-hidden="true"><Icon name="domain" /></div>
             <div className="jc__hero-main">
               <h2 className="jc__title">{employer.name}</h2>
-              <p className="jc__hero-meta jc__employer-location" title={employer.locationLabel || 'Location unavailable'}>
-                <LocationList text={employer.locationLabel || 'Location unavailable'} />
-                {employer.locationIsFallback && ' (est.)'}
-                {employer.hasRemoteJobs && ' (remote)'}
-              </p>
-              {payLabel && <p className="jc__hero-meta">{payLabel}</p>}
               <EmployerReviewLinks companyName={employer.name} found={wrapper.aiPayload?.reviewLinks} className="jd-review-links--hero" />
             </div>
             <div className="jc__hero-actions">
@@ -265,22 +232,6 @@ const EmployerTile: React.FC<EmployerTileProps> = ({ wrapper, onOpen, variant = 
 
       <p className="jc__company">
         <strong>{jobCountLabel}</strong>
-        {payLabel && (
-          <>
-            <span className="jc__dot" aria-hidden="true" />
-            {payLabel}
-          </>
-        )}
-        {(employer.locationLabel || employer.hasRemoteJobs) && (
-          <>
-            <span className="jc__dot" aria-hidden="true" />
-            <span className="jc__employer-location" title={employer.locationLabel}>
-              <LocationList text={employer.locationLabel} />
-              {employer.locationIsFallback && ' (est.)'}
-              {employer.hasRemoteJobs && ' (remote)'}
-            </span>
-          </>
-        )}
       </p>
 
       <div className="jc__body">

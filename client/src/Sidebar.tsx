@@ -1,16 +1,13 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import Icon from './Icon'
 import BrandLeaf from './BrandLeaf'
-import { LocationChooser } from './LocationPopover'
 import { ResumeChooser } from './ResumePopover'
 import ScoreWeightSliders, { type ScoreWeights } from './ScoreWeightSliders'
 import TagCloudPanel, { type TagCloudEntry } from './TagCloudPanel'
 import type { SitePage } from './sitePageRoute'
-import SalaryPanel from './SalaryPanel'
-import { salaryBandLabel, type SalaryBand, type SalaryModel } from './salaryBand'
 import { DEFAULT_SCORE_WEIGHTS } from './scoreWeightDefaults'
 import { type CompanyTagColor, type MiddlemanFilter } from './ClientSaveLoad'
-import { MIDDLEMAN_OPTIONS, TAG_COLOR_LABELS, workArrangementLabel } from './filterLabels'
+import { MIDDLEMAN_OPTIONS, TAG_COLOR_LABELS } from './filterLabels'
 import {
   EMPLOYER_IMPACT_CATEGORIES,
   EMPLOYER_IMPACT_CATEGORY_LABELS,
@@ -18,7 +15,7 @@ import {
   type EmployerImpactCategory,
 } from './EmployerImpactCategory'
 
-type AccordionKey = 'location' | 'resume' | 'work' | 'seniority' | 'middlemen' | 'cause' | 'weights' | 'salary' | 'tags'
+type AccordionKey = 'resume' | 'seniority' | 'middlemen' | 'cause' | 'weights' | 'tags'
 type SidebarRoute = 'jobs' | 'saved' | 'scored' | 'hidden' | 'companies' | 'saved-employers'
 
 interface SidebarProps {
@@ -28,9 +25,6 @@ interface SidebarProps {
   hiddenCount: number
   activeRoute: SidebarRoute
   isEmployerDetail: boolean
-  locationText: string
-  /** Where to search: the Location section, a copy of the top bar's location chooser beside the other filters (a visitor's ask, 2026-10-08). */
-  onSelectLocation: (locationText: string) => void
   /** The Resume section: a copy of the top bar's "AI Match Resume" dropdown (a visitor's ask, 2026-10-08). */
   uploadedResumeName: string
   resumeText: string
@@ -44,14 +38,7 @@ interface SidebarProps {
   /** The résumé matching on/off switch (ResumeChooser). */
   resumeMatchingEnabled?: boolean
   onResumeMatchingChange?: (enabled: boolean) => void
-  includeRemoteJobs: boolean
-  includeInPersonJobs: boolean
-  includeHybridJobs: boolean
-  onIncludeRemoteJobsChange: (value: boolean) => void
-  onIncludeInPersonJobsChange: (value: boolean) => void
-  onIncludeHybridJobsChange: (value: boolean) => void
   hasResume: boolean
-  hasLocation: boolean
   /** The seniority filter: one level, or null for any (jobs searches only). */
   seniority: string | null
   onSeniorityChange: (level: string | null) => void
@@ -62,12 +49,6 @@ interface SidebarProps {
   onCategoryChange: (category: EmployerImpactCategory | null) => void
   scoreWeights: ScoreWeights
   onScoreWeightsChange: (weights: ScoreWeights) => void
-  /** 2026-10-15: the salary band (salaryBand.ts); the Salary section sets it and salary's weight. */
-  salaryBand: SalaryBand | null
-  onSalaryBandChange: (band: SalaryBand | null) => void
-  /** 2026-12-15: the salary scoring model ('curved' or 'flat'). */
-  salaryModel: SalaryModel
-  onSalaryModelChange: (model: SalaryModel) => void
   availableTagColors: CompanyTagColor[]
   hideTagColors: CompanyTagColor[]
   onHideTagColorsChange: (colors: CompanyTagColor[]) => void
@@ -221,21 +202,14 @@ const NAV_ITEMS: Array<{ key: SidebarRoute; icon: string; label: string; countTo
   { key: 'saved-employers', icon: 'bookmark_border', label: 'Saved Employers', countTone: 'mint' },
 ]
 
-const CLOSED_SECTIONS: Record<AccordionKey, boolean> = { location: false, resume: false, work: false, seniority: false, middlemen: false, cause: false, weights: false, salary: false, tags: false }
-
-/** The Location section's badge: a place's first part ("San Mateo" for "San Mateo, California, United States"). */
-function shortPlace(locationText: string): string {
-  return locationText.split(',')[0].trim() || 'Global Remote'
-}
+const CLOSED_SECTIONS: Record<AccordionKey, boolean> = { resume: false, seniority: false, middlemen: false, cause: false, weights: false, tags: false }
 
 /**
- * The sidebar's layouts by the room it has (a visitor's ask, 2026-10-08: "Location, resume, and work arrangement are the
- * most important items and should always stay large if possible"): 0 every section full size; 1 the other sections as a
- * 2-wide grid of small tiles; 2 Work Arrangement folded into a section too.
+ * The sidebar's layouts by the room it has (a visitor's ask, 2026-10-08: "resume is the
+ * most important item and should always stay large if possible"): 0 every section full size; 1 the other sections as a
+ * 2-wide grid of small tiles.
  */
-type SidebarLayout = 0 | 1 | 2
-// A grid row's height (a tile and the gap below it), for a grid not yet measured.
-const TILE_ROW = 44
+type SidebarLayout = 0 | 1
 
 /** The seniority filter's levels, as the server names them (server searchIndex/seniority.ts), lowest first. */
 export const SENIORITY_OPTIONS: Array<{ value: string; label: string }> = [
@@ -258,8 +232,6 @@ export default function Sidebar({
   hiddenCount,
   activeRoute,
   isEmployerDetail,
-  locationText,
-  onSelectLocation,
   uploadedResumeName,
   resumeText,
   isResumeLoading,
@@ -269,14 +241,7 @@ export default function Sidebar({
   onResumeClear,
   resumeMatchingEnabled,
   onResumeMatchingChange,
-  includeRemoteJobs,
-  includeInPersonJobs,
-  includeHybridJobs,
-  onIncludeRemoteJobsChange,
-  onIncludeInPersonJobsChange,
-  onIncludeHybridJobsChange,
   hasResume,
-  hasLocation,
   seniority,
   onSeniorityChange,
   middlemen,
@@ -285,10 +250,6 @@ export default function Sidebar({
   onCategoryChange,
   scoreWeights,
   onScoreWeightsChange,
-  salaryBand,
-  onSalaryBandChange,
-  salaryModel,
-  onSalaryModelChange,
   availableTagColors,
   hideTagColors,
   onHideTagColorsChange,
@@ -308,16 +269,12 @@ export default function Sidebar({
   const [isTagCloudOpen, setIsTagCloudOpen] = useState(false)
   const [layout, setLayout] = useState<SidebarLayout>(0)
   const isGrid = layout >= 1
-  const isWorkCompact = layout === 2
   const filtersRef = useRef<HTMLElement | null>(null)
   const sidebarScrollRef = useRef<HTMLDivElement | null>(null)
   const sidebarContentRef = useRef<HTMLDivElement | null>(null)
-  const expandedWorkRef = useRef<HTMLElement | null>(null)
-  const compactWorkRef = useRef<HTMLDivElement | null>(null)
   const secondaryRef = useRef<HTMLDivElement | null>(null)
-  // Each form's height as last measured (the form not shown can't be measured): Work Arrangement open and folded, the other
-  // sections as a list and as a grid.
-  const heightsRef = useRef({ workOpen: 0, workFolded: 0, list: 0, grid: 0 })
+  // Each form's height as last measured (the form not shown can't be measured): the other sections as a list and as a grid.
+  const heightsRef = useRef({ list: 0, grid: 0 })
   const toggle = (key: AccordionKey) => {
     setOpenSections((prev) => (prev[key] ? { ...CLOSED_SECTIONS } : { ...CLOSED_SECTIONS, [key]: true }))
   }
@@ -350,19 +307,13 @@ export default function Sidebar({
       }
       const heights = heightsRef.current
       const shownGrid = sidebar.classList.contains('sf-sidebar--grid')
-      const shownFolded = sidebar.classList.contains('sf-sidebar--compact-work')
-      const work = shownFolded ? outerHeight(compactWorkRef.current) : outerHeight(expandedWorkRef.current)
       const secondary = outerHeight(secondaryRef.current)
-      if (work > 0) heights[shownFolded ? 'workFolded' : 'workOpen'] = work
       if (secondary > 0) heights[shownGrid ? 'grid' : 'list'] = secondary
-      const tiles = secondaryRef.current?.querySelectorAll(':scope > .sf-accordion').length ?? 0
       const list = heights.list || secondary
-      const grid = heights.grid || Math.ceil(tiles / 2) * TILE_ROW
-      const workOpen = heights.workOpen || work
-      const rest = content.getBoundingClientRect().height - work - secondary
+      const rest = content.getBoundingClientRect().height - secondary
       const scrollStyle = window.getComputedStyle(scroll)
       const available = scroll.clientHeight - parseFloat(scrollStyle.paddingTop) - parseFloat(scrollStyle.paddingBottom) + 1
-      setLayout(rest + workOpen + list <= available ? 0 : rest + workOpen + grid <= available ? 1 : 2)
+      setLayout(rest + list <= available ? 0 : 1)
     }
 
     updateLayout()
@@ -377,29 +328,6 @@ export default function Sidebar({
       window.removeEventListener('resize', updateLayout)
     }
   }, [])
-
-  const handleRemoteChange = (checked: boolean) => {
-    if (!checked && !includeInPersonJobs && !includeHybridJobs) {
-      onIncludeInPersonJobsChange(true)
-    }
-    onIncludeRemoteJobsChange(checked)
-  }
-
-  const handleInPersonChange = (checked: boolean) => {
-    if (!checked && !includeRemoteJobs && !includeHybridJobs) {
-      onIncludeInPersonJobsChange(true)
-      return
-    }
-    onIncludeInPersonJobsChange(checked)
-  }
-
-  const handleHybridChange = (checked: boolean) => {
-    if (!checked && !includeRemoteJobs && !includeInPersonJobs) {
-      onIncludeInPersonJobsChange(true)
-      return
-    }
-    onIncludeHybridJobsChange(checked)
-  }
 
   useEffect(() => {
     if (!Object.values(openSections).some(Boolean)) return
@@ -437,15 +365,10 @@ export default function Sidebar({
     return () => document.removeEventListener('mousedown', handleDocumentMouseDown)
   }, [isTagCloudOpen])
 
-  const employerWeightKeys: Array<keyof ScoreWeights> = ['impact', 'location', 'audit', 'qualityOfLife', 'salary']
+  const employerWeightKeys: Array<keyof ScoreWeights> = ['impact', 'audit', 'qualityOfLife']
   const useEmployerWeights = activeRoute === 'companies' && !isEmployerDetail
   const changedWeightCount = (useEmployerWeights ? employerWeightKeys : Object.keys(scoreWeights) as Array<keyof ScoreWeights>)
     .filter((key) => scoreWeights[key] !== DEFAULT_SCORE_WEIGHTS[key]).length
-  const salaryBadge = salaryBand
-    ? salaryBandLabel(salaryBand)
-    : scoreWeights.salary !== DEFAULT_SCORE_WEIGHTS.salary ? `×${Number(scoreWeights.salary.toFixed(2))}` : undefined
-  // A badge on Work Arrangement when it isn't every arrangement ("No hybrid", "In person only"), as the other sections have.
-  const workBadge = workArrangementLabel(includeRemoteJobs, includeInPersonJobs, includeHybridJobs)
   const navCounts: Record<string, number> = { saved: savedCount, scored: userScoredCount, hidden: hiddenCount, 'saved-employers': savedEmployerCount }
   const visibleNavItems = NAV_ITEMS.filter(({ key }) => {
     if (key === 'saved') return savedCount > 0
@@ -466,18 +389,13 @@ export default function Sidebar({
   }, [isMobileOpen, onMobileClose])
 
   const getRouteHref = (route: SidebarRoute): string => {
-    const params = new URLSearchParams()
-    if (locationText.trim()) {
-      params.set('loc', locationText.trim())
-    }
-    const search = params.toString()
-    return `#/${route}${search ? `?${search}` : ''}`
+    return `#/${route}`
   }
 
   return (
     <>
     {isMobileOpen && <div className="sf-backdrop" onClick={onMobileClose} aria-hidden="true" />}
-    <aside className={`sf-sidebar${isGrid ? ' sf-sidebar--grid' : ''}${isWorkCompact ? ' sf-sidebar--compact-work' : ''}${isMobileOpen ? ' sf-sidebar--mobile-open' : ''}`} aria-label="Sidebar">
+    <aside className={`sf-sidebar${isGrid ? ' sf-sidebar--grid' : ''}${isMobileOpen ? ' sf-sidebar--mobile-open' : ''}`} aria-label="Sidebar">
       <div className="sf-brand">
         <span className="sf-brand__mark"><BrandLeaf /></span>
         <span className="sf-brand__text">
@@ -494,7 +412,7 @@ export default function Sidebar({
         <nav className="sf-nav" aria-label="Primary">
           <a className={`sf-nav__link${activeRoute === 'jobs' ? ' sf-nav__link--active' : ''}`} href={getRouteHref('jobs')} aria-current={activeRoute === 'jobs' ? 'page' : undefined}>
             <Icon name="explore" />
-            <span>Issues</span>
+            <span>Projects</span>
           </a>
           {visibleNavItems.map(({ key, icon, label, countTone }) => (
             <a
@@ -520,29 +438,6 @@ export default function Sidebar({
           <div className="sf-filters__heading">
             <span>FILTERS &amp; PREFERENCES</span>
           </div>
-
-          <Accordion
-            icon="public"
-            title="Location"
-            badge={shortPlace(locationText)}
-            badgeTitle={locationText.trim() || 'Global Remote'}
-            badgeTone={locationText.trim() ? 'mint' : 'neutral'}
-            isOpen={openSections.location}
-            onToggle={() => toggle('location')}
-            panelWidth={300}
-            disabled={!isSearchEnabled}
-          >
-            <LocationChooser
-              variant="sidebar"
-              locationText={locationText}
-              onSelectLocation={onSelectLocation}
-              includeRemoteJobs={includeRemoteJobs}
-              includeInPersonJobs={includeInPersonJobs}
-              onIncludeRemoteJobsChange={handleRemoteChange}
-              onIncludeInPersonJobsChange={handleInPersonChange}
-              onChosen={closeAll}
-            />
-          </Accordion>
 
           <Accordion
             icon="description"
@@ -571,82 +466,6 @@ export default function Sidebar({
               />
             </section>
           </Accordion>
-
-          <section className="sf-work-filters sf-work-filters--expanded" aria-label="Work Arrangement" ref={expandedWorkRef}>
-            <div className="sf-work-filters__title">
-              <Icon name="business_center" />
-              <span>Work Arrangement</span>
-              {workBadge && <span className="sf-badge sf-badge--mint">{workBadge}</span>}
-            </div>
-            <label className="sf-check-row sf-check-row--work-filter">
-              <input
-                type="checkbox"
-                checked={includeRemoteJobs}
-                onChange={(event) => handleRemoteChange(event.target.checked)}
-                disabled={!isSearchEnabled}
-              />
-              <span>Remote</span>
-            </label>
-            <label className="sf-check-row sf-check-row--work-filter">
-              <input
-                type="checkbox"
-                checked={includeInPersonJobs}
-                onChange={(event) => handleInPersonChange(event.target.checked)}
-                disabled={!isSearchEnabled}
-              />
-              <span>In person</span>
-            </label>
-            <label className="sf-check-row sf-check-row--work-filter">
-              <input
-                type="checkbox"
-                checked={includeHybridJobs}
-                onChange={(event) => handleHybridChange(event.target.checked)}
-                disabled={!isSearchEnabled}
-              />
-              <span>Hybrid</span>
-            </label>
-          </section>
-
-          <div className="sf-work-filters--compact" ref={compactWorkRef}>
-            <Accordion
-              icon="business_center"
-              title="Work Arrangement"
-              badge={workBadge}
-              badgeTone="mint"
-              isOpen={openSections.work}
-              onToggle={() => toggle('work')}
-              panelWidth={280}
-              disabled={!isSearchEnabled}
-            >
-              <label className="sf-check-row sf-check-row--work-filter">
-                <input
-                  type="checkbox"
-                  checked={includeRemoteJobs}
-                  onChange={(event) => handleRemoteChange(event.target.checked)}
-                  disabled={!isSearchEnabled}
-                />
-                <span>Remote</span>
-              </label>
-              <label className="sf-check-row sf-check-row--work-filter">
-                <input
-                  type="checkbox"
-                  checked={includeInPersonJobs}
-                  onChange={(event) => handleInPersonChange(event.target.checked)}
-                  disabled={!isSearchEnabled}
-                />
-                <span>In person</span>
-              </label>
-              <label className="sf-check-row sf-check-row--work-filter">
-                <input
-                  type="checkbox"
-                  checked={includeHybridJobs}
-                  onChange={(event) => handleHybridChange(event.target.checked)}
-                  disabled={!isSearchEnabled}
-                />
-                <span>Hybrid</span>
-              </label>
-            </Accordion>
-          </div>
 
           {/* The other sections: a 2-wide grid of small tiles when the sidebar is short of room (sf-sidebar--grid). */}
           <div className="sf-secondary" ref={secondaryRef}>
@@ -759,30 +578,7 @@ export default function Sidebar({
               weights={scoreWeights}
               onChange={onScoreWeightsChange}
               hasResume={hasResume}
-              hasLocation={hasLocation}
               mode={useEmployerWeights ? 'employers' : 'jobs'}
-            />
-          </Accordion>
-
-          <Accordion
-            icon="payments"
-            title="Salary"
-            shortTitle="Salary"
-            tile={isGrid}
-            badge={salaryBadge}
-            isOpen={openSections.salary}
-            onToggle={() => toggle('salary')}
-            panelClassName="sf-accordion__panel--weights"
-            disabled={!isSearchEnabled}
-          >
-            <SalaryPanel
-              key={`${scoreWeights.salary}|${salaryBand?.minUsd ?? ''}|${salaryBand?.maxUsd ?? ''}|${salaryModel}`}
-              model={salaryModel}
-              onModelChange={onSalaryModelChange}
-              weight={scoreWeights.salary}
-              onWeightChange={(salary) => onScoreWeightsChange({ ...scoreWeights, salary })}
-              band={salaryBand}
-              onBandChange={onSalaryBandChange}
             />
           </Accordion>
 

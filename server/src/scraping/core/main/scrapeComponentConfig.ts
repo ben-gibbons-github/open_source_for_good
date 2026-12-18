@@ -81,7 +81,7 @@ export const COMPONENT_OVERRIDES: Record<string, Partial<ScraperComponent>> = {
   EmployerSites: { refreshIntervalMs: DAY_MS, timeoutMs: 90 * MINUTE_MS },
   // Organisations' own volunteer pages (schema.org JobPosting VOLUNTEER / volunteer Events): a page a second per site.
   // Open issues welcoming newcomers, from GitHub's search API: 18 languages x 2 labels x 2 pages at 7 s a request (no token) is about 8 minutes.
-  GitHubIssues: { refreshIntervalMs: DAY_MS, timeoutMs: 90 * MINUTE_MS },
+  GitHubProjects: { refreshIntervalMs: DAY_MS, timeoutMs: 90 * MINUTE_MS },
   // CareerPlug franchise/local-business jobs: sitemap + JobPosting pages; reads new or changed pages only
   // (at most CAREERPLUG_MAX_PAGES_PER_RUN a run, so the ~400k-posting backlog spreads over days).
   // 10 hours: at one page each 1.5 s (its 429 limit) that's ~24,000 pages a run; 3 hours read only ~7,200 (2026-10-07).
@@ -144,10 +144,10 @@ export function getComponentLane(name: string): string {
 // scrape again. Sources we may not use at all are in BLOCKED_SOURCES (SourceCompliance.ts) instead.
 export const DISABLED_COMPONENTS: Record<string, string> = {};
 
-// Open Source for Good scrapes ONLY GitHubIssues by default: the job-board scrapers copied from Job Search for Good stay off.
+// Open Source for Good scrapes ONLY GitHubProjects by default: the job-board scrapers copied from Job Search for Good stay off.
 // SCRAPE_ONLY_COMPONENTS=Greenhouse,Workday scrapes just those; everything else loads from cache.
 export const SCRAPE_ONLY_COMPONENTS = new Set(
-  String(process.env.SCRAPE_ONLY_COMPONENTS ?? 'GitHubIssues').split(',').map((name) => name.trim()).filter(Boolean),
+  String(process.env.SCRAPE_ONLY_COMPONENTS ?? 'GitHubProjects').split(',').map((name) => name.trim()).filter(Boolean),
 );
 
 export function getDisabledReason(name: string): string | undefined {

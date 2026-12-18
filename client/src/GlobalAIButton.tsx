@@ -90,7 +90,6 @@ const GlobalAIButton: React.FC<GlobalAIButtonProps> = ({ resumeText, jobs, audit
           `JOB #${index + 1}`,
           `Title: ${formatMultilineBlock(String(job?.name ?? ''), 'Unknown')}`,
           `Company: ${formatMultilineBlock(String(job?.company_name ?? ''), 'Unknown')}`,
-          `Location: ${formatMultilineBlock(String(job?.location ?? ''), 'Unknown')}`,
           `Remote: ${formatMultilineBlock(String(job?.remote ?? ''), 'Unknown')}`,
           `Type: ${formatMultilineBlock(String(job?.type ?? ''), 'Unknown')}`,
           `Source URL: ${formatMultilineBlock(sourceUrl, 'Unknown')}`,

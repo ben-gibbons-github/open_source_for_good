@@ -43,8 +43,6 @@ export interface ServerDebugCoverageStats {
     count: number
     pct: number
   }>
-  geocodedCount: number
-  geocodedPct: number
   scrapeLoad: ScrapeLoadDebugStats
   sourceBreakdown: Array<{
     label: string

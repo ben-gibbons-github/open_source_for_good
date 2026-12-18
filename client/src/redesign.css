@@ -269,51 +269,8 @@
   cursor: pointer;
 }
 
-.sf-work-filters {
-  display: grid;
-  gap: 8px;
-  margin-bottom: 10px;
-  padding: 12px 14px;
-  border: 1px solid #e8ebfd;
-  border-radius: 12px;
-  background: var(--soft);
-  box-shadow: 0 2px 6px #131b2e0d;
-}
-
-.sf-work-filters--compact {
-  display: none;
-}
-
-.sf-sidebar--compact-work .sf-work-filters--expanded {
-  display: none;
-}
-
-/* flow-root: the section's own margin stays inside, so the sidebar's layout measures its whole height (Sidebar.tsx). */
-.sf-sidebar--compact-work .sf-work-filters--compact {
-  display: flow-root;
-}
-
 .sf-secondary {
   display: flow-root;
-}
-
-.sf-work-filters__title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--ink);
-  font-size: 12.5px;
-  font-weight: 600;
-}
-
-.sf-work-filters__title .icon {
-  color: var(--primary);
-  font-size: 20px;
-}
-
-.sf-check-row--work-filter {
-  padding: 0;
-  font-size: 12px;
 }
 
 .sf-check-row--show-hidden {
@@ -953,10 +910,6 @@
   flex-shrink: 1;
 }
 
-.topbar__search > .tp .tp-trigger--location {
-  max-width: 100%;
-}
-
 .search-text-entry--disabled {
   opacity: 0.55;
 }
@@ -1382,18 +1335,6 @@
   flex: none;
 }
 
-.jc__employer-location {
-  display: block;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.jc__company .jc__employer-location {
-  flex: 1;
-}
-
 /* A staffing agency or job board shown as the employer (MiddlemanBadge.tsx). */
 .jc__company .jc__middleman,
 .jc__hero-meta .jc__middleman {
@@ -1614,28 +1555,6 @@ button.jc-pill {
 }
 
 .jc-score-text:focus-visible {
-  outline: 2px solid var(--bright);
-  outline-offset: 2px;
-}
-
-/* A tile's pay: green when the employer posted it, grey when it's an estimate (ours or the job site's). */
-.jc-salary {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-  cursor: help;
-}
-
-.jc-salary--employer {
-  color: var(--green);
-}
-
-.jc-salary--estimate {
-  color: var(--muted);
-}
-
-.jc-salary:focus-visible {
   outline: 2px solid var(--bright);
   outline-offset: 2px;
 }
@@ -2107,14 +2026,6 @@ button.jc-pill {
     cursor: pointer;
   }
 
-  .sf-sidebar--compact-work .sf-work-filters--expanded {
-    display: grid;
-  }
-
-  .sf-sidebar--compact-work .sf-work-filters--compact {
-    display: none;
-  }
-
   /* In the drawer, a section's panel opens in place below its button (on desktop it pops out beside the sidebar,
      placed by Sidebar.tsx's inline styles, which these override). */
   .sf-sidebar .sf-accordion__panel {
@@ -2240,10 +2151,6 @@ button.jc-pill {
   .jc__hero-lead {
     flex-wrap: wrap;
     gap: 4px 12px;
-  }
-
-  .tp-trigger--location {
-    max-width: 130px;
   }
 }
 

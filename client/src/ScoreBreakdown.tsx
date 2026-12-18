@@ -1,15 +1,14 @@
-// The job tray's score breakdowns (JobTileStatsPopover.tsx). 2026-10-17 (the owner: "make total, resume, location, fresh,
-// and salary clickable. If you click any of them, it opens a tray below the scores that show how that score was calculated
+// The job tray's score breakdowns (JobTileStatsPopover.tsx). 2026-10-17 (the owner: "make total, resume and fresh
+// clickable. If you click any of them, it opens a tray below the scores that show how that score was calculated
 // with breakdowns"): the total from the search's parts (RankedJobWrapper.totalParts: each score times the weight the
 // ranking gave it, over the weights' sum); the others from the server's job:scoreBreakdown (ioOnJobScoreBreakdown.ts),
 // asked for on the first click.
-import LocationList from './LocationList';
 import { ORG_HEALTH } from './scoreNames'
 
 export interface TotalParts { parts: Array<{ key: string; score: number; weight: number; assumed?: boolean }>; bonus?: number }
 
 const LABELS: Record<string, string> = {
-  resume: 'Resume', impact: 'Impact', qualityOfLife: 'QoL', location: 'Location', fresh: 'Fresh', audit: ORG_HEALTH, salary: 'Salary',
+  resume: 'Resume', impact: 'Impact', qualityOfLife: 'QoL', fresh: 'Fresh', audit: ORG_HEALTH,
 }
 
 const pct = (score: number) => `${Math.round(score * 100)}%`
@@ -74,22 +73,8 @@ export interface JobScoreBreakdown {
       pools: Array<{ word: string; coverage: number }>
     }
   }
-  location: {
-    score: number
-    hasLocation: boolean
-    jobLocation: string
-    remote: string
-    matchedLocation: string | null
-    distanceKm: number | null
-    userCountry: string | null
-    jobCountry: string | null
-    calculation: string
-  }
   fresh: { score: number; posted: string | null; daysAgo: number | null; stale: boolean }
-  salary: { enabled: boolean; score: number | null; annualUsd: number | null; estimated: boolean; posted: { min?: number; max?: number; currency?: string; period?: string } | null }
 }
-
-const usd = (value: number) => `$${Math.round(value).toLocaleString('en-US')}`
 
 export function ResumeBreakdown({ data }: { data: JobScoreBreakdown['resume'] }) {
   if (!data.hasResume) return <p>Upload a resume to score how well opportunities match it.</p>
@@ -145,24 +130,6 @@ export function ResumeBreakdown({ data }: { data: JobScoreBreakdown['resume'] })
   )
 }
 
-export function LocationBreakdown({ data }: { data: JobScoreBreakdown['location'] }) {
-  return (
-    <>
-      <table className="score-breakdown__table">
-        <tbody>
-          <tr><th scope="row">Opportunity location</th><td><LocationList text={data.jobLocation || 'Not given'} />{data.remote && data.remote !== 'Unknown' ? ` · ${data.remote}` : ''}</td></tr>
-          {data.matchedLocation && <tr><th scope="row">Matched place</th><td>{data.matchedLocation}</td></tr>}
-          {data.distanceKm !== null && <tr><th scope="row">Distance from you</th><td>{Math.round(data.distanceKm).toLocaleString('en-US')} km ({Math.round(data.distanceKm * 0.621371).toLocaleString('en-US')} mi)</td></tr>}
-          {(data.userCountry || data.jobCountry) && <tr><th scope="row">Countries</th><td>{data.userCountry ?? '?'} / {data.jobCountry ?? '?'}</td></tr>}
-          <tr className="score-breakdown__sum"><th scope="row">Location score</th><td>{pct(data.score)}</td></tr>
-        </tbody>
-      </table>
-      {!data.hasLocation && <p className="score-breakdown__note">Choose your location to score how near opportunities are.</p>}
-      {data.calculation && <p className="score-breakdown__note">{data.calculation}</p>}
-    </>
-  )
-}
-
 export function FreshBreakdown({ data }: { data: JobScoreBreakdown['fresh'] }) {
   const days = data.daysAgo
   return (
@@ -178,36 +145,6 @@ export function FreshBreakdown({ data }: { data: JobScoreBreakdown['fresh'] }) {
         {data.stale
           ? 'No scrape has seen this job for weeks, so it may be closed: no freshness credit.'
           : '100% in its first day, falling evenly to 80% at 30 days, 40% at 90 days and 15% at two years.'}
-      </p>
-    </>
-  )
-}
-
-export function SalaryBreakdown({ data }: { data: JobScoreBreakdown['salary'] }) {
-  if (!data.enabled) return <p>Salary scoring is turned off on this server.</p>
-  const posted = data.posted
-  return (
-    <>
-      <table className="score-breakdown__table">
-        <tbody>
-          {posted && (
-            <tr>
-              <th scope="row">Posted pay</th>
-              <td>
-                {[posted.min, posted.max].filter((value): value is number => typeof value === 'number').map((value) => value.toLocaleString('en-US')).join(' – ')}
-                {posted.currency ? ` ${posted.currency}` : ''}{posted.period ? ` a ${posted.period}` : ''}
-              </td>
-            </tr>
-          )}
-          {data.annualUsd !== null && <tr><th scope="row">{data.estimated ? 'Estimated pay' : 'As US dollars a year'}</th><td>{usd(data.annualUsd)}{posted && posted.min && posted.max ? ' (middle of the range)' : ''}</td></tr>}
-          <tr className="score-breakdown__sum"><th scope="row">Salary score</th><td>{data.score !== null ? pct(data.score) : 'Unknown'}</td></tr>
-        </tbody>
-      </table>
-      <p className="score-breakdown__note">
-        {data.annualUsd === null
-          ? 'No pay is posted and no estimate could be made yet. In the total it counts at the median of the search’s pay.'
-          : 'Straight up to 80% at $100,000 a year, then easing toward 100% ($200,000 is about 93%).'}
-        {data.estimated ? ' The employer posted no pay: this is our estimate from public salary data.' : ''}
       </p>
     </>
   )

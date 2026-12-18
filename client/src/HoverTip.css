@@ -27,19 +27,6 @@
   z-index: 9500;
 }
 
-/* The pay note: where the figure comes from, then a line of detail. */
-.hover-tip--salary {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 6px 9px;
-  font-weight: 500;
-}
-
-.hover-tip--salary strong {
-  font-weight: 700;
-}
-
 /* A score pill's preview of its report: a light card. */
 .hover-tip--card {
   width: min(280px, 72vw);

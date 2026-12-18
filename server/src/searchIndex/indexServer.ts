@@ -1,32 +1,28 @@
-import { warmSalaryEstimates } from '../salary/SalaryEstimates.js';
 import { buildScrapeLoadDebugStats, type ScrapeLoadDebugStats } from '../scraping/core/ScrapeDebugTelemetry.js';
 import { onEmployerSaved } from '../scraping/core/ScrapedEmployerCache.js';
 import type { ScrapedJob } from '../scraping/core/ScrapedJob.js';
-import { shouldRunBackgroundAiInCurrentEnvironment, shouldRunBackgroundGeocodeInCurrentEnv } from '../scraping/core/main/scrapeRuntime.js';
+import { shouldRunBackgroundAiInCurrentEnvironment } from '../scraping/core/main/scrapeRuntime.js';
 import { loadSearchSuggestions } from '../searching/searchSuggestions/SearchSuggestion.js';
 import type { EmployerRecord, EmployerSearchPayload, EmployerSearchResult } from '../searching/searchEmployers/EmployerSearchInterfaces.js';
 import type { ServerJobCorpusSummary } from '../server/DebugStats.js';
 import { topTagCloudEntries, type TagCloudEntry } from '../server/TagCloud.js';
 import { startBackgroundAiEnrichmentForEmployers } from '../utils/BackgroundAiEnrichment.js';
-import { onBackgroundGeocodeComplete, startBackgroundGeocodeJobs } from '../utils/BackgroundGeocode.js';
 import { computeWeightedServerDebugCoverageStats } from '../utils/debugStats/coverage.js';
 import type { ServerDebugCoverageStats } from '../utils/debugStats/types.js';
 import { readStoredSuggestions } from './derivedData.js';
-import { CorpusCollector, CoverageCollector, DerivedDataCollector, EmployerQueueCollector, GeocodeCollector, type IndexCorpusSummary } from './indexCollectors.js';
+import { CorpusCollector, CoverageCollector, DerivedDataCollector, EmployerQueueCollector, type IndexCorpusSummary } from './indexCollectors.js';
 import { EmployerDirectory } from './indexedEmployers.js';
-import { lightJobFromRow, loadFullJobs, loadStoredPay, resolveEmployer, resolveRankingEmployer, type EmployerMemo } from './indexedJobs.js';
+import { lightJobFromRow, loadFullJobs, resolveEmployer, resolveRankingEmployer, type EmployerMemo } from './indexedJobs.js';
 import { isEmployerEligibleForImpactBadge } from '../utils/EmployerBadgeEligibility.js';
-import { componentRanking, markDuplicates, rebucketJobs, scanIndex, type ComponentRanking } from './maintenance.js';
+import { componentRanking, markDuplicates, scanIndex, type ComponentRanking } from './maintenance.js';
 import { JOB_ROW_COLUMNS, type IndexedJobRow, type SearchIndexStore } from './SearchIndexStore.js';
 import { getLastIndexWriteMs, getSearchIndex, indexSavedJobs, isIndexBackendRequested } from './searchIndexRuntime.js';
 import { readStoredJobs } from '../scraping/db/ScrapedJobsDb.js';
-import { BUCKET_RULES_META, storedJobBucket } from './jobDocument.js';
-import { LOCATION_SCORING_VERSION } from '../searching/searchDistance/constants.js';
 
 // The server with SEARCH_BACKEND=index: no in-memory job pool. Everything that walked the pool reads
 // the search index instead:
 //   - a maintenance pass (at startup, after each scrape run) flags duplicates, rebuilds company
-//     summaries and suggestions, counts the corpus, and restarts background geocoding, AI and
+//     summaries and suggestions, counts the corpus, and restarts background AI and
 //     classification from per-company counts
 //   - lookups for single jobs, a company's jobs and the Companies tab.
 
@@ -47,7 +43,6 @@ let directory: EmployerDirectory | null = null;
 let directoryStore: SearchIndexStore | null = null;
 let maintenance: Promise<void> | null = null;
 let maintenanceQueued: { reason: string; startBackgroundWork: boolean } | null = null;
-let geocodeRunning = false;
 // Company summaries and suggestions barely change between passes; rebuilding them is most of a
 // pass's work, so it's skipped when they're recent and no job was written since.
 const DERIVED_DATA_MAX_AGE_MS = 12 * 60 * 60 * 1000;
@@ -96,11 +91,9 @@ function loadStoredData(store: SearchIndexStore): void {
   if (storedCorpus) corpus = JSON.parse(storedCorpus) as IndexCorpusSummary;
   const companies = employerDirectory();
   companies?.invalidate();
-  // Load company summaries now rather than on the first Companies-tab request, then the salary estimates their pages show,
-  // then the default listing's first companies' page details (their pay ranges read jobs from disk: a cold first page took
+  // Load company summaries now rather than on the first Companies-tab request, then the default listing's first companies' page details (their pages read jobs from disk: a cold first page took
   // ~5 s, 2026-10-07, python/experiments/tools/company_search_profile.mts).
   void companies?.ensureLoaded()
-    .then(() => warmSalaryEstimates())
     .then(async () => {
       const started = Date.now();
       await companies.search({ start: 0, end: WARM_COMPANY_PAGE } as EmployerSearchPayload);
@@ -125,11 +118,6 @@ export function startIndexServer(serverHooks: IndexServerHooks, componentNames: 
   ranking = componentRanking(componentNames);
   loadStoredData(index.store);
   onEmployerSaved((employer) => directory?.refreshEmployer(employer));
-  onBackgroundGeocodeComplete(() => {
-    geocodeRunning = false;
-    // New coordinates change company locations and coverage; don't restart geocoding for what's left.
-    void runIndexMaintenance('geocoding finished', { startBackgroundWork: false });
-  });
   return true;
 }
 
@@ -212,41 +200,11 @@ async function rebuildResetRows(store: SearchIndexStore): Promise<void> {
   console.log(`[SearchIndex] Rebuilt ${rebuilt} of ${rows.length} reset row(s) from their stored jobs in ${Date.now() - started}ms (${left} left as they were).`);
 }
 
-/**
- * Rows indexed before the index kept pay (2026-10-17) get it from their stored postings' pay fields (loadStoredPay),
- * 5,000 at a time with the event loop free between batches; resumable (meta pay_backfill_rid). New and updated rows get
- * theirs when written. Until a row is reached, its job is scored on its estimate as before.
- */
-async function backfillPay(store: SearchIndexStore): Promise<void> {
-  if (store.payBackfilled()) return;
-  const started = Date.now();
-  let rows = 0;
-  let withPay = 0;
-  for (let batch = store.payBackfillRows(5_000); ; batch = store.payBackfillRows(5_000)) {
-    if (batch.length === 0) {
-      store.storePay([], null);
-      break;
-    }
-    const pay = loadStoredPay(batch);
-    const updates = batch.flatMap((row) => {
-      const found = pay.get(`${row.componentName}\u0000${row.jobKey}`);
-      return found && (found.payMin !== null || found.payMax !== null) ? [{ rid: row.rid, ...found }] : [];
-    });
-    store.storePay(updates, batch[batch.length - 1].rid);
-    rows += batch.length;
-    withPay += updates.length;
-    await new Promise<void>((resolve) => setImmediate(resolve));
-  }
-  console.log(`[SearchIndex] Pay filled for ${withPay} of ${rows} indexed rows in ${Date.now() - started}ms.`);
-}
-
 async function maintainOnce(reason: string, startBackgroundWork: boolean): Promise<void> {
   const index = getSearchIndex();
   if (!index || !hooks) return;
   const started = Date.now();
-  await rebucketIfRulesChanged(index.store);
   await backfillSeniority(index.store);
-  await backfillPay(index.store);
   await rebuildResetRows(index.store);
   const duplicates = await markDuplicates(index.store, ranking);
   // Score-only records for everything but debug coverage, which reports on the summary texts too.
@@ -255,9 +213,8 @@ async function maintainOnce(reason: string, startBackgroundWork: boolean): Promi
   const derived = derivedDataIsCurrent(index.store, duplicates.changed > 0) ? null : new DerivedDataCollector();
   const corpusCollector = new CorpusCollector();
   const queue = new EmployerQueueCollector(ranking);
-  const geocode = new GeocodeCollector(memo);
   const coverageCollector = hooks.searchDebugEnabled ? new CoverageCollector(fullMemo) : null;
-  const scan = await scanIndex(index.store, [...(derived ? [derived] : []), corpusCollector, queue, geocode, ...(coverageCollector ? [coverageCollector] : [])]);
+  const scan = await scanIndex(index.store, [...(derived ? [derived] : []), corpusCollector, queue, ...(coverageCollector ? [coverageCollector] : [])]);
   const derivedSummary = derived ? await derived.builder.write(index.store) : null;
   corpus = corpusCollector.summary();
   index.store.setMeta('corpus_summary', JSON.stringify(corpus));
@@ -277,26 +234,10 @@ async function maintainOnce(reason: string, startBackgroundWork: boolean): Promi
       : 'company summaries and suggestions were current.'),
   );
   hooks.onMaintained();
-  if (startBackgroundWork) startBackgroundWorkFrom(queue, geocode, memo);
+  if (startBackgroundWork) startBackgroundWorkFrom(queue, memo);
 }
 
-// Country detection changed since the index's jobs were bucketed: move the ones it now places elsewhere.
-async function rebucketIfRulesChanged(store: SearchIndexStore): Promise<void> {
-  if (store.getMeta(BUCKET_RULES_META) === LOCATION_SCORING_VERSION) return;
-  const memo: EmployerMemo = new Map();
-  const summary = await rebucketJobs(store, (row) => storedJobBucket(row, resolveRankingEmployer(row.company, memo)));
-  store.setMeta(BUCKET_RULES_META, LOCATION_SCORING_VERSION);
-  console.log(`[SearchIndex] Location rules ${LOCATION_SCORING_VERSION}: moved ${summary.moved} of ${summary.checked} job(s) to their country's bucket in ${summary.ms}ms.`);
-}
-
-function startBackgroundWorkFrom(queue: EmployerQueueCollector, geocode: GeocodeCollector, memo: EmployerMemo): void {
-  const locations = geocode.result();
-  if (shouldRunBackgroundGeocodeInCurrentEnv() && !geocodeRunning && locations.length > 0) {
-    geocodeRunning = true;
-    console.log(`[SearchIndex] Geocoding ${locations.length} location(s) without coordinates.`);
-    startBackgroundGeocodeJobs(locations);
-  }
-
+function startBackgroundWorkFrom(queue: EmployerQueueCollector, memo: EmployerMemo): void {
   const companies = queue.result().map((entry) => ({ entry, employer: resolveRankingEmployer(entry.employerName, memo) }));
   // 9.14.0: no separate classification pass; the main call answers the organisation type (EmployerImpactCategoryStore.ts).
   if (shouldRunBackgroundAiInCurrentEnvironment()) {

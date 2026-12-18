@@ -291,17 +291,6 @@
   background: var(--white);
 }
 
-.jd-chip--salary {
-  border: 1px solid #bfe9d3;
-  color: var(--green);
-  background: #ecfbf3;
-  font-weight: 600;
-}
-
-.jd-chip--salary .icon {
-  color: var(--green);
-}
-
 .jd-dot {
   width: 7px;
   height: 7px;
@@ -332,11 +321,6 @@
   color: var(--ink-2);
   font-size: 13.5px;
   line-height: 22px;
-}
-
-.jd-meta__salary {
-  color: var(--green);
-  font-weight: 700;
 }
 
 .jd-meta__stale {

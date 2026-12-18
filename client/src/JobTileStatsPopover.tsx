@@ -1,8 +1,6 @@
-import LocationList from './LocationList';
 import React, { useEffect, useRef, useState } from 'react';
 import SlideOver from './SlideOver';
 import Icon from './Icon';
-import HoverTip from './HoverTip';
 import JobTileDropdown from './JobTileDropdown';
 import type { CompanyTagColor, JobStatus, JobStatusRecord, UserJobNote } from './ClientSaveLoad';
 import { getScoreTone } from './scoreTone';
@@ -17,32 +15,10 @@ import AdzunaCredit from './AdzunaCredit';
 import ScoreMatrixLink from './ScoreMatrixLink';
 import MiddlemanBadge, { type MiddlemanKind } from './MiddlemanBadge';
 import EmployerReviewLinks from './EmployerReviewLinks';
-import { FreshBreakdown, LocationBreakdown, ResumeBreakdown, SalaryBreakdown, TotalBreakdown, type JobScoreBreakdown, type TotalParts } from './ScoreBreakdown';
+import { FreshBreakdown, ResumeBreakdown, TotalBreakdown, type JobScoreBreakdown, type TotalParts } from './ScoreBreakdown';
 import { socket } from './socket';
 import './JobTileStatsPopover.css';
 
-/** The salary with the job tile's hover note (where the pay comes from), when there is one. */
-/** "Salary score 80/100" (and whether it comes from an estimate), shown in every salary hover (the owner, 2026-10-16). */
-export function salaryScoreLine(score?: number, estimated?: boolean): string {
-  return typeof score === 'number' ? `Salary score ${Math.round(score * 100)}/100${estimated ? ', from the estimated pay' : ''}` : '';
-}
-
-function SalaryHover({ tip, label, children, score, estimated }: { tip?: { title: string; detail?: string }; label: string; children: React.ReactNode; score?: number; estimated?: boolean }) {
-  const scoreLine = salaryScoreLine(score, estimated);
-  if (!tip && !scoreLine) return <>{children}</>;
-  return (
-    <HoverTip
-      tabIndex={0}
-      aria-label={`${label}.${tip ? ` ${tip.title}.` : ''}${tip?.detail ? ` ${tip.detail}` : ''}${scoreLine ? ` ${scoreLine}.` : ''}`}
-      // Over the drawer (9000), or the tip opens behind it (2026-10-19, the owner: hovering the salary should show its
-      // source and score).
-      tipClassName="hover-tip--salary hover-tip--over-drawer"
-      tip={<>{tip && <strong>{tip.title}</strong>}{tip?.detail && <span>{tip.detail}</span>}{scoreLine && <span>{scoreLine}</span>}</>}
-    >
-      {children}
-    </HoverTip>
-  );
-}
 import { ORG_HEALTH, ORG_HEALTH_DEFINITION } from './scoreNames';
 
 interface JobTileStatsPopoverProps {
@@ -56,8 +32,6 @@ interface JobTileStatsPopoverProps {
   companyName?: string;
   /** The employer shown is a staffing agency or a job board: labelled beside "Match Scores". */
   middleman?: MiddlemanKind;
-  location?: string;
-  workArrangement?: 'remote' | 'hybrid' | 'in-person';
   jobType?: string;
   remote?: string;
   jobDescription?: string;
@@ -68,24 +42,14 @@ interface JobTileStatsPopoverProps {
   freshnessLabel?: string | null;
   /** Set when the job is stale: why, shown on hover (the label turns red). */
   freshnessWarning?: string;
-  /** Full salary range, e.g. "$225,000 – $245,000 / yr" */
-  salaryLabel?: string | null;
-  /** Where the pay comes from: the job tile's salary hover, shown here too (the owner's ask, 2026-10-05). */
-  salaryTip?: { kind: 'employer' | 'estimate'; title: string; detail?: string };
   totalScore?: number;
   /** The total's parts as the server ranked it, for the total's breakdown (ScoreBreakdown.tsx). */
   totalParts?: TotalParts;
-  /** The visitor's location, for the location score's breakdown. */
-  locationText?: string;
   resumeScore?: number;
   impactScore?: number;
   qualityOfLifeScore?: number;
-  locationScore?: number;
   freshScore?: number;
   auditScore?: number;
-  /** 0-1 from the job's pay, sent when the search weighs salary (server SalaryScore.ts); estimated pay when salaryEstimated. */
-  salaryScore?: number;
-  salaryEstimated?: boolean;
   jobStatusRecord?: JobStatusRecord;
   impactSummary?: string;
   qualityOfLifeSummary?: string;
@@ -123,7 +87,6 @@ interface JobTileStatsPopoverProps {
   onSaveUserCreatedJobDetails?: (updates: {
     name: string;
     companyName: string;
-    location: string;
     remote: string;
     type: string;
     description: string;
@@ -351,8 +314,6 @@ const JobTileStatsPopover: React.FC<JobTileStatsPopoverProps> = ({
   jobSource,
   companyName,
   middleman,
-  location,
-  workArrangement,
   jobType,
   remote,
   jobDescription,
@@ -360,19 +321,13 @@ const JobTileStatsPopover: React.FC<JobTileStatsPopoverProps> = ({
   jobSummary,
   freshnessLabel,
   freshnessWarning,
-  salaryLabel,
-  salaryTip,
   totalScore,
   totalParts,
-  locationText,
   resumeScore,
   impactScore,
   qualityOfLifeScore,
-  locationScore,
   freshScore,
   auditScore,
-  salaryScore,
-  salaryEstimated,
   jobStatusRecord,
   impactSummary,
   qualityOfLifeSummary,
@@ -412,7 +367,6 @@ const JobTileStatsPopover: React.FC<JobTileStatsPopoverProps> = ({
   );
   const [editableJobName, setEditableJobName] = useState(jobName ?? '');
   const [editableCompanyName, setEditableCompanyName] = useState(companyName ?? '');
-  const [editableLocation, setEditableLocation] = useState(location ?? '');
   const [editableRemote, setEditableRemote] = useState(remote ?? '');
   const [editableType, setEditableType] = useState(jobType ?? '');
   const [editableDescription, setEditableDescription] = useState(jobDescription ?? '');
@@ -430,7 +384,6 @@ const JobTileStatsPopover: React.FC<JobTileStatsPopoverProps> = ({
       setCompanyScoreText(companyUserNote?.userScore != null ? String(companyUserNote.userScore) : '');
       setEditableJobName(jobName ?? '');
       setEditableCompanyName(companyName ?? '');
-      setEditableLocation(location ?? '');
       setEditableRemote(remote ?? '');
       setEditableType(jobType ?? '');
       setEditableDescription(jobDescription ?? '');
@@ -449,7 +402,7 @@ const JobTileStatsPopover: React.FC<JobTileStatsPopoverProps> = ({
         }
       });
     }
-  }, [isOpen, companyUserNote, onAwardReadCompletion, jobName, companyName, location, remote, jobType, jobDescription, jobStatusRecord]);
+  }, [isOpen, companyUserNote, onAwardReadCompletion, jobName, companyName, remote, jobType, jobDescription, jobStatusRecord]);
 
   // Auto-save company notes after a short debounce whenever the user edits them
   useEffect(() => {
@@ -503,7 +456,6 @@ const JobTileStatsPopover: React.FC<JobTileStatsPopoverProps> = ({
     onSaveUserCreatedJobDetails?.({
       name: normalizedName,
       companyName: normalizedCompany,
-      location: editableLocation.trim() || 'Unknown',
       remote: editableRemote.trim() || 'Unknown',
       type: editableType.trim() || 'Unknown',
       description: editableDescription.trim(),
@@ -584,9 +536,6 @@ const JobTileStatsPopover: React.FC<JobTileStatsPopoverProps> = ({
   const companyHref = getCompanyHref(companyName);
   const sourceHost = getSourceHost(jobSourceUrl);
   const sourceCredit = sourceCreditForJob(jobSource, jobSourceUrl);
-  // One location text (the owner, 2026-12-10): "Boston", "Boston (remote)", "Boston; Chicago (hybrid)", or the arrangement alone.
-  const placeText = String(location ?? '').trim().replace(/\s*\((remote|hybrid)\)$/i, '').replace(/^(fully )?(remote|hybrid)$/i, '');
-  const arrangement = workArrangement === 'remote' || workArrangement === 'hybrid' ? workArrangement : '';
 
   const hasResumeContext = Boolean(
     String(resumeText ?? '').trim()
@@ -599,7 +548,7 @@ const JobTileStatsPopover: React.FC<JobTileStatsPopoverProps> = ({
   const [breakdownKey, setBreakdownKey] = useState<string | null>(null);
   const [breakdown, setBreakdown] = useState<JobScoreBreakdown | null>(null);
   const [breakdownError, setBreakdownError] = useState<string | null>(null);
-  useEffect(() => { setBreakdown(null); setBreakdownError(null); setBreakdownKey(null); }, [jobSourceUrl, resumeText, locationText]);
+  useEffect(() => { setBreakdown(null); setBreakdownError(null); setBreakdownKey(null); }, [jobSourceUrl, resumeText]);
   const toggleBreakdown = (key: string) => {
     const next = breakdownKey === key ? null : key;
     setBreakdownKey(next);
@@ -608,7 +557,7 @@ const JobTileStatsPopover: React.FC<JobTileStatsPopoverProps> = ({
       return;
     }
     setBreakdownError(null);
-    socket.timeout(30_000).emit('job:scoreBreakdown', { sourceUrl: jobSourceUrl, resumeText, locationText }, (error: Error | null, response?: { result: JobScoreBreakdown | null; error?: string }) => {
+    socket.timeout(30_000).emit('job:scoreBreakdown', { sourceUrl: jobSourceUrl, resumeText }, (error: Error | null, response?: { result: JobScoreBreakdown | null; error?: string }) => {
       if (error) setBreakdownError('The server didn\u2019t answer. If it was just updated, it needs a restart to give breakdowns.');
       else if (response?.result) setBreakdown(response.result);
       else setBreakdownError(response?.error ?? 'The breakdown could not be worked out.');
@@ -620,10 +569,8 @@ const JobTileStatsPopover: React.FC<JobTileStatsPopoverProps> = ({
     { key: 'resume', label: 'Resume', score: hasResumeContext ? resumeScore : undefined, displayValue: hasResumeContext ? undefined : '??' },
     { key: 'impact', label: 'Impact', score: impactScore, section: 'impact' },
     { key: 'qol', label: 'QoL', score: qualityOfLifeScore, section: 'qol' },
-    { key: 'location', label: 'Location', score: locationScore },
     { key: 'fresh', label: 'Fresh', score: freshScore },
     { key: 'audit', label: ORG_HEALTH, score: auditScore, section: 'audit' },
-    ...(typeof salaryScore === 'number' ? [{ key: 'salary', label: salaryEstimated ? 'Salary (est.)' : 'Salary', score: salaryScore }] : []),
   ];
 
   const renderEditableJobFields = () => (
@@ -631,7 +578,6 @@ const JobTileStatsPopover: React.FC<JobTileStatsPopoverProps> = ({
       {([
         ['editable-job-name', 'Job title', editableJobName, setEditableJobName],
         ['editable-company-name', 'Company', editableCompanyName, setEditableCompanyName],
-        ['editable-job-location', 'Location', editableLocation, setEditableLocation],
         ['editable-job-remote', 'Remote', editableRemote, setEditableRemote],
         ['editable-job-type', 'Type', editableType, setEditableType],
       ] as const).map(([id, label, value, setValue]) => (
@@ -697,7 +643,6 @@ const JobTileStatsPopover: React.FC<JobTileStatsPopoverProps> = ({
               job={{
                 name: jobName,
                 company_name: companyName,
-                location,
                 remote,
                 description: jobDescription,
                 type: jobType,
@@ -737,23 +682,11 @@ const JobTileStatsPopover: React.FC<JobTileStatsPopoverProps> = ({
       )}
     >
       <div className="jd-content">
-        {/* One compact header (the owner, 2026-12-10): the title, then pay, place, type, age and review links on one wrapping line.
+        {/* One compact header (the owner, 2026-12-10): the title, then type, age and review links on one wrapping line.
             The employer's name is in the bar above. */}
         <section className="jd-hero">
           <h2 className="jd-title">{withFallback(jobName)}</h2>
           <div className="jd-meta">
-            {salaryLabel && (
-              <SalaryHover tip={salaryTip} label={salaryLabel} score={salaryScore} estimated={salaryEstimated}>
-                <strong className="jd-meta__salary">{salaryLabel}</strong>
-              </SalaryHover>
-            )}
-            {(placeText || arrangement) && (
-              <span>
-                {placeText
-                  ? <><LocationList text={placeText} />{arrangement && ` (${arrangement})`}</>
-                  : arrangement.charAt(0).toUpperCase() + arrangement.slice(1)}
-              </span>
-            )}
             {String(jobType ?? '').trim() && <span>{String(jobType).trim()}</span>}
             {freshnessLabel && (
               <span className={freshnessWarning ? 'jd-meta__stale' : undefined} title={freshnessWarning}>{freshnessLabel}</span>
@@ -797,7 +730,7 @@ const JobTileStatsPopover: React.FC<JobTileStatsPopoverProps> = ({
                   </button>
                 );
               }
-              // 2026-10-17: Total, Resume, Location, Fresh and Salary open their breakdown below the scores.
+              // 2026-10-17: Total, Resume and Fresh open their breakdown below the scores.
               const open = breakdownKey === key;
               return (
                 <button
@@ -825,9 +758,7 @@ const JobTileStatsPopover: React.FC<JobTileStatsPopoverProps> = ({
                 : breakdownError ? <p>{breakdownError}</p>
                 : !breakdown ? <p className="score-breakdown__note">Working it out…</p>
                 : breakdownKey === 'resume' ? <ResumeBreakdown data={breakdown.resume} />
-                : breakdownKey === 'location' ? <LocationBreakdown data={breakdown.location} />
                 : breakdownKey === 'fresh' ? <FreshBreakdown data={breakdown.fresh} />
-                : breakdownKey === 'salary' ? <SalaryBreakdown data={breakdown.salary} />
                 : null}
               {/* Round 10 (2026-12-11): a score a visitor opens says what kind of statement it is, as the summaries do. */}
               <AiProvenance employerName={companyName} />
@@ -842,7 +773,7 @@ const JobTileStatsPopover: React.FC<JobTileStatsPopoverProps> = ({
                 report={{
                   kind: 'job',
                   targetKey: `${jobSource ?? ''}|${jobSourceUrl ?? ''}`,
-                  targetLabel: [jobName, companyName, location].filter((part) => String(part ?? '').trim()).join(' · '),
+                  targetLabel: [jobName, companyName].filter((part) => String(part ?? '').trim()).join(' · '),
                   ...(jobSourceUrl ? { targetUrl: jobSourceUrl } : {}),
                 }}
               />

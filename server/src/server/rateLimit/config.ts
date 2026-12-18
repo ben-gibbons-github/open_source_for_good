@@ -17,10 +17,6 @@ export const SOCKET_RATE_LIMITS: Record<RateLimitEventName, LeakyBucketConfig> =
     capacity: Number(process.env.SOCKET_RATE_LIMIT_SUGGESTIONS_CAPACITY ?? 30),
     leakPerSecond: Number(process.env.SOCKET_RATE_LIMIT_SUGGESTIONS_LEAK_PER_SECOND ?? 4),
   },
-  'locations:search': {
-    capacity: Number(process.env.SOCKET_RATE_LIMIT_LOCATION_CAPACITY ?? 25),
-    leakPerSecond: Number(process.env.SOCKET_RATE_LIMIT_LOCATION_LEAK_PER_SECOND ?? 3),
-  },
   'job:audit': {
     capacity: Number(process.env.SOCKET_RATE_LIMIT_JOB_AUDIT_CAPACITY ?? 8),
     leakPerSecond: Number(process.env.SOCKET_RATE_LIMIT_JOB_AUDIT_LEAK_PER_SECOND ?? 0.4),
