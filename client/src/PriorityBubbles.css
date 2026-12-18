@@ -1,0 +1,42 @@
+/* The Prioritize bubbles (PriorityBubbles.tsx): each is a button (round 10, 2026-12-11: no checkboxes, and clearly clickable). Off, a white pill with a
+   brand-coloured outline that fills on hover; on, a solid brand pill whose dropdown picks the level. */
+.priority-bubbles { display: flex; flex-wrap: wrap; gap: 6px; }
+.priority-bubble {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid var(--primary);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  transition: background 0.12s, color 0.12s, box-shadow 0.12s;
+}
+.priority-bubble:hover { background: rgba(0, 104, 95, 0.1); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16); }
+.priority-bubble--on { background: var(--primary); color: var(--white); }
+.priority-bubble--on:hover { background: var(--primary); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.24); }
+.priority-bubble--missing { opacity: 0.55; border-style: dashed; box-shadow: none; }
+.priority-bubble button {
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.priority-bubble button:disabled { cursor: default; opacity: 0.4; }
+.priority-bubble button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 999px; }
+.priority-bubble__toggle { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; }
+.priority-bubble__level {
+  margin-right: 4px;
+  padding: 2px 2px 2px 6px;
+  border: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.55);
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  cursor: pointer;
+}
+.priority-bubble__level option { color: var(--ink); background: var(--white); }
+.priority-bubble__level:focus-visible { outline: 2px solid var(--white); outline-offset: 1px; }

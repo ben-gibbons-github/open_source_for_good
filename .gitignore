@@ -1,0 +1,30 @@
+# Open Source for Good
+
+# Dependencies and builds
+node_modules/
+server/node_modules/
+client/node_modules/
+client/dist/
+server/dist/
+
+# Secrets: never commit these. Copy server/.env.example (when added) to server/.env and fill it in.
+.env
+.env.*
+!.env.example
+server/.env
+client/.env*
+
+# Everything the server writes while it runs: the scraped opportunities database, HTTP cache, progress files, logs
+server/cache/
+server/pending_llm_requests/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+logs.txt
+*.log
+
+# Scratch
+.DS_Store
+*.tmp
+*.bak

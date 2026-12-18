@@ -1,0 +1,145 @@
+# added 2026-10-10 by the agent: Common Crawl host graph cc-main-2026-jul-aug-sep (taleo.net hosts); named by hand from each tenant's job pages, 1527 jobs listed
+aa083|101430233|The University of Texas Medical Branch
+# added 2026-10-10 by the agent: Common Crawl host graph cc-main-2026-jul-aug-sep (taleo.net hosts); named by hand from each tenant's job pages, 970 jobs listed
+arupjobs|101430233|Arup
+# added 2026-10-10 by the agent: Common Crawl host graph cc-main-2026-jul-aug-sep (taleo.net hosts); named by hand from each tenant's job pages, 85 jobs listed
+careerglobalhc|101430233|Hyundai Capital America
+# added 2026-10-10 by the agent: Common Crawl host graph cc-main-2026-jul-aug-sep (taleo.net hosts); named by hand from each tenant's job pages, 329 jobs listed
+cccconnect|101430233|City Colleges of Chicago
+# Taleo career sections: tenant|portal|name (found via Common Crawl 2026-09-28; portals probed, names reviewed by hand).
+scripps|101430233|Scripps Health
+chn|8100102635|Community Health Network
+uhhospitals|101430233|University Hospitals
+tenet|560110087|Tenet Healthcare
+hyatt|22260210089|Hyatt
+pruitthealth|101430233|PruittHealth
+healthnswgov|101430233|NSW Health
+henryford|101430233|Henry Ford Health
+mcps|101430233|Montgomery County Public Schools
+tetratech|101430233|Tetra Tech
+worleyparsons|101430233|Worley
+tas-arupjobs|101430233|Arup
+socgen|101430233|Société Générale
+mch|101430233|Nicklaus Children's Health System
+cu|101430233|University of Colorado
+aa308|101430233|Wichita Public Schools
+s01schneiderele|101430233|Schneider Electric
+woodforest|101430233|Woodforest National Bank
+bayshore|8100120144|Bayshore HealthCare
+massanf|101430233|Commonwealth of Massachusetts
+scpmg|8100120193|Southern California Permanente Medical Group
+tuhs|101430233|Temple University Health System
+capecodhc|101430233|Cape Cod Healthcare
+uth|101430233|UTHealth Houston
+daimler|101430233|Mercedes-Benz Group
+mainline|101430233|Main Line Health
+marcuscorp|101430233|The Marcus Corporation
+nexcom|2140493213|Navy Exchange Service Command
+aa067|101430233|AccessHope
+molgroup|8205100397|MOL Group
+equitable|36105020509|Equitable Holdings
+etisalatmisr|101430233|e& Egypt (Etisalat Misr)
+uab|8100108034|The University of Alabama at Birmingham
+jobsnsw|2160143997|NSW Government
+hccs|101430233|Houston Community College
+mtstatejobs|101430233|State of Montana
+hcmc|8100126569|Hennepin Healthcare
+uthscsa|101430233|UT Health San Antonio
+stonybrooku|101430233|Stony Brook University
+ugl|101430233|UGL
+aarcorp|101430233|AAR Corp
+azadea|8116760768|Azadea Group
+baesystems|101430233|BAE Systems
+cuhk|8115020119|The Chinese University of Hong Kong
+cfopitt|12100023232|University of Pittsburgh
+epco|101430233|Enterprise Products Partners
+ha|30115100328|Hospital Authority (Hong Kong)
+adhbrac|2360140168|Health New Zealand
+manpowergroup|2101382850|ManpowerGroup
+specialtycr|101430233|SpecialtyCare
+lbrands|90100025229|Bath & Body Works
+aku|101430233|The Aga Khan University
+schneiderele|101430233|Schneider Electric
+cinfin|101430233|Cincinnati Financial
+wvu|8100120139|West Virginia University
+wsp|101430233|WSP
+ttec|160131726|TTEC
+temple|8100123629|Temple University
+hhsc|101430233|Hamilton Health Sciences
+agnicoeagle|101430233|Agnico Eagle
+aa193|101430233|UFlex
+starbucks|20160130812|Starbucks
+raymondjames|54100010414|Raymond James
+gsu|101430233|Georgia State University
+hyundaicapital|101430233|Hyundai Capital
+ibxhome|101430233|Independence Blue Cross
+cibeg|8105020225|Commercial International Bank (Egypt)
+ansell|101430233|Ansell
+fao|8105120163|Food and Agriculture Organization of the United Nations
+acthealth|6160702657|Canberra Health Services
+aa147|101430233|CR Construction
+edmonton|201381138|City of Edmonton
+kpmgza|10105020166|KPMG South Africa
+umb|101430233|University of Maryland, Baltimore
+gb-corporation|8516756061|GB Corp
+easyjet|101430233|easyJet
+who|101430233|World Health Organization
+nato|101430233|NATO
+smu|101430233|Southern Methodist University
+iamgold|101430233|IAMGOLD
+mhs|8100124658|Milton Hershey School
+elsewedyelectric|8116760768|Elsewedy Electric
+ieee|101430233|IEEE
+jazz|101430233|Jazz Aviation
+radware|101430233|Radware
+adb|8115010145|Asian Development Bank
+colum|101430233|Columbia College Chicago
+smucareers|12115120153|Singapore Management University
+towson|101430233|Towson University
+dddsystems|8100014524|3D Systems
+bwcareers|8100016112|Babcock & Wilcox
+followmont|101430233|Followmont Transport
+aicpa|10300120444|AICPA & CIMA
+cityofnorthlasvegas|101430233|City of North Las Vegas
+otago|101430233|University of Otago
+racq|10100010479|RACQ
+chicagotransit|101430233|Chicago Transit Authority
+justenergy|101430233|Just Energy
+moosetoys|101430233|Moose Toys
+stckw|101430233|stc Kuwait
+xoriant|101430233|Xoriant
+humber|8100010168|Humber College
+tcnj|8100011148|The College of New Jersey
+tampaairport|101430233|Tampa International Airport
+aa243|101430233|Port of Seattle
+ardent|101430233|Ardent Leisure
+tas-moxa|8115020123|Moxa
+aa328|101430233|Consumer Cellular
+iaea|8105100373|International Atomic Energy Agency
+munichre|10105024330|Munich Re
+aa165|8216760849|Georgian College
+novasep|101430233|Novasep
+britam|101430233|Britam
+gse|101430233|GSE (Gestore dei Servizi Energetici)
+paulweiss|101430233|Paul, Weiss, Rifkind, Wharton & Garrison
+westpac|26160140091|Westpac Group
+afrasiabank|101430233|AfrAsia Bank
+cbe|8116756061|Central Bank of Egypt
+orangecameroun|101430233|Orange Cameroun
+equitybank|12300100254|Equity Bank
+tfl|2170117619|Transport for London
+tatweer|101430233|Tatweer Education Holding Company
+wipo|101430233|World Intellectual Property Organization
+hkmu|101430233|Hong Kong Metropolitan University
+
+# Taleo career sections linked from employers' own sites (open-data seed lists); portals read from the employers' links
+trinity|101430233|Trinity Industries
+ccsd|101430233|Clark County School District
+aa163|101430233|Bucks County Intermediate Unit
+frbog|101430233|Federal Reserve Board
+durham|10105010224|Durham University
+nabors|24400022112|Nabors Industries
+aa010|8116760768|Elsewedy Electric
+dasstateoh|8110120148|State of Ohio
+aa210|10116760849|Fort Bend Independent School District
+ghabbour|8516756061|GB Corp

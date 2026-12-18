@@ -1,0 +1,58 @@
+Source: https://api.dane.gov.pl/media/resources/20211109/warunki_udostepniania_ofert_cbop.docx (dane.gov.pl resource 34232, 2021-11-09), downloaded 2026-09-28 through our crawler; text extracted from the Word file.
+
+Warunki udostępniania przez Ministerstwo Rodziny i Polityki Społecznej informacji o ofertach pracy upowszechnianych w Centralnej Bazie Ofert Pracy
+Ministerstwo Rodziny i Polityki Społecznej
+ul. Nowogrodzka 1/3/5, 00-513 Warszawa, zwane dalej „Ministerstwem”, udostępnia internetową bazę ofert pracy o nazwie Centralna Baza Ofert Pracy, zwaną dalej „CBOP”, zgodnie z niniejszymi Warunkami:
+§ 1
+Ministerstwo udostępnia zbiór ofert pracy, prowadzony na podstawie art. 4 ust. 1 pkt 8 ustawy z dnia 20 kwietnia 2004 r. o promocji zatrudnienia i instytucjach rynku pracy  (Dz.U. z 2021 r. poz. 1100, z późn. zm.).
+Podmiot pobierający oferty pracy i Ministerstwo ponoszą koszty w zakresie swoich zadań wynikających z niniejszych Warunków, przy zachowaniu zasady, że dostęp do ofert pracyz CBOP jest bezpłatny.
+Oferty pracy są upowszechniane z wykorzystaniem CBOP ( HYPERLINK "https://oferty.praca.gov.pl" https://oferty.praca.gov.pl).
+Ministerstwo umożliwia pobieranie ofert pracy, o których mowa w ust. 1, drogą elektroniczną, w zautomatyzowany sposób, za pośrednictwem usługi WebService, opisanej w „Instrukcji pobierania danych z CBOP”, stanowiącej załącznik do niniejszych Warunków.
+W celu otrzymania dostępu do CBOP w sposób określony w ust. 4, należy wysłać do Ministerstwa na adres e-mail: apicbop@praca.gov.pl, w postaci elektronicznej niniejsze „Warunki”, wypełnione w zakresie § 5, po opatrzeniu ich podpisem potwierdzonym profilem zaufanym lub kwalifikowanym podpisem elektronicznym osoby reprezentującej Podmiot ubiegający się o pobieranie ofert pracy.
+Po spełnieniu wymagań formalnych, o których mowa w ust. 5, Podmiot ubiegający się o pobieranie ofert pracy, będzie miał nadane przez Ministerstwo uprawnienia do korzystania z usługi WebService dla CBOP.
+§ 2
+Podmiot pobierający oferty pracy ponosi wszelką odpowiedzialność za wykorzystywanie danych zawartych w ofertach pracy.
+Podmiot pobierający oferty pracy zobowiązuje się:
+nie modyfikować treści danych  zawartych w pobranych ofertach pracy;
+nie publikować nieaktualnych ofert pracy;
+nie wykorzystywać danych zawartych w ofertach pracy w sposób sprzeczny z prawem, dobrymi obyczajami, naruszający dobra osobiste osób trzecich lub uzasadnione interesy Ministerstwa.
+§ 3
+Ministerstwo umożliwia pobieranie ofert pracy za pośrednictwem usługi WebServicew godzinach od 17:00 do 07:00 każdego dnia, zwanych „cyklem udostępniania”. W pozostałych godzinach pobieranie danych nie będzie możliwe.
+Ministerstwo udostępnia do pobierania oferty pracy według stanu CBOP na godz. 16:00,w następujących układach: dla całego kraju, dla danego województwa, dla poszczególnych  wojewódzkich urzędów pracy lub powiatowych urzędów pracy.
+Podmiot pobierający oferty pracy uprawniony jest do zadania nie więcej niż 20 zapytańw danym cyklu udostępniania, o którym mowa w ust. 1.
+§ 4
+Ministerstwo zastrzega sobie prawo do przejściowego zaprzestania udostępniania ofert pracy ze względu na czynności konserwacyjne lub inne czynności związane z modyfikacją CBOP.
+Ministerstwo zastrzega sobie prawo modyfikacji zasad pobierania ofert pracy z CBOP, poprzez zmianę niniejszych Warunków.
+Ministerstwo zastrzega sobie prawo modyfikacji usługi WebService dla CBOP.
+Ministerstwo zastrzega sobie prawo do monitorowania aktywności Podmiotu pobierającego oferty pracy z CBOP w zakresie ilości i zakresu pobieranych danych.
+Ministerstwo zastrzega sobie prawo do monitorowania sposobu wykorzystania przez Podmiot ofert pracy pobranych z CBOP, w szczególności w zakresie, o którym mowa w §2.
+Ministerstwo zastrzega sobie prawo do odmowy lub zaprzestania udostępniania ofert pracy, jeżeli Podmiot pobierający oferty pracy narusza niniejsze Warunki udostępniania, co stwierdzone zostanie m.in. w wyniku monitorowania działań Podmiotu w zakresie, o którym mowa w ust. 4 i 5 albo jeśli jest to uzasadnione zachowaniem bezpieczeństwa CBOP.
+§ 5
+Podmiot ubiegający się o pobieranie ofert pracy przedstawia następujące dane:
+Nazwa Podmiotu / Imię i nazwisko:
+NIP Podmiotu:
+REGON Podmiotu:
+KRS:
+PESEL:
+Adres Podmiotu:
+Imię i nazwisko osoby działającej w imieniu Podmiotu ubiegającego się o pobieranie ofert pracy z CBOP i stanowisko służbowe:
+Numer telefonu:
+Adres e-mail:
+Nazwę systemu teleinformatycznego Podmiotu, w którym przetwarzane będą oferty pracy pobrane z CBOP2:
+Adres www systemu teleinformatycznego, o którym mowa w pkt 102:
+Adres IP sprzętu komputerowego, z którego realizowany będzie dostęp do usługi WebService:
+Potwierdzam, że zapoznałem się i akceptuję „Warunki udostępniania przez Ministerstwo Rodziny i Polityki Społecznej informacji o ofertach pracy upowszechnianychw Centralnej Bazie Ofert Pracy”.
+Akceptuję, że zgodnie z art. 13 ust. 1 i ust. 2 Rozporządzenia Parlamentu Europejskiegoi Rady (UE) 2016/679 z dnia 27 kwietnia 2016 r. w sprawie ochrony osób fizycznychw związku z przetwarzaniem danych osobowych i w sprawie swobodnego przepływu takich danych oraz uchylenia dyrektywy 95/46/WE (zwanego „rozporządzeniem RODO”),w odniesieniu do przetwarzania danych osobowych, wymienionych w ust. 1:
+administratorem danych osobowych jest Minister;
+przetwarzanie danych osobowych odbywa się na podstawie udzielonej zgody na przetwarzanie danych osobowych (art. 6  ust. 1  lit. a RODO);
+dane osobowe przetwarzane są w celu realizacji usługi udostępnia ofert pracy z CBOP;
+dane osobowe przechowywane są przez Administratora danych osobowych na czas niezbędny do realizacji usługi;
+przysługuje mi prawo do uzyskania dostępu do swoich danych, zażądania sprostowania danych osobowych, wniesienia sprzeciwu, usunięcia lub ograniczenia przetwarzania danych;
+przysługuje mi prawo do wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych;
+dane kontaktowe inspektora ochrony danych w Ministerstwie: iodo@mrips.gov.pl
+……………………………………………………………
+Miejscowość, data
+………………………………………………………………
+Podpis reprezentanta Podmiotu ubiegającego się o udostępnienie danych
+Załącznik:
+Instrukcja pobierania danych z CBOP.

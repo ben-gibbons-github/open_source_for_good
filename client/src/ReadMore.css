@@ -1,0 +1,23 @@
+/* "Read more" (ReadMore.tsx). */
+.read-more { position: relative; }
+.read-more__clip { overflow: hidden; }
+/* The measuring copy: same width and type as what is shown, never seen or focused. */
+.read-more__measure { position: absolute; top: 0; left: 0; right: 0; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+.read-more__bullets { margin: 6px 0 0; padding-left: 18px; list-style: disc; }
+.read-more__bullets li { margin: 0 0 4px; }
+.read-more__toggle {
+  margin-top: 8px;
+  padding: 4px 12px;
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary);
+  cursor: pointer;
+}
+.read-more__toggle:hover { background: var(--soft); }
+.read-more__toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.read-more__toggle--inline { display: inline; margin: 0; padding: 0; border: 0; font-size: inherit; }
+.read-more__toggle--inline:hover { background: none; text-decoration: underline; }

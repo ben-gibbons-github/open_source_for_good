@@ -1,0 +1,63 @@
+/* A summary's sources dropdown and AI line on one row (SummaryFoot): the line at the far right; an open sources list
+   takes the whole row and the line drops below it. */
+.summary-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 6px;
+}
+
+.summary-foot > .sources-disclosure {
+  margin-top: 0;
+}
+
+.summary-foot > .sources-disclosure[open] {
+  flex-basis: 100%;
+}
+
+/* The small line under every AI summary (AiProvenance.tsx). */
+.ai-provenance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px 0;
+  margin: 6px 0 0 auto;
+  text-align: right;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.ai-provenance__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+/* The dot trails each item, so a wrapped line starts with words, not a dot. */
+.ai-provenance__item:not(:last-child)::after {
+  margin: 0 6px;
+  content: '·';
+}
+
+.ai-provenance__item .icon {
+  font-size: 12px;
+}
+
+.ai-provenance__disclaimer {
+  border-bottom: 1px dotted currentcolor;
+  cursor: help;
+}
+
+.ai-provenance__report {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ai-provenance__report:hover,
+.ai-provenance__report:focus-visible {
+  color: var(--primary);
+}

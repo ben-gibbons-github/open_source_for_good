@@ -1,0 +1,59 @@
+# Eightfold career sites (EightfoldAPI.ts): tenant|domain|name. Found in Common Crawl 2026-09-28; employers already scraped via Workday are left out.
+elcompanies|elcompanies.com|The Estée Lauder Companies
+lamresearch|lamresearch.com|Lam Research
+arcadis|arcadis.com|Arcadis
+vodafone|vodafone.com|Vodafone
+mercadolibre|mercadolibre.com|Mercado Libre
+slb|slb.com|SLB
+bostonscientific|bostonscientific.com|Boston Scientific
+ericsson|ericsson.com|Ericsson
+mtsi-va|mtsi-va.com|Modern Technology Solutions
+plexus|plexus.com|Plexus
+ralliant|ralliant.com|Ralliant
+fortive|fortive.com|Fortive
+nab|nab.com.au|National Australia Bank
+ukg|ukg.com|UKG
+vialto|vialto.com|Vialto Partners
+britishcouncil|britishcouncil.org|British Council
+ccep|ccep.com|Coca-Cola Europacific Partners
+puertoricogov|puertoricogov.com|Government of Puerto Rico
+amdocs|amdocs.com|Amdocs
+
+# Added 2026-09-28: boards found on employers' own websites (US colleges from IPEDS; impact-sector organisations from Wikidata), read through the scraper's endpoint and checked for noindex, Content-Signal and the employer's terms first.
+app|vizientinc.com|Vizient, Inc.
+
+# From IRS Form 990 open data (US nonprofits with 100+ staff in health, education, social and community services, disability, veterans and environment), 2026-09-28: each board checked through its scraper's endpoint and preflighted. Names are the platform's own, or checked by hand against the platform (a nonprofit's site sometimes links another organisation's jobs); student, staff-only and test boards left out.
+premierhealth|premierhealth.com|Premier Health
+
+# Found via charities in England and Wales (£100k-£1M income) linking them, 2026-09-28: named for the employer that owns each board (checked by hand), not the linking charity.
+paypal|paypal.com|PayPal
+
+# From Wikidata (CC0): organisations with 1,000+ employees and a website, 2026-09-28: each board checked through its scraper's endpoint and preflighted (employers whose terms forbid bots or reuse left out); names checked by hand against the platform; staff-only portals and sites that repeat a listed site left out.
+lockheedmartin|lockheedmartin.com|Lockheed Martin
+ngc|northropgrumman.com|Northrop Grumman Corporation
+aexp|americanexpress.com|American Express
+micron|micron.com|Micron Technology
+corteva|corteva.com|Corteva
+amgen|amgen.com|Amgen
+activision|blizzard.com|Activision Blizzard
+qualcomm|qualcomm.com|Qualcomm
+
+# From B Corp/EU register, IRS nonprofits, listed companies and colleges, 2026-09-28: each board checked and preflighted; names from the platform or checked (Oracle sites, ADP settings, Lever/Ashby/Greenhouse boards).
+citi|citigroup.com|Citi
+albemarle|albemarle.com|Albemarle
+bayer|bayer.com|Bayer
+starbucks|starbucks.com|Starbucks
+nvidia|nvidia.com|NVIDIA
+vale|vale.com|Vale
+coca-colafemsa|femsa.com|Femsa
+kdrp|keurigdrpepper.com|Keurig Dr Pepper
+mtb|mtb.com|M&T Bank
+
+# Wikidata businesses with 2+ Wikipedia links and a website (CC0)
+mlp|mlp.com|Millennium Management
+# From Common Crawl's URL index (*.eightfold.ai, newest 8 crawls), 2026-10-03: employers no other source covers, checked through the
+# pcsx search API (HSBC, NetApp, BCG, Alnylam, Freeport-McMoRan, Insight, STMicroelectronics, Symetra, MM Group, Microsoft AI and
+# Liberty Mutual answered 403 and were left out); preflighted.
+infineon|infineon.com|Infineon Technologies
+dsm|dsm.com|dsm-firmenich
+atb|atb.com|ATB Financial

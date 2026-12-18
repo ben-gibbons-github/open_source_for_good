@@ -1,0 +1,290 @@
+# added 2026-10-05 by the agent: linked from the websites of nonprofits with 100+ staff (IRS Form 990 e-file data, public domain), 30 jobs listed
+accesshealthla|Access Health Louisiana
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-43 index (pm.healthcaresource.com URLs), named from each board, 227 jobs listed
+alamedahighland|Alameda Health System
+# added 2026-10-04 by the agent: linked from the hospitals' own websites (Wikidata US hospital seeds, 2026-10-04), 67 jobs listed
+alicepeckday|Alice Peck Day Memorial Hospital
+# added 2026-10-04 by the agent: Common Crawl index CC-MAIN-2025-47 (pm.healthcaresource.com URLs), 2026-10-04, 257 jobs listed
+anmed|AnMed
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-33 index (pm.healthcaresource.com URLs), named from each board, 117 jobs listed
+appalachian|UNC Health Appalachian
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-43 index (pm.healthcaresource.com URLs), named from each board, 302 jobs listed
+archbold|Archbold Medical Center
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-13 and CC-MAIN-2025-08 indexes (pm.healthcaresource.com URLs), named from each board, 86 jobs listed
+ashtabula|Ashtabula Regional Medical Center
+# HealthcareSource Position Manager career sites (HealthcareSourceAPI.ts): client|employer, the client as in
+# pm.healthcaresource.com/CS/{client}. Found on hospitals' own websites (Wikidata seeds, 2026-10-04).
+# added 2026-10-04 by the agent: linked from the hospitals' own websites (Wikidata US hospital seeds, 2026-10-04), 208 jobs listed
+auburnhospital|Auburn Community Hospital
+# added 2026-10-04 by the agent: linked from the hospitals' own websites (Wikidata US hospital seeds, 2026-10-04), 222 jobs listed
+aultman|Aultman Health Foundation
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2024-33 and CC-MAIN-2024-18 (pm.healthcaresource.com captures), 2026-10-05, 126 jobs listed
+baptistdeaconess|Baptist Health Deaconess Madisonville
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2024-46 and CC-MAIN-2024-42 (pm.healthcaresource.com captures), 2026-10-05, 190 jobs listed
+baxter|Baxter Health
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-43 index (pm.healthcaresource.com URLs), named from each board, 51 jobs listed
+bbgh|Box Butte General Hospital
+# added 2026-10-04 by the agent: Common Crawl index CC-MAIN-2025-47 (pm.healthcaresource.com URLs), 2026-10-04, 143 jobs listed
+bch|Boulder Community Health
+# added 2026-10-04 by the agent: Common Crawl index CC-MAIN-2025-47 (pm.healthcaresource.com URLs), 2026-10-04, 18 jobs listed
+bchealth|Buchanan County Health Center
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-43 index (pm.healthcaresource.com URLs), named from each board, 749 jobs listed
+beaconhealthsystem|Beacon Health System
+# added 2026-10-04 by the agent: linked from the hospitals' own websites (Wikidata US hospital seeds, 2026-10-04), 377 jobs listed
+berkshire|Berkshire Health Systems
+# added 2026-10-04 by the agent: Common Crawl index CC-MAIN-2025-47 (pm.healthcaresource.com URLs), 2026-10-04, 163 jobs listed
+blessing|Blessing Hospital
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-30 index (pm.healthcaresource.com URLs), named from each board, 147 jobs listed
+blueridge|UNC Health Blue Ridge
+# added 2026-10-05 by the agent: linked from the websites of nonprofits with 100+ staff (IRS Form 990 e-file data, public domain), 166 jobs listed
+brocktonhospital|Signature Healthcare Brockton Hospital
+# added 2026-10-04 by the agent: Common Crawl index CC-MAIN-2025-47 (pm.healthcaresource.com URLs), 2026-10-04, 329 jobs listed
+bryan|Bryan Health
+# added 2026-10-04 by the agent: linked from the hospitals' own websites (Wikidata US hospital seeds, 2026-10-04), 346 jobs listed
+caromont|CaroMont Health
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-26 and CC-MAIN-2024-51 (pm.healthcaresource.com captures), 2026-10-05, 176 jobs listed
+carteret|Carteret Health Care
+# added 2026-10-04 by the agent: Common Crawl index CC-MAIN-2025-47 (pm.healthcaresource.com URLs), 2026-10-04, 26 jobs listed
+casacolina|Casa Colina
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-13 and CC-MAIN-2025-08 indexes (pm.healthcaresource.com URLs), named from each board, 82 jobs listed
+cchwyo|Campbell County Health
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-43 index (pm.healthcaresource.com URLs), named from each board, 5 jobs listed
+centralvalleymedicalcenter|Central Valley Medical Center
+# added 2026-10-10 by the agent: Common Crawl URL index CC-MAIN-2026-34 (pm.healthcaresource.com), named from each board, 274 jobs listed
+chartercare|CharterCARE of Rhode Island
+# added 2026-10-05 by the agent: linked from the websites of nonprofits with 100+ staff (IRS Form 990 e-file data, public domain), 162 jobs listed
+chc|Med Center Health
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-26 and CC-MAIN-2024-51 (pm.healthcaresource.com captures), 2026-10-05, 2 jobs listed
+chesapeakeregional|Chesapeake Regional Healthcare
+# added 2026-10-04 by the agent: linked from the hospitals' own websites (Wikidata US hospital seeds, 2026-10-04), 96 jobs listed
+cheshire|Cheshire Medical Center
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-33 index (pm.healthcaresource.com URLs), named from each board, 71 jobs listed
+claxtonhepburn|North Star Health Alliance
+# added 2026-10-05 by the agent: linked from the websites of nonprofits with 100+ staff (IRS Form 990 e-file data, public domain), 161 jobs listed
+cmcsc|Conway Medical Center
+# added 2026-10-04 by the agent: Common Crawl index CC-MAIN-2025-47 (pm.healthcaresource.com URLs), 2026-10-04, 101 jobs listed
+cmh|Calvert Health System
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2024-33 and CC-MAIN-2024-18 (pm.healthcaresource.com captures), 2026-10-05, 83 jobs listed
+columbiamemorial|Columbia Memorial Hospital
+# added 2026-10-04 by the agent: Common Crawl index CC-MAIN-2025-47 (pm.healthcaresource.com URLs), 2026-10-04, 94 jobs listed
+columbus|Columbus Regional Health
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-43 index (pm.healthcaresource.com URLs), named from each board, 365 jobs listed
+comhs|Powers Health
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-13 and CC-MAIN-2025-08 indexes (pm.healthcaresource.com URLs), named from each board, 1 jobs listed
+cornwall|Montefiore St. Luke's Cornwall
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-13 and CC-MAIN-2025-08 indexes (pm.healthcaresource.com URLs), named from each board, 110 jobs listed
+cpgh|Central Peninsula Hospital
+# added 2026-10-05 by the agent: linked from a nonprofit network's website (NALCAB; IRS Form 990 e-file data, public domain), 106 jobs listed
+cplc|Chicanos Por La Causa
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-13 and CC-MAIN-2025-08 indexes (pm.healthcaresource.com URLs), named from each board, 17 jobs listed
+craighospital|Craig Hospital
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-43 index (pm.healthcaresource.com URLs), named from each board, 139 jobs listed
+crmchealth|Cookeville Regional Medical Center
+# added 2026-10-04 by the agent: linked from the hospitals' own websites (Wikidata US hospital seeds, 2026-10-04), 162 jobs listed
+crouse|Crouse Hospital
+# added 2026-10-04 by the agent: linked from the hospitals' own websites (Wikidata US hospital seeds, 2026-10-04), 14 jobs listed
+dcmh|Decatur County Memorial Hospital
+# added 2026-10-04 by the agent: Common Crawl index CC-MAIN-2025-47 (pm.healthcaresource.com URLs), 2026-10-04, 34 jobs listed
+dech|Down East Community Hospital
+# added 2026-10-04 by the agent: linked from the hospitals' own websites (Wikidata US hospital seeds, 2026-10-04), 37 jobs listed
+dhamtascutney|Mt. Ascutney Hospital and Health Center
+# added 2026-10-04 by the agent: linked from the hospitals' own websites (Wikidata US hospital seeds, 2026-10-04), 56 jobs listed
+dhanortheasternvt|Northeastern Vermont Regional Hospital
+# added 2026-10-04 by the agent: Common Crawl index CC-MAIN-2025-47 (pm.healthcaresource.com URLs), 2026-10-04, 26 jobs listed
+diakon|Diakon
+# added 2026-10-04 by the agent: linked from the hospitals' own websites (Wikidata US hospital seeds, 2026-10-04), 132 jobs listed
+eamc|East Alabama Medical Center
+# added 2026-10-10 by the agent: Common Crawl URL index CC-MAIN-2026-34 (pm.healthcaresource.com), named from each board, 1 jobs listed
+eastjefferson|East Jefferson General Hospital
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-26 and CC-MAIN-2024-51 (pm.healthcaresource.com captures), 2026-10-05, 344 jobs listed
+ehendrick|Hendrick Health
+# added 2026-10-04 by the agent: linked from the hospitals' own websites (Wikidata US hospital seeds, 2026-10-04), 303 jobs listed
+ellishospital|Ellis Medicine
+# added 2026-10-04 by the agent: linked from the hospitals' own websites (Wikidata US hospital seeds, 2026-10-04), 205 jobs listed
+emerson|Emerson Health
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-33 index (pm.healthcaresource.com URLs), named from each board, 117 jobs listed
+eogh|CareWell Health
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-43 index (pm.healthcaresource.com URLs), named from each board, 29 jobs listed
+exeterhospital|Exeter Hospital
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-26 and CC-MAIN-2024-51 (pm.healthcaresource.com captures), 2026-10-05, 388 jobs listed
+forresthealth|Forrest General Hospital
+# added 2026-10-05 by the agent: linked from the websites of nonprofits with 100+ staff (IRS Form 990 e-file data, public domain), 54 jobs listed
+giffordhealthcare|Gifford Health Care
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-43 index (pm.healthcaresource.com URLs), named from each board, 132 jobs listed
+goodshepherdrehab|Good Shepherd Rehabilitation Network
+# added 2026-10-05 by the agent: linked from the websites of nonprofits with 100+ staff (IRS Form 990 e-file data, public domain), 180 jobs listed
+goshen|Goshen Health
+# added 2026-10-04 by the agent: Common Crawl index CC-MAIN-2025-47 (pm.healthcaresource.com URLs), 2026-10-04, 34 jobs listed
+greenecountyhospital|Greene County General Hospital
+# added 2026-10-05 by the agent: linked from the websites of nonprofits with 100+ staff (IRS Form 990 e-file data, public domain), 139 jobs listed
+hannibal|Hannibal Regional Healthcare System
+# added 2026-10-05 by the agent: linked from the websites of nonprofits with 100+ staff (IRS Form 990 e-file data, public domain), 272 jobs listed
+hhcs|Hunterdon Health
+# added 2026-10-04 by the agent: Common Crawl index CC-MAIN-2025-47 (pm.healthcaresource.com URLs), 2026-10-04, 60 jobs listed
+holycrossmedicalcenter|Holy Cross Medical Center
+# added 2026-10-04 by the agent: linked from the hospitals' own websites (Wikidata US hospital seeds, 2026-10-04), 156 jobs listed
+holyokehealth|Holyoke Medical Center
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-13 and CC-MAIN-2025-08 indexes (pm.healthcaresource.com URLs), named from each board, 129 jobs listed
+holzer|Holzer Health System
+# added 2026-10-05 by the agent: linked from the websites of nonprofits with 100+ staff (IRS Form 990 e-file data, public domain), 82 jobs listed
+hom|Hospice of Michigan
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-13 and CC-MAIN-2025-08 indexes (pm.healthcaresource.com URLs), named from each board, 90 jobs listed
+hov|Hospice of the Valley
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2024-46 and CC-MAIN-2024-42 (pm.healthcaresource.com captures), 2026-10-05, 5 jobs listed
+hovvolunteer|Hospice of the Valley-Volunteers
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-43 index (pm.healthcaresource.com URLs), named from each board, 22 jobs listed
+hscmh|Hot Springs Health
+# added 2026-10-04 by the agent: linked from the hospitals' own websites (Wikidata US hospital seeds, 2026-10-04), 25 jobs listed
+hvr|Valley Regional Hospital
+# added 2026-10-04 by the agent: Common Crawl index CC-MAIN-2025-47 (pm.healthcaresource.com URLs), 2026-10-04, 26 jobs listed
+jeffersoncountyhealthcenter|Jefferson County Health Center
+# added 2026-10-10 by the agent: Common Crawl URL index CC-MAIN-2026-34 (pm.healthcaresource.com), named from each board, 65 jobs listed
+jonesmemorial|Jones Memorial Hospital
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-26 and CC-MAIN-2024-51 (pm.healthcaresource.com captures), 2026-10-05, 18 jobs listed
+kcmh|Integrated Services of Kalamazoo
+# added 2026-10-05 by the agent: linked from the websites of nonprofits with 100+ staff (IRS Form 990 e-file data, public domain), 127 jobs listed
+kidspeace|KidsPeace
+# added 2026-10-04 by the agent: linked from the hospitals' own websites (Wikidata US hospital seeds, 2026-10-04), 258 jobs listed
+kingsdaughters|Children's Hospital of The King's Daughters
+# added 2026-10-04 by the agent: linked from the hospitals' own websites (Wikidata US hospital seeds, 2026-10-04), 190 jobs listed
+kootenai|Kootenai Health
+# added 2026-10-10 by the agent: Common Crawl URL index CC-MAIN-2026-34 (pm.healthcaresource.com), named from each board, 127 jobs listed
+lakeregional|Lake Regional Health System
+# added 2026-10-04 by the agent: linked from the hospitals' own websites (Wikidata US hospital seeds, 2026-10-04), 447 jobs listed
+lawrence|Merrimack Health
+# added 2026-10-04 by the agent: Common Crawl index CC-MAIN-2025-47 (pm.healthcaresource.com URLs), 2026-10-04, 691 jobs listed
+libertycareers|Liberty Health
+# added 2026-10-04 by the agent: linked from the hospitals' own websites (Wikidata US hospital seeds, 2026-10-04), 113 jobs listed
+limamemorial|Lima Memorial Health System
+# added 2026-10-04 by the agent: linked from the hospitals' own websites (Wikidata US hospital seeds, 2026-10-04), 64 jobs listed
+lompocvmc|Lompoc Valley Medical Center
+# added 2026-10-04 by the agent: Common Crawl index CC-MAIN-2025-47 (pm.healthcaresource.com URLs), 2026-10-04, 45 jobs listed
+major|Major Hospital
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2024-46 and CC-MAIN-2024-42 (pm.healthcaresource.com captures), 2026-10-05, 211 jobs listed
+maricopa|Valleywise Health System
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-30 index (pm.healthcaresource.com URLs), named from each board, 28 jobs listed
+masongeneral|Mason Health
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-26 and CC-MAIN-2024-51 (pm.healthcaresource.com captures), 2026-10-05, 66 jobs listed
+mdh|McDonough District Hospital
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-43 index (pm.healthcaresource.com URLs), named from each board, 195 jobs listed
+medicalcenterhealth|Medical Center Hospital
+# added 2026-10-04 by the agent: Common Crawl index CC-MAIN-2025-47 (pm.healthcaresource.com URLs), 2026-10-04, 41 jobs listed
+melmark|Melmark
+# added 2026-10-04 by the agent: Common Crawl index CC-MAIN-2025-47 (pm.healthcaresource.com URLs), 2026-10-04, 116 jobs listed
+mgh|Marion Health
+# added 2026-10-04 by the agent: Common Crawl index CC-MAIN-2025-47 (pm.healthcaresource.com URLs), 2026-10-04, 76 jobs listed
+mgmc|Mary Greeley Medical Center
+# added 2026-10-10 by the agent: Common Crawl URL index CC-MAIN-2026-34 (pm.healthcaresource.com), named from each board, 128 jobs listed
+mhcc|Memorial Healthcare
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2024-33 and CC-MAIN-2024-18 (pm.healthcaresource.com captures), 2026-10-05, 1 jobs listed
+moffitt|H. Lee Moffitt Cancer Center
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-30 index (pm.healthcaresource.com URLs), named from each board, 10 jobs listed
+montefiorenyack|Montefiore Nyack
+# added 2026-10-04 by the agent: Common Crawl index CC-MAIN-2025-47 (pm.healthcaresource.com URLs), 2026-10-04, 65 jobs listed
+morrishospital|Morris Hospital
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-43 index (pm.healthcaresource.com URLs), named from each board, 33 jobs listed
+mrhc|Magnolia Regional Health Center
+# added 2026-10-05 by the agent: linked from the websites of nonprofits with 100+ staff (IRS Form 990 e-file data, public domain), 299 jobs listed
+narmc|Northeast Alabama Regional Medical Center
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2024-46 and CC-MAIN-2024-42 (pm.healthcaresource.com captures), 2026-10-05, 90 jobs listed
+national|National Jewish Health
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-26 and CC-MAIN-2024-51 (pm.healthcaresource.com captures), 2026-10-05, 32 jobs listed
+necc|New England Center for Children Inc
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2024-46 and CC-MAIN-2024-42 (pm.healthcaresource.com captures), 2026-10-05, 200 jobs listed
+nkch|North Kansas City Hospital
+# added 2026-10-04 by the agent: Common Crawl index CC-MAIN-2025-47 (pm.healthcaresource.com URLs), 2026-10-04, 25 jobs listed
+nmrmc|Neosho Memorial Regional Medical Center
+# added 2026-10-04 by the agent: linked from the hospitals' own websites (Wikidata US hospital seeds, 2026-10-04), 44 jobs listed
+northcountry|North Country Hospital
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-43 index (pm.healthcaresource.com URLs), named from each board, 112 jobs listed
+northeastrehab|Northeast Rehabilitation Hospital Network
+# added 2026-10-05 by the agent: linked from the websites of nonprofits with 100+ staff (IRS Form 990 e-file data, public domain), 27 jobs listed
+orchardhospital|Orchard Hospital
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2024-46 and CC-MAIN-2024-42 (pm.healthcaresource.com captures), 2026-10-05, 36 jobs listed
+orthopedicone|Orthopedic One
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-43 index (pm.healthcaresource.com URLs), named from each board, 79 jobs listed
+ozarks|Ozarks Health Care
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2024-46 and CC-MAIN-2024-42 (pm.healthcaresource.com captures), 2026-10-05, 107 jobs listed
+pacificahospital|Pacifica Hospital of the Valley
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-43 index (pm.healthcaresource.com URLs), named from each board, 126 jobs listed
+pediatricassociates|Pediatric Associates (Florida)
+# added 2026-10-04 by the agent: linked from the hospitals' own websites (Wikidata US hospital seeds, 2026-10-04), 104 jobs listed
+ppg|Parkview Physicians Group
+# added 2026-10-05 by the agent: linked from the websites of nonprofits with 100+ staff (IRS Form 990 e-file data, public domain), 10 jobs listed
+psvcare|Pediatric Specialists of Virginia
+# added 2026-10-04 by the agent: Common Crawl index CC-MAIN-2025-47 (pm.healthcaresource.com URLs), 2026-10-04, 82 jobs listed
+pvhmc|Pomona Valley Hospital Medical Center
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-33 index (pm.healthcaresource.com URLs), named from each board, 181 jobs listed
+randolph|Randolph Health
+# added 2026-10-04 by the agent: linked from the hospitals' own websites (Wikidata US hospital seeds, 2026-10-04), 115 jobs listed
+rcmc|Rush Copley Medical Center
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-33 index (pm.healthcaresource.com URLs), named from each board, 493 jobs listed
+renownhealth|Renown Health
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-30 index (pm.healthcaresource.com URLs), named from each board, 115 jobs listed
+restoretherapy|Restore Therapy Services
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-13 and CC-MAIN-2025-08 indexes (pm.healthcaresource.com URLs), named from each board, 44 jobs listed
+rrh|Ridgecrest Regional Hospital
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-26 and CC-MAIN-2024-51 (pm.healthcaresource.com captures), 2026-10-05, 117 jobs listed
+rrmc|Rutland Regional Medical Center
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-33 index (pm.healthcaresource.com URLs), named from each board, 2093 jobs listed
+rwjbarnabashealth|RWJBarnabas Health
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2024-46 and CC-MAIN-2024-42 (pm.healthcaresource.com captures), 2026-10-05, 277 jobs listed
+samhealth|Samaritan Health Services
+# added 2026-10-04 by the agent: linked from the hospitals' own websites (Wikidata US hospital seeds, 2026-10-04), 237 jobs listed
+saratogacare|Saratoga Hospital
+# added 2026-10-04 by the agent: Common Crawl index CC-MAIN-2025-47 (pm.healthcaresource.com URLs), 2026-10-04, 60 jobs listed
+sgmh|San Gorgonio Memorial Hospital
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-33 index (pm.healthcaresource.com URLs), named from each board, 478 jobs listed
+shannonhealth|Shannon Health
+# added 2026-10-04 by the agent: linked from the hospitals' own websites (Wikidata US hospital seeds, 2026-10-04), 74 jobs listed
+sheridanhospital|Sheridan Memorial Hospital
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-13 and CC-MAIN-2025-08 indexes (pm.healthcaresource.com URLs), named from each board, 196 jobs listed
+sinai|Sinai Chicago
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2024-46 and CC-MAIN-2024-42 (pm.healthcaresource.com captures), 2026-10-05, 337 jobs listed
+sjchs|St. Joseph's/Candler
+# added 2026-10-04 by the agent: linked from the hospitals' own websites (Wikidata US hospital seeds, 2026-10-04), 100 jobs listed
+southcounty|South County Hospital
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2024-33 and CC-MAIN-2024-18 (pm.healthcaresource.com captures), 2026-10-05, 178 jobs listed
+southwestgeneral|Southwest General
+# added 2026-10-05 by the agent: linked from the websites of nonprofits with 100+ staff (IRS Form 990 e-file data, public domain), 199 jobs listed
+srhc|Salina Regional Health Center
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-26 and CC-MAIN-2024-51 (pm.healthcaresource.com captures), 2026-10-05, 45 jobs listed
+stanthony|Saint Anthony Hospital
+# added 2026-10-04 by the agent: Common Crawl index CC-MAIN-2025-47 (pm.healthcaresource.com URLs), 2026-10-04, 300 jobs listed
+stbernardshealthcare|St. Bernards Healthcare
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2024-33 and CC-MAIN-2024-18 (pm.healthcaresource.com captures), 2026-10-05, 207 jobs listed
+stclair|St. Clair Hospital
+# added 2026-10-04 by the agent: Common Crawl index CC-MAIN-2025-47 (pm.healthcaresource.com URLs), 2026-10-04, 91 jobs listed
+stillwater|Stillwater Medical Center
+# added 2026-10-04 by the agent: linked from the hospitals' own websites (Wikidata US hospital seeds, 2026-10-04), 71 jobs listed
+svhealthcare|Southwestern Vermont Health Care
+# added 2026-10-04 by the agent: Common Crawl index CC-MAIN-2025-47 (pm.healthcaresource.com URLs), 2026-10-04, 33 jobs listed
+svmd|Silicon Valley Medical Development
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-43 index (pm.healthcaresource.com URLs), named from each board, 31 jobs listed
+sweetwatermemorial|Memorial Hospital of Sweetwater County
+# added 2026-10-05 by the agent: linked from a college's website (IPEDS institution websites, public domain), named from the board, 92 jobs listed
+thibodaux|Thibodaux Regional Health System
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-33 index (pm.healthcaresource.com URLs), named from each board, 13 jobs listed
+tomahhospital|Tomah Health
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-30 index (pm.healthcaresource.com URLs), named from each board, 332 jobs listed
+uhs|Froedtert South, Inc.
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-43 index (pm.healthcaresource.com URLs), named from each board, 196 jobs listed
+umcelpaso|University Medical Center of El Paso
+# added 2026-10-04 by the agent: linked from the hospitals' own websites (Wikidata US hospital seeds, 2026-10-04), 302 jobs listed
+unionhospital|Union Health
+# added 2026-10-04 by the agent: linked from the hospitals' own websites (Wikidata US hospital seeds, 2026-10-04), 1004 jobs listed
+universityhealthsystem|University Health (San Antonio)
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2024-46 and CC-MAIN-2024-42 (pm.healthcaresource.com captures), 2026-10-05, 86 jobs listed
+upson|Upson Regional Medical Center
+# added 2026-10-04 by the agent: Common Crawl index CC-MAIN-2025-47 (pm.healthcaresource.com URLs), 2026-10-04, 29 jobs listed
+vgh|EvergreenHealth Monroe
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-13 and CC-MAIN-2025-08 indexes (pm.healthcaresource.com URLs), named from each board, 1 jobs listed
+waterbury|Waterbury Hospital
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-13 and CC-MAIN-2025-08 indexes (pm.healthcaresource.com URLs), named from each board, 72 jobs listed
+westpark|Cody Regional Health
+# added 2026-10-05 by the agent: linked from the websites of nonprofits with 100+ staff (IRS Form 990 e-file data, public domain), 440 jobs listed
+wkhs|Willis Knighton Health
+# added 2026-10-04 by the agent: Common Crawl index CC-MAIN-2025-47 (pm.healthcaresource.com URLs), 2026-10-04, 621 jobs listed
+wmc1|Westchester Medical Center
+# added 2026-10-05 by the agent: Common Crawl CC-MAIN-2025-43 index (pm.healthcaresource.com URLs), named from each board, 105 jobs listed
+yorkhospital|York Hospital

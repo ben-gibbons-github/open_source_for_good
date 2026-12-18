@@ -1,0 +1,80 @@
+.report-dialog {
+  max-width: 560px;
+  width: calc(100vw - 32px);
+}
+
+.report-dialog__form,
+.report-dialog__done {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 4px 2px 8px;
+  color: var(--ink);
+}
+
+.report-dialog__about {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.report-dialog__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.report-dialog__field select,
+.report-dialog__field textarea,
+.report-dialog__field input {
+  font: inherit;
+  font-weight: 400;
+  padding: 8px 10px;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--ink);
+}
+
+.report-dialog__field textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.report-dialog__note {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.report-dialog__error {
+  margin: 0;
+  color: #b42318;
+  font-weight: 600;
+}
+
+.report-dialog__button {
+  align-self: flex-start;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: var(--white);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.report-dialog__button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* The honeypot: out of sight and out of the tab order for people. */
+.report-dialog__trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}

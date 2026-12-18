@@ -1,0 +1,30 @@
+{
+  "name": "open_source_for_good",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node -e \"const {execSync}=require('child_process');try{execSync('lsof -ti:4200,3210 | xargs kill -9',{stdio:'ignore'})}catch{}\" && concurrently --kill-others --kill-others-on-fail -n server,client -c cyan,magenta \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "override": "node -e \"const {execSync}=require('child_process');try{execSync('lsof -ti:4200,3210 | xargs kill -9',{stdio:'ignore'})}catch{}\" && concurrently --kill-others --kill-others-on-fail -n server,client -c red,magenta \"CACHE_ONLY_SCRAPING=1 npm run override --prefix server\" \"npm run dev --prefix client\"",
+    "quickDev": "node -e \"const {execSync}=require('child_process');try{execSync('lsof -ti:4200,3210 | xargs kill -9',{stdio:'ignore'})}catch{}\" && concurrently --kill-others --kill-others-on-fail -n server,client -c cyan,magenta \"CACHE_ONLY_SCRAPING=1 npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "backupDB": "node scripts/backupDB.mjs",
+    "restoreDB": "node scripts/restoreDB.mjs",
+    "harvest-slugs": "node --env-file=server/.env scripts/harvestCompanySlugs.mjs",
+    "extract-ats-slugs": "node scripts/extractAtsSlugsFromJobsDb.mjs",
+    "import-open-ats-datasets": "node scripts/importOpenAtsDatasets.mjs",
+    "validate-workday-boards": "node scripts/validateWorkdayBoards.mjs",
+    "http-cache": "npm --prefix server run http-cache --",
+    "reloadCache": "node scripts/reloadCache.mjs",
+    "reloadCacheModify": "node scripts/reloadCacheModify.mjs",
+    "reload-scraper": "node scripts/reloadScraper.mjs",
+    "test-llm": "tsx server/src/llms/testAskLLM.ts",
+    "job-enrichment": "npm --prefix server run job-enrichment --"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "tsx": "^4.22.0"
+  }
+}

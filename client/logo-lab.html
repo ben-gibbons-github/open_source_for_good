@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logo Lab | Open Source for Good</title>
+  <style>
+    @font-face {
+      font-family: "Hanken Grotesk";
+      src: url("/node_modules/@fontsource/hanken-grotesk/files/hanken-grotesk-latin-400-normal.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Hanken Grotesk";
+      src: url("/node_modules/@fontsource/hanken-grotesk/files/hanken-grotesk-latin-600-normal.woff2") format("woff2");
+      font-weight: 600;
+      font-display: swap;
+    }
+    :root {
+      font-family: "Hanken Grotesk", sans-serif;
+      color: #131b2e;
+      background: #eef1f4;
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .lab-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 76px;
+      padding: 14px 28px;
+      border-bottom: 1px solid #d9dee4;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+    }
+    .lab-heading { min-width: 210px; }
+    .lab-heading h1 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: 0; }
+    .lab-heading p { margin: 3px 0 0; color: #65706c; font-size: 12px; }
+    .controls { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+    .control, .control-button {
+      display: inline-flex;
+      min-height: 38px;
+      align-items: center;
+      gap: 8px;
+      padding: 0 12px;
+      border: 1px solid #cbd2d8;
+      border-radius: 7px;
+      color: #34413e;
+      background: #fff;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .control input { accent-color: #00685f; }
+    .control-button[aria-pressed="true"] { border-color: #00685f; color: #00685f; background: #e9f7f3; }
+    main { padding: 28px; }
+    .batch { margin: 0 auto 36px; max-width: 1560px; }
+    .batch-heading { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+    .batch-heading h2 { margin: 0; font-size: 13px; font-weight: 600; text-transform: uppercase; }
+    .batch-heading span { color: #75817d; font-size: 11px; }
+    .logo-grid { display: grid; grid-template-columns: repeat(4, minmax(260px, 1fr)); gap: 10px; }
+    .logo-card {
+      position: relative;
+      min-width: 0;
+      border: 1px solid #dce1e5;
+      border-radius: 8px;
+      background: #fff;
+      overflow: hidden;
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .logo-card:hover { border-color: #9eaaa6; box-shadow: 0 5px 18px rgba(19, 27, 46, 0.07); }
+    .logo-card.is-favorite { border-color: #00776d; box-shadow: inset 0 0 0 1px #00776d; }
+    .logo-card.is-contender { cursor: pointer; }
+    .logo-card.is-contender:focus-visible { outline: 3px solid #70d9c2; outline-offset: 2px; }
+    .preview {
+      display: flex;
+      height: var(--preview-height, 132px);
+      align-items: center;
+      padding: 22px;
+      background: var(--preview, #fff);
+    }
+    .lockup { display: flex; min-width: 0; align-items: center; gap: 14px; transform: scale(var(--logo-scale, 0.9)); transform-origin: left center; }
+    .mark { width: 64px; height: 64px; flex: none; }
+    .wordmark { white-space: nowrap; color: #131b2e; font-size: 25px; font-weight: 600; letter-spacing: 0; }
+    .logo-card__meta { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 10px 8px 14px; border-top: 1px solid #edf0f2; }
+    .logo-card__number { color: #008378; font-size: 10px; font-weight: 600; }
+    .logo-card__name { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 600; }
+    .icon-button {
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      border: 0;
+      border-radius: 5px;
+      color: #53605c;
+      background: transparent;
+      font-size: 17px;
+    }
+    .icon-button:hover { background: #eef4f2; color: #00685f; }
+    .favorite[aria-pressed="true"] { color: #00776d; background: #e2f4ef; }
+    .empty { padding: 80px 20px; color: #65706c; text-align: center; }
+    .family-dialog {
+      width: min(1500px, calc(100vw - 40px));
+      max-width: none;
+      height: min(900px, calc(100vh - 40px));
+      max-height: none;
+      padding: 0;
+      border: 1px solid #cbd2d8;
+      border-radius: 8px;
+      background: #eef1f4;
+      box-shadow: 0 24px 80px rgba(19, 27, 46, 0.24);
+    }
+    .family-dialog::backdrop { background: rgba(19, 27, 46, 0.58); backdrop-filter: blur(4px); }
+    .family-dialog__header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 70px;
+      padding: 14px 20px;
+      border-bottom: 1px solid #d9dee4;
+      background: rgba(255, 255, 255, 0.96);
+    }
+    .family-dialog__title { margin: 0; font-size: 18px; font-weight: 600; }
+    .family-dialog__count { margin: 3px 0 0; color: #65706c; font-size: 12px; }
+    .family-dialog__close { width: 38px; height: 38px; border: 1px solid #cbd2d8; border-radius: 7px; color: #34413e; background: #fff; font-size: 24px; line-height: 1; }
+    .family-dialog__body { padding: 20px; }
+    .family-grid { display: grid; grid-template-columns: repeat(3, minmax(300px, 1fr)); gap: 10px; }
+    .alternative-card .preview { height: 118px; padding: 18px; }
+    .alternative-card .logo-card__meta { padding-left: 12px; }
+    @media (max-width: 1180px) { .logo-grid { grid-template-columns: repeat(3, minmax(250px, 1fr)); } }
+    @media (max-width: 860px) {
+      .lab-header { position: static; align-items: flex-start; flex-direction: column; }
+      .controls { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
+      .logo-grid { grid-template-columns: repeat(2, minmax(240px, 1fr)); }
+      .family-grid { grid-template-columns: repeat(2, minmax(240px, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      main, .lab-header { padding: 18px; }
+      .logo-grid { grid-template-columns: 1fr; }
+      .family-dialog { width: 100vw; height: 100vh; border: 0; border-radius: 0; }
+      .family-dialog__body { padding: 12px; }
+      .family-grid { grid-template-columns: 1fr; }
+      .wordmark { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="lab-header">
+    <div class="lab-heading">
+      <h1>Identity studies</h1>
+      <p id="study-count">24 marks · Round 01</p>
+    </div>
+    <div class="controls" aria-label="Logo lab controls">
+      <label class="control">Scale <input id="scale" type="range" min="50" max="115" value="90" /></label>
+      <button class="control-button" id="surface" type="button" aria-pressed="false">Grey surface</button>
+      <button class="control-button" id="favorites-only" type="button" aria-pressed="false">Shortlist only</button>
+    </div>
+  </header>
+  <main id="gallery"></main>
+  <dialog class="family-dialog" id="family-dialog" aria-labelledby="family-title">
+    <header class="family-dialog__header">
+      <div><h2 class="family-dialog__title" id="family-title"></h2><p class="family-dialog__count" id="family-count"></p></div>
+      <button class="family-dialog__close" id="family-close" type="button" aria-label="Close alternatives">×</button>
+    </header>
+    <div class="family-dialog__body"><div class="family-grid" id="family-grid"></div></div>
+  </dialog>
+  <script type="module">
+    const C = { teal: '#00685f', teal2: '#008378', green: '#00a272', mint: '#89f5d7', ink: '#131b2e', white: '#ffffff' }
+    const base = (content, options = {}) => `<svg class="mark" viewBox="0 0 64 64" role="img" aria-label="${options.label || 'Logo mark'}" xmlns="http://www.w3.org/2000/svg">${options.bg === false ? '' : `<rect x="2" y="2" width="60" height="60" rx="${options.radius || 17}" fill="${options.fill || C.teal}"/>`}${content}</svg>`
+    const stroke = (color = C.white, width = 3) => `fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"`
+    const marks = [
+      ['Open leaf', base(`<path d="M18 37C18 23 29 15 47 17c1 18-8 29-22 29-6 0-9-3-9-8 0-9 8-15 22-17M23 42c5-7 10-12 18-17" ${stroke()}/>`)],
+      ['Leaf compass', base(`<circle cx="32" cy="32" r="14" ${stroke(C.white, 2.6)}/><path d="m38 23-4 12-9 6 4-13 9-5Z" fill="${C.white}"/>`)],
+      ['Good route', base(`<path d="M17 43c4-13 12-21 29-24-1 17-8 26-20 26-5 0-8-3-8-7 0-7 7-12 20-15" ${stroke()}/><circle cx="19" cy="43" r="2.5" fill="${C.mint}"/>`)],
+      ['Sprout signal', base(`<path d="M32 46V27m0 6c-8 0-13-5-13-13 8 0 13 5 13 13Zm0-1c0-8 5-13 13-13 0 8-5 13-13 13Z" ${stroke()}/><path d="M21 47h22" ${stroke(C.mint, 2.5)}/>`)],
+      ['Nested leaves', base(`<path d="M17 39c0-13 10-21 27-21 0 17-8 27-21 27-4 0-6-2-6-6Z" ${stroke()}/><path d="M28 38c0-7 5-12 15-13 0 10-5 16-13 16" ${stroke(C.mint, 2.4)}/>`)],
+      ['Leaf check', base(`<path d="M17 34c0-11 9-18 27-18 0 17-8 28-21 28-4 0-6-3-6-10Z" ${stroke()}/><path d="m22 33 6 6 15-18" ${stroke(C.mint, 3.4)}/>`)],
+      ['North star leaf', base(`<path d="M20 40c0-12 9-20 25-21-1 16-9 25-21 25" ${stroke()}/><path d="m32 16 2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z" fill="${C.mint}"/>`)],
+      ['Leaf monogram J', base(`<path d="M19 32c3-9 12-14 27-14-1 17-8 27-21 27-5 0-8-3-8-7" ${stroke()}/><path d="M39 23v11c0 8-4 12-11 12" ${stroke(C.mint, 2.7)}/>`)],
+      ['Two paths', base(`<path d="M18 43c7-11 15-18 28-22M30 36c-7 0-11-4-11-11 7 0 12 4 12 10m3-4c0-7 4-11 11-12 0 8-4 12-11 12Z" ${stroke()}/>`)],
+      ['Seed and orbit', base(`<ellipse cx="32" cy="32" rx="17" ry="10" transform="rotate(-35 32 32)" ${stroke()}/><ellipse cx="32" cy="32" rx="17" ry="10" transform="rotate(35 32 32)" ${stroke(C.mint, 2.2)}/><circle cx="32" cy="32" r="4" fill="${C.white}"/>`)],
+      ['Purpose pin', base(`<path d="M32 47S19 37 19 27a13 13 0 1 1 26 0c0 10-13 20-13 20Z" ${stroke()}/><path d="M26 30c0-6 5-10 13-10 0 8-4 13-10 13" ${stroke(C.mint, 2.5)}/>`)],
+      ['Impact ripple', base(`<circle cx="32" cy="32" r="15" ${stroke(C.white, 2.4)}/><circle cx="32" cy="32" r="9" ${stroke(C.mint, 2.4)}/><path d="M32 37c-5-4-6-8-3-12 5 1 8 5 7 10" fill="${C.white}"/>`)],
+      ['Bridge leaf', base(`<path d="M15 41c6-14 17-22 34-22M20 43c7-8 17-8 24 0" ${stroke()}/><path d="M31 31c0-7 5-11 13-11 0 7-5 12-13 11Z" fill="${C.mint}"/>`)],
+      ['Good horizon', base(`<path d="M15 39h34M20 33c5-10 13-15 25-15-1 11-7 18-16 18" ${stroke()}/><circle cx="18" cy="39" r="3" fill="${C.mint}"/>`)],
+      ['Rising G', base(`<path d="M42 23a15 15 0 1 0 2 16V32H33" ${stroke()}/><path d="M28 30c2-6 7-9 14-9-1 8-5 12-12 12" ${stroke(C.mint, 2.4)}/>`)],
+      ['Open door', base(`<path d="M20 45V20l20-4v29M20 45h25" ${stroke()}/><path d="M27 35c1-7 6-11 13-11-1 8-5 12-13 12Z" fill="${C.mint}"/>`)],
+      ['Shared canopy', base(`<path d="M32 45V31m0 4c-8 0-13-4-14-12 8-1 13 3 14 11m0 0c1-8 6-12 14-11-1 8-6 12-14 12Z" ${stroke()}/><circle cx="20" cy="21" r="3" fill="${C.mint}"/><circle cx="44" cy="21" r="3" fill="${C.mint}"/>`)],
+      ['Forward leaf', base(`<path d="M16 39c4-13 13-20 29-20-1 15-8 24-20 25" ${stroke()}/><path d="m28 28 8 5-8 5" ${stroke(C.mint, 2.8)}/>`)],
+      ['Civic bloom', base(`<path d="M32 33c-9 0-14-5-14-13 8 0 13 4 14 12 1-8 6-12 14-12 0 8-5 13-14 13Zm0 0v13" ${stroke()}/><circle cx="32" cy="30" r="4" fill="${C.mint}"/>`)],
+      ['Pathfinder', base(`<path d="M17 45c3-16 12-25 29-27-2 17-10 26-24 27" ${stroke()}/><path d="M23 39c5-5 10-9 17-13" ${stroke(C.mint, 2.5)}/><path d="m36 25 5 1-2 5" ${stroke(C.mint, 2.5)}/>`)],
+      ['Kindred arcs', base(`<path d="M17 37c0-10 7-17 15-17s15 7 15 17M22 42c3-7 8-11 15-11 4 0 7 1 10 4" ${stroke()}/><path d="M18 37c7 0 12 3 15 9" ${stroke(C.mint, 2.5)}/>`)],
+      ['Leaf aperture', base(`<path d="M32 16c9 5 14 12 14 21-8 0-14-4-17-11m3 22c-9-5-14-12-14-21 8 0 14 4 17 11" ${stroke()}/><circle cx="32" cy="32" r="4" fill="${C.mint}"/>`)],
+      ['Better work', base(`<path d="M18 25h28v20H18z" ${stroke()}/><path d="M26 25v-5h12v5M18 33h28" ${stroke(C.mint, 2.5)}/><path d="M28 39c1-5 4-8 9-8 0 6-3 9-8 9" fill="${C.white}"/>`)],
+      ['Guiding hand', base(`<path d="M18 39c7 0 10 6 17 6 5 0 9-4 12-10-7-1-11 1-15 5M20 37c1-10 8-17 21-18-1 10-6 17-15 19" ${stroke()}/>`)],
+      ['Search sprout', base(`<circle cx="28" cy="29" r="12" ${stroke()}/><path d="m37 38 9 9M25 31c1-6 5-9 11-9-1 7-4 10-10 10" ${stroke(C.mint, 2.5)}/>`)],
+      ['Open compass', base(`<path d="m32 15 5 12 12 5-12 5-5 12-5-12-12-5 12-5 5-12Z" ${stroke(C.white, 2.5)}/><circle cx="32" cy="32" r="4" fill="${C.mint}"/>`)],
+      ['Impact steps', base(`<path d="M17 45h10V35h10V25h10V15" ${stroke()}/><path d="m39 15 8 0 0 8" ${stroke(C.mint, 2.5)}/>`)],
+      ['Common ground', base(`<path d="M16 42h32M21 38c0-8 5-14 11-14s11 6 11 14" ${stroke()}/><path d="M32 24V16m-5 4 5-4 5 4" ${stroke(C.mint, 2.5)}/>`)],
+      ['Signal G', base(`<path d="M44 22a16 16 0 1 0 1 20V32H34" ${stroke()}/><circle cx="44" cy="32" r="3" fill="${C.mint}"/>`)],
+      ['Opportunity window', base(`<rect x="17" y="17" width="30" height="30" rx="5" ${stroke()}/><path d="M24 40c2-9 8-14 17-15-1 10-6 16-15 16" ${stroke(C.mint, 2.5)}/>`)],
+      ['Linked purpose', base(`<path d="M29 39 25 43a8 8 0 0 1-11-11l7-7a8 8 0 0 1 11 0M35 25l4-4a8 8 0 0 1 11 11l-7 7a8 8 0 0 1-11 0M25 32h14" ${stroke()}/>`)],
+      ['Bright path', base(`<path d="M18 45c2-17 11-27 28-29-1 13-7 22-17 26" ${stroke()}/><circle cx="45" cy="17" r="4" fill="${C.mint}"/>`)],
+      ['Good fit', base(`<path d="M19 20h10v10H19zM35 20h10v10H35zM19 36h10v10H19z" ${stroke()}/><path d="m35 41 4 4 8-10" ${stroke(C.mint, 3)}/>`)],
+      ['Work with meaning', base(`<path d="M17 26h30v21H17zM25 26v-6h14v6M17 34h30" ${stroke()}/><circle cx="32" cy="34" r="3" fill="${C.mint}"/>`)],
+      ['Human horizon', base(`<circle cx="32" cy="22" r="5" ${stroke()}/><path d="M19 45c1-10 6-15 13-15s12 5 13 15M15 45h34" ${stroke()}/><path d="M22 38c6 3 14 3 20 0" ${stroke(C.mint, 2.5)}/>`)],
+      ['Find your north', base(`<circle cx="32" cy="32" r="17" ${stroke()}/><path d="m39 22-4 13-10 7 4-14 10-6Z" fill="${C.mint}"/><circle cx="32" cy="32" r="2.5" fill="${C.white}"/>`)],
+      ['Circle leaf', base(`<circle cx="32" cy="32" r="29" fill="${C.teal}"/><path d="M18 37c0-13 10-21 28-20-1 17-9 27-22 27-4 0-6-3-6-7Z" ${stroke()}/><path d="M23 40c5-7 10-12 18-17" ${stroke(C.mint, 2.5)}/>`, { bg: false })],
+      ['Open ring', base(`<circle cx="32" cy="32" r="25" ${stroke(C.teal, 4)}/><path d="M19 37c1-11 9-18 25-18-1 15-8 24-19 24" ${stroke(C.teal, 3)}/><path d="M24 39c4-6 9-10 16-14" ${stroke(C.green, 2.5)}/>`, { bg: false })],
+      ['Soft square', base(`<rect x="3" y="3" width="58" height="58" rx="14" fill="#d8f6ec"/><path d="M18 38c0-12 10-20 28-20-1 17-9 27-22 27-4 0-6-3-6-7Z" ${stroke(C.teal, 3.2)}/><path d="M23 41c5-7 10-12 18-17" ${stroke(C.green, 2.4)}/>`, { bg: false })],
+      ['Hex path', base(`<path d="m32 3 25 14v30L32 61 7 47V17L32 3Z" fill="${C.teal}"/><path d="M18 42c4-14 13-22 29-24-2 16-10 25-23 26" ${stroke()}/><circle cx="46" cy="18" r="3" fill="${C.mint}"/>`, { bg: false })],
+      ['Shield sprout', base(`<path d="M32 4 55 13v17c0 14-9 24-23 30C18 54 9 44 9 30V13L32 4Z" fill="${C.teal}"/><path d="M32 45V29m0 5c-7 0-11-4-12-11 7 0 11 4 12 10m0 0c1-7 5-10 12-10 0 7-4 11-12 11Z" ${stroke()}/>`, { bg: false })],
+      ['Archway', base(`<path d="M9 57V31C9 16 19 7 32 7s23 9 23 24v26H9Z" fill="${C.teal}"/><path d="M20 42c1-12 9-19 25-20-1 15-8 24-20 24" ${stroke()}/><path d="M25 41c4-6 9-10 16-14" ${stroke(C.mint, 2.4)}/>`, { bg: false })],
+      ['Unboxed leaf', base(`<path d="M10 39C11 21 24 10 52 11c-1 27-14 42-34 42-6 0-9-5-8-14Z" ${stroke(C.teal, 4)}/><path d="M17 47c9-12 17-20 30-28" ${stroke(C.green, 3)}/>`, { bg: false })],
+      ['Bracketed good', base(`<path d="M18 10H9v44h9M46 10h9v44h-9" ${stroke(C.teal, 3)}/><path d="M20 37c0-11 8-18 24-18-1 15-8 24-19 24" ${stroke(C.green, 3)}/>`, { bg: false })],
+      ['Split field', base(`<path d="M3 17A14 14 0 0 1 17 3h30a14 14 0 0 1 14 14v30a14 14 0 0 1-14 14H17A14 14 0 0 1 3 47V17Z" fill="#d8f6ec"/><path d="M32 3h15a14 14 0 0 1 14 14v30a14 14 0 0 1-14 14H32V3Z" fill="${C.teal}"/><path d="M17 39c1-12 10-20 29-20-1 17-9 27-22 27" ${stroke(C.ink, 3)}/>`, { bg: false })],
+      ['Pill horizon', base(`<rect x="2" y="12" width="60" height="40" rx="20" fill="${C.teal}"/><path d="M15 40h34M20 36c4-9 12-14 24-14-1 11-6 17-15 18" ${stroke()}/>`, { bg: false })],
+      ['Diamond north', base(`<rect x="10" y="10" width="44" height="44" rx="10" transform="rotate(45 32 32)" fill="${C.teal}"/><path d="m38 21-4 14-9 7 4-15 9-6Z" fill="${C.white}"/><circle cx="32" cy="32" r="3" fill="${C.mint}"/>`, { bg: false })],
+      ['Seal of purpose', base(`<circle cx="32" cy="32" r="29" fill="${C.teal}"/><circle cx="32" cy="32" r="21" ${stroke(C.mint, 1.8)}/><path d="M21 37c0-9 7-15 22-15-1 13-7 20-17 20" ${stroke()}/>`, { bg: false })],
+      ['J leaf', base(`<path d="M40 17v18c0 9-5 14-14 14-7 0-11-4-11-10" ${stroke(C.white, 4)}/><path d="M27 28c1-7 6-11 13-11-1 8-5 12-13 12Z" fill="${C.mint}"/>`)],
+      ['G pathway', base(`<path d="M44 22a16 16 0 1 0 2 18V32H34" ${stroke(C.white, 4)}/><path d="m39 32 7 0 0 7" ${stroke(C.mint, 2.7)}/>`)],
+      ['JSG ligature', base(`<path d="M20 18v19c0 6 3 9 8 9 4 0 7-3 7-7V25c0-4 3-7 7-7 3 0 5 1 7 3M47 40a8 8 0 1 1-2-10h-6" ${stroke(C.white, 3)}/>`)],
+      ['Good initial', base(`<path d="M45 22a16 16 0 1 0 1 20V33H34" ${stroke()}/><path d="M21 35c2-8 8-13 18-13-1 10-6 16-15 16" ${stroke(C.mint, 2.4)}/>`)],
+      ['Forward J', base(`<path d="M40 16v20c0 8-5 13-13 13-7 0-11-4-11-10" ${stroke()}/><path d="m31 22 9-6 8 6" ${stroke(C.mint, 2.6)}/>`)],
+      ['JS crossing', base(`<path d="M25 17v19c0 8-4 12-11 12M46 21c-3-3-6-4-10-4-5 0-8 3-8 7 0 10 18 6 18 16 0 5-4 8-10 8-4 0-8-1-11-4" ${stroke(C.white, 3.2)}/><circle cx="27" cy="32" r="3" fill="${C.mint}"/>`)],
+      ['Lowercase good', base(`<text x="32" y="43" fill="${C.white}" font-family="Hanken Grotesk, sans-serif" font-size="34" font-weight="600" text-anchor="middle">g</text><path d="M34 23c2-5 6-8 11-8-1 6-4 9-9 9" ${stroke(C.mint, 2)}/>`)],
+      ['Purpose ampersand', base(`<path d="M42 45 23 25c-5-6-1-12 6-12 7 0 10 7 6 12L21 40c-5 6 0 11 7 11 8 0 13-7 18-16" ${stroke()}/><path d="M39 30c1-5 4-8 9-8-1 6-4 9-9 9Z" fill="${C.mint}"/>`)],
+      ['Initial tile', base(`<path d="M40 16v20c0 9-5 14-14 14-7 0-11-4-11-10" ${stroke(C.teal, 4)}/><path d="M28 29c1-7 5-11 12-12-1 8-5 12-12 12Z" fill="${C.green}"/>`, { fill: '#d8f6ec' })],
+      ['JG orbit', base(`<circle cx="32" cy="32" r="20" ${stroke(C.mint, 2)}/><path d="M28 20v17c0 6-3 9-8 9M45 24a12 12 0 1 0 1 14v-7h-9" ${stroke(C.white, 3)}/>`)],
+      ['Three letter grid', base(`<text x="32" y="28" fill="${C.white}" font-family="Hanken Grotesk, sans-serif" font-size="18" font-weight="600" text-anchor="middle">JS</text><text x="32" y="47" fill="${C.mint}" font-family="Hanken Grotesk, sans-serif" font-size="18" font-weight="600" text-anchor="middle">G</text>`)],
+      ['J into good', base(`<path d="M21 17v20c0 7 4 11 10 11 7 0 11-4 11-11V25" ${stroke()}/><path d="M31 31c1-8 6-13 15-13-1 9-6 14-14 14" ${stroke(C.mint, 2.6)}/>`)],
+      ['Search sprout bold', base(`<circle cx="27" cy="28" r="12" ${stroke(C.white, 4)}/><path d="m36 37 11 11M24 30c1-6 5-9 12-9-1 7-5 11-11 11" ${stroke(C.mint, 3)}/>`)],
+      ['Search sprout quiet', base(`<circle cx="28" cy="29" r="13" ${stroke(C.white, 2.2)}/><path d="m37 38 9 9M25 31c1-6 5-9 11-9" ${stroke(C.mint, 2.2)}/>`)],
+      ['Search seed', base(`<circle cx="27" cy="28" r="13" ${stroke()}/><path d="m36 37 11 11" ${stroke()}/><path d="M23 31c3-6 7-9 14-9-1 8-5 12-12 12Z" fill="${C.mint}"/>`)],
+      ['Search path', base(`<circle cx="28" cy="29" r="13" ${stroke()}/><path d="m37 38 9 9M21 34c4-6 8-9 15-11" ${stroke(C.mint, 2.6)}/><circle cx="36" cy="23" r="2.5" fill="${C.mint}"/>`)],
+      ['Split leaf light', base(`<rect x="3" y="3" width="58" height="58" rx="16" fill="#d8f6ec"/><path d="M32 3h13a16 16 0 0 1 16 16v26a16 16 0 0 1-16 16H32V3Z" fill="${C.teal}"/><path d="M17 39c1-12 10-20 29-20-1 17-9 27-22 27" ${stroke(C.ink, 3)}/>`, { bg: false })],
+      ['Split leaf inverse', base(`<rect x="3" y="3" width="58" height="58" rx="16" fill="${C.teal}"/><path d="M32 3h13a16 16 0 0 1 16 16v26a16 16 0 0 1-16 16H32V3Z" fill="#d8f6ec"/><path d="M17 39c1-12 10-20 29-20-1 17-9 27-22 27" ${stroke(C.white, 3)}/>`, { bg: false })],
+      ['Split diagonal', base(`<rect x="3" y="3" width="58" height="58" rx="16" fill="#d8f6ec"/><path d="M47 3a14 14 0 0 1 14 14v30a14 14 0 0 1-14 14H17L47 3Z" fill="${C.teal}"/><path d="M17 39c1-12 10-20 29-20-1 17-9 27-22 27" ${stroke(C.ink, 3)}/>`, { bg: false })],
+      ['Split search', base(`<rect x="3" y="3" width="58" height="58" rx="16" fill="#d8f6ec"/><path d="M32 3h13a16 16 0 0 1 16 16v26a16 16 0 0 1-16 16H32V3Z" fill="${C.teal}"/><circle cx="27" cy="28" r="11" ${stroke(C.ink, 3)}/><path d="m35 36 10 10M24 30c1-5 4-8 10-8" ${stroke(C.white, 2.5)}/>`, { bg: false })],
+      ['J leaf bold', base(`<path d="M40 16v19c0 9-5 14-14 14-7 0-11-4-11-10" ${stroke(C.white, 4.5)}/><path d="M27 28c1-7 6-11 13-11-1 8-5 12-13 12Z" fill="${C.mint}"/>`)],
+      ['J leaf outline', base(`<path d="M40 16v19c0 9-5 14-14 14-7 0-11-4-11-10" ${stroke()}/><path d="M27 28c1-7 6-11 13-11-1 8-5 12-13 12Z" ${stroke(C.mint, 2.4)}/>`)],
+      ['J leaf soft', base(`<path d="M40 16v19c0 9-5 14-14 14-7 0-11-4-11-10" ${stroke(C.teal, 4)}/><path d="M27 28c1-7 6-11 13-11-1 8-5 12-13 12Z" fill="${C.green}"/>`, { fill: '#d8f6ec' })],
+      ['J leaf open', base(`<path d="M41 15v20c0 10-6 16-15 16-8 0-13-5-13-12" ${stroke(C.teal, 4)}/><path d="M28 28c1-8 6-13 14-13-1 9-6 14-14 14Z" fill="${C.green}"/>`, { bg: false })],
+      ['Mini leaf cut', base(`<path d="M17 38c0-13 10-21 30-21-1 18-10 29-23 29-5 0-7-3-7-8Z" fill="${C.white}"/><path d="M22 42 42 22" ${stroke(C.teal, 3)}/>`)],
+      ['Mini search seed', base(`<circle cx="27" cy="28" r="13" ${stroke(C.white, 4)}/><path d="m36 37 11 11" ${stroke(C.white, 4)}/><circle cx="31" cy="27" r="5" fill="${C.mint}"/>`)],
+      ['Mini compass', base(`<circle cx="32" cy="32" r="18" ${stroke(C.white, 3.5)}/><path d="m40 21-5 15-11 7 5-15 11-7Z" fill="${C.mint}"/>`)],
+      ['Mini sprout', base(`<path d="M32 47V29m0 5c-8 0-13-5-13-13 8 0 13 5 13 13Zm0 0c0-8 5-13 13-13 0 8-5 13-13 13Z" fill="${C.white}"/>`)],
+      ['Mini J', base(`<path d="M41 16v21c0 9-5 14-14 14-8 0-13-5-13-12" ${stroke(C.white, 5)}/><circle cx="41" cy="18" r="4" fill="${C.mint}"/>`)],
+      ['Mini G', base(`<path d="M45 22a17 17 0 1 0 1 20V32H34" ${stroke(C.white, 4.5)}/><circle cx="46" cy="32" r="3" fill="${C.mint}"/>`)],
+      ['Mini path', base(`<path d="M16 47c3-18 13-28 32-30-2 18-11 29-26 30" ${stroke(C.white, 4)}/><circle cx="47" cy="17" r="4" fill="${C.mint}"/>`)],
+      ['Mini check leaf', base(`<path d="M17 36c1-12 10-20 29-19-1 18-9 29-23 29" ${stroke(C.white, 4)}/><path d="m22 35 6 6 16-20" ${stroke(C.mint, 4)}/>`)],
+      ['Mini rising arc', base(`<path d="M16 44c2-17 12-27 31-28M18 45h29" ${stroke(C.white, 4)}/><path d="m39 16 8 0-1 8" ${stroke(C.mint, 3)}/>`)],
+      ['Mini beacon', base(`<path d="m32 15 5 12 12 5-12 5-5 12-5-12-12-5 12-5 5-12Z" fill="${C.white}"/><circle cx="32" cy="32" r="5" fill="${C.teal}"/><circle cx="32" cy="32" r="2.5" fill="${C.mint}"/>`)],
+      ['Mini horizon', base(`<path d="M15 41h34M20 36c4-10 12-16 25-16-1 12-7 19-16 20" ${stroke(C.white, 4)}/>`)],
+      ['Mini open door', base(`<path d="M19 48V18l27-4v34M19 48h30" ${stroke(C.white, 4)}/><circle cx="38" cy="32" r="3" fill="${C.mint}"/>`)],
+    ]
+
+    const replaceColors = (svg, replacements) => Object.entries(replacements).reduce(
+      (result, [from, to]) => result.replaceAll(from, to),
+      svg,
+    )
+    const expansionRounds = [
+      { name: 'Round 07 · Deep forest palette', source: 60, colors: { [C.teal]: '#174a3a', [C.teal2]: '#266a55', [C.green]: '#2e8b65', [C.mint]: '#b9e6cd' } },
+      { name: 'Round 08 · Ink and signal', source: 72, colors: { [C.teal]: C.ink, [C.green]: '#008378', [C.mint]: '#4ee0ba' } },
+      { name: 'Round 09 · Clear emerald', source: 60, colors: { [C.teal]: '#047857', [C.teal2]: '#059669', [C.green]: '#10b981', [C.mint]: '#a7f3d0' } },
+      { name: 'Round 10 · Civic teal', source: 72, colors: { [C.teal]: '#145b68', [C.green]: '#087f71', [C.mint]: '#8de5d5' } },
+      { name: 'Round 11 · Tight corners', source: 60, transform: svg => svg.replaceAll('rx="17"', 'rx="10"').replaceAll('rx="16"', 'rx="10"') },
+      { name: 'Round 12 · Generous corners', source: 60, transform: svg => svg.replaceAll('rx="17"', 'rx="22"').replaceAll('rx="16"', 'rx="22"') },
+      { name: 'Round 13 · Monochrome marks', source: 72, colors: { [C.mint]: C.white } },
+      { name: 'Round 14 · Night field', source: 60, colors: { [C.teal]: C.ink, [C.teal2]: '#24324a', [C.green]: '#00a272', [C.mint]: '#89f5d7' } },
+      { name: 'Round 15 · High-energy teal', source: 72, colors: { [C.teal]: '#007f73', [C.green]: '#00a87b', [C.mint]: '#9bffdc' } },
+      { name: 'Round 16 · Quiet sage', source: 60, colors: { [C.teal]: '#3f665c', [C.teal2]: '#507a6e', [C.green]: '#4d8c72', [C.mint]: '#c7e4d6' } },
+    ]
+    expansionRounds.forEach((round) => {
+      marks.slice(round.source, round.source + 12).forEach(([name, svg]) => {
+        const recolored = round.colors ? replaceColors(svg, round.colors) : svg
+        marks.push([`${name} · ${round.name.split(' · ')[1]}`, round.transform ? round.transform(recolored) : recolored])
+      })
+    })
+
+    const selectedMarkStart = marks.length
+    const seedShapes = {
+      dot: (x, y, color, scale) => `<circle cx="${x}" cy="${y}" r="${4.8 * scale}" fill="${color}"/>`,
+      seed: (x, y, color, scale) => `<ellipse cx="${x}" cy="${y}" rx="${4.2 * scale}" ry="${6.2 * scale}" transform="rotate(38 ${x} ${y})" fill="${color}"/>`,
+      leaf: (x, y, color, scale) => `<path d="M${x - 5 * scale} ${y + 4 * scale}c0-${7 * scale} ${5 * scale}-${11 * scale} ${12 * scale}-${11 * scale} 0 ${8 * scale}-${4 * scale} ${13 * scale}-${11 * scale} ${13 * scale}" fill="${color}"/>`,
+      leafVein: (x, y, color, scale) => `<path d="M${x - 5 * scale} ${y + 4 * scale}c0-${7 * scale} ${5 * scale}-${11 * scale} ${12 * scale}-${11 * scale} 0 ${8 * scale}-${4 * scale} ${13 * scale}-${11 * scale} ${13 * scale}" fill="${color}"/><path d="M${x - 2 * scale} ${y + 2 * scale} ${x + 5 * scale} ${y - 5 * scale}" ${stroke(C.teal, 1.7)}/>` ,
+      outlineLeaf: (x, y, color, scale) => `<path d="M${x - 5 * scale} ${y + 4 * scale}c0-${7 * scale} ${5 * scale}-${11 * scale} ${12 * scale}-${11 * scale} 0 ${8 * scale}-${4 * scale} ${13 * scale}-${11 * scale} ${13 * scale}" ${stroke(color, 2.5)}/>`,
+      twinLeaf: (x, y, color, scale) => `<path d="M${x} ${y + 5 * scale}c-${6 * scale} 0-${10 * scale}-${4 * scale}-${10 * scale}-${10 * scale} ${6 * scale} 0 ${10 * scale} ${4 * scale} ${10 * scale} ${10 * scale}Zm0 0c${6 * scale} 0 ${10 * scale}-${4 * scale} ${10 * scale}-${10 * scale}-${6 * scale} 0-${10 * scale} ${4 * scale}-${10 * scale} ${10 * scale}Z" fill="${color}"/>`,
+      sprout: (x, y, color, scale) => `<path d="M${x} ${y + 7 * scale}V${y - 1 * scale}m0 ${3 * scale}c-${6 * scale} 0-${9 * scale}-${3 * scale}-${9 * scale}-${8 * scale} ${6 * scale} 0 ${9 * scale} ${3 * scale} ${9 * scale} ${8 * scale}Zm0 0c0-${5 * scale} ${3 * scale}-${8 * scale} ${9 * scale}-${8 * scale} 0 ${5 * scale}-${3 * scale} ${8 * scale}-${9 * scale} ${8 * scale}Z" ${stroke(color, 2.5)}/>`,
+      cutLeaf: (x, y, color, scale) => `<path d="M${x - 6 * scale} ${y + 5 * scale}c0-${8 * scale} ${6 * scale}-${13 * scale} ${14 * scale}-${13 * scale} 0 ${9 * scale}-${5 * scale} ${14 * scale}-${13 * scale} ${14 * scale}Z" fill="${color}"/><path d="M${x - 3 * scale} ${y + 3 * scale} ${x + 6 * scale} ${y - 6 * scale}" ${stroke(C.teal, 1.8)}/>` ,
+      canopy: (x, y, color, scale) => `<circle cx="${x - 5 * scale}" cy="${y}" r="${4.5 * scale}" fill="${color}"/><circle cx="${x + 1 * scale}" cy="${y - 4 * scale}" r="${5 * scale}" fill="${color}"/><circle cx="${x + 6 * scale}" cy="${y + 1 * scale}" r="${4 * scale}" fill="${color}"/><path d="M${x + 1 * scale} ${y + 1 * scale}v${7 * scale}" ${stroke(color, 2)}/>` ,
+      bud: (x, y, color, scale) => `<path d="M${x} ${y + 6 * scale}c-${7 * scale}-${5 * scale}-${7 * scale}-${12 * scale} 0-${16 * scale} ${7 * scale} ${4 * scale} ${7 * scale} ${11 * scale} 0 ${16 * scale}Z" fill="${color}"/>`,
+      heart: (x, y, color, scale) => `<path d="M${x} ${y + 7 * scale}c-${10 * scale}-${6 * scale}-${11 * scale}-${14 * scale}-${5 * scale}-${16 * scale} ${4 * scale}-${1 * scale} ${5 * scale} ${2 * scale} ${5 * scale} ${2 * scale}s${1 * scale}-${3 * scale} ${5 * scale}-${2 * scale}c${6 * scale} ${2 * scale} ${5 * scale} ${10 * scale}-${5 * scale} ${16 * scale}Z" fill="${color}"/>`,
+      outlineHeart: (x, y, color, scale) => `<path d="M${x} ${y + 7 * scale}c-${10 * scale}-${6 * scale}-${11 * scale}-${14 * scale}-${5 * scale}-${16 * scale} ${4 * scale}-${1 * scale} ${5 * scale} ${2 * scale} ${5 * scale} ${2 * scale}s${1 * scale}-${3 * scale} ${5 * scale}-${2 * scale}c${6 * scale} ${2 * scale} ${5 * scale} ${10 * scale}-${5 * scale} ${16 * scale}Z" ${stroke(color, 2.3)}/>` ,
+      pulseHeart: (x, y, color, scale) => `<path d="M${x} ${y + 7 * scale}c-${10 * scale}-${6 * scale}-${11 * scale}-${14 * scale}-${5 * scale}-${16 * scale} ${4 * scale}-${1 * scale} ${5 * scale} ${2 * scale} ${5 * scale} ${2 * scale}s${1 * scale}-${3 * scale} ${5 * scale}-${2 * scale}c${6 * scale} ${2 * scale} ${5 * scale} ${10 * scale}-${5 * scale} ${16 * scale}Z" fill="${color}"/><path d="M${x - 7 * scale} ${y}h${4 * scale}l${2 * scale}-${4 * scale} ${3 * scale} ${8 * scale} ${2 * scale}-${4 * scale}h${4 * scale}" ${stroke(C.teal, 1.5)}/>` ,
+      heartLeaf: (x, y, color, scale) => `<path d="M${x} ${y + 7 * scale}c-${10 * scale}-${6 * scale}-${11 * scale}-${14 * scale}-${5 * scale}-${16 * scale} ${4 * scale}-${1 * scale} ${5 * scale} ${2 * scale} ${5 * scale} ${2 * scale}s${1 * scale}-${3 * scale} ${5 * scale}-${2 * scale}c${6 * scale} ${2 * scale} ${5 * scale} ${10 * scale}-${5 * scale} ${16 * scale}Z" fill="${color}"/><path d="M${x - 2 * scale} ${y + 4 * scale}c${1 * scale}-${6 * scale} ${4 * scale}-${10 * scale} ${9 * scale}-${12 * scale}-${1 * scale} ${6 * scale}-${4 * scale} ${10 * scale}-${9 * scale} ${12 * scale}Z" fill="${C.white}"/>`,
+    }
+    const selectedStudyRounds = [
+      ['Seed positions', ['dot', 'seed', 'dot', 'seed', 'dot', 'seed', 'dot', 'seed', 'dot', 'seed']],
+      ['Leaf silhouettes', ['leaf', 'leafVein', 'outlineLeaf', 'cutLeaf', 'bud', 'leaf', 'leafVein', 'outlineLeaf', 'cutLeaf', 'bud']],
+      ['Paired leaves', ['twinLeaf', 'sprout', 'twinLeaf', 'sprout', 'twinLeaf', 'sprout', 'twinLeaf', 'sprout', 'twinLeaf', 'sprout']],
+      ['Lens proportions', ['dot', 'leaf', 'seed', 'sprout', 'cutLeaf', 'dot', 'leaf', 'seed', 'sprout', 'cutLeaf']],
+      ['Handle angles', ['dot', 'leaf', 'seed', 'twinLeaf', 'sprout', 'cutLeaf', 'leafVein', 'bud', 'canopy', 'dot']],
+      ['Line weights', ['leaf', 'dot', 'seed', 'sprout', 'cutLeaf', 'leafVein', 'outlineLeaf', 'twinLeaf', 'canopy', 'bud']],
+      ['Tight corners', ['dot', 'leaf', 'seed', 'sprout', 'cutLeaf', 'leafVein', 'outlineLeaf', 'twinLeaf', 'canopy', 'bud']],
+      ['Round corners', ['dot', 'leaf', 'seed', 'sprout', 'cutLeaf', 'leafVein', 'outlineLeaf', 'twinLeaf', 'canopy', 'bud']],
+      ['Forest palette', ['dot', 'leaf', 'seed', 'sprout', 'cutLeaf', 'leafVein', 'outlineLeaf', 'twinLeaf', 'canopy', 'bud']],
+      ['Emerald palette', ['dot', 'leaf', 'seed', 'sprout', 'cutLeaf', 'leafVein', 'outlineLeaf', 'twinLeaf', 'canopy', 'bud']],
+      ['Ink palette', ['dot', 'leaf', 'seed', 'sprout', 'cutLeaf', 'leafVein', 'outlineLeaf', 'twinLeaf', 'canopy', 'bud']],
+      ['Mint fields', ['dot', 'leaf', 'seed', 'sprout', 'cutLeaf', 'leafVein', 'outlineLeaf', 'twinLeaf', 'canopy', 'bud']],
+      ['Open frames', ['dot', 'leaf', 'seed', 'sprout', 'cutLeaf', 'leafVein', 'outlineLeaf', 'twinLeaf', 'canopy', 'bud']],
+      ['Double rings', ['dot', 'leaf', 'seed', 'sprout', 'cutLeaf', 'leafVein', 'outlineLeaf', 'twinLeaf', 'canopy', 'bud']],
+      ['Leaf inside lens', ['leaf', 'leafVein', 'outlineLeaf', 'cutLeaf', 'bud', 'twinLeaf', 'sprout', 'canopy', 'leaf', 'cutLeaf']],
+      ['Sprout inside lens', ['sprout', 'twinLeaf', 'sprout', 'twinLeaf', 'sprout', 'twinLeaf', 'sprout', 'twinLeaf', 'sprout', 'twinLeaf']],
+      ['Canopy inside lens', ['canopy', 'bud', 'canopy', 'bud', 'canopy', 'bud', 'canopy', 'bud', 'canopy', 'bud']],
+      ['Negative-space leaves', ['outlineLeaf', 'cutLeaf', 'leafVein', 'outlineLeaf', 'cutLeaf', 'leafVein', 'outlineLeaf', 'cutLeaf', 'leafVein', 'outlineLeaf']],
+      ['Compact header marks', ['dot', 'leaf', 'seed', 'sprout', 'cutLeaf', 'leafVein', 'outlineLeaf', 'twinLeaf', 'canopy', 'bud']],
+      ['Finalists', ['dot', 'leaf', 'seed', 'sprout', 'cutLeaf', 'leafVein', 'outlineLeaf', 'twinLeaf', 'canopy', 'bud']],
+      ['Heart silhouettes', ['heart', 'outlineHeart', 'heart', 'outlineHeart', 'heart', 'outlineHeart', 'pulseHeart', 'heart', 'outlineHeart', 'pulseHeart']],
+      ['Heart and leaf', ['heartLeaf', 'heart', 'heartLeaf', 'outlineHeart', 'heartLeaf', 'pulseHeart', 'heartLeaf', 'heart', 'heartLeaf', 'outlineHeart']],
+    ]
+    const selectedPalettes = [
+      [C.teal, C.mint], ['#00685f', '#b2f5df'], ['#00776d', '#89f5d7'], ['#174a3a', '#b9e6cd'],
+      ['#047857', '#a7f3d0'], [C.ink, '#4ee0ba'], ['#145b68', '#8de5d5'], ['#3f665c', '#c7e4d6'],
+      ['#008378', '#d8f6ec'], ['#005f57', '#ffffff'],
+    ]
+    const makeSelectedVariation = (roundIndex, variantIndex, seedType) => {
+      const [field, accent] = selectedPalettes[(roundIndex * 3 + variantIndex) % selectedPalettes.length]
+      const lensX = 27 + ((variantIndex % 3) - 1) * (roundIndex === 0 ? 2 : 0.7)
+      const lensY = 28 + ((variantIndex % 4) - 1.5) * (roundIndex === 0 ? 1.2 : 0.35)
+      const lensR = 11.5 + ((variantIndex + roundIndex) % 4) * 0.8
+      const ringWidth = roundIndex === 5 ? 2.5 + variantIndex * 0.25 : roundIndex === 18 ? 4.5 : 3.6 + (variantIndex % 3) * 0.35
+      const handleEndX = 45 + (variantIndex % 3)
+      const handleEndY = 45 + ((variantIndex + roundIndex) % 4)
+      const seedX = lensX + ((variantIndex % 5) - 2) * (roundIndex === 0 ? 1.1 : 0.35)
+      const seedY = lensY + ((variantIndex % 4) - 1.5) * (roundIndex === 0 ? 0.9 : 0.25)
+      const scale = 0.72 + ((variantIndex + roundIndex) % 4) * 0.08
+      const radius = roundIndex === 6 ? 9 : roundIndex === 7 ? 24 : 14 + (variantIndex % 4)
+      const paleField = roundIndex === 11
+      const openFrame = roundIndex === 12
+      const ringColor = paleField || openFrame ? field : C.white
+      const seedColor = paleField ? field : accent
+      const extraRing = roundIndex === 13 ? `<circle cx="${lensX}" cy="${lensY}" r="${lensR - 4}" ${stroke(accent, 1.4)}/>` : ''
+      const content = `<circle cx="${lensX}" cy="${lensY}" r="${lensR}" ${stroke(ringColor, ringWidth)}/><path d="M${lensX + lensR * 0.68} ${lensY + lensR * 0.68} ${handleEndX} ${handleEndY}" ${stroke(ringColor, ringWidth)}/>${extraRing}${seedShapes[seedType](seedX, seedY, seedColor, scale)}`
+      return base(content, openFrame ? { bg: false } : { fill: paleField ? '#d8f6ec' : field, radius })
+    }
+    selectedStudyRounds.forEach(([roundName, shapes], roundIndex) => {
+      shapes.forEach((seedType, variantIndex) => {
+        marks.push([`Search seed ${String(variantIndex + 1).padStart(2, '0')} · ${roundName}`, makeSelectedVariation(roundIndex, variantIndex, seedType)])
+      })
+    })
+
+    const heartSearchStart = marks.length
+    const heartSearchRounds = ['Heart field with search', 'Heart outline with search']
+    const makeHeartSearchVariation = (roundIndex, variantIndex) => {
+      const [field, accent] = selectedPalettes[(variantIndex + roundIndex * 4) % selectedPalettes.length]
+      const inset = 5 + (variantIndex % 3)
+      const lensX = 29 + (variantIndex % 2)
+      const lensY = 27 + ((variantIndex + roundIndex) % 2)
+      const lensR = 6.5 + (variantIndex % 3) * 0.45
+      const searchWidth = 2.8 + (variantIndex % 3) * 0.25
+      const radius = 13 + (variantIndex % 5)
+      const filled = roundIndex === 0
+      const edge = inset
+      const heartSize = 64 - inset * 2
+      const heartScale = heartSize / 20
+      const heartHeight = 18.35 * heartScale
+      const heartTop = (64 - heartHeight) / 2
+      const heartPath = 'M12 21.35 10.55 20.03C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35Z'
+      const heartTransform = `translate(${edge} ${heartTop}) scale(${heartScale}) translate(-2 -3)`
+      const heartColor = variantIndex % 3 === 0 ? accent : C.white
+      const heart = filled
+        ? `<path d="${heartPath}" transform="${heartTransform}" fill="${heartColor}"/>`
+        : `<path d="${heartPath}" transform="${heartTransform}" ${stroke(heartColor, 3)} vector-effect="non-scaling-stroke"/>`
+      const searchColor = filled ? field : (variantIndex % 3 === 0 ? C.white : accent)
+      const search = `<circle cx="${lensX}" cy="${lensY}" r="${lensR}" ${stroke(searchColor, searchWidth)}/><path d="M${lensX + lensR * 0.7} ${lensY + lensR * 0.7} ${lensX + lensR + 6} ${lensY + lensR + 6}" ${stroke(searchColor, searchWidth)}/>`
+      return base(`${heart}${search}`, { fill: field, radius })
+    }
+    heartSearchRounds.forEach((roundName, roundIndex) => {
+      for (let variantIndex = 0; variantIndex < 10; variantIndex += 1) {
+        marks.push([`Heart search ${String(variantIndex + 1).padStart(2, '0')} · ${roundName}`, makeHeartSearchVariation(roundIndex, variantIndex)])
+      }
+    })
+
+    const gallery = document.querySelector('#gallery')
+    const favorites = new Set(JSON.parse(localStorage.getItem('logo-lab-favorites') || '[]'))
+    const strongestIndices = new Set([0, 5, 16, 17, 24, 29, 60, 62, 73, 79, 204, 214, 224, 254, 344, 354, 384, 394, 404, 414, 424, 434])
+    let favoritesOnly = false
+    let greySurface = false
+    const batchDefinitions = [
+      ['Round 01 · Botanical utility', 0, 24],
+      ['Round 02 · Direction and connection', 24, 36],
+      ['Round 03 · Container systems', 36, 48],
+      ['Round 04 · Ownable initials', 48, 60],
+      ['Round 05 · Candidate refinements', 60, 72],
+      ['Round 06 · Small-size stress test', 72, 84],
+      ...expansionRounds.map((round, index) => [round.name, 84 + index * 12, 96 + index * 12]),
+      ...selectedStudyRounds.map(([name], index) => [`Round ${String(17 + index).padStart(2, '0')} · ${name}`, selectedMarkStart + index * 10, selectedMarkStart + (index + 1) * 10]),
+      ...heartSearchRounds.map((name, index) => [`Round ${String(17 + selectedStudyRounds.length + index).padStart(2, '0')} · ${name}`, heartSearchStart + index * 10, heartSearchStart + (index + 1) * 10]),
+    ]
+
+    const download = (name, svg) => {
+      const source = svg.replace('class="mark"', '').replace(/role="img"[^>]+/, '')
+      const url = URL.createObjectURL(new Blob([source], { type: 'image/svg+xml' }))
+      const anchor = Object.assign(document.createElement('a'), { href: url, download: `${name.toLowerCase().replaceAll(' ', '-')}.svg` })
+      anchor.click()
+      URL.revokeObjectURL(url)
+    }
+
+    const alternativePalettes = [
+      ['Original teal', C.teal, C.mint],
+      ['Clear emerald', '#047857', '#a7f3d0'],
+      ['Deep forest', '#174a3a', '#b9e6cd'],
+      ['Civic teal', '#145b68', '#8de5d5'],
+      ['Ink and signal', C.ink, '#4ee0ba'],
+      ['Quiet sage', '#3f665c', '#c7e4d6'],
+    ]
+    const alternativeTreatments = [
+      ['Balanced', 1, null, false],
+      ['Bold', 1.28, null, false],
+      ['Fine', 0.78, null, false],
+      ['Tight corners', 1, 9, false],
+      ['Round corners', 1, 24, false],
+      ['Inset', 1.08, null, true],
+    ]
+    const fieldColors = new Set([C.teal, C.teal2, C.ink, '#047857', '#059669', '#174a3a', '#266a55', '#145b68', '#087f71', '#007f73', '#3f665c', '#507a6e', '#005f57', '#00776d', '#008378'])
+    const accentColors = new Set([C.green, C.mint, '#10b981', '#a7f3d0', '#2e8b65', '#b9e6cd', '#4ee0ba', '#8de5d5', '#00a87b', '#9bffdc', '#4d8c72', '#c7e4d6', '#b2f5df', '#d8f6ec'])
+    const makeAlternative = (source, palette, treatment) => {
+      const [, field, accent] = palette
+      const [, weight, radius, inset] = treatment
+      const documentNode = new DOMParser().parseFromString(source, 'image/svg+xml')
+      const svg = documentNode.documentElement
+      svg.querySelectorAll('*').forEach(element => {
+        for (const attribute of ['fill', 'stroke']) {
+          const color = element.getAttribute(attribute)?.toLowerCase()
+          if (fieldColors.has(color)) element.setAttribute(attribute, field)
+          if (accentColors.has(color)) element.setAttribute(attribute, accent)
+        }
+        const strokeWidth = Number(element.getAttribute('stroke-width'))
+        if (strokeWidth) element.setAttribute('stroke-width', String(Math.round(strokeWidth * weight * 10) / 10))
+        if (radius !== null && element.tagName === 'rect' && element.hasAttribute('rx')) element.setAttribute('rx', String(radius))
+      })
+      if (inset) {
+        const group = documentNode.createElementNS('http://www.w3.org/2000/svg', 'g')
+        group.setAttribute('transform', 'translate(5 5) scale(.84375)')
+        while (svg.firstChild) group.appendChild(svg.firstChild)
+        svg.appendChild(group)
+      }
+      return new XMLSerializer().serializeToString(svg)
+    }
+
+    const familyDialog = document.querySelector('#family-dialog')
+    const openFamily = index => {
+      const [sourceName, sourceSvg] = marks[index]
+      const alternatives = alternativePalettes.flatMap(palette => alternativeTreatments.map(treatment => ({
+        name: `${palette[0]} · ${treatment[0]}`,
+        svg: makeAlternative(sourceSvg, palette, treatment),
+      })))
+      document.querySelector('#family-title').textContent = `${String(index + 1).padStart(3, '0')} · ${sourceName}`
+      document.querySelector('#family-count').textContent = `${alternatives.length} alternatives`
+      document.querySelector('#family-grid').innerHTML = alternatives.map(({ name, svg }, alternativeIndex) => `
+        <article class="logo-card alternative-card" data-alternative="${alternativeIndex}">
+          <div class="preview" style="--preview:${greySurface ? '#f3f5f4' : '#fff'}"><div class="lockup">${svg}<span class="wordmark">Open Source for Good</span></div></div>
+          <footer class="logo-card__meta"><span class="logo-card__number">${String(alternativeIndex + 1).padStart(2, '0')}</span><span class="logo-card__name">${name}</span><button class="icon-button alternative-download" type="button" aria-label="Download ${name}">↓</button></footer>
+        </article>`).join('')
+      document.querySelectorAll('.alternative-download').forEach(button => button.addEventListener('click', () => {
+        const alternative = alternatives[Number(button.closest('.alternative-card').dataset.alternative)]
+        download(`${sourceName} · ${alternative.name}`, alternative.svg)
+      }))
+      familyDialog.showModal()
+    }
+
+    const render = () => {
+      const visible = marks.map((mark, index) => ({ mark, index })).filter(({ index }) => !favoritesOnly || favorites.has(index))
+      const strongest = { name: 'Strongest overall', items: visible.filter(({ index }) => strongestIndices.has(index)) }
+      const batches = [strongest, ...batchDefinitions.map(([name, start, end]) => ({ name, items: visible.filter(({ index }) => index >= start && index < end) }))].filter(batch => batch.items.length)
+      gallery.innerHTML = visible.length ? batches.map(batch => `<section class="batch"><div class="batch-heading"><h2>${batch.name}</h2><span>${batch.items.length} visible</span></div><div class="logo-grid">${batch.items.map(({ mark: [name, svg], index }) => `
+        <article class="logo-card${favorites.has(index) ? ' is-favorite' : ''}${batch.name === 'Strongest overall' ? ' is-contender' : ''}" data-index="${index}"${batch.name === 'Strongest overall' ? ` role="button" tabindex="0" aria-label="View alternatives for ${name}"` : ''}>
+          <div class="preview" style="--preview:${greySurface ? '#f3f5f4' : '#fff'}"><div class="lockup">${svg}<span class="wordmark">Open Source for Good</span></div></div>
+          <footer class="logo-card__meta"><span class="logo-card__number">${String(index + 1).padStart(3, '0')}</span><span class="logo-card__name">${name}</span><button class="icon-button favorite" type="button" aria-label="Shortlist ${name}" aria-pressed="${favorites.has(index)}">${favorites.has(index) ? '★' : '☆'}</button><button class="icon-button download" type="button" aria-label="Download ${name}">↓</button></footer>
+        </article>`).join('')}</div></section>`).join('') : '<p class="empty">No shortlisted marks yet.</p>'
+      document.querySelectorAll('.favorite').forEach(button => button.addEventListener('click', () => {
+        const index = Number(button.closest('.logo-card').dataset.index)
+        favorites.has(index) ? favorites.delete(index) : favorites.add(index)
+        localStorage.setItem('logo-lab-favorites', JSON.stringify([...favorites]))
+        render()
+      }))
+      document.querySelectorAll('.download').forEach(button => button.addEventListener('click', () => {
+        const index = Number(button.closest('.logo-card').dataset.index)
+        download(marks[index][0], marks[index][1])
+      }))
+      document.querySelectorAll('.is-contender').forEach(card => {
+        card.addEventListener('click', event => {
+          if (!event.target.closest('button')) openFamily(Number(card.dataset.index))
+        })
+        card.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault()
+            openFamily(Number(card.dataset.index))
+          }
+        })
+      })
+    }
+
+    document.querySelector('#family-close').addEventListener('click', () => familyDialog.close())
+    familyDialog.addEventListener('click', event => {
+      if (event.target === familyDialog) familyDialog.close()
+    })
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && familyDialog.open) familyDialog.close()
+    })
+
+    document.querySelector('#scale').addEventListener('input', event => {
+      document.documentElement.style.setProperty('--logo-scale', event.target.value / 100)
+    })
+    document.querySelector('#surface').addEventListener('click', event => {
+      greySurface = !greySurface
+      event.currentTarget.setAttribute('aria-pressed', greySurface)
+      render()
+    })
+    document.querySelector('#favorites-only').addEventListener('click', event => {
+      favoritesOnly = !favoritesOnly
+      event.currentTarget.setAttribute('aria-pressed', favoritesOnly)
+      render()
+    })
+    document.querySelector('#study-count').textContent = `${marks.length} marks · ${batchDefinitions.length} rounds`
+    render()
+    document.querySelector('#scale').dispatchEvent(new Event('input'))
+  </script>
+</body>
+</html>

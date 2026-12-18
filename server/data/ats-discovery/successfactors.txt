@@ -1,0 +1,598 @@
+# added 2026-10-04 by the agent: linked from the states' official careers sites, 327 jobs listed
+arcareers.arkansas.gov|State of Arkansas
+# SuccessFactors RMK sites: host|name (Common Crawl, 2026-09-28)
+assaabloy.jobs2web.com|ASSA ABLOY
+bnsf.jobs2web.com|BNSF Railway
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 15 jobs listed
+career.ats.net|AT&S
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 25 jobs listed
+career.fanuc.eu|FANUC Europe
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 21 jobs listed
+careers.adnovum.com|Adnovum
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 6 jobs listed
+careers.afp.gov.au|Australian Federal Police
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 38 jobs listed
+careers.alrostamanigroup.ae|Al Rostamani Group
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 69 jobs listed
+careers.basco.com|Basco
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 32 jobs listed
+careers.blood.ca|Canadian Blood Services
+# added 2026-10-07 by the agent: Cintas's careers site, a SuccessFactors RMK site the board finder saw as rmkcdn assets (2026-10-07), 2857 jobs listed
+careers.cintas.com|Cintas
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 103 jobs listed
+careers.cmco.com|Columbus McKinnon
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 24 jobs listed
+careers.cqu.edu.au|CQUniversity
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 44 jobs listed
+careers.datwyler.com|Dätwyler
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 25 jobs listed
+careers.eutelsat.com|Eutelsat
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 66 jobs listed
+careers.gentherm.com|Gentherm
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 17 jobs listed
+careers.gk-software.com|GK Software
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 50 jobs listed
+careers.gov.je|Government of Jersey
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 10 jobs listed
+careers.groupeclarins.com|Groupe Clarins
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 25 jobs listed
+careers.hhcorp.org|Health & Hospital Corporation of Marion County
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 167 jobs listed
+careers.idemia.com|IDEMIA
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 22 jobs listed
+careers.kemira.com|Kemira
+# added 2026-10-10 by the agent: Wikidata (CC0) businesses with 2,000+ staff, RMK host read from the employer's site, 2026-10-10, 48 jobs listed
+careers.macgregor.com|MacGregor
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 335 jobs listed
+careers.metrobank.com.ph|Metrobank
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 105 jobs listed
+careers.milliken.com|Milliken & Company
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 15 jobs listed
+careers.nakilat.com|Nakilat
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 32 jobs listed
+careers.nextpharma.com|NextPharma
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 78 jobs listed
+careers.nypa.gov|New York Power Authority
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 2 jobs listed
+careers.olamgroup.com|Olam
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 840 jobs listed
+careers.powerholding-intl.com|Power International Holding
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 32 jobs listed
+careers.premierfoods.co.uk|Premier Foods
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 10 jobs listed
+careers.prinzhorn-holding.com|Prinzhorn Holding
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 25 jobs listed
+careers.ronalgroup.com|Ronal Group
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 102 jobs listed
+careers.simsltd.com|Sims Limited
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 151 jobs listed
+careers.smrt.com.sg|SMRT
+# added 2026-10-04 by the agent: linked from the states' official careers sites, 171 jobs listed
+careers.vermont.gov|State of Vermont
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 25 jobs listed
+careers.vetter-pharma.com|Vetter Pharma
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 45 jobs listed
+careers.walkersglobal.com|Walkers
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 41 jobs listed
+carrieres-careers.altotrain.ca|Alto
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 100 jobs listed
+jobs-sf.ukmuenster.de|Universitätsklinikum Münster
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 13 jobs listed
+jobs.aertecsolutions.com|Aertec
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 24 jobs listed
+jobs.bokf.com|BOK Financial
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 94 jobs listed
+jobs.bonduelle.com|Bonduelle
+# added 2026-10-10 by the agent: Wikidata (CC0) businesses with 2,000+ staff in the US/UK/CA/AU/IE, links on each employer's own site (boards find), 2026-10-10, 799 jobs listed
+jobs.bunge.com|Bunge
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 25 jobs listed
+jobs.bwb.de|Berliner Wasserbetriebe
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 19 jobs listed
+jobs.coroplast.de|Coroplast
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 191 jobs listed
+jobs.danishcrown.com|Danish Crown
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 20 jobs listed
+jobs.farmcrediteast.com|Farm Credit East
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 52 jobs listed
+jobs.graincorp.com.au|GrainCorp
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 25 jobs listed
+jobs.h-och.ch|HOCH Health Ostschweiz
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 75 jobs listed
+jobs.hr-path.com|HR Path
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 20 jobs listed
+jobs.issworld.com|ISS
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 7 jobs listed
+jobs.koerber.com|Körber
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 21 jobs listed
+jobs.kraussmaffei.com|KraussMaffei
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 290 jobs listed
+jobs.lear.com|Lear
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 59 jobs listed
+jobs.nal.com|North American Lighting
+# added 2026-10-10 by the agent: employer's own careers site (Canadian employer survey 2026-10-10: we held 33 Scotiabank jobs), 1541 jobs listed
+jobs.scotiabank.com|Scotiabank
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 47 jobs listed
+jobs.semler.dk|Semler Gruppen
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 25 jobs listed
+jobs.yunextraffic.com|Yunex Traffic
+swissmedical.jobs2web.com|Swiss Medical Group
+209400.jobs2web.com|INTERPOL
+afdb.jobs2web.com|African Development Bank
+jobs.myflorida.com|State of Florida
+
+# Added 2026-09-28: boards first held back because their landing or search page says noindex; their job pages don't (the page checks read each job page). Terms were checked first.
+jobs.arjo.com|Arjo
+careers.demant.com|Demant A/S
+sumate.hospitalaustral.edu.ar|Austral University Hospital
+careersatmediq.com|Mediq
+careers.avanos.com|Avanos Medical
+jobs.nshealth.ca|Aberdeen Hospital
+jobs.utoronto.ca|University of Toronto
+careers.uoguelph.ca|University of Guelph
+careers.purdue.edu|Purdue University Northwest
+jobs.bcm.edu|Baylor College of Medicine
+
+# From IRS Form 990 open data (US nonprofits with 100+ staff in health, education, social and community services, disability, veterans and environment), 2026-09-28: each board checked through its scraper's endpoint and preflighted. Names are the platform's own, or checked by hand against the platform (a nonprofit's site sometimes links another organisation's jobs); student, staff-only and test boards left out.
+careers.hoag.org|Hoag
+jobs.lexhealth.com|Lexington Medical Center
+careers.mvhealthsystem.org|Mohawk Valley Health System
+careers.mersgoodwill.org|MERS Goodwill
+careers.englewoodhealth.org|Englewood Health
+careers.kofc.org|Knights of Columbus
+careers.gatewayfoundation.org|Gateway Foundation
+jobs.mypec.com|Pedernales Electric Cooperative
+
+# From open data, 2026-09-28: US colleges (IPEDS), organisations in Wikidata (health, education, environment; more countries) and charities in England and Wales (£1M+ income): each board checked through its scraper's endpoint and preflighted. Names are the platform's own, or checked against the platform; staff-only, student and test boards left out.
+karriere.klinikum-saarbruecken.de|Klinikum Saarbrücken
+jobs.uzgent.be|Ghent University Hospital
+jobs.humanitas.it|Humanitas
+jobs.hospiten.com|Hospiten
+carriere.icsmaugeri.it|ICS Maugeri
+careers.uni-stuttgart.de|University of Stuttgart
+polytech.ulb.be|École polytechnique de Bruxelles
+careers.nicmar.ac.in|NICMAR
+
+# From the Canada Revenue Agency's list of charities (impact categories, 10+ full-time staff) and the Scottish Charity Register (£100k+ income), 2026-09-28: each board checked through its scraper's endpoint and preflighted; names checked by hand; staff-only boards left out.
+careers.thebsf.ca|The Brenda Strafford Foundation
+
+# From Wikidata (CC0): international organisations, and NGOs, nonprofits and public bodies with 50+ staff, 2026-09-28: each board checked and preflighted; names checked by hand; boards we couldn't identify left out.
+careers.unesco.org|UNESCO
+jobs.dkms.de|DKMS
+
+# From Wikidata (CC0): organisations with 1,000+ employees and a website, 2026-09-28: each board checked through its scraper's endpoint and preflighted (employers whose terms forbid bots or reuse left out); names checked by hand against the platform; staff-only portals and sites that repeat a listed site left out.
+careers.jeronimomartins.com|Jerónimo Martins
+jobs.bt.com|BT Group
+jobs.volvogroup.com|AB Volvo
+careers.kodak.com|Kodak
+careers.te.com|TE Connectivity
+jobsearch.alstom.com|Alstom
+careers.novonordisk.com|Novo Nordisk
+join.cnh.com|CNH Industrial
+careers.indragroup.com|Indra Sistemas
+careers.anglogoldashanti.com|AngloGold Ashanti
+careers.celestica.com|Celestica
+careers.carlsberg.com|Carlsberg Group
+careers.vestas.com|Vestas
+jobs.babcockinternational.com|Babcock International
+emploi.hydroquebec.com|Hydro-Quebec
+careers.thebodyshop.com|The Body Shop
+jobs.grundfos.com|Grundfos
+careers.amtrak.com|Amtrak
+jobs.arkema.com|Arkema
+careers.stc.com.sa|stc
+careers.nus.edu.sg|National University of Singapore
+careers.wrha.mb.ca|Winnipeg Regional Health Authority
+careers.orkla.com|Orkla Group
+careers.jollibeegroup.com|Jollibee Group
+kariera.spravazeleznic.cz|Správa železnic
+careers.subsea7.com|Subsea 7
+careers.agfa.com|Agfa-Gevaert
+careers.kaercher.com|Kärcher
+careers.etexgroup.com|Etex Group
+jobs.domtar.com|Domtar
+careers.purolator.com|Purolator
+careers.sunchemical.com|Sun Chemical
+careers.hartmann.info|Paul Hartmann AG
+carriere.atm.it|ATM Milano
+recrutement.francetelevisions.fr|France Télévisions
+jobs.nexteraenergy.com|NextEra Energy
+jobs.limagrain.com|Limagrain
+careers.winbond.com|Winbond
+jobs.mediapro.tv|Mediapro
+careers.digicelgroup.com|Digicel
+jobs.bce.ca|Bell Canada
+karriere.deka.de|Dekabank Deutsche Girozentrale
+careers.atlanticgrupa.com|Atlantic Grupa
+jobs.fluvius.be|Fluvius
+careers.johncockerill.com|John Cockerill
+careers.moh.gr|Motor Oil Hellas
+careers.skyworksinc.com|Skyworks Solutions
+jobs.kongsbergautomotive.com|Kongsberg Automotive
+jobs.six-group.com|SIX Group
+jobs.lavazza.com|Lavazza
+jobs.ornl.gov|Oak Ridge National Laboratory
+careers.helsana.ch|Helsana
+careers.viarail.ca|Via Rail
+jobs.teradyne.com|Teradyne
+jobs.tennantco.com|Tennant Company
+careers.foodtravelexperts.com|SSP
+jobs.netzwerk-esn.de|Evangelische Stiftung Neuerkerode
+empleo.monbake.com|Monbake
+jobs.dolcegabbana.com|Dolce & Gabbana
+careers.tecan.com|Tecan
+careers.canyon.com|Canyon Bicycles
+careers.singaporetech.edu.sg|Singapore Institute of Technology
+jobs.varenergi.no|Vår Energi
+careers.bkt.com.al|Banka Kombëtare Tregtare
+careers.triodos.com|Triodos Bank
+careers.kingstrust.org.uk|The King's Trust
+# (2026-09-29) not a live board: the preflight page was gone and no jobs ever came from it
+#careers.illinois.gov|State of Illinois
+careers.renci.org.sg|Ren Ci Hospital and Medicare Centre
+jobs.efw.aero|Elbe Flugzeugwerke
+careers.sutd.edu.sg|Singapore University of Technology and Design
+
+# From B Corp/EU register, IRS nonprofits, listed companies and colleges, 2026-09-28: each board checked and preflighted; names from the platform or checked (Oracle sites, ADP settings, Lever/Ashby/Greenhouse boards).
+jobs.boltongroup.net|Bolton Food
+stellen.bpw.de|BPW Bergische Achsen
+jobs.hensoldt.net|Hensoldt
+jobs.fuchs.com|FUCHS
+jobs.edp.com|EDP
+careers.sonaearauco.com|Sonae Arauco
+careers.camparigroup.com|Campari Group
+careers.tatapower.com|Tata Power
+careers.aristongroup.com|Ariston
+careers.crif.com|CRIF
+jobs.liser.lu|Luxembourg Institute of Socio-Economic Research
+jobs.galp.com|Galp Energia
+karriere.post.at|Österreichische Post
+careers.dlf.com|DLF Seeds
+careers.altri.pt|Altri
+careers.naos.com|Naos
+careers.yamaha-motor.eu|Yamaha Motor Europe
+careers.serb.com|SERB France
+careers.newcleo.com|newcleo
+jobs.sca.com|SCA
+careers.chiesi.com|Chiesi Farmaceutici
+jobs.arvesta.eu|Arvesta
+careers.scopegroup.com|Scope Group
+careers.emergentbiosolutions.com|Emergent
+careers.st-group.com|Scandinavian Tobacco Group
+careers.hexion.com|Hexion
+careers.lyondellbasell.com|LyondellBasell Industries
+jobs.nordex-online.com|Nordex
+careers.ompharma.com|OM Pharma
+careers.clariant.com|Clariant
+jobs.stada.com|STADA
+careers.borealisgroup.com|Borealis
+careers.nomura.com|Nomura
+careers.rhimagnesita.com|RHI Magnesita
+careers.orioncarbons.com|Orion Engineered Carbons
+# (2026-09-29) not a SuccessFactors site: the organisation's own website (its site search looked like a job search)
+#www.ducap.org|Dupage County Area Project
+jobs.nebraska.edu|University of Nebraska
+recrutamento.slbenfica.pt|S.L. Benfica
+careers.faurecia.com|Faurecia
+careers.arcresources.com|ARC Resources
+# (2026-09-29) not a SuccessFactors site: the organisation's own website (its site search looked like a job search)
+#www.ametek.co.jp|Ametek
+jobs.doosan.com|Doosan Group
+jobs.grace.com|W. R. Grace and Company
+jobs.aecon.com|Aecon
+careers.hmhco.com|Houghton Mifflin Harcourt
+recrutamento.brisa.pt|Brisa – Auto-estradas de Portugal
+careers.dominionenergy.com|Dominion Energy
+careers.belden.com|Belden
+jobb.axfood.se|Axfood
+careers.cipla.com|Cipla
+careers.dufry.com|Avolta
+# (2026-09-29) not a live board: the preflight page was gone and no jobs ever came from it
+#rmk-map-12.jobs2web.com|EnerSys
+# (2026-09-29) not a live board: the preflight page was gone and no jobs ever came from it
+#www.enersys.com|EnerSys
+remy-cointreau.jobs.hr.cloud.sap|Rémy Cointreau
+careers.femsa.com|Femsa
+careers.sgx.com|Singapore Stock Exchange
+careers.hyundai.co.in|Hyundai Motor India
+careers.latecoere.aero|Latécoère
+jobs.bakkavor.com|Bakkavör
+careers.underarmour.com|Under Armour
+jobs.peabodyenergy.com|Peabody Energy
+careers.thehersheycompany.com|The Hershey Company
+careers.hanglung.com|Hang Lung Properties
+careers.codan.com.au|Codan
+careers.spx.com|SPX Corporation
+jobs.vistancenetworks.com|Vistance Networks
+careers.beachenergy.com.au|Beach Energy
+careers.yancoal.com.au|Yancoal Australia
+jobs.havepurpose.com|Advance America
+jobs.atsautomation.com|ATS Automation Tooling Systems
+careers.amrest.eu|AmRest
+jobs.advanced-energy.com|Advanced Energy
+jobs.dana.com|Dana Incorporated
+jobs.igt.com|International Game Technology
+careers.edgewell.com|Edgewell Personal Care
+careers.perrigo.com|Perrigo Company
+careers.fineos.com|Fineos
+careers.fphcare.com|Fisher & Paykel Healthcare
+careers.flowersfoods.com|Flowers Foods
+jobs.spireenergy.com|Spire
+careers.hfsinclair.com|HF Sinclair
+careers.lindsay.com|Lindsay Manufacturing
+careers.pttep.com|PTTEP
+careers.thaioilgroup.com|Thai Oil
+careers.ol.fr|OL Groupe
+careers.true.th|True Corporation
+jobs.mscdirect.com|MSC Industrial Direct
+careers.vicorpower.com|Vicor Corporation
+careers.wyndhamhotels.com|Wyndham Hotels & Resorts
+careers.owenscorning.com|Owens Corning
+jobs.popular.com|Popular
+careers.lupin.com|Lupin
+conaservices.jobs2web.com|Kirin Holdings
+# (2026-09-29) not a live board: the preflight page was gone and no jobs ever came from it
+#www.kirinholdings.com|Kirin Holdings
+careers.ryerson.com|Ryerson
+careers.starhub.com|StarHub
+175102.jobs2web.com|Saudi Ground Services Co.
+# (2026-09-29) not a live board: the preflight page was gone and no jobs ever came from it
+#saudiags.com|Saudi Ground Services Co.
+careers.pttgcgroup.com|PTT Global Chemical
+jobs.nexteer.com|Nexteer Automotive
+careers.globalindustrial.com|Global Industrial
+careers.quantumscape.com|QuantumScape
+careers.auroramj.com|Aurora Cannabis
+careers.nsrltd.com|Northern Star Resources
+jobs.delekus.com|Delek US
+career.petrosea.com|Petrosea
+careers.thailife.com|Thai Life Insurance
+# (2026-09-29) not a live board: the preflight page was gone and no jobs ever came from it
+#rmk-map.jobs2web.com|Hubbell
+careers-americas.kia.com|Kia
+careers.browardschools.com|Broward County Public Schools
+
+# Employers with 100+ staff and a website in Wikidata (CC0), 2026-09-29: each board checked and preflighted; names from the platform or Wikidata.
+jobs.hrs.com|HRS Group
+careers.barrenjoey.com|Barrenjoey Capital Partners
+
+# Wikidata employers with 8-29 staff (CC0)
+careers.dibber.com|Dibber
+
+# US city, county, state and tribal government sites from the CISA .gov domain list (public domain)
+illinois.jobs2web.com|State of Illinois
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove this if not), 9 jobs listed
+timbrasil.jobs2web.com|TIM Brasil
+# added 2026-10-10 by the agent: Wikidata (CC0) businesses with 2,000+ staff in the US/UK/CA/AU/IE, links on each employer's own site (boards find), 2026-10-10, 76 jobs listed
+up.jobs|Union Pacific
+workforindiana.in.gov|State of Indiana
+
+# Wikidata charities, co-ops, foundations and NGOs (CC0)
+karriere.erzbistum-muenchen.de|Archdiocese of Munich and Freising
+
+# Research organisations from the Research Organization Registry (CC0), tier A
+careers.aofoundation.org|AO Foundation
+karriere.zurzachcare.ch|ZURZACH Care
+jobs.rodekruis.be|Rode Kruis-Vlaanderen
+karriere.ukdd.de|Universitätsklinikum Carl Gustav Carus Dresden
+careers.hkstp.org|Hong Kong Science and Technology Parks Corporation
+careers.hkjc.com|Hong Kong Jockey Club
+careers.dconc.gov|Durham County, North Carolina
+jobs.novascotia.ca|Government of Nova Scotia
+careers.geoscience.org.za|Council for Geoscience
+careers.ieso.ca|Independent Electricity System Operator
+careers.boi.org.il|Bank of Israel
+jobs.nppd.com|Nebraska Public Power District
+
+# Wikidata museums (CC0)
+careers.postgroup.lu|POST Luxembourg
+
+# Wikidata businesses with 2+ Wikipedia links and a website (CC0)
+careers.nttdata-solutions.com|NTT DATA Business Solutions
+careers.also.com|ALSO Holding
+career.frosta-ag.com|Frosta
+jobs.gft.com|GFT Technologies
+jobs.ulalaunch.com|United Launch Alliance
+careers.welcomebreak.co.uk|Welcome Break
+careers.vw.com|Volkswagen
+jobs.rogers.com|Rogers Communications
+careers.northeastgrocery.com|Northeast Grocery
+careers.unilab.com.ph|Unilab
+careers.calik.com|Çalık Holding
+careers.sanmiguel.com.ph|San Miguel Corporation
+jobs.moeveglobal.com|Moeve
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 31 jobs listed
+www.careers.laprairiegroup.ch|La Prairie Group
+www.koccareers.com|Koç Holding
+jobs.valentino.com|Valentino
+careers.itpaero.com|ITP Aero
+vacantes.pichincha.com|Pichincha Bank
+careers.flintgrp.com|Flint Group
+careers.one.nz|One NZ
+careers.rimac-automobili.com|Rimac Automobili
+jobs.wirthwein.de|Wirthwein
+jobs.reishauer.com|Reishauer
+career.technoprobe.com|Technoprobe
+careers.chunwo.com|Chun Wo Development Holdings
+careers.masanconsumer.com|Masan Consumer
+jobs.koenig-bauer.com|Koenig & Bauer
+recrutamento.bancobai.ao|Banco Angolano de Investimentos
+careers.burckhardtcompression.com|Burckhardt Compression
+careers.breitling.com|Breitling
+careers.skychefs.com|LSG Sky Chefs
+careers.hero-group.ch|Hero Group
+career.chinachemgroup.com|Chinachem Group
+careers.luxdev.lu|Lux-Development
+careers.vatvalve.com|VAT Group
+karriere.weishaupt.de|Weishaupt
+careers.ol.na|Ohlthaver & List
+karriere.teckentrup.biz|Teckentrup
+jobs.pollmeier.com|Pollmeier Massivholz
+jobs.dewatergroep.be|De Watergroep
+careers.novaresteam.com|Novares
+jobs.grupohotusa.com|Hotusa Group
+careers.sertasimmons.com|Serta Simmons Bedding
+careers.nbu.uz|National Bank of Uzbekistan
+careers.centralgroup.com|Central Group
+claroquetequeremos.claropr.com|Claro Puerto Rico
+careers.gallo.com|E & J Gallo Winery
+jobs.growmark.com|Growmark
+talento.shasa.com|Shasa
+careers.julphar.net|Julphar
+careers-carrieres.ma.ca|Marine Atlantic
+careers.borusan.com|Borusan
+jobs.nassco.com|NASSCO
+careers.maxlifeinsurance.com|Max Life Insurance
+careers.mascot.dk|MASCOT Workwear
+trabajos.terpel.com|Terpel
+viskase.jobs.hr.cloud.sap|Viskase
+careers.toyotabharat.com|Toyota Kirloskar Motor Private
+careers.pepco.eu|Pepco Group
+careers.henselphelps.com|Hensel Phelps Construction
+careers.yarratrams.com.au|Yarra Trams
+careers.vistra.com|Vistra (vistra.com)
+careers.esteve.com|Esteve
+jobs.zalaris.com|Zalaris
+jobs.gruposousa.pt|Sousa Group
+careers.allnex.com|Allnex
+careers.gibsonenergy.com|Gibson Energy
+jobs.arlanxeo.com|Arlanxeo
+jobs.sycor-group.com|Sycor
+careers.trulieve.com|Trulieve
+
+# Research organisations from the Research Organization Registry (CC0), tier B
+careers.daiichisankyo.com|Daiichi Sankyo
+careers.arthrex.com|Arthrex
+careers.anz.com|Australia and New Zealand Banking Group
+careers.recordati.com|Recordati
+careers.eitfood.eu|EIT Food
+careers.carestream.com|Carestream
+careers.acwapower.com|ACWA Power
+jobs.samsongroup.com|SAMSON
+careers.olympusamerica.com|Olympus
+jobs.cmc.com|Commercial Metals Company
+jobs.nationalgas.com|National Gas Transmission
+jobs.itu.int|International Telecommunication Union
+
+# Wikidata public companies, companies and enterprises with a website (CC0), part 1
+jobs.orbis.de|ORBIS SE
+careers.orior.ch|Orior
+careers.luvegroup.com|LU-VE Group
+beclecareers.cuervo.com.mx|Becle SAB de
+empleo.informa.es|Informa D&B
+careers.nbf.ae|National Bank of Fujairah
+jobs.feg.eu|Fortuna Entertainment Group
+careers.willscot.com|WillScot
+careers.alansariexchange.com|Al Ansari Exchange
+careers.eg-otm.com|EG On the Move
+jobs.intercos.com|Intercos
+careers.orafol.com|Orafol
+jobs.snop.eu|SNOP
+talento.generaloptica.es|General Óptica
+careers.qsrp.com|QSRP
+jobs.tertianum.ch|Tertianum
+
+# Wikidata government agencies and municipalities (CC0)
+jobs-emplois.ottawa.ca|City of Ottawa
+
+# Wikidata public companies, companies and enterprises with a website (CC0), part 2
+careers.acps-automotive.com|ACPS Automotive
+stellenangebote.bgv.de|BGV Badische Versicherungen
+karriere.infraserv.gendorf.de|InfraServ Gendorf
+bewerbung.kpmg.at|KPMG Austria
+jobs.karriere-bei-champignon.de|Käserei Champignon Hofmeister GmbH & Co. KG
+jobs.jung.de|Albrecht Jung
+careers.alghanim.com|Alghanim Industries
+careers.intrepidtravel.com|Intrepid Travel
+careers.electranet.com.au|ElectraNet
+careers.garney.com|Garney Holding Company
+careers.suncommunities.com|Sun Communities
+careers.snopud.com|Snohomish County Public Utility District
+careers.ejendals.com|Ejendals
+
+# Research organisations from the Research Organization Registry (CC0), tier C
+careers.hoerbiger.com|Hoerbiger
+www.careers.infineum.com|Infineum
+jobs.buschvacuum.com|Busch Vacuum Solutions
+careers.ebscoind.com|EBSCO Industries
+jobs.jjkeller.com|J. J. Keller & Associates
+jobs.ingenico.com|Ingenico
+careers.nemetschek.com|Nemetschek
+careers.kinectrics.com|Kinectrics
+careers.modine.com|Modine Manufacturing
+careers.inovyn.com|INOVYN
+careers.esri.ca|Esri Canada
+career.medice-health-family.com|Medice
+careers.kedrion.com|Kedrion
+jobs.bauerfeind.de|Bauerfeind
+careers.qatalum.com|Qatalum
+careers.tsi.com|TSI Incorporated
+jobs.kayser-automotive.com|Kayser Automotive
+careers.geistlich.com|Geistlich
+careers.oq.com|OQ
+careers.polynt.com|Polynt
+jobs.yara.com|Yara
+careers.hyperionmt.com|Hyperion Materials & Technologies
+careers.huntingtoningalls.com|Huntington Ingalls Industries
+jobs.hatch.com|Hatch
+careers.imagroup.com|IMA Group
+careers.optos.com|Optos
+join.schott.com|Schott
+careers.oxb.com|Oxford BioMedica
+
+# Wikidata businesses with a website (CC0), part 3
+careers.aurigo.com|Aurigo Software
+jobs.nutrien.com|Nutrien
+jobs.stobag.com|Stobag
+jobs.fft.de|FFT Group
+jobs.eloy.be|Eloy
+jobs.enviam-gruppe.de|enviaM-Gruppe
+careers.palawanpawnshop.com|Palawan Pawnshop
+karriere.itsv.at|IT-Services Der Sozialversicherung
+jobs.oberalp.com|Oberalp
+
+# Wikidata businesses with a website (CC0), part 4
+jobs.contourglobal.com|ContourGlobal
+empleo.deacero.com|Deacero
+jobs.volkswagen-group.com|Volkswagen Group
+jobs.bg-phoenics.de|BG-Phoenics
+careers.duagon.com|Duagon
+careers.casais.pt|Grupo Casais
+
+# Wikidata construction, utility, energy, mining, manufacturing and transport companies (CC0)
+carriere.ccq.org|Commission de la construction du Québec
+careers.aps.com|Arizona Public Service
+careers.harbourenergy.com|Harbour Energy
+jobs.humbaurkoegel.com|Kögel Trailer
+careers.subaru-sia.com|Subaru of Indiana Automotive
+careers.kiwirail.co.nz|KiwiRail
+
+# Wikidata pharma, tech, telecom, airline, retail, publishing and other company types (CC0)
+careers.kio.tech|Kio
+jobs.airnostrum.es|Air Nostrum
+careers.philippineairlines.com|Philippine Airlines
+careers.saudia.com|Saudia
+www.tractorsupply.careers|Tractor Supply Company
+jobs.cityedgedevelopments.com|City Edge Developments
+
+# Wikidata organisations, hospitals and clinics with a website (CC0)
+trabajos.achs.cl|ACHS
+
+# Wikidata transit districts, utilities, ports, fire departments, school districts and care homes (CC0)
+jobs.peelports.com|Peel Ports
+jobs.kitchener.ca|City of Kitchener
+
+# Certified businesses, contractors and service providers from city and state open-data directories (NYC, NY State, Texas, Washington and others)
+careers.msimarinesolutions.com|MSI Marine Solutions
+kiewitcareers.kiewit.com|Kiewit
+
+# Mental-health and addiction treatment providers from SAMHSA's FindTreatment.gov (public domain)
+careers.sedgwickcounty.org|Sedgwick County
+
+# From open seed lists (Wikidata hospitals, NGOs and organisations; IRS Form 990 websites) not scanned before, 2026-10-02: links on each organisation's own site, validated through the scraper endpoint and preflighted (noindex, Content-Signal, employer terms).
+jobs.farys.be|Farys
+careers.cegal.com|Cegal
+career.curevac.com|CureVac
+careers.stratasys.com|Stratasys
+
+# From Wikidata (CC0) businesses with official websites, by country, not scanned before, 2026-10-02: links on each organisation's own site, validated through the scraper endpoint and preflighted (noindex, Content-Signal, employer terms).
+jobs.flugger.com|Flügger group

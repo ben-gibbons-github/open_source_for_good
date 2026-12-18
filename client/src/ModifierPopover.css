@@ -1,0 +1,40 @@
+/* A search bar bubble's settings (ModifierPopover.tsx). */
+.modifier-popover {
+  position: fixed;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px 10px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+}
+.modifier-popover__title { font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; color: var(--muted); }
+.modifier-popover__body { display: flex; flex-direction: column; gap: 6px; }
+.modifier-popover__body .priority-sliders { padding: 0; }
+.modifier-popover__actions { display: flex; justify-content: flex-end; padding-top: 8px; border-top: 1px solid var(--line); }
+.modifier-popover__clear {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: var(--white);
+  cursor: pointer;
+}
+.modifier-popover__clear:hover { border-color: #c9d0ea; background: #eceefc; }
+.modifier-popover__clear:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+.modifier-choices { display: flex; flex-direction: column; gap: 2px; }
+.modifier-choice { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 6px; font-size: 13px; color: var(--ink-2); cursor: pointer; }
+.modifier-choice:hover { background: var(--soft, #f2f4fa); }
+.modifier-choice--on { font-weight: 600; color: var(--ink); }
+.modifier-choice input { accent-color: var(--primary); margin: 0; }
+.modifier-checks { display: flex; flex-direction: column; gap: 2px; }
+.search-tag--modifier, .search-tag--cause { cursor: pointer; }
+/* The sidebar's panels inside a bubble's settings: no box of their own. */
+.modifier-popover .score-weight-sliders { padding: 0; border: 0; background: transparent; }

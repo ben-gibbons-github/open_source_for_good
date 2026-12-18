@@ -1,0 +1,4427 @@
+{
+ "promptVersion": "8.0",
+ "scorecardVersion": "v5",
+ "model": "gemini-3.5-flash-lite",
+ "exportedAt": "2026-10-02T17:43:17+00:00",
+ "fittedOn": {
+  "practiceRun": "train-v4s2-lite35",
+  "employers": 1415
+ },
+ "unknown": "unknown",
+ "sourceSuffix": "_source",
+ "questions": {
+  "audit": [
+   {
+    "key": "identity",
+    "kind": "ordinal",
+    "unknown": false,
+    "fallback": "thin",
+    "levels": [
+     {
+      "name": "verified",
+      "goodness": 1.0,
+      "cite": false
+     },
+     {
+      "name": "consistent",
+      "goodness": 0.7,
+      "cite": false
+     },
+     {
+      "name": "thin",
+      "goodness": 0.35,
+      "cite": false
+     },
+     {
+      "name": "doubtful",
+      "goodness": 0.0,
+      "cite": true
+     }
+    ]
+   },
+   {
+    "key": "operating_history",
+    "kind": "ordinal",
+    "unknown": true,
+    "fallback": "unknown",
+    "levels": [
+     {
+      "name": "over_20_years",
+      "goodness": 1.0,
+      "cite": false
+     },
+     {
+      "name": "5_to_20_years",
+      "goodness": 0.8,
+      "cite": false
+     },
+     {
+      "name": "2_to_5_years",
+      "goodness": 0.5,
+      "cite": false
+     },
+     {
+      "name": "under_2_years",
+      "goodness": 0.25,
+      "cite": false
+     }
+    ]
+   },
+   {
+    "key": "organisation_size",
+    "kind": "ordinal",
+    "unknown": true,
+    "fallback": "unknown",
+    "levels": [
+     {
+      "name": "large_1000_plus",
+      "goodness": 1.0,
+      "cite": false
+     },
+     {
+      "name": "medium_100_to_999",
+      "goodness": 0.8,
+      "cite": false
+     },
+     {
+      "name": "small_10_to_99",
+      "goodness": 0.6,
+      "cite": false
+     },
+     {
+      "name": "micro_under_10",
+      "goodness": 0.4,
+      "cite": false
+     }
+    ]
+   },
+   {
+    "key": "financial_health",
+    "kind": "ordinal",
+    "unknown": true,
+    "fallback": "unknown",
+    "levels": [
+     {
+      "name": "strong",
+      "goodness": 1.0,
+      "cite": true
+     },
+     {
+      "name": "stable",
+      "goodness": 0.75,
+      "cite": false
+     },
+     {
+      "name": "uncertain",
+      "goodness": 0.4,
+      "cite": true
+     },
+     {
+      "name": "distressed",
+      "goodness": 0.1,
+      "cite": true
+     },
+     {
+      "name": "closing",
+      "goodness": 0.0,
+      "cite": true
+     }
+    ]
+   },
+   {
+    "key": "third_party_auditing",
+    "kind": "ordinal",
+    "unknown": false,
+    "fallback": "none_found",
+    "levels": [
+     {
+      "name": "strong",
+      "goodness": 1.0,
+      "cite": true
+     },
+     {
+      "name": "some",
+      "goodness": 0.7,
+      "cite": true
+     },
+     {
+      "name": "none_found",
+      "goodness": 0.4,
+      "cite": false
+     }
+    ]
+   },
+   {
+    "key": "product_service_health",
+    "kind": "ordinal",
+    "unknown": false,
+    "fallback": "normal",
+    "levels": [
+     {
+      "name": "strong_reputation",
+      "goodness": 1.0,
+      "cite": true
+     },
+     {
+      "name": "normal",
+      "goodness": 0.7,
+      "cite": false
+     },
+     {
+      "name": "some_problems",
+      "goodness": 0.35,
+      "cite": true
+     },
+     {
+      "name": "serious_problems",
+      "goodness": 0.05,
+      "cite": true
+     }
+    ]
+   },
+   {
+    "key": "layoffs",
+    "kind": "ordinal",
+    "unknown": false,
+    "fallback": "none_found",
+    "levels": [
+     {
+      "name": "none_found",
+      "goodness": 1.0,
+      "cite": false
+     },
+     {
+      "name": "small",
+      "goodness": 0.7,
+      "cite": true
+     },
+     {
+      "name": "significant",
+      "goodness": 0.35,
+      "cite": true
+     },
+     {
+      "name": "repeated_or_mass",
+      "goodness": 0.1,
+      "cite": true
+     }
+    ]
+   },
+   {
+    "key": "legal_severity",
+    "kind": "ordinal",
+    "unknown": false,
+    "fallback": "none_found",
+    "levels": [
+     {
+      "name": "none_found",
+      "goodness": 1.0,
+      "cite": false
+     },
+     {
+      "name": "minor",
+      "goodness": 0.8,
+      "cite": true
+     },
+     {
+      "name": "moderate",
+      "goodness": 0.55,
+      "cite": true
+     },
+     {
+      "name": "serious",
+      "goodness": 0.25,
+      "cite": true
+     },
+     {
+      "name": "severe",
+      "goodness": 0.0,
+      "cite": true
+     }
+    ]
+   },
+   {
+    "key": "legal_status",
+    "kind": "ordinal",
+    "unknown": false,
+    "fallback": "no_issue",
+    "levels": [
+     {
+      "name": "no_issue",
+      "goodness": 1.0,
+      "cite": false
+     },
+     {
+      "name": "alleged_or_pending",
+      "goodness": 0.7,
+      "cite": false
+     },
+     {
+      "name": "settled",
+      "goodness": 0.5,
+      "cite": false
+     },
+     {
+      "name": "ruled_against_or_penalised",
+      "goodness": 0.25,
+      "cite": false
+     },
+     {
+      "name": "criminal_conviction",
+      "goodness": 0.0,
+      "cite": false
+     }
+    ]
+   },
+   {
+    "key": "legal_pattern",
+    "kind": "ordinal",
+    "unknown": false,
+    "fallback": "none",
+    "levels": [
+     {
+      "name": "none",
+      "goodness": 1.0,
+      "cite": false
+     },
+     {
+      "name": "isolated",
+      "goodness": 0.75,
+      "cite": false
+     },
+     {
+      "name": "several",
+      "goodness": 0.4,
+      "cite": false
+     },
+     {
+      "name": "recurring",
+      "goodness": 0.1,
+      "cite": false
+     }
+    ]
+   },
+   {
+    "key": "issue_recency",
+    "kind": "ordinal",
+    "unknown": false,
+    "fallback": "no_issue",
+    "levels": [
+     {
+      "name": "no_issue",
+      "goodness": 1.0,
+      "cite": false
+     },
+     {
+      "name": "over_5_years_ago",
+      "goodness": 0.8,
+      "cite": false
+     },
+     {
+      "name": "2_to_5_years_ago",
+      "goodness": 0.5,
+      "cite": false
+     },
+     {
+      "name": "recent_or_ongoing",
+      "goodness": 0.2,
+      "cite": false
+     }
+    ]
+   },
+   {
+    "key": "worker_protection",
+    "kind": "ordinal",
+    "unknown": false,
+    "fallback": "none_found",
+    "levels": [
+     {
+      "name": "none_found",
+      "goodness": 1.0,
+      "cite": false
+     },
+     {
+      "name": "minor",
+      "goodness": 0.7,
+      "cite": true
+     },
+     {
+      "name": "notable",
+      "goodness": 0.35,
+      "cite": true
+     },
+     {
+      "name": "serious",
+      "goodness": 0.05,
+      "cite": true
+     }
+    ]
+   },
+   {
+    "key": "posting_legitimacy",
+    "kind": "ordinal",
+    "unknown": false,
+    "fallback": "minor_doubts",
+    "levels": [
+     {
+      "name": "consistent",
+      "goodness": 1.0,
+      "cite": false
+     },
+     {
+      "name": "minor_doubts",
+      "goodness": 0.6,
+      "cite": false
+     },
+     {
+      "name": "likely_ghost_or_stale",
+      "goodness": 0.25,
+      "cite": true
+     },
+     {
+      "name": "likely_scam",
+      "goodness": 0.0,
+      "cite": true
+     }
+    ]
+   },
+   {
+    "key": "transparency",
+    "kind": "ordinal",
+    "unknown": true,
+    "fallback": "unknown",
+    "levels": [
+     {
+      "name": "high",
+      "goodness": 1.0,
+      "cite": false
+     },
+     {
+      "name": "moderate",
+      "goodness": 0.65,
+      "cite": false
+     },
+     {
+      "name": "low",
+      "goodness": 0.3,
+      "cite": false
+     },
+     {
+      "name": "opaque",
+      "goodness": 0.05,
+      "cite": false
+     }
+    ]
+   },
+   {
+    "key": "leadership",
+    "kind": "ordinal",
+    "unknown": true,
+    "fallback": "unknown",
+    "levels": [
+     {
+      "name": "steady",
+      "goodness": 1.0,
+      "cite": false
+     },
+     {
+      "name": "some_concerns",
+      "goodness": 0.6,
+      "cite": true
+     },
+     {
+      "name": "serious_concerns",
+      "goodness": 0.2,
+      "cite": true
+     }
+    ]
+   },
+   {
+    "key": "regulatory_enforcement",
+    "kind": "ordinal",
+    "unknown": false,
+    "fallback": "none_found",
+    "levels": [
+     {
+      "name": "none_found",
+      "goodness": 1.0,
+      "cite": false
+     },
+     {
+      "name": "minor",
+      "goodness": 0.75,
+      "cite": true
+     },
+     {
+      "name": "significant",
+      "goodness": 0.35,
+      "cite": true
+     },
+     {
+      "name": "severe",
+      "goodness": 0.0,
+      "cite": true
+     }
+    ]
+   },
+   {
+    "key": "public_controversies",
+    "kind": "ordinal",
+    "unknown": false,
+    "fallback": "none_found",
+    "levels": [
+     {
+      "name": "none_found",
+      "goodness": 1.0,
+      "cite": false
+     },
+     {
+      "name": "minor",
+      "goodness": 0.6,
+      "cite": true
+     },
+     {
+      "name": "major",
+      "goodness": 0.1,
+      "cite": true
+     }
+    ]
+   },
+   {
+    "key": "data_breaches",
+    "kind": "ordinal",
+    "unknown": false,
+    "fallback": "none_found",
+    "levels": [
+     {
+      "name": "none_found",
+      "goodness": 1.0,
+      "cite": false
+     },
+     {
+      "name": "minor",
+      "goodness": 0.6,
+      "cite": true
+     },
+     {
+      "name": "major",
+      "goodness": 0.2,
+      "cite": true
+     }
+    ]
+   },
+   {
+    "key": "ownership_changes",
+    "kind": "ordinal",
+    "unknown": true,
+    "fallback": "unknown",
+    "levels": [
+     {
+      "name": "stable",
+      "goodness": 1.0,
+      "cite": false
+     },
+     {
+      "name": "acquired_or_merged",
+      "goodness": 0.6,
+      "cite": true
+     },
+     {
+      "name": "private_equity_rollup",
+      "goodness": 0.4,
+      "cite": true
+     }
+    ]
+   },
+   {
+    "key": "hiring_model",
+    "kind": "ordinal",
+    "unknown": false,
+    "fallback": "normal",
+    "levels": [
+     {
+      "name": "normal",
+      "goodness": 1.0,
+      "cite": false
+     },
+     {
+      "name": "some_red_flags",
+      "goodness": 0.35,
+      "cite": true
+     },
+     {
+      "name": "mlm_or_pay_to_work",
+      "goodness": 0.0,
+      "cite": true
+     }
+    ]
+   }
+  ],
+  "qualityOfLife": [
+   {
+    "key": "overall_sentiment",
+    "kind": "ordinal",
+    "unknown": true,
+    "fallback": "unknown",
+    "levels": [
+     {
+      "name": "very_positive",
+      "goodness": 1.0,
+      "cite": true
+     },
+     {
+      "name": "positive",
+      "goodness": 0.75,
+      "cite": true
+     },
+     {
+      "name": "mixed",
+      "goodness": 0.5,
+      "cite": true
+     },
+     {
+      "name": "negative",
+      "goodness": 0.25,
+      "cite": true
+     },
+     {
+      "name": "very_negative",
+      "goodness": 0.0,
+      "cite": true
+     }
+    ]
+   },
+   {
+    "key": "compensation",
+    "kind": "ordinal",
+    "unknown": true,
+    "fallback": "unknown",
+    "levels": [
+     {
+      "name": "way_above_market",
+      "goodness": 1.25,
+      "cite": true
+     },
+     {
+      "name": "above_market",
+      "goodness": 1.0,
+      "cite": true
+     },
+     {
+      "name": "at_market",
+      "goodness": 0.65,
+      "cite": false
+     },
+     {
+      "name": "below_market",
+      "goodness": 0.3,
+      "cite": true
+     },
+     {
+      "name": "exploitative",
+      "goodness": 0.0,
+      "cite": true
+     }
+    ]
+   },
+   {
+    "key": "compensation_transparency",
+    "kind": "ordinal",
+    "unknown": true,
+    "fallback": "unknown",
+    "levels": [
+     {
+      "name": "ranges_published",
+      "goodness": 1.0,
+      "cite": true
+     },
+     {
+      "name": "some",
+      "goodness": 0.6,
+      "cite": true
+     },
+     {
+      "name": "hidden",
+      "goodness": 0.25,
+      "cite": false
+     }
+    ]
+   },
+   {
+    "key": "benefits",
+    "kind": "ordinal",
+    "unknown": true,
+    "fallback": "unknown",
+    "levels": [
+     {
+      "name": "generous",
+      "goodness": 1.0,
+      "cite": true
+     },
+     {
+      "name": "standard",
+      "goodness": 0.6,
+      "cite": false
+     },
+     {
+      "name": "minimal",
+      "goodness": 0.2,
+      "cite": true
+     }
+    ]
+   },
+   {
+    "key": "work_life_balance",
+    "kind": "ordinal",
+    "unknown": true,
+    "fallback": "unknown",
+    "levels": [
+     {
+      "name": "sustainable",
+      "goodness": 1.0,
+      "cite": true
+     },
+     {
+      "name": "busy",
+      "goodness": 0.6,
+      "cite": true
+     },
+     {
+      "name": "heavy",
+      "goodness": 0.3,
+      "cite": true
+     },
+     {
+      "name": "burnout",
+      "goodness": 0.05,
+      "cite": true
+     }
+    ]
+   },
+   {
+    "key": "schedule_flexibility",
+    "kind": "ordinal",
+    "unknown": true,
+    "fallback": "unknown",
+    "levels": [
+     {
+      "name": "high",
+      "goodness": 1.0,
+      "cite": true
+     },
+     {
+      "name": "some",
+      "goodness": 0.65,
+      "cite": false
+     },
+     {
+      "name": "rigid",
+      "goodness": 0.3,
+      "cite": true
+     }
+    ]
+   },
+   {
+    "key": "creative_agency",
+    "kind": "ordinal",
+    "unknown": true,
+    "fallback": "unknown",
+    "levels": [
+     {
+      "name": "very_high",
+      "goodness": 1.25,
+      "cite": true
+     },
+     {
+      "name": "high",
+      "goodness": 1.0,
+      "cite": true
+     },
+     {
+      "name": "some",
+      "goodness": 0.6,
+      "cite": false
+     },
+     {
+      "name": "low",
+      "goodness": 0.25,
+      "cite": true
+     }
+    ]
+   },
+   {
+    "key": "leadership_opportunity",
+    "kind": "ordinal",
+    "unknown": true,
+    "fallback": "unknown",
+    "levels": [
+     {
+      "name": "strong",
+      "goodness": 1.0,
+      "cite": true
+     },
+     {
+      "name": "some",
+      "goodness": 0.6,
+      "cite": false
+     },
+     {
+      "name": "limited",
+      "goodness": 0.25,
+      "cite": true
+     }
+    ]
+   },
+   {
+    "key": "growth_and_training",
+    "kind": "ordinal",
+    "unknown": true,
+    "fallback": "unknown",
+    "levels": [
+     {
+      "name": "very_strong",
+      "goodness": 1.25,
+      "cite": true
+     },
+     {
+      "name": "strong",
+      "goodness": 1.0,
+      "cite": true
+     },
+     {
+      "name": "some",
+      "goodness": 0.6,
+      "cite": false
+     },
+     {
+      "name": "limited",
+      "goodness": 0.25,
+      "cite": true
+     }
+    ]
+   },
+   {
+    "key": "management",
+    "kind": "ordinal",
+    "unknown": true,
+    "fallback": "unknown",
+    "levels": [
+     {
+      "name": "exceptional",
+      "goodness": 1.25,
+      "cite": true
+     },
+     {
+      "name": "supportive",
+      "goodness": 1.0,
+      "cite": true
+     },
+     {
+      "name": "mixed",
+      "goodness": 0.5,
+      "cite": true
+     },
+     {
+      "name": "poor",
+      "goodness": 0.2,
+      "cite": true
+     },
+     {
+      "name": "abusive",
+      "goodness": 0.0,
+      "cite": true
+     }
+    ]
+   },
+   {
+    "key": "culture",
+    "kind": "ordinal",
+    "unknown": true,
+    "fallback": "unknown",
+    "levels": [
+     {
+      "name": "very_respectful",
+      "goodness": 1.25,
+      "cite": true
+     },
+     {
+      "name": "respectful",
+      "goodness": 1.0,
+      "cite": true
+     },
+     {
+      "name": "mixed",
+      "goodness": 0.5,
+      "cite": true
+     },
+     {
+      "name": "toxic",
+      "goodness": 0.15,
+      "cite": true
+     },
+     {
+      "name": "harassment_or_discrimination",
+      "goodness": 0.0,
+      "cite": true
+     }
+    ]
+   },
+   {
+    "key": "job_security",
+    "kind": "ordinal",
+    "unknown": true,
+    "fallback": "unknown",
+    "levels": [
+     {
+      "name": "secure",
+      "goodness": 1.0,
+      "cite": true
+     },
+     {
+      "name": "some_risk",
+      "goodness": 0.55,
+      "cite": false
+     },
+     {
+      "name": "precarious",
+      "goodness": 0.15,
+      "cite": true
+     }
+    ]
+   },
+   {
+    "key": "physical_safety",
+    "kind": "ordinal",
+    "unknown": true,
+    "fallback": "unknown",
+    "levels": [
+     {
+      "name": "low_risk",
+      "goodness": 1.0,
+      "cite": false
+     },
+     {
+      "name": "some_concerns",
+      "goodness": 0.5,
+      "cite": true
+     },
+     {
+      "name": "serious_concerns",
+      "goodness": 0.1,
+      "cite": true
+     }
+    ]
+   },
+   {
+    "key": "employment_duration",
+    "kind": "ordinal",
+    "unknown": true,
+    "fallback": "unknown",
+    "levels": [
+     {
+      "name": "long_tenure",
+      "goodness": 1.0,
+      "cite": true
+     },
+     {
+      "name": "normal",
+      "goodness": 0.65,
+      "cite": false
+     },
+     {
+      "name": "high_turnover",
+      "goodness": 0.25,
+      "cite": true
+     },
+     {
+      "name": "constant_churn",
+      "goodness": 0.05,
+      "cite": true
+     }
+    ]
+   },
+   {
+    "key": "rating_trend",
+    "kind": "ordinal",
+    "unknown": true,
+    "fallback": "unknown",
+    "levels": [
+     {
+      "name": "improving",
+      "goodness": 1.0,
+      "cite": true
+     },
+     {
+      "name": "stable",
+      "goodness": 0.6,
+      "cite": false
+     },
+     {
+      "name": "declining",
+      "goodness": 0.2,
+      "cite": true
+     }
+    ]
+   },
+   {
+    "key": "interview_experience",
+    "kind": "ordinal",
+    "unknown": true,
+    "fallback": "unknown",
+    "levels": [
+     {
+      "name": "exceptional",
+      "goodness": 0.95,
+      "cite": true
+     },
+     {
+      "name": "positive",
+      "goodness": 0.8,
+      "cite": true
+     },
+     {
+      "name": "mixed",
+      "goodness": 0.55,
+      "cite": true
+     },
+     {
+      "name": "poor",
+      "goodness": 0.2,
+      "cite": true
+     }
+    ]
+   }
+  ],
+  "impact": [
+   {
+    "key": "impact_area",
+    "kind": "category",
+    "unknown": false,
+    "fallback": "ordinary_commercial",
+    "levels": [
+     {
+      "name": "community_support",
+      "goodness": null,
+      "cite": true
+     },
+     {
+      "name": "social_justice",
+      "goodness": null,
+      "cite": true
+     },
+     {
+      "name": "education",
+      "goodness": null,
+      "cite": true
+     },
+     {
+      "name": "mental_health",
+      "goodness": null,
+      "cite": true
+     },
+     {
+      "name": "health_and_medical",
+      "goodness": null,
+      "cite": true
+     },
+     {
+      "name": "climate_and_environment",
+      "goodness": null,
+      "cite": true
+     },
+     {
+      "name": "disability_and_accessibility",
+      "goodness": null,
+      "cite": true
+     },
+     {
+      "name": "child_protection",
+      "goodness": null,
+      "cite": true
+     },
+     {
+      "name": "other_social_good",
+      "goodness": null,
+      "cite": true
+     },
+     {
+      "name": "ordinary_commercial",
+      "goodness": null,
+      "cite": false
+     },
+     {
+      "name": "harmful_industry",
+      "goodness": null,
+      "cite": true
+     }
+    ]
+   },
+   {
+    "key": "cause_legitimacy",
+    "kind": "ordinal",
+    "unknown": false,
+    "fallback": "established_need",
+    "levels": [
+     {
+      "name": "established_need",
+      "goodness": 1.0,
+      "cite": false
+     },
+     {
+      "name": "plausible",
+      "goodness": 0.6,
+      "cite": false
+     },
+     {
+      "name": "no_social_cause",
+      "goodness": 0.3,
+      "cite": false
+     },
+     {
+      "name": "questionable",
+      "goodness": 0.2,
+      "cite": false
+     }
+    ]
+   },
+   {
+    "key": "mission_centrality",
+    "kind": "ordinal",
+    "unknown": false,
+    "fallback": "core_mission",
+    "levels": [
+     {
+      "name": "core_mission",
+      "goodness": 1.0,
+      "cite": false
+     },
+     {
+      "name": "major_part",
+      "goodness": 0.7,
+      "cite": false
+     },
+     {
+      "name": "side_program",
+      "goodness": 0.35,
+      "cite": false
+     },
+     {
+      "name": "incidental",
+      "goodness": 0.15,
+      "cite": false
+     },
+     {
+      "name": "none",
+      "goodness": 0.0,
+      "cite": false
+     }
+    ]
+   },
+   {
+    "key": "immediacy",
+    "kind": "ordinal",
+    "unknown": false,
+    "fallback": "delivering_now",
+    "levels": [
+     {
+      "name": "delivering_now",
+      "goodness": 1.0,
+      "cite": false
+     },
+     {
+      "name": "early_results",
+      "goodness": 0.6,
+      "cite": false
+     },
+     {
+      "name": "future_hypothetical",
+      "goodness": 0.25,
+      "cite": false
+     },
+     {
+      "name": "none",
+      "goodness": 0.0,
+      "cite": false
+     }
+    ]
+   },
+   {
+    "key": "scale_of_reach",
+    "kind": "ordinal",
+    "unknown": true,
+    "fallback": "unknown",
+    "levels": [
+     {
+      "name": "very_large",
+      "goodness": 1.0,
+      "cite": false
+     },
+     {
+      "name": "large",
+      "goodness": 0.75,
+      "cite": false
+     },
+     {
+      "name": "local",
+      "goodness": 0.45,
+      "cite": false
+     },
+     {
+      "name": "small",
+      "goodness": 0.2,
+      "cite": false
+     },
+     {
+      "name": "none",
+      "goodness": 0.0,
+      "cite": false
+     }
+    ]
+   },
+   {
+    "key": "depth_of_need",
+    "kind": "ordinal",
+    "unknown": false,
+    "fallback": "critical",
+    "levels": [
+     {
+      "name": "critical",
+      "goodness": 1.0,
+      "cite": false
+     },
+     {
+      "name": "high",
+      "goodness": 0.75,
+      "cite": false
+     },
+     {
+      "name": "moderate",
+      "goodness": 0.45,
+      "cite": false
+     },
+     {
+      "name": "low",
+      "goodness": 0.15,
+      "cite": false
+     },
+     {
+      "name": "none",
+      "goodness": 0.0,
+      "cite": false
+     }
+    ]
+   },
+   {
+    "key": "life_changing",
+    "kind": "ordinal",
+    "unknown": false,
+    "fallback": "none",
+    "levels": [
+     {
+      "name": "transformative",
+      "goodness": 1.0,
+      "cite": false
+     },
+     {
+      "name": "substantial",
+      "goodness": 0.7,
+      "cite": false
+     },
+     {
+      "name": "moderate",
+      "goodness": 0.4,
+      "cite": false
+     },
+     {
+      "name": "slight",
+      "goodness": 0.15,
+      "cite": false
+     },
+     {
+      "name": "none",
+      "goodness": 0.0,
+      "cite": false
+     }
+    ]
+   },
+   {
+    "key": "systemic_change",
+    "kind": "ordinal",
+    "unknown": false,
+    "fallback": "none",
+    "levels": [
+     {
+      "name": "transformative",
+      "goodness": 1.0,
+      "cite": true
+     },
+     {
+      "name": "significant",
+      "goodness": 0.65,
+      "cite": true
+     },
+     {
+      "name": "modest",
+      "goodness": 0.3,
+      "cite": false
+     },
+     {
+      "name": "none",
+      "goodness": 0.0,
+      "cite": false
+     }
+    ]
+   },
+   {
+    "key": "quantified_impact",
+    "kind": "ordinal",
+    "unknown": false,
+    "fallback": "claims_only",
+    "levels": [
+     {
+      "name": "independently_evaluated",
+      "goodness": 1.0,
+      "cite": true
+     },
+     {
+      "name": "publishes_metrics",
+      "goodness": 0.6,
+      "cite": true
+     },
+     {
+      "name": "claims_only",
+      "goodness": 0.25,
+      "cite": false
+     },
+     {
+      "name": "none",
+      "goodness": 0.0,
+      "cite": false
+     }
+    ]
+   },
+   {
+    "key": "impact_legacy",
+    "kind": "ordinal",
+    "unknown": false,
+    "fallback": "over_10_years",
+    "levels": [
+     {
+      "name": "over_10_years",
+      "goodness": 1.0,
+      "cite": false
+     },
+     {
+      "name": "3_to_10_years",
+      "goodness": 0.7,
+      "cite": false
+     },
+     {
+      "name": "under_3_years",
+      "goodness": 0.35,
+      "cite": false
+     },
+     {
+      "name": "none",
+      "goodness": 0.0,
+      "cite": false
+     }
+    ]
+   },
+   {
+    "key": "impact_washing",
+    "kind": "ordinal",
+    "unknown": false,
+    "fallback": "none",
+    "levels": [
+     {
+      "name": "none",
+      "goodness": 1.0,
+      "cite": false
+     },
+     {
+      "name": "mild",
+      "goodness": 0.65,
+      "cite": false
+     },
+     {
+      "name": "significant",
+      "goodness": 0.25,
+      "cite": true
+     },
+     {
+      "name": "deceptive",
+      "goodness": 0.0,
+      "cite": true
+     }
+    ]
+   },
+   {
+    "key": "potential_payoff",
+    "kind": "ordinal",
+    "unknown": true,
+    "fallback": "unknown",
+    "levels": [
+     {
+      "name": "transformative",
+      "goodness": 1.0,
+      "cite": true
+     },
+     {
+      "name": "significant",
+      "goodness": 0.7,
+      "cite": false
+     },
+     {
+      "name": "modest",
+      "goodness": 0.4,
+      "cite": false
+     },
+     {
+      "name": "negligible",
+      "goodness": 0.1,
+      "cite": false
+     }
+    ]
+   },
+   {
+    "key": "innovation",
+    "kind": "ordinal",
+    "unknown": false,
+    "fallback": "breakthrough",
+    "levels": [
+     {
+      "name": "breakthrough",
+      "goodness": 1.0,
+      "cite": false
+     },
+     {
+      "name": "improved",
+      "goodness": 0.75,
+      "cite": false
+     },
+     {
+      "name": "established",
+      "goodness": 0.6,
+      "cite": false
+     },
+     {
+      "name": "none",
+      "goodness": 0.3,
+      "cite": false
+     }
+    ]
+   },
+   {
+    "key": "harm",
+    "kind": "ordinal",
+    "unknown": false,
+    "fallback": "none",
+    "levels": [
+     {
+      "name": "none",
+      "goodness": 1.0,
+      "cite": false
+     },
+     {
+      "name": "minor",
+      "goodness": 0.7,
+      "cite": false
+     },
+     {
+      "name": "significant",
+      "goodness": 0.3,
+      "cite": true
+     },
+     {
+      "name": "severe",
+      "goodness": 0.0,
+      "cite": true
+     }
+    ]
+   },
+   {
+    "key": "harm_to_people_served",
+    "kind": "ordinal",
+    "unknown": false,
+    "fallback": "none_found",
+    "levels": [
+     {
+      "name": "none_found",
+      "goodness": 1.0,
+      "cite": false
+     },
+     {
+      "name": "isolated",
+      "goodness": 0.7,
+      "cite": true
+     },
+     {
+      "name": "serious",
+      "goodness": 0.3,
+      "cite": true
+     },
+     {
+      "name": "systemic",
+      "goodness": 0.0,
+      "cite": true
+     }
+    ]
+   },
+   {
+    "key": "mission_first",
+    "kind": "ordinal",
+    "unknown": false,
+    "fallback": "ordinary_business",
+    "levels": [
+     {
+      "name": "mission_first",
+      "goodness": 1.0,
+      "cite": true
+     },
+     {
+      "name": "balanced",
+      "goodness": 0.75,
+      "cite": true
+     },
+     {
+      "name": "ordinary_business",
+      "goodness": 0.5,
+      "cite": false
+     },
+     {
+      "name": "profit_heavy",
+      "goodness": 0.2,
+      "cite": true
+     },
+     {
+      "name": "exploitative",
+      "goodness": 0.0,
+      "cite": true
+     }
+    ]
+   }
+  ]
+ },
+ "shared": {
+  "audit": [
+   {
+    "owner": "qualityOfLife",
+    "key": "employment_duration"
+   }
+  ]
+ },
+ "numbers": {
+  "qualityOfLife": [
+   {
+    "key": "review_rating",
+    "scale": 5
+   },
+   {
+    "key": "rating_work_life_balance",
+    "scale": 5
+   },
+   {
+    "key": "rating_pay_benefits",
+    "scale": 5
+   },
+   {
+    "key": "rating_job_security",
+    "scale": 5
+   },
+   {
+    "key": "rating_management",
+    "scale": 5
+   },
+   {
+    "key": "rating_culture",
+    "scale": 5
+   },
+   {
+    "key": "rating_career",
+    "scale": 5
+   },
+   {
+    "key": "recommend_pct",
+    "scale": 100
+   },
+   {
+    "key": "ceo_approval_pct",
+    "scale": 100
+   }
+  ]
+ },
+ "numberSource": {
+  "qualityOfLife": "review_numbers"
+ },
+ "lists": {
+  "qualityOfLife": [
+   {
+    "key": "complaint_themes",
+    "items": [
+     "understaffing",
+     "low_pay",
+     "unpaid_overtime",
+     "long_hours",
+     "poor_management",
+     "favouritism",
+     "harassment_or_discrimination",
+     "retaliation",
+     "unsafe_conditions",
+     "high_pressure_targets",
+     "poor_training",
+     "disorganisation",
+     "job_insecurity",
+     "poor_communication"
+    ],
+    "sign": -1
+   },
+   {
+    "key": "praise_themes",
+    "items": [
+     "supportive_team",
+     "good_pay",
+     "good_benefits",
+     "flexibility",
+     "meaningful_work",
+     "training_and_growth",
+     "work_life_balance",
+     "good_management",
+     "job_security",
+     "inclusive_culture"
+    ],
+    "sign": 1
+   }
+  ]
+ },
+ "tags": [
+  "b_corp",
+  "employee_owned",
+  "women_owned",
+  "minority_owned",
+  "veteran_owned",
+  "indigenous_owned",
+  "unionised",
+  "living_wage_accredited",
+  "four_day_week",
+  "flexible_hours",
+  "nonprofit",
+  "public_benefit_corp",
+  "great_place_to_work",
+  "osha_vpp_star",
+  "carbon_neutral",
+  "one_percent_for_the_planet",
+  "fair_trade"
+ ],
+ "legalReset": {
+  "legal_status": "no_issue",
+  "legal_pattern": "none",
+  "issue_recency": "no_issue"
+ },
+ "uncitedLegalKey": "legal_severity",
+ "sentimentBands": [
+  {
+   "atLeast": 4.2,
+   "level": "very_positive"
+  },
+  {
+   "atLeast": 3.6,
+   "level": "positive"
+  },
+  {
+   "atLeast": 3.0,
+   "level": "mixed"
+  },
+  {
+   "atLeast": 2.4,
+   "level": "negative"
+  },
+  {
+   "atLeast": 0.0,
+   "level": "very_negative"
+  }
+ ],
+ "reviewRating": "review_rating",
+ "penalties": [
+  {
+   "score": "audit",
+   "when": {
+    "legal_severity": [
+     "severe"
+    ]
+   },
+   "take": 0.55,
+   "label": "severe legal matter reported",
+   "sizeTempered": false,
+   "cluster": "legal"
+  },
+  {
+   "score": "audit",
+   "when": {
+    "legal_severity": [
+     "serious"
+    ],
+    "issue_recency": [
+     "recent_or_ongoing",
+     "2_to_5_years_ago"
+    ]
+   },
+   "take": 0.4,
+   "label": "serious legal matter reported in the last 5 years",
+   "sizeTempered": true,
+   "cluster": "legal"
+  },
+  {
+   "score": "audit",
+   "when": {
+    "legal_severity": [
+     "serious"
+    ],
+    "issue_recency": [
+     "over_5_years_ago"
+    ]
+   },
+   "take": 0.2,
+   "label": "serious legal matter reported over 5 years ago",
+   "sizeTempered": true,
+   "cluster": "legal"
+  },
+  {
+   "score": "audit",
+   "when": {
+    "legal_severity": [
+     "moderate"
+    ],
+    "issue_recency": [
+     "recent_or_ongoing"
+    ]
+   },
+   "take": 0.12,
+   "label": "open moderate legal matter reported",
+   "sizeTempered": true,
+   "cluster": "legal"
+  },
+  {
+   "score": "audit",
+   "when": {
+    "legal_pattern": [
+     "recurring"
+    ]
+   },
+   "take": 0.2,
+   "label": "recurring legal matters reported",
+   "sizeTempered": false
+  },
+  {
+   "score": "audit",
+   "when": {
+    "financial_health": [
+     "closing"
+    ]
+   },
+   "take": 0.55,
+   "label": "closure or bankruptcy reported",
+   "sizeTempered": false
+  },
+  {
+   "score": "audit",
+   "when": {
+    "financial_health": [
+     "distressed"
+    ]
+   },
+   "take": 0.4,
+   "label": "financial distress reported",
+   "sizeTempered": false
+  },
+  {
+   "score": "audit",
+   "when": {
+    "worker_protection": [
+     "serious"
+    ]
+   },
+   "take": 0.4,
+   "label": "serious worker-protection violations reported",
+   "sizeTempered": false,
+   "cluster": "legal"
+  },
+  {
+   "score": "audit",
+   "when": {
+    "worker_protection": [
+     "notable"
+    ]
+   },
+   "take": 0.2,
+   "label": "worker-protection citations or back-wage orders reported",
+   "sizeTempered": true,
+   "cluster": "legal"
+  },
+  {
+   "score": "audit",
+   "when": {
+    "posting_legitimacy": [
+     "likely_scam"
+    ]
+   },
+   "take": 0.85,
+   "label": "recruitment scam signs reported",
+   "sizeTempered": false
+  },
+  {
+   "score": "audit",
+   "when": {
+    "posting_legitimacy": [
+     "likely_ghost_or_stale"
+    ]
+   },
+   "take": 0.3,
+   "label": "signs of a filled posting found",
+   "sizeTempered": false
+  },
+  {
+   "score": "audit",
+   "when": {
+    "identity": [
+     "doubtful"
+    ]
+   },
+   "take": 0.7,
+   "label": "identity not confirmed by sources",
+   "sizeTempered": false
+  },
+  {
+   "score": "audit",
+   "when": {
+    "layoffs": [
+     "repeated_or_mass"
+    ]
+   },
+   "take": 0.2,
+   "label": "repeated or mass layoffs reported",
+   "sizeTempered": true
+  },
+  {
+   "score": "audit",
+   "when": {
+    "leadership": [
+     "serious_concerns"
+    ]
+   },
+   "take": 0.25,
+   "label": "misconduct allegations involving leaders reported",
+   "sizeTempered": false
+  },
+  {
+   "score": "audit",
+   "when": {
+    "product_service_health": [
+     "serious_problems"
+    ]
+   },
+   "take": 0.3,
+   "label": "major recalls or regulator warnings reported",
+   "sizeTempered": false
+  },
+  {
+   "score": "qualityOfLife",
+   "when": {
+    "culture": [
+     "harassment_or_discrimination"
+    ]
+   },
+   "take": 0.45,
+   "label": "harassment or discrimination reported",
+   "sizeTempered": false
+  },
+  {
+   "score": "qualityOfLife",
+   "when": {
+    "culture": [
+     "toxic"
+    ]
+   },
+   "take": 0.35,
+   "label": "hostile culture reported",
+   "sizeTempered": false
+  },
+  {
+   "score": "qualityOfLife",
+   "when": {
+    "management": [
+     "abusive"
+    ]
+   },
+   "take": 0.45,
+   "label": "bullying or retaliation by managers reported",
+   "sizeTempered": false
+  },
+  {
+   "score": "qualityOfLife",
+   "when": {
+    "management": [
+     "poor"
+    ]
+   },
+   "take": 0.12,
+   "label": "poor management reported",
+   "sizeTempered": false
+  },
+  {
+   "score": "qualityOfLife",
+   "when": {
+    "overall_sentiment": [
+     "very_negative"
+    ]
+   },
+   "take": 0.35,
+   "label": "very negative employee reviews found",
+   "sizeTempered": false
+  },
+  {
+   "score": "qualityOfLife",
+   "when": {
+    "overall_sentiment": [
+     "negative"
+    ]
+   },
+   "take": 0.15,
+   "label": "negative employee reviews found",
+   "sizeTempered": false
+  },
+  {
+   "score": "qualityOfLife",
+   "when": {
+    "compensation": [
+     "exploitative"
+    ]
+   },
+   "take": 0.45,
+   "label": "unpaid, withheld or poverty pay reported",
+   "sizeTempered": false
+  },
+  {
+   "score": "qualityOfLife",
+   "when": {
+    "physical_safety": [
+     "serious_concerns"
+    ]
+   },
+   "take": 0.4,
+   "label": "serious safety problems reported",
+   "sizeTempered": false
+  },
+  {
+   "score": "qualityOfLife",
+   "when": {
+    "work_life_balance": [
+     "burnout"
+    ]
+   },
+   "take": 0.3,
+   "label": "burnout reported",
+   "sizeTempered": false
+  },
+  {
+   "score": "audit",
+   "when": {
+    "regulatory_enforcement": [
+     "severe"
+    ]
+   },
+   "take": 0.45,
+   "label": "severe government enforcement reported",
+   "sizeTempered": false,
+   "cluster": "legal"
+  },
+  {
+   "score": "audit",
+   "when": {
+    "regulatory_enforcement": [
+     "significant"
+    ]
+   },
+   "take": 0.25,
+   "label": "significant government enforcement reported",
+   "sizeTempered": true,
+   "cluster": "legal"
+  },
+  {
+   "score": "audit",
+   "when": {
+    "public_controversies": [
+     "major"
+    ]
+   },
+   "take": 0.3,
+   "label": "widely reported misconduct allegations",
+   "sizeTempered": true
+  },
+  {
+   "score": "audit",
+   "when": {
+    "hiring_model": [
+     "mlm_or_pay_to_work"
+    ]
+   },
+   "take": 0.7,
+   "label": "MLM or pay-to-work model reported",
+   "sizeTempered": false
+  },
+  {
+   "score": "audit",
+   "when": {
+    "hiring_model": [
+     "some_red_flags"
+    ]
+   },
+   "take": 0.25,
+   "label": "exploitative hiring practices reported",
+   "sizeTempered": false
+  },
+  {
+   "score": "audit",
+   "when": {
+    "data_breaches": [
+     "major"
+    ]
+   },
+   "take": 0.15,
+   "label": "major data breach reported",
+   "sizeTempered": true
+  },
+  {
+   "score": "qualityOfLife",
+   "when": {
+    "complaint_themes": [
+     "harassment_or_discrimination"
+    ]
+   },
+   "take": 0.3,
+   "label": "repeated harassment complaints in reviews",
+   "sizeTempered": false
+  },
+  {
+   "score": "qualityOfLife",
+   "when": {
+    "complaint_themes": [
+     "retaliation"
+    ]
+   },
+   "take": 0.25,
+   "label": "repeated retaliation complaints in reviews",
+   "sizeTempered": false
+  },
+  {
+   "score": "qualityOfLife",
+   "when": {
+    "complaint_themes": [
+     "unsafe_conditions"
+    ]
+   },
+   "take": 0.2,
+   "label": "repeated unsafe-conditions complaints in reviews",
+   "sizeTempered": false
+  },
+  {
+   "score": "qualityOfLife",
+   "when": {
+    "interview_experience": [
+     "poor"
+    ]
+   },
+   "take": 0.075,
+   "label": "poor hiring experience reported by candidates",
+   "sizeTempered": false
+  },
+  {
+   "score": "qualityOfLife",
+   "when": {
+    "worker_protection": [
+     "notable"
+    ]
+   },
+   "take": 0.1,
+   "label": "worker-protection citations or back-wage orders (quality of life)",
+   "sizeTempered": true,
+   "cluster": "legal"
+  },
+  {
+   "score": "qualityOfLife",
+   "when": {
+    "worker_protection": [
+     "serious"
+    ]
+   },
+   "take": 0.2,
+   "label": "serious worker-protection violations (quality of life)",
+   "sizeTempered": false,
+   "cluster": "legal"
+  },
+  {
+   "score": "impact",
+   "when": {
+    "legal_severity": [
+     "serious"
+    ]
+   },
+   "take": 0.1,
+   "label": "serious legal matter (impact)",
+   "sizeTempered": true,
+   "cluster": "legal"
+  },
+  {
+   "score": "impact",
+   "when": {
+    "legal_severity": [
+     "severe"
+    ]
+   },
+   "take": 0.2,
+   "label": "severe legal matter (impact)",
+   "sizeTempered": false,
+   "cluster": "legal"
+  },
+  {
+   "score": "impact",
+   "when": {
+    "harm_to_people_served": [
+     "serious"
+    ]
+   },
+   "take": 0.3,
+   "label": "serious safety matters involving people served reported",
+   "sizeTempered": false
+  },
+  {
+   "score": "impact",
+   "when": {
+    "harm_to_people_served": [
+     "systemic"
+    ]
+   },
+   "take": 0.6,
+   "label": "repeated safety matters involving people served reported",
+   "sizeTempered": false
+  }
+ ],
+ "legalCluster": {
+  "questions": [
+   "legal_severity",
+   "legal_status",
+   "issue_recency",
+   "regulatory_enforcement",
+   "worker_protection"
+  ],
+  "alpha": 0.5,
+  "by_source": true,
+  "describes": {
+   "legal_status": "legal_severity",
+   "issue_recency": "legal_severity"
+  },
+  "distinct_when": {
+   "legal_pattern": [
+    "several",
+    "recurring"
+   ]
+  }
+ },
+ "harmfulIndustry": {
+  "harm": "severe",
+  "mission_centrality": "none",
+  "cause_legitimacy": "questionable",
+  "immediacy": "none",
+  "scale_of_reach": "none",
+  "depth_of_need": "none",
+  "life_changing": "none",
+  "systemic_change": "none",
+  "quantified_impact": "none",
+  "impact_legacy": "none",
+  "potential_payoff": "negligible",
+  "innovation": "none"
+ },
+ "sizeTemper": {
+  "question": "organisation_size",
+  "t": {
+   "large_1000_plus": 0.5,
+   "medium_100_to_999": 0.875
+  },
+  "tempered": {
+   "legal_severity": [
+    "minor",
+    "moderate",
+    "serious"
+   ],
+   "legal_status": [
+    "alleged_or_pending",
+    "settled",
+    "ruled_against_or_penalised"
+   ],
+   "issue_recency": [
+    "over_5_years_ago",
+    "2_to_5_years_ago",
+    "recent_or_ongoing"
+   ],
+   "regulatory_enforcement": [
+    "minor",
+    "significant"
+   ],
+   "worker_protection": [
+    "minor",
+    "notable"
+   ],
+   "public_controversies": [
+    "minor",
+    "major"
+   ],
+   "data_breaches": [
+    "minor",
+    "major"
+   ],
+   "layoffs": [
+    "small",
+    "significant",
+    "repeated_or_mass"
+   ],
+   "product_service_health": [
+    "some_problems"
+   ]
+  },
+  "temperedWith": {
+   "legal_status": "legal_severity",
+   "issue_recency": "legal_severity"
+  }
+ },
+ "floors": [
+  {
+   "score": "impact",
+   "when": {
+    "impact_area": [
+     "community_support",
+     "social_justice",
+     "education",
+     "mental_health",
+     "health_and_medical",
+     "climate_and_environment",
+     "disability_and_accessibility",
+     "child_protection",
+     "other_social_good",
+     "ordinary_commercial"
+    ],
+    "harm": [
+     "none",
+     "minor"
+    ],
+    "mission_first": [
+     "mission_first",
+     "balanced",
+     "ordinary_business"
+    ],
+    "legal_severity": [
+     "none_found",
+     "minor",
+     "moderate"
+    ],
+    "harm_to_people_served": [
+     "none_found",
+     "isolated"
+    ]
+   },
+   "floor": 50
+  }
+ ],
+ "lift": {
+  "audit": 8,
+  "qualityOfLife": 6,
+  "impact": 0
+ },
+ "neutral": {
+  "audit": 60,
+  "qualityOfLife": 55,
+  "impact": 50
+ },
+ "trustAt": {
+  "audit": 0.5,
+  "qualityOfLife": 0.5
+ },
+ "limitedBelow": 0.3,
+ "maxTake": 0.8,
+ "scoreFloor": 10,
+ "ceilingKnee": 80,
+ "labels": {
+  "questions": {
+   "identity": {
+    "label": "Public Presence",
+    "ask": "How clearly the organization can be identified in public sources.",
+    "levels": {
+     "verified": "An official registry, regulator or government record confirms it.",
+     "consistent": "A consistent presence across its website, directories and news.",
+     "thin": "Mentions in public sources.",
+     "doubtful": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "verified": "Signals of verification by official records or independent sources noted in web search",
+     "consistent": "Signals of a consistent public presence noted in web search",
+     "thin": "Public presence noted in web search",
+     "doubtful": "Baseline"
+    }
+   },
+   "operating_history": {
+    "label": "Years in Operation",
+    "ask": "How long it has been operating.",
+    "levels": {
+     "over_20_years": "",
+     "5_to_20_years": "",
+     "2_to_5_years": "",
+     "under_2_years": "Under 2 years in operation."
+    },
+    "names": {
+     "over_20_years": "Signals of 20+ years in operation noted in web search",
+     "5_to_20_years": "Signals of 5+ years in operation noted in web search",
+     "2_to_5_years": "Signals of 2+ years in operation noted in web search",
+     "under_2_years": "Baseline"
+    }
+   },
+   "organisation_size": {
+    "label": "Size",
+    "ask": "Headcount (for context: size earns no points).",
+    "levels": {
+     "large_1000_plus": "",
+     "medium_100_to_999": "",
+     "small_10_to_99": "",
+     "micro_under_10": ""
+    },
+    "names": {
+     "large_1000_plus": "Signals of 1,000+ staff noted in web search",
+     "medium_100_to_999": "Signals of 100\u2013999 staff noted in web search",
+     "small_10_to_99": "Signals of 10\u201399 staff noted in web search",
+     "micro_under_10": "Signals of under 10 staff noted in web search"
+    }
+   },
+   "financial_health": {
+    "label": "Finances",
+    "ask": "Its financial footing.",
+    "levels": {
+     "strong": "Profitable, well funded, or securely funded long term.",
+     "stable": "Steady operations within normal revenue or funding cycles.",
+     "uncertain": "",
+     "distressed": "",
+     "closing": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "strong": "Signals of strong finances noted in web search",
+     "stable": "Signals of stable finances noted in web search",
+     "uncertain": "No financial distress noted in web search",
+     "distressed": "No closure noted in web search",
+     "closing": "Baseline"
+    }
+   },
+   "third_party_auditing": {
+    "label": "Independent Checks",
+    "ask": "Independent checks of its finances or practices: audited accounts, B Corp or ISO assessments, charity ratings, inspections passed.",
+    "levels": {
+     "strong": "Several independent checks, or a top rating.",
+     "some": "At least one independent audit or certification.",
+     "none_found": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "strong": "Signals of multiple independent checks noted in web search",
+     "some": "Signals of an independent check noted in web search",
+     "none_found": "Baseline"
+    }
+   },
+   "product_service_health": {
+    "label": "Customer Reputation",
+    "ask": "How customers and clients see what it offers.",
+    "levels": {
+     "strong_reputation": "Well reviewed by customers or clients, or recognized with awards.",
+     "normal": "",
+     "some_problems": "",
+     "serious_problems": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "strong_reputation": "Signals of a strong customer reputation noted in web search",
+     "normal": "Signals of steady customer standing noted in web search",
+     "some_problems": "No major recalls or warnings noted in web search",
+     "serious_problems": "Baseline"
+    }
+   },
+   "layoffs": {
+    "label": "Workforce Steadiness",
+    "ask": "Workforce steadiness over the last 3 years.",
+    "levels": {
+     "none_found": "",
+     "small": "A steady workforce overall.",
+     "significant": "",
+     "repeated_or_mass": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "none_found": "No layoffs noted in web search",
+     "small": "No large layoffs noted in web search",
+     "significant": "No repeated layoffs noted in web search",
+     "repeated_or_mass": "Baseline"
+    }
+   },
+   "legal_severity": {
+    "label": "Legal History",
+    "ask": "Legal and regulatory matters in the last 10 years, public records included.",
+    "levels": {
+     "none_found": "",
+     "minor": "A routine legal profile.",
+     "moderate": "",
+     "serious": "",
+     "severe": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "none_found": "No legal matters noted in web search",
+     "minor": "No notable settlements or serious suits noted in web search",
+     "moderate": "No class actions or major enforcement noted in web search",
+     "serious": "No criminal cases noted in web search",
+     "severe": "Baseline"
+    }
+   },
+   "legal_status": {
+    "label": "Public Record Notes",
+    "ask": "What public sources show about past formal reports or filings.",
+    "levels": {
+     "no_issue": "",
+     "alleged_or_pending": "Public sources mention an open question or ongoing inquiry with no conclusion.",
+     "settled": "Public sources show past matters were settled or resolved.",
+     "ruled_against_or_penalised": "Public sources show a closed or past record.",
+     "criminal_conviction": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "no_issue": "No matters noted in web search",
+     "alleged_or_pending": "No settlements, rulings or convictions noted in web search",
+     "settled": "No court or regulator rulings noted in web search",
+     "ruled_against_or_penalised": "No convictions noted in web search",
+     "criminal_conviction": "Baseline"
+    }
+   },
+   "legal_pattern": {
+    "label": "Track Record",
+    "ask": "How many separate matters, relative to its size (a 50,000-person employer will have more).",
+    "levels": {
+     "none": "No matters noted in web search or the public records checked.",
+     "isolated": "One or two matters, with no systemic pattern.",
+     "several": "",
+     "recurring": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "none": "No matters noted in web search",
+     "isolated": "Fewer than 3 matters noted in web search",
+     "several": "No recurring pattern noted in web search",
+     "recurring": "Baseline"
+    }
+   },
+   "issue_recency": {
+    "label": "Timing of Public Notes",
+    "ask": "How much time has passed since any notable public records.",
+    "levels": {
+     "no_issue": "",
+     "over_5_years_ago": "",
+     "2_to_5_years_ago": "",
+     "recent_or_ongoing": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "no_issue": "No notable records noted in web search",
+     "over_5_years_ago": "No notable records from the last 5 years noted in web search",
+     "2_to_5_years_ago": "No notable records from the last 2 years noted in web search",
+     "recent_or_ongoing": "Baseline"
+    }
+   },
+   "worker_protection": {
+    "label": "Workplace Practices",
+    "ask": "Wage, safety and fair-treatment matters involving its own workers.",
+    "levels": {
+     "none_found": "",
+     "minor": "A sound workplace record.",
+     "notable": "",
+     "serious": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "none_found": "No workplace matters noted in web search",
+     "minor": "No citations or back-wage orders noted in web search",
+     "notable": "No wilful or repeated violations noted in web search",
+     "serious": "Baseline"
+    }
+   },
+   "posting_legitimacy": {
+    "label": "This Posting",
+    "ask": "How this job posting checks out against the employer.",
+    "levels": {
+     "consistent": "Matches what the employer does and where it operates.",
+     "minor_doubts": "",
+     "likely_ghost_or_stale": "",
+     "likely_scam": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "consistent": "Signals of a posting that matches the employer noted in web search",
+     "minor_doubts": "No signs of a filled role noted in web search",
+     "likely_ghost_or_stale": "No signs of a fake employer noted in web search",
+     "likely_scam": "Baseline"
+    }
+   },
+   "transparency": {
+    "label": "Openness",
+    "ask": "How much it publishes about who runs it and how it is doing.",
+    "levels": {
+     "high": "Named leadership plus annual reports, filings or accounts.",
+     "moderate": "Publishes its leadership team.",
+     "low": "",
+     "opaque": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "high": "Signals of published leadership and reports noted in web search",
+     "moderate": "Signals of named leadership noted in web search",
+     "low": "Signals of some public detail noted in web search",
+     "opaque": "Baseline"
+    }
+   },
+   "leadership": {
+    "label": "Leadership",
+    "ask": "Leadership continuity.",
+    "levels": {
+     "steady": "",
+     "some_concerns": "",
+     "serious_concerns": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "steady": "Signals of stable leadership noted in web search",
+     "some_concerns": "No leadership investigations noted in web search",
+     "serious_concerns": "Baseline"
+    }
+   },
+   "regulatory_enforcement": {
+    "label": "Regulatory History",
+    "ask": "Actions by labor, safety, consumer, environmental or financial regulators in the last 10 years, public records included.",
+    "levels": {
+     "none_found": "",
+     "minor": "A routine regulatory profile.",
+     "significant": "",
+     "severe": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "none_found": "No government actions noted in web search",
+     "minor": "No substantial penalties or consent orders noted in web search",
+     "significant": "No major federal or state actions noted in web search",
+     "severe": "Baseline"
+    }
+   },
+   "public_controversies": {
+    "label": "Press Coverage",
+    "ask": "Coverage beyond the courts: investigative reporting, campaigns and widely reported stories.",
+    "levels": {
+     "none_found": "",
+     "minor": "A steady public profile.",
+     "major": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "none_found": "No controversies noted in web search",
+     "minor": "No widely reported controversies noted in web search",
+     "major": "Baseline"
+    }
+   },
+   "data_breaches": {
+    "label": "Data & Privacy",
+    "ask": "Data and privacy over the last 5 years.",
+    "levels": {
+     "none_found": "",
+     "minor": "A sound data record.",
+     "major": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "none_found": "No data incidents noted in web search",
+     "minor": "No major data incidents noted in web search",
+     "major": "Baseline"
+    }
+   },
+   "ownership_changes": {
+    "label": "Ownership",
+    "ask": "Ownership over the last 3 years.",
+    "levels": {
+     "stable": "",
+     "acquired_or_merged": "Acquired or merged in the last 3 years.",
+     "private_equity_rollup": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "stable": "Signals of same ownership noted in web search",
+     "acquired_or_merged": "No private-equity buyout noted in web search",
+     "private_equity_rollup": "Baseline"
+    }
+   },
+   "hiring_model": {
+    "label": "Pay Model",
+    "ask": "How it hires and pays.",
+    "levels": {
+     "normal": "",
+     "some_red_flags": "",
+     "mlm_or_pay_to_work": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "normal": "Signals of standard salary or hourly pay noted in web search",
+     "some_red_flags": "No pay-to-work model noted in web search",
+     "mlm_or_pay_to_work": "Baseline"
+    }
+   },
+   "overall_sentiment": {
+    "label": "Employee Sentiment",
+    "ask": "What staff say across review sites.",
+    "levels": {
+     "very_positive": "",
+     "positive": "",
+     "mixed": "",
+     "negative": "",
+     "very_negative": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "very_positive": "Signals of reviews around 4.2 or higher noted in web search",
+     "positive": "Signals of reviews around 3.6 or higher noted in web search",
+     "mixed": "Signals of reviews around 3.0 or higher noted in web search",
+     "negative": "Signals of reviews around 2.4 or higher noted in web search",
+     "very_negative": "Baseline"
+    }
+   },
+   "compensation": {
+    "label": "Pay",
+    "ask": "Pay against the market for this kind of work.",
+    "levels": {
+     "way_above_market": "",
+     "above_market": "",
+     "at_market": "",
+     "below_market": "",
+     "exploitative": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "way_above_market": "Signals of top-of-market pay noted in web search",
+     "above_market": "Signals of above-market pay noted in web search",
+     "at_market": "Signals of market-rate pay noted in web search",
+     "below_market": "Signals of paid roles noted in web search",
+     "exploitative": "Baseline"
+    }
+   },
+   "compensation_transparency": {
+    "label": "Pay Transparency",
+    "ask": "Whether it publishes pay.",
+    "levels": {
+     "ranges_published": "Pay ranges on its job ads or a public pay scale.",
+     "some": "On some of its job ads.",
+     "hidden": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "ranges_published": "Signals of published pay ranges noted in web search",
+     "some": "Signals of pay shown on some listings noted in web search",
+     "hidden": "Baseline"
+    }
+   },
+   "benefits": {
+    "label": "Benefits",
+    "ask": "Health, leave, retirement and perks for this kind of work.",
+    "levels": {
+     "generous": "",
+     "standard": "",
+     "minimal": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "generous": "Signals of generous benefits noted in web search",
+     "standard": "Signals of standard benefits noted in web search",
+     "minimal": "Baseline"
+    }
+   },
+   "work_life_balance": {
+    "label": "Pace & Hours",
+    "ask": "Workload, hours and pace.",
+    "levels": {
+     "sustainable": "Predictable hours and manageable workloads.",
+     "busy": "Busy at times.",
+     "heavy": "",
+     "burnout": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "sustainable": "Signals of a sustainable pace noted in web search",
+     "busy": "No regular long hours noted in web search",
+     "heavy": "No sustained crunch noted in web search",
+     "burnout": "Baseline"
+    }
+   },
+   "schedule_flexibility": {
+    "label": "Schedule Flexibility",
+    "ask": "Control over when people work.",
+    "levels": {
+     "high": "",
+     "some": "",
+     "rigid": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "high": "Signals of flexible or self-set hours noted in web search",
+     "some": "Signals of schedule flexibility noted in web search",
+     "rigid": "Baseline"
+    }
+   },
+   "creative_agency": {
+    "label": "Autonomy",
+    "ask": "Say over how the work is done.",
+    "levels": {
+     "very_high": "Self-directed, with real ownership.",
+     "high": "",
+     "some": "",
+     "low": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "very_high": "Signals of full ownership of the work noted in web search",
+     "high": "Signals of high autonomy noted in web search",
+     "some": "Signals of say over the work noted in web search",
+     "low": "Baseline"
+    }
+   },
+   "leadership_opportunity": {
+    "label": "Leadership Pathways",
+    "ask": "Routes into leadership: promotion from within, leadership development.",
+    "levels": {
+     "strong": "",
+     "some": "",
+     "limited": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "strong": "Signals of strong routes into leadership noted in web search",
+     "some": "Signals of routes into leadership noted in web search",
+     "limited": "Baseline"
+    }
+   },
+   "growth_and_training": {
+    "label": "Growth & Training",
+    "ask": "Training, mentorship and skill growth.",
+    "levels": {
+     "very_strong": "Structured training, mentoring and paid development for everyone.",
+     "strong": "",
+     "some": "",
+     "limited": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "very_strong": "Signals of standout development noted in web search",
+     "strong": "Signals of structured training noted in web search",
+     "some": "Signals of training noted in web search",
+     "limited": "Baseline"
+    }
+   },
+   "management": {
+    "label": "Management",
+    "ask": "How managers work with staff.",
+    "levels": {
+     "exceptional": "Consistently praised as fair, supportive and developing people.",
+     "supportive": "",
+     "mixed": "",
+     "poor": "",
+     "abusive": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "exceptional": "Signals of exceptional managers noted in web search",
+     "supportive": "Signals of supportive managers noted in web search",
+     "mixed": "Signals of praise for managers noted in web search",
+     "poor": "No bullying or retaliation noted in web search",
+     "abusive": "Baseline"
+    }
+   },
+   "culture": {
+    "label": "Culture",
+    "ask": "Culture and respect among staff.",
+    "levels": {
+     "very_respectful": "Consistently praised as respectful, inclusive and kind.",
+     "respectful": "Respectful, inclusive and collaborative.",
+     "mixed": "",
+     "toxic": "",
+     "harassment_or_discrimination": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "very_respectful": "Signals of an exceptionally respectful culture noted in web search",
+     "respectful": "Signals of a respectful culture noted in web search",
+     "mixed": "Signals of praise for culture noted in web search",
+     "toxic": "No harassment or discrimination noted in web search",
+     "harassment_or_discrimination": "Baseline"
+    }
+   },
+   "job_security": {
+    "label": "Job Security",
+    "ask": "How steady the roles are.",
+    "levels": {
+     "secure": "",
+     "some_risk": "Roles may depend on funding or contracts.",
+     "precarious": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "secure": "Signals of secure roles noted in web search",
+     "some_risk": "No frequent cuts noted in web search",
+     "precarious": "Baseline"
+    }
+   },
+   "physical_safety": {
+    "label": "Safety",
+    "ask": "Safety at work.",
+    "levels": {
+     "low_risk": "Low-hazard work, or hazardous work with a good safety record.",
+     "some_concerns": "",
+     "serious_concerns": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "low_risk": "Signals of low-hazard work or a good safety record noted in web search",
+     "some_concerns": "No serious safety incidents noted in web search",
+     "serious_concerns": "Baseline"
+    }
+   },
+   "employment_duration": {
+    "label": "Tenure",
+    "ask": "How long people stay.",
+    "levels": {
+     "long_tenure": "",
+     "normal": "",
+     "high_turnover": "",
+     "constant_churn": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "long_tenure": "Signals of long tenure noted in web search",
+     "normal": "Signals of typical tenure noted in web search",
+     "high_turnover": "No constant turnover noted in web search",
+     "constant_churn": "Baseline"
+    }
+   },
+   "rating_trend": {
+    "label": "Rating Trend",
+    "ask": "How employee ratings have moved over the last 2-3 years.",
+    "levels": {
+     "improving": "",
+     "stable": "",
+     "declining": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "improving": "Signals of improving ratings noted in web search",
+     "stable": "Signals of steady ratings noted in web search",
+     "declining": "Baseline"
+    }
+   },
+   "interview_experience": {
+    "label": "Hiring Experience",
+    "ask": "How candidates describe the hiring process.",
+    "levels": {
+     "exceptional": "Consistently praised: respectful, quick and clear, with useful feedback.",
+     "positive": "Respectful, clear and timely.",
+     "mixed": "",
+     "poor": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "exceptional": "Signals of an exceptional candidate experience noted in web search",
+     "positive": "Signals of a positive candidate experience noted in web search",
+     "mixed": "Signals of positive candidate reports noted in web search",
+     "poor": "Baseline"
+    }
+   },
+   "impact_area": {
+    "label": "Area of Impact",
+    "ask": "The main area of its impact.",
+    "levels": {
+     "community_support": "",
+     "social_justice": "",
+     "education": "",
+     "mental_health": "",
+     "health_and_medical": "",
+     "climate_and_environment": "",
+     "disability_and_accessibility": "",
+     "child_protection": "",
+     "other_social_good": "",
+     "ordinary_commercial": "No weapons, fossil fuel, gambling, predatory lending or crypto business noted in web search.",
+     "harmful_industry": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "community_support": "Signals of impact in community support noted in web search",
+     "social_justice": "Signals of impact in social justice noted in web search",
+     "education": "Signals of impact in education noted in web search",
+     "mental_health": "Signals of impact in mental health noted in web search",
+     "health_and_medical": "Signals of impact in health and medical care noted in web search",
+     "climate_and_environment": "Signals of impact in climate and the environment noted in web search",
+     "disability_and_accessibility": "Signals of impact in disability and accessibility noted in web search",
+     "child_protection": "Signals of impact in child protection noted in web search",
+     "other_social_good": "Signals of impact in another area of social good noted in web search",
+     "ordinary_commercial": "Signals of a commercial business outside controversial industries noted in web search",
+     "harmful_industry": "Baseline"
+    }
+   },
+   "cause_legitimacy": {
+    "label": "Cause",
+    "ask": "How well established the need it addresses is.",
+    "levels": {
+     "established_need": "Documented by research, public health data or civil society reporting.",
+     "plausible": "An emerging social or environmental need.",
+     "no_social_cause": "",
+     "questionable": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "established_need": "Signals of an established need noted in web search",
+     "plausible": "Signals of an emerging public need noted in web search",
+     "no_social_cause": "Signals of a market-defined need noted in web search",
+     "questionable": "Baseline"
+    }
+   },
+   "mission_centrality": {
+    "label": "Mission Focus",
+    "ask": "How central social or environmental impact is to what it does.",
+    "levels": {
+     "core_mission": "Impact is the point of the organization.",
+     "major_part": "A large, funded part of the business.",
+     "side_program": "CSR programs, community investment or giving.",
+     "incidental": "Benefits that come from ordinary business.",
+     "none": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "core_mission": "Signals of a core impact mission noted in web search",
+     "major_part": "Signals of a major impact program noted in web search",
+     "side_program": "Signals of a dedicated impact program noted in web search",
+     "incidental": "Signals of incidental impact noted in web search",
+     "none": "Baseline"
+    }
+   },
+   "immediacy": {
+    "label": "Impact Delivery",
+    "ask": "Whether its impact is happening now.",
+    "levels": {
+     "delivering_now": "People or places are helped today.",
+     "early_results": "Pilots or first results.",
+     "future_hypothetical": "",
+     "none": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "delivering_now": "Signals of impact delivered now noted in web search",
+     "early_results": "Signals of early results noted in web search",
+     "future_hypothetical": "Signals of future potential noted in web search",
+     "none": "Baseline"
+    }
+   },
+   "scale_of_reach": {
+    "label": "Reach",
+    "ask": "How many people or how much of the world its impact reaches now.",
+    "levels": {
+     "very_large": "Hundreds of thousands of people or more.",
+     "large": "A region; thousands.",
+     "local": "A town or community; hundreds.",
+     "small": "",
+     "none": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "very_large": "Signals of national or global reach noted in web search",
+     "large": "Signals of regional reach noted in web search",
+     "local": "Signals of local reach noted in web search",
+     "small": "Signals of reach to a handful of people or places noted in web search",
+     "none": "Baseline"
+    }
+   },
+   "depth_of_need": {
+    "label": "Depth of Need",
+    "ask": "How much the people or places it helps need that help.",
+    "levels": {
+     "critical": "Crises, life-saving care, deep poverty or essential safety.",
+     "high": "Underserved or vulnerable groups.",
+     "moderate": "Essential goods and services for the general public.",
+     "low": "Established or affluent customers.",
+     "none": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "critical": "Signals of a critical need noted in web search",
+     "high": "Signals of serving underserved communities noted in web search",
+     "moderate": "Signals of a broad public need noted in web search",
+     "low": "Signals of serving everyday customers noted in web search",
+     "none": "Baseline"
+    }
+   },
+   "life_changing": {
+    "label": "Life-Changing Potential",
+    "ask": "For the people it helps, how life-changing the help is.",
+    "levels": {
+     "transformative": "Restores health, saves lives, or creates lasting pathways to independence.",
+     "substantial": "Major, lasting improvements in health, education or financial stability.",
+     "moderate": "A meaningful, lasting difference.",
+     "slight": "Everyday convenience and quality of life.",
+     "none": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "transformative": "Signals of transformative benefit noted in web search",
+     "substantial": "Signals of substantial benefit noted in web search",
+     "moderate": "Signals of meaningful benefit noted in web search",
+     "slight": "Signals of everyday benefit noted in web search",
+     "none": "Baseline"
+    }
+   },
+   "systemic_change": {
+    "label": "Systemic Reach",
+    "ask": "How much it improves the systems it works on, beyond the people it helps directly.",
+    "levels": {
+     "transformative": "Field-wide standards, major renewable capacity or lasting system change.",
+     "significant": "Improvements adopted across a region or sector.",
+     "modest": "A measurable improvement in a system.",
+     "none": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "transformative": "Signals of a transformative systemic effect noted in web search",
+     "significant": "Signals of a significant systemic effect noted in web search",
+     "modest": "Signals of a systemic effect noted in web search",
+     "none": "Baseline"
+    }
+   },
+   "quantified_impact": {
+    "label": "Impact Measurement",
+    "ask": "Measured evidence of its impact.",
+    "levels": {
+     "independently_evaluated": "Evaluations, audits or independent reporting with numbers.",
+     "publishes_metrics": "",
+     "claims_only": "",
+     "none": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "independently_evaluated": "Signals of independent evaluation noted in web search",
+     "publishes_metrics": "Signals of published impact metrics noted in web search",
+     "claims_only": "Signals of impact descriptions noted in web search",
+     "none": "Baseline"
+    }
+   },
+   "impact_legacy": {
+    "label": "Impact Track Record",
+    "ask": "How long it has been delivering its impact.",
+    "levels": {
+     "over_10_years": "",
+     "3_to_10_years": "",
+     "under_3_years": "",
+     "none": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "over_10_years": "Signals of 10+ years of impact noted in web search",
+     "3_to_10_years": "Signals of 3+ years of impact noted in web search",
+     "under_3_years": "Signals of up to 3 years of impact noted in web search",
+     "none": "Baseline"
+    }
+   },
+   "impact_washing": {
+    "label": "Impact Story",
+    "ask": "How well its impact story matches what it does.",
+    "levels": {
+     "none": "",
+     "mild": "",
+     "significant": "",
+     "deceptive": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "none": "Signals of claims matching the evidence noted in web search",
+     "mild": "Signals of claims broadly matching the evidence noted in web search",
+     "significant": "No contradicted claims noted in web search",
+     "deceptive": "Baseline"
+    }
+   },
+   "potential_payoff": {
+    "label": "Long-Term Potential",
+    "ask": "The benefit if it reached its realistic full potential.",
+    "levels": {
+     "transformative": "Lasting gains for public health, the environment or economic mobility.",
+     "significant": "Broad, sector-wide public gains.",
+     "modest": "Localized or incremental public benefit.",
+     "negligible": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "transformative": "Signals of transformative benefit noted in web search",
+     "significant": "Signals of significant benefit noted in web search",
+     "modest": "Signals of modest benefit noted in web search",
+     "negligible": "Baseline"
+    }
+   },
+   "innovation": {
+    "label": "Approach",
+    "ask": "How new and effective its approach is. Proven approaches (a food bank, a hospital) count too.",
+    "levels": {
+     "breakthrough": "A new approach with documented results.",
+     "improved": "",
+     "established": "",
+     "none": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "breakthrough": "Signals of a breakthrough approach noted in web search",
+     "improved": "Signals of an improved approach noted in web search",
+     "established": "Signals of a proven approach noted in web search",
+     "none": "Baseline"
+    }
+   },
+   "harm": {
+    "label": "Environmental & Social Footprint",
+    "ask": "The environmental and social footprint of its core business.",
+    "levels": {
+     "none": "",
+     "minor": "",
+     "significant": "",
+     "severe": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "none": "No notable footprint noted in web search",
+     "minor": "No environmental damage or harmful products noted in web search",
+     "significant": "No weapons, fossil fuel, gambling or crypto business noted in web search",
+     "severe": "Baseline"
+    }
+   },
+   "harm_to_people_served": {
+    "label": "Safety of Those Served",
+    "ask": "The safety of the customers, patients, children or clients it serves over the last 10 years, public records included.",
+    "levels": {
+     "none_found": "No safety matters involving the people it serves noted in web search.",
+     "isolated": "",
+     "serious": "",
+     "systemic": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "none_found": "No safety matters noted in web search",
+     "isolated": "No regulator findings or major cases noted in web search",
+     "serious": "No repeated incidents across sites noted in web search",
+     "systemic": "Baseline"
+    }
+   },
+   "mission_first": {
+    "label": "Mission & Purpose",
+    "ask": "How its mission and commercial goals fit together.",
+    "levels": {
+     "mission_first": "The mission is the point, and money serves it.",
+     "balanced": "A real mission alongside commercial goals.",
+     "ordinary_business": "A business creating value for its customers.",
+     "profit_heavy": "",
+     "exploitative": "The starting level: each level above it adds points."
+    },
+    "names": {
+     "mission_first": "Signals of a mission-first organization noted in web search",
+     "balanced": "Signals of a real mission alongside profit noted in web search",
+     "ordinary_business": "Signals of a commercial business noted in web search",
+     "profit_heavy": "No exploitation of the people it serves noted in web search",
+     "exploitative": "Baseline"
+    }
+   }
+  },
+  "numbers": {
+   "review_rating": {
+    "label": "Review Rating",
+    "ask": "the average employee rating out of 5 on the review site with the most reviews in the evidence; null if none",
+    "levels": [
+     [
+      0,
+      "Baseline"
+     ],
+     [
+      2.5,
+      "Reviews noted in web search"
+     ],
+     [
+      3.5,
+      "Signals of positive reviews noted in web search"
+     ],
+     [
+      4,
+      "Signals of highly positive reviews noted in web search"
+     ],
+     [
+      4.5,
+      "Signals of exceptionally positive reviews noted in web search"
+     ]
+    ]
+   },
+   "rating_work_life_balance": {
+    "label": "Work-Life Balance Rating",
+    "ask": "the work-life balance sub-rating out of 5 (Indeed, Glassdoor or similar); null if none",
+    "levels": [
+     [
+      0,
+      "Baseline"
+     ],
+     [
+      2.5,
+      "Reviews noted in web search"
+     ],
+     [
+      3.5,
+      "Signals of positive reviews noted in web search"
+     ],
+     [
+      4,
+      "Signals of highly positive reviews noted in web search"
+     ],
+     [
+      4.5,
+      "Signals of exceptionally positive reviews noted in web search"
+     ]
+    ]
+   },
+   "rating_pay_benefits": {
+    "label": "Pay & Benefits Rating",
+    "ask": "the pay and benefits (compensation) sub-rating out of 5; null if none",
+    "levels": [
+     [
+      0,
+      "Baseline"
+     ],
+     [
+      2.5,
+      "Reviews noted in web search"
+     ],
+     [
+      3.5,
+      "Signals of positive reviews noted in web search"
+     ],
+     [
+      4,
+      "Signals of highly positive reviews noted in web search"
+     ],
+     [
+      4.5,
+      "Signals of exceptionally positive reviews noted in web search"
+     ]
+    ]
+   },
+   "rating_job_security": {
+    "label": "Job Security Rating",
+    "ask": "the job security and advancement sub-rating out of 5; null if none",
+    "levels": [
+     [
+      0,
+      "Baseline"
+     ],
+     [
+      2.5,
+      "Reviews noted in web search"
+     ],
+     [
+      3.5,
+      "Signals of positive reviews noted in web search"
+     ],
+     [
+      4,
+      "Signals of highly positive reviews noted in web search"
+     ],
+     [
+      4.5,
+      "Signals of exceptionally positive reviews noted in web search"
+     ]
+    ]
+   },
+   "rating_management": {
+    "label": "Management Rating",
+    "ask": "the management (or senior leadership) sub-rating out of 5; null if none",
+    "levels": [
+     [
+      0,
+      "Baseline"
+     ],
+     [
+      2.5,
+      "Reviews noted in web search"
+     ],
+     [
+      3.5,
+      "Signals of positive reviews noted in web search"
+     ],
+     [
+      4,
+      "Signals of highly positive reviews noted in web search"
+     ],
+     [
+      4.5,
+      "Signals of exceptionally positive reviews noted in web search"
+     ]
+    ]
+   },
+   "rating_culture": {
+    "label": "Culture Rating",
+    "ask": "the culture (or culture and values) sub-rating out of 5; null if none",
+    "levels": [
+     [
+      0,
+      "Baseline"
+     ],
+     [
+      2.5,
+      "Reviews noted in web search"
+     ],
+     [
+      3.5,
+      "Signals of positive reviews noted in web search"
+     ],
+     [
+      4,
+      "Signals of highly positive reviews noted in web search"
+     ],
+     [
+      4.5,
+      "Signals of exceptionally positive reviews noted in web search"
+     ]
+    ]
+   },
+   "rating_career": {
+    "label": "Career Rating",
+    "ask": "the career opportunities sub-rating out of 5; null if none",
+    "levels": [
+     [
+      0,
+      "Baseline"
+     ],
+     [
+      2.5,
+      "Reviews noted in web search"
+     ],
+     [
+      3.5,
+      "Signals of positive reviews noted in web search"
+     ],
+     [
+      4,
+      "Signals of highly positive reviews noted in web search"
+     ],
+     [
+      4.5,
+      "Signals of exceptionally positive reviews noted in web search"
+     ]
+    ]
+   },
+   "recommend_pct": {
+    "label": "Would Recommend",
+    "ask": "the share of reviewers who would recommend working there to a friend, 0-100; null if none",
+    "levels": [
+     [
+      0,
+      "Baseline"
+     ],
+     [
+      20,
+      "Signals of recommendation by some reviewers noted in web search"
+     ],
+     [
+      40,
+      "Signals of recommendation by many reviewers noted in web search"
+     ],
+     [
+      60,
+      "Signals of recommendation by most reviewers noted in web search"
+     ],
+     [
+      80,
+      "Signals of recommendation by a strong majority of reviewers noted in web search"
+     ]
+    ]
+   },
+   "ceo_approval_pct": {
+    "label": "CEO Approval",
+    "ask": "the share of reviewers who approve of the CEO, 0-100; null if none",
+    "levels": [
+     [
+      0,
+      "Baseline"
+     ],
+     [
+      20,
+      "Signals of CEO approval by some reviewers noted in web search"
+     ],
+     [
+      40,
+      "Signals of CEO approval by many reviewers noted in web search"
+     ],
+     [
+      60,
+      "Signals of CEO approval by most reviewers noted in web search"
+     ],
+     [
+      80,
+      "Signals of CEO approval by a strong majority of reviewers noted in web search"
+     ]
+    ]
+   }
+  },
+  "lists": {
+   "complaint_themes": {
+    "label": "Workplace Basics in Reviews",
+    "ask": "Each is earned when employee reviews don\u2019t repeatedly bring it up.",
+    "items": {
+     "understaffing": "Staffing levels",
+     "low_pay": "Pay levels",
+     "unpaid_overtime": "Overtime pay",
+     "long_hours": "Working hours",
+     "poor_management": "Management",
+     "favouritism": "Fair treatment",
+     "harassment_or_discrimination": "Respect and inclusion",
+     "retaliation": "Safe to speak up",
+     "unsafe_conditions": "Workplace safety",
+     "high_pressure_targets": "Achievable targets",
+     "poor_training": "Training",
+     "disorganisation": "Organization",
+     "job_insecurity": "Job security",
+     "poor_communication": "Communication"
+    }
+   },
+   "praise_themes": {
+    "label": "Praised in Reviews",
+    "ask": "What employees praise repeatedly.",
+    "items": {
+     "supportive_team": "Supportive team",
+     "good_pay": "Good pay",
+     "good_benefits": "Good benefits",
+     "flexibility": "Flexibility",
+     "meaningful_work": "Meaningful work",
+     "training_and_growth": "Training and growth",
+     "work_life_balance": "Work life balance",
+     "good_management": "Good management",
+     "job_security": "Job security",
+     "inclusive_culture": "Inclusive culture"
+    }
+   }
+  },
+  "tags": {
+   "b_corp": "certified B Corporation",
+   "employee_owned": "employee-owned (ESOP) or a worker co-operative",
+   "women_owned": "women-owned",
+   "minority_owned": "minority-owned",
+   "veteran_owned": "veteran-owned",
+   "indigenous_owned": "Indigenous-owned",
+   "unionised": "a unionised workforce or collective agreement",
+   "living_wage_accredited": "accredited Living Wage employer",
+   "four_day_week": "a four-day week",
+   "flexible_hours": "work whenever you want hours",
+   "nonprofit": "nonprofit or registered charity",
+   "public_benefit_corp": "public benefit corporation",
+   "great_place_to_work": "Great Place to Work or similar workplace award in the last 3 years",
+   "osha_vpp_star": "OSHA VPP Star or SHARP safety recognition",
+   "carbon_neutral": "certified carbon neutral, or science-based climate targets",
+   "one_percent_for_the_planet": "1% for the Planet member",
+   "fair_trade": "Fair Trade certified"
+  },
+  "unknown": "Not covered in the research"
+ },
+ "reference": {
+  "questions": {
+   "identity": "consistent",
+   "operating_history": "5_to_20_years",
+   "organisation_size": "medium_100_to_999",
+   "financial_health": "stable",
+   "third_party_auditing": "none_found",
+   "product_service_health": "normal",
+   "layoffs": "none_found",
+   "legal_severity": "none_found",
+   "legal_status": "no_issue",
+   "legal_pattern": "none",
+   "issue_recency": "no_issue",
+   "worker_protection": "none_found",
+   "posting_legitimacy": "consistent",
+   "transparency": "moderate",
+   "leadership": "steady",
+   "regulatory_enforcement": "none_found",
+   "public_controversies": "none_found",
+   "data_breaches": "none_found",
+   "ownership_changes": "stable",
+   "hiring_model": "normal",
+   "overall_sentiment": "mixed",
+   "compensation": "at_market",
+   "compensation_transparency": "hidden",
+   "benefits": "standard",
+   "work_life_balance": "busy",
+   "schedule_flexibility": "some",
+   "creative_agency": "some",
+   "leadership_opportunity": "some",
+   "growth_and_training": "some",
+   "management": "mixed",
+   "culture": "mixed",
+   "job_security": "some_risk",
+   "physical_safety": "low_risk",
+   "employment_duration": "normal",
+   "rating_trend": "stable",
+   "interview_experience": "mixed",
+   "impact_area": "ordinary_commercial",
+   "cause_legitimacy": "no_social_cause",
+   "mission_centrality": "none",
+   "immediacy": "none",
+   "scale_of_reach": "none",
+   "depth_of_need": "none",
+   "life_changing": "none",
+   "systemic_change": "none",
+   "quantified_impact": "none",
+   "impact_legacy": "none",
+   "impact_washing": "none",
+   "potential_payoff": "modest",
+   "innovation": "established",
+   "harm": "none",
+   "harm_to_people_served": "none_found",
+   "mission_first": "ordinary_business"
+  },
+  "numbers": {
+   "review_rating": 3.5,
+   "rating_work_life_balance": 3.5,
+   "rating_pay_benefits": 3.5,
+   "rating_job_security": 3.5,
+   "rating_management": 3.5,
+   "rating_culture": 3.5,
+   "rating_career": 3.5,
+   "recommend_pct": 60,
+   "ceo_approval_pct": 60
+  }
+ },
+ "scaledBy": {
+  "immediacy": "mission_centrality",
+  "scale_of_reach": "mission_centrality",
+  "depth_of_need": "mission_centrality",
+  "life_changing": "mission_centrality",
+  "systemic_change": "mission_centrality",
+  "quantified_impact": "mission_centrality",
+  "impact_legacy": "mission_centrality"
+ },
+ "reads": [
+  "v4"
+ ],
+ "findingsAboveFloor": true,
+ "dateWindows": {
+  "layoffs": 3,
+  "ownership_changes": 3,
+  "data_breaches": 5,
+  "legal_severity": 10,
+  "regulatory_enforcement": 10,
+  "harm_to_people_served": 10
+ },
+ "checks": {
+  "sections": {
+   "identity": {
+    "title": "What the employer is",
+    "label": "web search for what it is (its own site, directories and filings)"
+   },
+   "reviews": {
+    "title": "Employee reviews and workplace",
+    "label": "web search for employee reviews, ratings and interview reports (Indeed, Glassdoor and others)"
+   },
+   "risks": {
+    "title": "Lawsuits, layoffs and controversies",
+    "label": "web search for its legal, regulatory, workforce and data-protection record (courts, OSHA, EEOC and NLRB)"
+   },
+   "impact": {
+    "title": "Mission and real-world impact",
+    "label": "web search for its mission, impact and annual reports"
+   },
+   "people_served": {
+    "title": "Safety of the people it serves",
+    "label": "web search for the safety of the people it serves (inspections, recalls, lawsuits and regulators)"
+   },
+   "records": {
+    "title": "Public records (government and nonprofit data)",
+    "label": "SEC EDGAR filings and IRS Form 990s (via ProPublica)"
+   }
+  },
+  "questions": {
+   "identity": [
+    "identity",
+    "records"
+   ],
+   "operating_history": [
+    "identity",
+    "records"
+   ],
+   "organisation_size": [
+    "identity",
+    "records"
+   ],
+   "financial_health": [
+    "identity",
+    "records"
+   ],
+   "third_party_auditing": [
+    "identity",
+    "records"
+   ],
+   "product_service_health": [
+    "risks",
+    "records"
+   ],
+   "layoffs": [
+    "risks",
+    "records"
+   ],
+   "legal_severity": [
+    "risks",
+    "records"
+   ],
+   "legal_status": [
+    "risks",
+    "records"
+   ],
+   "legal_pattern": [
+    "risks",
+    "records"
+   ],
+   "issue_recency": [
+    "risks",
+    "records"
+   ],
+   "worker_protection": [
+    "risks",
+    "records"
+   ],
+   "posting_legitimacy": [
+    "identity",
+    "records"
+   ],
+   "transparency": [
+    "identity",
+    "records"
+   ],
+   "leadership": [
+    "risks",
+    "records"
+   ],
+   "regulatory_enforcement": [
+    "risks",
+    "records"
+   ],
+   "public_controversies": [
+    "risks",
+    "records"
+   ],
+   "data_breaches": [
+    "risks",
+    "records"
+   ],
+   "ownership_changes": [
+    "identity",
+    "records"
+   ],
+   "hiring_model": [
+    "risks",
+    "records"
+   ],
+   "overall_sentiment": [
+    "reviews"
+   ],
+   "compensation": [
+    "reviews"
+   ],
+   "compensation_transparency": [
+    "reviews"
+   ],
+   "benefits": [
+    "reviews"
+   ],
+   "work_life_balance": [
+    "reviews"
+   ],
+   "schedule_flexibility": [
+    "reviews"
+   ],
+   "creative_agency": [
+    "reviews"
+   ],
+   "leadership_opportunity": [
+    "reviews"
+   ],
+   "growth_and_training": [
+    "reviews"
+   ],
+   "management": [
+    "reviews"
+   ],
+   "culture": [
+    "reviews"
+   ],
+   "job_security": [
+    "reviews"
+   ],
+   "physical_safety": [
+    "reviews"
+   ],
+   "employment_duration": [
+    "reviews"
+   ],
+   "rating_trend": [
+    "reviews"
+   ],
+   "interview_experience": [
+    "reviews"
+   ],
+   "review_rating": [
+    "reviews"
+   ],
+   "rating_work_life_balance": [
+    "reviews"
+   ],
+   "rating_pay_benefits": [
+    "reviews"
+   ],
+   "rating_job_security": [
+    "reviews"
+   ],
+   "rating_management": [
+    "reviews"
+   ],
+   "rating_culture": [
+    "reviews"
+   ],
+   "rating_career": [
+    "reviews"
+   ],
+   "recommend_pct": [
+    "reviews"
+   ],
+   "ceo_approval_pct": [
+    "reviews"
+   ],
+   "complaint_themes": [
+    "reviews"
+   ],
+   "praise_themes": [
+    "reviews"
+   ],
+   "impact_area": [
+    "impact",
+    "identity"
+   ],
+   "cause_legitimacy": [
+    "impact",
+    "identity"
+   ],
+   "mission_centrality": [
+    "impact",
+    "identity"
+   ],
+   "immediacy": [
+    "impact",
+    "identity"
+   ],
+   "scale_of_reach": [
+    "impact",
+    "identity"
+   ],
+   "depth_of_need": [
+    "impact",
+    "identity"
+   ],
+   "life_changing": [
+    "impact",
+    "identity"
+   ],
+   "systemic_change": [
+    "impact",
+    "identity"
+   ],
+   "quantified_impact": [
+    "impact",
+    "identity"
+   ],
+   "impact_legacy": [
+    "impact",
+    "identity"
+   ],
+   "impact_washing": [
+    "impact",
+    "identity"
+   ],
+   "potential_payoff": [
+    "impact",
+    "identity"
+   ],
+   "innovation": [
+    "impact",
+    "identity"
+   ],
+   "harm": [
+    "impact",
+    "identity"
+   ],
+   "harm_to_people_served": [
+    "people_served",
+    "risks",
+    "records"
+   ],
+   "mission_first": [
+    "impact",
+    "identity"
+   ],
+   "tags": [
+    "identity",
+    "impact"
+   ]
+  },
+  "nothingFound": {
+   "legal_severity": [
+    "none_found"
+   ],
+   "legal_status": [
+    "no_issue"
+   ],
+   "legal_pattern": [
+    "none"
+   ],
+   "issue_recency": [
+    "no_issue"
+   ],
+   "worker_protection": [
+    "none_found"
+   ],
+   "regulatory_enforcement": [
+    "none_found"
+   ],
+   "public_controversies": [
+    "none_found"
+   ],
+   "data_breaches": [
+    "none_found"
+   ],
+   "layoffs": [
+    "none_found"
+   ],
+   "third_party_auditing": [
+    "none_found"
+   ],
+   "quantified_impact": [
+    "none"
+   ],
+   "harm": [
+    "none"
+   ],
+   "harm_to_people_served": [
+    "none_found"
+   ]
+  }
+ },
+ "relatedSources": {
+  "legal_status": [
+   "legal_severity"
+  ],
+  "issue_recency": [
+   "legal_severity"
+  ],
+  "legal_pattern": [
+   "legal_severity",
+   "regulatory_enforcement"
+  ],
+  "operating_history": [
+   "identity"
+  ],
+  "organisation_size": [
+   "identity"
+  ],
+  "transparency": [
+   "identity"
+  ],
+  "cause_legitimacy": [
+   "impact_area",
+   "mission_first"
+  ],
+  "mission_centrality": [
+   "impact_area",
+   "mission_first"
+  ],
+  "immediacy": [
+   "quantified_impact",
+   "impact_area"
+  ],
+  "scale_of_reach": [
+   "quantified_impact",
+   "impact_area"
+  ],
+  "depth_of_need": [
+   "impact_area",
+   "mission_first"
+  ],
+  "life_changing": [
+   "quantified_impact",
+   "impact_area"
+  ],
+  "impact_legacy": [
+   "quantified_impact",
+   "impact_area"
+  ],
+  "innovation": [
+   "systemic_change",
+   "impact_area"
+  ]
+ },
+ "featureMeans": {
+  "audit": [
+   0.981131,
+   0.853074,
+   0.053004,
+   0.787138,
+   0.057951,
+   0.834452,
+   0.04311,
+   0.598869,
+   0.775689,
+   0.956678,
+   0.856961,
+   0.856007,
+   0.902297,
+   0.81364,
+   0.930601,
+   0.996678,
+   0.86742,
+   0.0,
+   0.966643,
+   0.04735,
+   0.929753,
+   0.904664,
+   0.907562,
+   0.927491,
+   0.007067,
+   0.988975,
+   0.634523,
+   0.324382,
+   0.007067,
+   0.014134,
+   0.021201,
+   0.008481,
+   0.005654,
+   0.00212,
+   0.00424,
+   0.000707,
+   0.0,
+   0.029682,
+   0.127915,
+   0.00636,
+   0.05371,
+   0.000707,
+   0.078445,
+   0.001413,
+   0.000707
+  ],
+  "impact": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.613004,
+   0.456678,
+   0.442345,
+   0.354048,
+   0.020495,
+   0.334659,
+   0.0,
+   0.0,
+   0.197781,
+   0.390846,
+   0.926643,
+   0.452155,
+   0.178092,
+   0.634382,
+   0.977102,
+   1.0,
+   0.566572,
+   0.007067,
+   0.014134,
+   0.021201,
+   0.008481,
+   0.005654,
+   0.00212,
+   0.00424,
+   0.000707,
+   0.0,
+   0.029682,
+   0.127915,
+   0.00636,
+   0.05371,
+   0.000707,
+   0.078445,
+   0.001413,
+   0.000707
+  ],
+  "qualityOfLife": [
+   0.60159,
+   0.330742,
+   0.635901,
+   0.306714,
+   0.307279,
+   0.005654,
+   0.621201,
+   0.325088,
+   0.655548,
+   0.442403,
+   0.646537,
+   0.354064,
+   0.609576,
+   0.354064,
+   0.600459,
+   0.338516,
+   0.645442,
+   0.35265,
+   0.56523,
+   0.400707,
+   0.663463,
+   0.368198,
+   0.591979,
+   0.493286,
+   0.978587,
+   0.065018,
+   0.634523,
+   0.324382,
+   0.594346,
+   0.341343,
+   0.575053,
+   0.778799,
+   0.647647,
+   0.34417,
+   0.633675,
+   0.510247,
+   0.616908,
+   0.518728,
+   0.607279,
+   0.718728,
+   0.591837,
+   0.530742,
+   0.625919,
+   0.514488,
+   0.611378,
+   0.55689,
+   0.624481,
+   0.438869,
+   0.645947,
+   0.534982,
+   0.021201,
+   0.159011,
+   0.007067,
+   0.142756,
+   0.279152,
+   0.011307,
+   0.001413,
+   0.000707,
+   0.002827,
+   0.015548,
+   0.021201,
+   0.050177,
+   0.110247,
+   0.077739,
+   0.506007,
+   0.091873,
+   0.084099,
+   0.101767,
+   0.067845,
+   0.14417,
+   0.033216,
+   0.026855,
+   0.00636,
+   0.008481,
+   0.007067,
+   0.014134,
+   0.021201,
+   0.008481,
+   0.005654,
+   0.00212,
+   0.00424,
+   0.000707,
+   0.0,
+   0.029682,
+   0.127915,
+   0.00636,
+   0.05371,
+   0.000707,
+   0.078445,
+   0.001413,
+   0.000707
+  ]
+ },
+ "points": {
+  "audit": {
+   "intercept": -3.7138757470614037,
+   "features": [
+    "identity",
+    "operating_history",
+    "operating_history?",
+    "organisation_size",
+    "organisation_size?",
+    "financial_health",
+    "financial_health?",
+    "third_party_auditing",
+    "product_service_health",
+    "layoffs",
+    "legal_severity",
+    "legal_status",
+    "legal_pattern",
+    "issue_recency",
+    "worker_protection",
+    "posting_legitimacy",
+    "transparency",
+    "transparency?",
+    "leadership",
+    "leadership?",
+    "regulatory_enforcement",
+    "public_controversies",
+    "data_breaches",
+    "ownership_changes",
+    "ownership_changes?",
+    "hiring_model",
+    "qualityOfLife.employment_duration",
+    "qualityOfLife.employment_duration?",
+    "tag:b_corp",
+    "tag:employee_owned",
+    "tag:women_owned",
+    "tag:minority_owned",
+    "tag:veteran_owned",
+    "tag:indigenous_owned",
+    "tag:unionised",
+    "tag:living_wage_accredited",
+    "tag:four_day_week",
+    "tag:flexible_hours",
+    "tag:nonprofit",
+    "tag:public_benefit_corp",
+    "tag:great_place_to_work",
+    "tag:osha_vpp_star",
+    "tag:carbon_neutral",
+    "tag:one_percent_for_the_planet",
+    "tag:fair_trade"
+   ],
+   "weights": [
+    1.9175937458403651,
+    1.607059204561266,
+    0.0,
+    0.0,
+    0.0,
+    6.559641269872338,
+    0.0,
+    1.607059204561266,
+    9.941002149082415,
+    3.245099802086571,
+    4.977932824085935,
+    2.987071133733372,
+    2.6216273181202996,
+    3.6791294147981968,
+    4.696055943856992,
+    3.274604863139601,
+    3.686664378419488,
+    0.0,
+    4.5201956887577825,
+    0.0,
+    1.401498384505967,
+    2.674625615782547,
+    1.8255918029567493,
+    1.880035912706348,
+    0.0,
+    2.250877453782332,
+    2.9721994161788405,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "impact": {
+   "intercept": -4.576164736954675,
+   "features": [
+    "impact_area=community_support",
+    "impact_area=social_justice",
+    "impact_area=education",
+    "impact_area=mental_health",
+    "impact_area=health_and_medical",
+    "impact_area=climate_and_environment",
+    "impact_area=disability_and_accessibility",
+    "impact_area=child_protection",
+    "impact_area=other_social_good",
+    "impact_area=ordinary_commercial",
+    "impact_area=harmful_industry",
+    "cause_legitimacy",
+    "mission_centrality",
+    "immediacy",
+    "scale_of_reach",
+    "scale_of_reach?",
+    "depth_of_need",
+    "life_changing",
+    "systemic_change",
+    "quantified_impact",
+    "impact_legacy",
+    "impact_washing",
+    "potential_payoff",
+    "potential_payoff?",
+    "innovation",
+    "harm",
+    "harm_to_people_served",
+    "mission_first",
+    "tag:b_corp",
+    "tag:employee_owned",
+    "tag:women_owned",
+    "tag:minority_owned",
+    "tag:veteran_owned",
+    "tag:indigenous_owned",
+    "tag:unionised",
+    "tag:living_wage_accredited",
+    "tag:four_day_week",
+    "tag:flexible_hours",
+    "tag:nonprofit",
+    "tag:public_benefit_corp",
+    "tag:great_place_to_work",
+    "tag:osha_vpp_star",
+    "tag:carbon_neutral",
+    "tag:one_percent_for_the_planet",
+    "tag:fair_trade"
+   ],
+   "weights": [
+    5.575848972072549,
+    5.575848972072549,
+    5.575848972072549,
+    5.575848972072549,
+    5.575848972072549,
+    5.575848972072549,
+    5.575848972072549,
+    5.575848972072549,
+    5.575848972072549,
+    0.0,
+    -9.401140708726974,
+    1.945063594909029,
+    3.2828512297797e-35,
+    1.945063594909029,
+    2.5934181265453717,
+    0.0,
+    18.64464676370401,
+    5.1868362530907435,
+    5.1868362530907435,
+    1.945063594909029,
+    1.2967090632726859,
+    3.890127189818058,
+    15.207670885692776,
+    0.0,
+    0.8744465443325561,
+    21.761774784426304,
+    6.48354531636343,
+    13.038860268777503,
+    3.890127189818058,
+    2.3989117670544693,
+    2.3989117670544693,
+    2.3989117670544693,
+    2.3989117670544693,
+    2.3989117670544693,
+    0.0,
+    1.2967090632726859,
+    0.0,
+    1.2967090632726859,
+    2.3989117670544693,
+    2.5934181265453717,
+    0.0,
+    0.0,
+    1.945063594909029,
+    1.945063594909029,
+    1.945063594909029
+   ]
+  },
+  "qualityOfLife": {
+   "intercept": 14.801576674097756,
+   "features": [
+    "overall_sentiment",
+    "overall_sentiment?",
+    "compensation",
+    "compensation?",
+    "compensation_transparency",
+    "compensation_transparency?",
+    "benefits",
+    "benefits?",
+    "work_life_balance",
+    "work_life_balance?",
+    "schedule_flexibility",
+    "schedule_flexibility?",
+    "creative_agency",
+    "creative_agency?",
+    "leadership_opportunity",
+    "leadership_opportunity?",
+    "growth_and_training",
+    "growth_and_training?",
+    "management",
+    "management?",
+    "culture",
+    "culture?",
+    "job_security",
+    "job_security?",
+    "physical_safety",
+    "physical_safety?",
+    "employment_duration",
+    "employment_duration?",
+    "rating_trend",
+    "rating_trend?",
+    "interview_experience",
+    "interview_experience?",
+    "review_rating",
+    "review_rating?",
+    "rating_work_life_balance",
+    "rating_work_life_balance?",
+    "rating_pay_benefits",
+    "rating_pay_benefits?",
+    "rating_job_security",
+    "rating_job_security?",
+    "rating_management",
+    "rating_management?",
+    "rating_culture",
+    "rating_culture?",
+    "rating_career",
+    "rating_career?",
+    "recommend_pct",
+    "recommend_pct?",
+    "ceo_approval_pct",
+    "ceo_approval_pct?",
+    "complaint_themes:understaffing-",
+    "complaint_themes:low_pay-",
+    "complaint_themes:unpaid_overtime-",
+    "complaint_themes:long_hours-",
+    "complaint_themes:poor_management-",
+    "complaint_themes:favouritism-",
+    "complaint_themes:harassment_or_discrimination-",
+    "complaint_themes:retaliation-",
+    "complaint_themes:unsafe_conditions-",
+    "complaint_themes:high_pressure_targets-",
+    "complaint_themes:poor_training-",
+    "complaint_themes:disorganisation-",
+    "complaint_themes:job_insecurity-",
+    "complaint_themes:poor_communication-",
+    "praise_themes:supportive_team+",
+    "praise_themes:good_pay+",
+    "praise_themes:good_benefits+",
+    "praise_themes:flexibility+",
+    "praise_themes:meaningful_work+",
+    "praise_themes:training_and_growth+",
+    "praise_themes:work_life_balance+",
+    "praise_themes:good_management+",
+    "praise_themes:job_security+",
+    "praise_themes:inclusive_culture+",
+    "tag:b_corp",
+    "tag:employee_owned",
+    "tag:women_owned",
+    "tag:minority_owned",
+    "tag:veteran_owned",
+    "tag:indigenous_owned",
+    "tag:unionised",
+    "tag:living_wage_accredited",
+    "tag:four_day_week",
+    "tag:flexible_hours",
+    "tag:nonprofit",
+    "tag:public_benefit_corp",
+    "tag:great_place_to_work",
+    "tag:osha_vpp_star",
+    "tag:carbon_neutral",
+    "tag:one_percent_for_the_planet",
+    "tag:fair_trade"
+   ],
+   "weights": [
+    5.255963378459225,
+    0.0,
+    5.077947666834193,
+    0.0,
+    1.590163757697211,
+    0.0,
+    1.6031675924715763,
+    0.0,
+    5.653249734861004,
+    0.0,
+    3.803763174506388,
+    0.0,
+    1.590163757697211,
+    0.0,
+    1.590163757697211,
+    0.0,
+    1.9877046971215138,
+    0.0,
+    2.385245636545817,
+    0.0,
+    3.6438533635356674,
+    0.0,
+    7.595269921511166,
+    0.0,
+    5.302185852876519,
+    0.0,
+    4.969261742803784,
+    0.0,
+    2.0576447959177933,
+    0.0,
+    3.9754093942430275,
+    0.0,
+    3.168362560037486,
+    0.0,
+    1.590163757697211,
+    0.0,
+    1.590163757697211,
+    0.0,
+    1.590163757697211,
+    0.0,
+    1.590163757697211,
+    0.0,
+    1.590163757697211,
+    0.0,
+    1.590163757697211,
+    0.0,
+    1.9877046971215138,
+    0.0,
+    0.9938523485607569,
+    0.0,
+    -1.590163757697211,
+    -1.590163757697211,
+    -1.9877046971215138,
+    -1.590163757697211,
+    -1.590163757697211,
+    -1.590163757697211,
+    -1.9877046971215138,
+    -1.9877046971215138,
+    -1.9877046971215138,
+    -1.590163757697211,
+    -0.9938523485607569,
+    -0.9938523485607569,
+    -1.590163757697211,
+    -0.9938523485607569,
+    1.1926228182729084,
+    1.1926228182729084,
+    1.1926228182729084,
+    1.1926228182729084,
+    1.1926228182729084,
+    1.1926228182729084,
+    1.1926228182729084,
+    1.1926228182729084,
+    1.1926228182729084,
+    1.1926228182729084,
+    0.0,
+    0.7950818788486055,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.7950818788486055,
+    1.1926228182729084,
+    1.1926228182729084,
+    1.1926228182729084,
+    0.0,
+    0.0,
+    1.590163757697211,
+    1.1926228182729084,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "stretch": {
+  "audit": {
+   "fittedMean": 55.40848056537102,
+   "factor": 3.111273054414334,
+   "targetMean": 55.40848056537102
+  },
+  "impact": {
+   "fittedMean": 52.36678445229682,
+   "factor": 1.542366022299806,
+   "targetMean": 52.36678445229682
+  },
+  "qualityOfLife": {
+   "fittedMean": 62.02685512367491,
+   "factor": 2.5154641970916147,
+   "targetMean": 62.02685512367491
+  }
+ }
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <!-- The site's brand mark exactly (Sidebar .sf-brand__mark): a 36 px tile with 10 px corners holding the 30 px leaf of
+       src/BrandLeaf.tsx, so the tab icon is the same picture at the same proportions (round 9, 2026-12-11). -->
+  <rect width="36" height="36" rx="10" fill="#00685f"/>
+  <g transform="translate(3 3) scale(1.25)">
+    <path fill="#fff" d="M19.8 4.2C9.6 4 4.4 8.6 4.4 14.2c0 1.6.5 3 1.4 4.1 1.1.9 2.5 1.4 4.1 1.4 6 0 10.1-5.3 9.9-15.5Z"/>
+    <path fill="none" stroke="#00685f" stroke-width="1.7" stroke-linecap="round" d="M8.2 15.8c1.9-2.5 4-4.5 6.7-6.1"/>
+    <path fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" d="M4.3 20.2 7 17.2"/>
+  </g>
+</svg>

@@ -1,0 +1,146 @@
+export const meta = {
+  name: 'rerecord-batch-v5',
+  description: 'Section-writer re-records (v6, manual 2.21.0): shards, three section writers, round-1 checks, three section fixers (each applying its section findings and checking its lines), a cross-section verify, round-2 checks, final verify',
+  phases: [
+    { title: 'Plan', detail: 'one render agent: render-plan --sections (the shards of the pack)' },
+    { title: 'Notes', detail: 'one item_notes reader per shard, side by side' },
+    { title: 'Draft', detail: 'three section writers (audit, impact, qol), side by side' },
+    { title: 'Check', detail: 'focused section checks (round 1: five; round 2: four, considered never)' },
+    { title: 'Fix', detail: 'three section fixers: findings applied, each line checked against its items (manual 2.21.0)' },
+    { title: 'Verify', detail: 'round 1 dry, round 2 final and recorded' },
+  ],
+}
+
+// rerecord_batch_v6.js (2026-10-28, manual 2.21.0: v5 plus the section fixers before the verify). rerecord_batch_v5.js (2026-10-27, the owner's goal: "simplify tool calls ... remove any of the more complex scripts, steps").
+// v4's sequence with its render agents gone: after the plan, every agent's prompt is one `manual.py begin` command, which starts the
+// agent's own session (render-next under a per-key lock: it is idempotent) and prints page 1 of its instructions. A part whose agent
+// did not report is begun again once with --retry (a new NAME). Round 2 never runs considered (it found nothing there in 441 checks).
+// args = { run: RUN_TAG, keys: [employer keys] }.
+const ROOT = '/Users/8s/Documents/code/web/job_finder_super'
+const RUN = args && typeof args.run === 'string' ? args.run : ''
+const KEYS = args && Array.isArray(args.keys) ? args.keys : []
+if (!/^[A-Za-z0-9_.-]+$/.test(RUN)) throw new Error('args.run must be the run tag (letters, digits, _ . -)')
+if (!KEYS.length) throw new Error('args.keys: no employer keys')
+// 2026-10-27: resume a run. from 'round1' skips the plan, notes and sections (args.redo = {key: [sections]} begins those section writers
+// again first, with --retry); from 'verify2' runs only the final verify. Every begin is idempotent, so a resumed step reuses its sessions.
+// 2026-10-27 (experiment): args.effort = {step: level}, e.g. {"notes": "low", "check1": "low", "check2": "low"}; a step not named runs
+// at the agent's default (medium for Haiku 5.5)
+// rr-lane31/32 (2026-10-27): section checks at low effort found as much (1.94 findings a check against 2.01) for a third less output,
+// so they run at low unless args.effort says otherwise; every other step stays at the default
+const EFFORT = Object.assign({ check1: 'low', check2: 'low' }, args && args.effort && typeof args.effort === 'object' ? args.effort : {})
+const FROM = args && typeof args.from === 'string' ? args.from : ''
+const REDO = args && args.redo && typeof args.redo === 'object' ? args.redo : {}
+// 2026-10-27 (rr-lane82..84: agents blocked at the hook): from 'round2' re-runs the round-2 checks under new names (--retry), then the
+// final verify under a new name; a check skipped by rule replies SKIPPED and is fine
+if (FROM && !['round1', 'round2', 'verify2'].includes(FROM)) throw new Error("args.from must be 'round1', 'round2', 'verify2' or left out")
+const PRE = 'export PATH=/opt/anaconda3/bin:$PATH; cd ' + ROOT + '; python3 python/manual.py '
+const SECTIONS = ['audit', 'impact', 'qol', 'counts', 'considered']
+const DRAFT_SECTIONS = ['audit', 'impact', 'qol']
+const LINES = { type: 'object', properties: { lines: { type: 'string' } }, required: ['lines'] }
+const REPLY = { type: 'object', properties: { reply: { type: 'string' } }, required: ['reply'] }
+const VREPLY = { type: 'object', properties: { reply: { type: 'string' }, recorded: { type: 'boolean' } }, required: ['reply', 'recorded'] }
+
+function safe(key) { return typeof key === 'string' && key.trim() !== '' && !/["`$\n\r\\]/.test(key) }
+
+// The plan: the one render agent left (the workflow needs the shard count). Asked again once at the default effort if its reply is not JSON.
+function plan(key) {
+  const ask = effort => agent('Run exactly this one command with the Bash tool, wait for its output, then return its printed line, unchanged, as the lines field. ' +
+      'Never fill the lines field before the command has printed. Do nothing else: ' + PRE + 'render-plan --key "' + key + '" --tag ' + RUN + ' --sections --packet',
+    Object.assign({ label: 'plan:' + key, phase: 'Plan', schema: LINES, model: 'haiku' }, effort ? { effort } : {}))
+    .then(r => { try { const o = r && r.lines ? JSON.parse(r.lines) : null; return o && typeof o === 'object' ? o : null } catch (e) { return null } })
+  return ask('low').then(out => out || ask(null))
+}
+
+// One agent that begins its own session. STEP and PART name it; a retry begins under a new NAME.
+function begin(key, step, part, agentType, schema, phase, retry) {
+  // the agents run in the repository root, and the hook refuses `export ...; cd ...;` (a ';' outside quotes): the plain command only
+  const cmd = 'python3 python/manual.py begin --run ' + RUN + ' --key "' + key + '" --step ' + step + (part ? ' --part ' + part : '') + (retry ? ' --retry' : '')
+  const prompt = 'Your first command, exactly: `' + cmd + '`. It starts your session and prints your instructions (page 1; the rest with ' +
+    '`python3 python/manual.py show --session S --page N`). Follow them exactly. If its first line says NOT READY, REFUSED or SKIPPED, ' +
+    'reply with that line and stop.'
+  const opts = { label: step + (part ? ':' + part : '') + (retry ? ':retry' : '') + ':' + key, phase, agentType, schema, model: 'haiku' }
+  if (EFFORT[step]) opts.effort = EFFORT[step]
+  return agent(prompt, opts)
+}
+
+// A set of parts side by side; a part whose reply does not pass OK is begun again once. Returns {part: reply or null}.
+async function parts(key, step, list, agentType, schema, phase, ok) {
+  const first = await parallel(list.map(p => () => begin(key, step, p, agentType, schema, phase, false).then(r => [p, r])))
+  const out = {}
+  const again = []
+  for (const pair of first.filter(Boolean)) { if (pair[1] && ok(pair[1])) out[pair[0]] = pair[1]; else again.push(pair[0]) }
+  for (const p of list) if (!(p in out) && !again.includes(p)) again.push(p)
+  if (again.length) {
+    const second = await parallel(again.map(p => () => begin(key, step, p, agentType, schema, phase, true).then(r => [p, r])))
+    for (const pair of second.filter(Boolean)) if (pair[1] && ok(pair[1])) out[pair[0]] = pair[1]
+  }
+  return out
+}
+
+const skipped = r => /^SKIPPED/.test(r.reply || '')
+const out = await pipeline(KEYS,
+  async key => {
+    if (!safe(key)) return { key, outcome: 'not sent (a quote, backtick, dollar sign or line break)' }
+    if (FROM === 'verify2') return { key, outcome: 'round 2 checked' }
+    if (FROM === 'round2') return { key, outcome: 'round 1 checked', again: true }
+    if (FROM === 'round1') {
+      const redo = Array.isArray(REDO[key]) ? REDO[key] : []
+      if (redo.length) {
+        const again = await parallel(redo.map(part => () => begin(key, 'section', part, 'scoring-worker', REPLY, 'Draft', true)))
+        if (again.some(r => !r || !/^section \w+ \/tmp\/jsfg-hand-answers\/\S+_answer\.txt/.test(r.reply || ''))) return { key, outcome: 'sections lost again: ' + redo.join(',') }
+      }
+      return { key, outcome: 'drafted' }
+    }
+    const p = await plan(key)
+    if (!p || !p.notes) return { key, outcome: 'plan lost: ' + (p && p.refused ? p.refused : 'no shards') }
+    const shards = Object.keys(p.notes)
+    const notes = await parts(key, 'notes', shards, 'scoring-worker', REPLY, 'Notes', r => /^notes\b/.test(r.reply || ''))
+    if (Object.keys(notes).length < shards.length) return { key, names: p.names, outcome: 'notes lost: shards ' + shards.filter(s => !(s in notes)).join(',') }
+    // 2026-10-27 (rr-lane9): a section writer that declined ("section qol not written: ...") is not a draft: the reply names its file
+    // 2026-10-27: a section writer that drops the key by the skip rule ends it as dropped (rr-lane17: MTC, NYC Parks); not retried
+    const drafts = await parts(key, 'section', DRAFT_SECTIONS, 'scoring-worker', REPLY, 'Draft',
+                               r => /^(section \w+ \/tmp\/jsfg-hand-answers\/\S+_answer\.txt|dropped:)/.test(r.reply || ''))
+    const drop = Object.values(drafts).find(r => /^dropped:/.test(r.reply || ''))
+    if (drop) return { key, names: p.names, outcome: 'dropped or failed: ' + drop.reply }
+    if (Object.keys(drafts).length < 3) return { key, names: p.names, outcome: 'sections lost: ' + DRAFT_SECTIONS.filter(s => !(s in drafts)).join(',') }
+    return { key, names: p.names, outcome: 'drafted' }
+  },
+  async (st, key) => {
+    if (st && st.outcome === 'round 2 checked') return st
+    if (!st || st.outcome !== 'drafted') return st
+    const r1 = await parts(key, 'check1', SECTIONS, 'scoring-checker', REPLY, 'Check', r => !/^(NOT READY|REFUSED)/.test(r.reply || ''))
+    if (Object.keys(r1).length < SECTIONS.length) return Object.assign(st, { outcome: 'round 1 checks lost: ' + SECTIONS.filter(s => !(s in r1)).join(',') })
+    // 2.21.0: a section fixer per section (its findings applied, every line of it checked against its items whole), then the merge
+    // takes each fixed partial that passes; a fixer that fails leaves the section as written, and the verify applies its findings
+    await parts(key, 'fix1', DRAFT_SECTIONS, 'scoring-worker', REPLY, 'Fix',
+                r => /^(section \w+ \/tmp\/jsfg-hand-answers\/\S+_answer\.txt|SKIPPED)/.test(r.reply || ''))
+    const v1 = await begin(key, 'verify1', '', 'scoring-worker', VREPLY, 'Verify', false)
+    if (!v1 || !/^round 1 checked/.test(v1.reply || '')) return Object.assign(st, { outcome: 'round 1 not checked: ' + (v1 ? v1.reply : 'lost') })
+    return Object.assign(st, { outcome: 'round 1 checked' })
+  },
+  async (st, key) => {
+    if (st && st.outcome === 'round 2 checked') {   // from 'verify2'
+      // 2026-10-27: under a new name (--retry): the first verifier's session has its packet logged as printed, so an agent that
+      // begins it again is told "printed already" and never sees it (Global Energy Alliance, Fort Defiance)
+      const v2 = await begin(key, 'verify2', '', 'scoring-worker', VREPLY, 'Verify', true)
+      const ran = v2 && !/^(NOT READY|REFUSED|SKIPPED)/.test(v2.reply || '')
+      return Object.assign(st, { add: v2 ? v2.reply : null, outcome: v2 && v2.recorded && ran ? 'recorded' : 'not recorded: ' + (v2 ? v2.reply : 'lost') })
+    }
+    if (!st || st.outcome !== 'round 1 checked') return st
+    const R2 = SECTIONS.filter(s => s !== 'considered')
+    const r2 = st.again
+      ? Object.fromEntries((await parallel(R2.map(p => () => begin(key, 'check2', p, 'scoring-checker', REPLY, 'Check', true).then(r => [p, r]))))
+          .filter(pair => pair && pair[1] && !/^(NOT READY|REFUSED)/.test(pair[1].reply || '')))
+      : await parts(key, 'check2', R2, 'scoring-checker', REPLY, 'Check', r => !/^(NOT READY|REFUSED)/.test(r.reply || ''))
+    const done = Object.keys(r2)
+    if (done.length < 4) return Object.assign(st, { outcome: 'round 2 checks lost: ' + SECTIONS.filter(s => s !== 'considered' && !done.includes(s)).join(',') })
+    const v2 = await begin(key, 'verify2', '', 'scoring-worker', VREPLY, 'Verify', !!st.again)
+    if (!v2) return Object.assign(st, { outcome: 'round 2 lost: the final verifier did not finish' })
+    // 2026-10-27 (rr-lane9): an agent once set recorded=true on a NOT READY reply; a reply that says it did not run is never a record
+    const ran = !/^(NOT READY|REFUSED|SKIPPED)/.test(v2.reply || '')
+    return Object.assign(st, { skipped: done.filter(s => skipped(r2[s])), add: v2.reply, outcome: v2.recorded && ran ? 'recorded' : 'not recorded: ' + v2.reply })
+  },
+)
+const results = out.map((r, i) => r || { key: KEYS[i], outcome: 'lost: an agent died or a stage threw' })
+for (const r of results) log(r.key + ': ' + r.outcome)
+return results.map(r => ({ key: r.key, writer: r.names ? r.names.writer : null, verifier: r.names ? r.names.verifier : null, outcome: r.outcome, add: r.add || null, skipped: r.skipped || [] }))

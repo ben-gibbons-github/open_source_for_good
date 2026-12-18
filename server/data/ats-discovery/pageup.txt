@@ -1,0 +1,133 @@
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 57 jobs listed
+724/cw/en|Life Without Barriers
+# PageUp career sites (PageUpAPI.ts): client/portal/language|name. Found in Common Crawl 2026-09-28. Left out: CSU campus
+# portals (873/cw lists every campus), student, referral and UAT portals, and brand portals that repeat another's postings.
+873/cw/en-us|The California State University
+1126/cw/en-us|Tennessee Board of Regents
+674/cw/en-us|University of Florida
+532/caw/en|SA Health
+782/cw/en-us|Michigan State University
+889/cw/en|Flight Centre Travel Group
+1216/cw/en-us|Oklahoma State University
+438/caw/en|Myer
+968/cw/en-us|Virginia Tech
+1049/cw/en-us|Louisiana Community and Technical College System
+798/cw/en|Bank of China (Hong Kong)
+798/cg/en|BOC Life
+739/hn/en|Harvey Norman
+739/hnso/en|Harvey Norman
+744/cw/en|ISS Facility Services
+1086/cw/en-us|The University of Toledo
+759/cw/en|Tasmanian Government
+1010/cw/en-us|Ferris State University
+671/cw/en-us|UNICEF
+669/cw/en-us|The University of Alabama
+621/cw/en|Cleanaway
+449/caw/en|Linfox
+941/cw/en|Linfox
+860/cw/en-us|Rowan University
+470/pa/en|Peter Alexander
+470/smiggle/en|Smiggle
+470/prs/en|Premier Retail
+434/caw/en|CPB Contractors
+676/cw/en|Pepperdine University
+876/cw/en-us|Yeshiva University
+858/cw/en-us|University of Delaware
+885/cw/en-us|University of Denver
+875/cw/en-us|University of Dayton
+856/cw/en-us|Robert Morris University
+867/cw/en-us|University of San Diego
+513/cw/en|Monash University
+1071/cw/en|Monash University Malaysia
+822/lowell/en-us|UMass Lowell
+1053/cw/en|Indiana Wesleyan University
+789/cw/en-us|Widener University
+493/new/en|Aurizon
+967/cw/en-us|University of Connecticut
+1167/cw/en|University of the Sunshine Coast
+918/cw/en|Aston Martin
+1133/cw/en-us|Oklahoma City University
+1111/cw/en|Pilbara Minerals
+1095/cw/en-us|Drake University
+865/cw/en-us|Lehigh University
+768/cw/en|HK Express
+996/cw/en-us|ICAP at Columbia University
+784/cw/en|Armaguard
+903/cw/en|Catholic Education Diocese of Wollongong
+774/cw/en|Imagination Technologies
+980/cw/en-us|Bates College
+391/cw/en|Melbourne Water
+920/cw/en|Mercedes-AMG High Performance Powertrains
+895/cw/en|Simonds Homes
+1220/cw/en|Adelaide University
+949/cw/en|Deakin University
+887/cw/en|City of Greater Geelong
+901/ht/en|Hydro Tasmania
+533/caw/en|La Trobe University
+1199/cw/en|NSW Rural Fire Service
+737/cw/en|University of Canberra
+819/cw/en-us|Swarthmore College
+1041/cw/en|Defence Housing Australia
+1000/cw/en|Knox City Council
+
+# Added 2026-09-28: boards from Common Crawl, each read through the scraper's own endpoint (robots.txt, our crawler) and checked for noindex, Content-Signal and the employer's terms first.
+1035/cw/en|Department of Education Tasmania
+1046/cw/en|Lansing Community College
+1054/cw/en-us|Stanford University
+1125/cw/en-us|Virginia Information Technologies Agency
+1132/cw/en-us|University of North Dakota
+1151/cw/en-us|University of North Texas System
+434/nel/en|CPB Contractors
+513/ind/en|Monash University
+726/cw/en-us|University of Oregon
+739/hiw/en|Harvey Norman
+795/cw/en|NSW Government
+820/cw/en-us|Drexel University
+851/cw/en-us|Universal Orlando Resort
+858/studentjobs/en-us|University of Delaware
+873/bk/en-us|California State University, Bakersfield
+873/ch/en-us|California State University, Chico
+873/co/en-us|The California State University
+873/dh/en-us|California State University, Dominguez Hills
+873/eb/en-us|California State University, East Bay
+873/fr/en-us|California State University, Fresno
+873/lb/en-us|California State University, Long Beach
+873/ma/en-us|California State University Maritime Academy
+873/mb/en-us|California State University, Monterey Bay
+873/nr/en-us|California State University, Northridge
+873/po/en-us|Cal Poly Pomona
+873/sa/en-us|California State University, Sacramento
+873/sb/en-us|California State University, San Bernardino
+873/sd/en-us|San Diego State University
+873/sj/en-us|San José State University
+873/sl/en-us|Cal Poly San Luis Obispo
+873/sm/en-us|California State University San Marcos
+883/cw/en-us|University of Wisconsin–Madison
+889/usw/en|Flight Centre Travel Group
+
+# Added 2026-09-28: boards found on employers' own websites (US colleges from IPEDS; impact-sector organisations from Wikidata), read through the scraper's endpoint and checked for noindex, Content-Signal and the employer's terms first.
+876/ci/en-us|Yeshiva University
+856/ci/en-us|Robert Morris University
+
+# Added 2026-09-28: boards first held back because their landing or search page says noindex; their job pages don't (the page checks read each job page). Terms were checked first.
+659/cw/en|Seqwater
+873/fl/en-us|California State University, Fullerton
+873/sf/en-us|San Francisco State University
+
+# From Wikidata (CC0): international organisations, and NGOs, nonprofits and public bodies with 50+ staff, 2026-09-28: each board checked and preflighted; names checked by hand; boards we couldn't identify left out.
+530/caw/en|World Vision Australia
+# (2026-09-29) not a live board: the preflight page was gone and no jobs ever came from it
+#688/cwlive/en|National Heritage Board (Singapore)
+
+# Research organisations from the Research Organization Registry (CC0), tier A
+932/cw/en|University of Hong Kong
+
+# Wikidata businesses with a website (CC0), part 3
+915/cw/en|BMD Group
+# From Common Crawl's URL index (careers.pageuppeople.com, newest 8 crawls), 2026-10-03: portals not listed before with open jobs,
+# named from the listing page (its title, logo or the client's own domain); language copies of listed portals, possible internal
+# (cai) portals and CSU campus/UAT portals left out; preflighted.
+1045/cw/en-us|State of Arizona
+806/cw/en|Halfords
+1152/cw/en-us|Regent University
+1112/ehq/en|Catholic Education Diocese of Cairns

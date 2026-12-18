@@ -1,0 +1,111 @@
+/* The sidebar's Salary section (SalaryPanel.tsx) and the estimates warning (salaryAgreement.tsx). */
+.salary-panel { display: flex; flex-direction: column; gap: 14px; }
+.salary-panel__band { display: flex; flex-direction: column; gap: 6px; }
+.salary-panel__band-title { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.salary-panel__band-row { display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap; }
+.salary-panel__field { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--muted); }
+.salary-panel__field input {
+  width: 84px;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--white);
+}
+.salary-panel__clear {
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--ink-2);
+  background: var(--white);
+  cursor: pointer;
+}
+.salary-agreement { max-width: 460px; }
+.salary-agreement__body { display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.5; color: var(--ink); }
+.salary-agreement__body p { margin: 0; }
+.salary-agreement__actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+.salary-agreement__decline,
+.salary-agreement__agree {
+  padding: 8px 14px;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.salary-agreement__decline { border: 1px solid var(--line); color: var(--ink-2); background: var(--white); }
+.salary-agreement__agree { border: 1px solid var(--primary); color: var(--white); background: var(--primary); }
+.salary-hint { margin-top: 4px; font-size: 12px; line-height: 1.4; color: var(--muted); }
+.salary-unlock {
+  margin-top: 4px;
+  padding: 6px 12px;
+  border: 1px solid var(--primary);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--white);
+  cursor: pointer;
+}
+.salary-unlock:hover { background: var(--soft, #f2f7f6); }
+/* The pay range (2026-10-17): $ and k around each number, quick "at least" picks, the range in words. */
+.salary-panel__band-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.salary-panel__band-unit { font-size: 11px; color: var(--muted); }
+.salary-panel__band-row { align-items: flex-end; }
+.salary-panel__field-label { font-size: 11.5px; font-weight: 600; color: var(--ink-2); }
+.salary-panel__money {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--muted);
+  background: var(--white);
+}
+.salary-panel__money:focus-within { border-color: var(--primary); box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 18%, transparent); }
+.salary-panel__field .salary-panel__money input {
+  width: 56px;
+  padding: 5px 2px;
+  border: 0;
+  outline: none;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: transparent;
+  -moz-appearance: textfield;
+}
+.salary-panel__money input::-webkit-outer-spin-button,
+.salary-panel__money input::-webkit-inner-spin-button { margin: 0; -webkit-appearance: none; }
+.salary-panel__to { padding-bottom: 7px; font-size: 12px; color: var(--muted); }
+.salary-panel__picks { display: flex; flex-wrap: wrap; gap: 6px; }
+.salary-panel__pick {
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: var(--white);
+  cursor: pointer;
+}
+.salary-panel__pick:hover { border-color: #c9d0ea; background: #eceefc; }
+.salary-panel .salary-panel__pick.salary-panel__pick--on { border-color: var(--primary); color: var(--white); background: var(--primary); }
+.salary-panel__clear-link { padding: 0; border: 0; font: inherit; font-weight: 600; color: var(--primary); background: none; cursor: pointer; text-decoration: underline; }
+
+/* The salary weight: the name and its dropdown on one line (round 13, 2026-12-11). */
+.salary-panel__weight { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 600; color: var(--ink); }
+.salary-panel__weight select { padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; }
+.salary-panel__weight select:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+.salary-panel__model { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.salary-panel__model-option { display: flex; align-items: flex-start; gap: 8px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+.salary-panel__model-option--on { border-color: var(--ink-2); }
+.salary-panel__model-option input { margin-top: 3px; }
+.salary-panel__model-text { display: flex; flex-direction: column; gap: 2px; }
+.salary-panel__model-name { font-size: 13px; font-weight: 600; color: var(--ink); }

@@ -1,0 +1,148 @@
+{
+  "about": "The accuracy guardrails' shared rules (guardrails.md, section Answer accuracy; the owner, 2026-10-25). One file for both sides: server/src/searching/scorecard/AccuracyGuardrails.ts reads it, and python/accuracy_guard.py reads it (the hand tools' add / update check, the export and the report). Patterns are written to mean the same in JavaScript and Python (case-insensitive, no named groups). A change here changes both; tests: AccuracyGuardrails.test.ts and python/tests/test_accuracy_guard.py run the same cases (accuracy_cases.json).",
+  "version": "1.1.0",
+  "citations": {
+    "summaryCitation": "\\[(\\d+(?:\\s*[,;–-]\\s*\\d+)*)\\]",
+    "sourceSuffix": "_source"
+  },
+  "figures": {
+    "sizeBands": [
+      [
+        1000,
+        "large_1000_plus"
+      ],
+      [
+        100,
+        "medium_100_to_999"
+      ],
+      [
+        10,
+        "small_10_to_99"
+      ],
+      [
+        0,
+        "micro_under_10"
+      ]
+    ],
+    "reachFloors": [
+      [
+        "titanium",
+        1000000
+      ],
+      [
+        "platinum",
+        100000
+      ],
+      [
+        "gold",
+        10000
+      ],
+      [
+        "silver",
+        1000
+      ],
+      [
+        "bronze",
+        100
+      ]
+    ],
+    "reachOrder": [
+      "bronze",
+      "silver",
+      "gold",
+      "platinum",
+      "titanium"
+    ],
+    "fromTextQuestions": [
+      "philanthropy",
+      "climate_solutions",
+      "nature_protected"
+    ],
+    "metalOrder": [
+      "bronze",
+      "bronze_2",
+      "silver",
+      "silver_2",
+      "gold",
+      "gold_2",
+      "platinum",
+      "platinum_2",
+      "titanium",
+      "titanium_2",
+      "diamond"
+    ]
+  },
+  "helped": {
+    "units": {
+      "people": 1,
+      "total": 10
+    },
+    "eventUnits": ["visits", "uses", "visits_total", "uses_total"],
+    "staffTolerance": 0.05,
+    "populationTolerance": 0.05,
+    "notPeopleUnits": "\\b(?:meals?|visits|trips?|rides|riders?|ridership|passengers?|boardings?|discharges?|admissions?|encounters?|appointments?|sessions|nights?|bed[- ]?days?|calls|prescriptions?|donations?|transactions?|downloads?|page views|per day|a day|daily|census|average daily)\\b",
+    "scopes": [
+      "whole",
+      "part"
+    ],
+    "populationCue": "\\b(?:population|inhabitants|residents|citizens|people live|live in the)\\b",
+    "serviceVerbs": "\\b(?:serv\\w*|help\\w*|treat\\w*|support\\w*|assist\\w*|hous\\w*|fed|feed\\w*|reach\\w*|provid\\w*|receiv\\w*|enrol\\w*|admitted|patients?|clients?|customers?|members?|recipients?|beneficiar\\w*|students?|children|tenants?|users?)\\b"
+  },
+  "grave": {
+    "allowedTies": [
+      "finding_of_fault",
+      "settled",
+      "alleged_or_pending"
+    ],
+    "notCountedTies": [
+      "cleared_or_dismissed",
+      "not_tied_to_its_work",
+      "third_party_attack_at_work"
+    ],
+    "dismissedOutcome": "dismissed_or_cleared",
+    "sameItemFields": [
+      [
+        "audit",
+        "legal_severity"
+      ],
+      [
+        "audit",
+        "allegation_gravity"
+      ],
+      [
+        "audit",
+        "legal_status"
+      ],
+      [
+        "impact",
+        "matter_tie"
+      ]
+    ],
+    "decisionsNotGrave": [
+      "notgrave"
+    ],
+    "decisionsGrave": [
+      "grave"
+    ]
+  },
+  "summaries": {
+    "narration": "\\b(?:(?:titanium|platinum|gold|silver|bronze) medal|medals? (?:for|in|under)\\b|earns? (?:a |an |the )?\\w+ medal|graded (?:minor|moderate|serious|severe|systemic|isolated|none)|is set at|set at (?:the )?\\w+ (?:level|for this)|the (?:rules?|code) (?:counts?|records?|sets?)\\b|the count rule|helped:|which is why it is|(?:this|the) (?:scorecard|rubric)\\b|recorded (?:at|as) the \\w+ level|counts? as (?:a|an) \\w+ level)",
+    "narrationExempt": "EcoVadis|Candid|GuideStar|LEED|Olympic|Paralympic|Chamber|\\bawarded\\b|\\bwon\\b",
+    "banned": [
+      "\\bin the evidence\\b",
+      "\\b(?:provided|supplied|given) (?:text|items?|evidence|sources?)\\b",
+      "\\bthe (?:items?|evidence) (?:above|provided|given|supplied)\\b",
+      "\\bthis site'?s? reading\\b",
+      "\\b(?:according to|based on|from) the (?:evidence|items?|rubric|scorecard)\\b"
+    ],
+    "negativeCue": "\\b(?:lawsuits?|sued|suing|suit|class action|fined?|fines|penalt\\w*|violations?|violated|citations?|cited|deaths?|died|killed|fatal\\w*|injur\\w*|harass\\w*|discriminat\\w*|retaliat\\w*|fraud\\w*|settle[ds]?|settlements?|breach\\w*|layoffs?|laid off|investigat\\w*|allegations?|alleged\\w*|alleges|accused|complaints?|unsafe|abuse[ds]?|assault\\w*|scandals?|recalls?|bankrupt\\w*|convicted|charged|indicted|negligen\\w*|misconduct|unpaid wages|wage theft|strikes?|lockout|toxic|contaminat\\w*|pollut\\w*)\\b",
+    "absenceWords": "\\b(?:no|nor|not|none|nothing|without|never|neither|n't|unavailable|did not|does not|do not)\\b",
+    "sentenceSplit": "(?<=[.!?])\\s+(?=[A-Z\"“(])",
+    "abbrev": "(?:\\b(?:St|Inc|Co|Cos|Ltd|Corp|Bros|Mfg|Intl|Assn|Assoc|Natl|Hldgs|Pty|Pte|Bhd|Sdn|Mr|Mrs|Ms|Dr|Jr|Sr|No|vs|v|Calif|Mass|Penn|Ft|Mt|Ave|Blvd|Dept|Gov|Univ|approx)|\\b[A-Z](?:\\.[A-Z])*|e\\.g|i\\.e)\\.$|\\w!$",
+    "summaryColumns": {
+      "audit": "ai_red_flag_summary",
+      "impact": "ai_impact_summary",
+      "qol": "employee_qol_summary"
+    }
+  }
+}

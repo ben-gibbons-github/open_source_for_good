@@ -1,0 +1,514 @@
+
+# Pinpoint career sites (PinpointAPI.ts): slug|name. Found 2026-09-28 on charities', colleges' and nonprofits' own websites (open data), read through /postings.json and checked for noindex, Content-Signal and the employer's terms first.
+compassionuk|Compassion UK
+premierleague|Premier League Charitable Fund
+worldanimalprotection|World Animal Protection
+dofe|The Duke of Edinburgh's Award
+kesbath|King Edward's School Bath
+londonyouth|London Youth
+compasshealthnetwork|Compass Health Network
+nypl|The New York Public Library
+ymcaboston|YMCA of Greater Boston
+ebcap|East Bay Community Action Program
+mybrio|Brio Living Services
+aawdc|Anne Arundel Workforce Development Corporation
+btny|Breakthrough New York
+edisonohio|Edison State Community College
+
+# From IRS Form 990 open data (nonprofits with 100+ staff in impact areas), 2026-09-28: postings.json checked (open jobs) and preflighted.
+missionedge|Mission Edge San Diego
+
+# Pinpoint career sites linked from employers' own sites (open-data seed lists), preflighted
+aab|AAB (aab.uk)
+alcanzaclinical|Alcanza Clinical Research
+aria|Advanced Research + Invention Agency
+article|Article (article.com)
+bmt|BMT Group
+bobsredmill|Bob's Red Mill
+calbudgetcenter|California Budget & Policy Center
+caturus|Caturus
+cfra|Center for Financial Research and Analysis
+chancetoshine|Chance to Shine
+cifas|Cifas
+clarifyb2b|Clarify B2B
+clearview|Clearview AI
+climatebonds|Climate Bonds Initiative
+cnps|California Native Plant Society
+codexis|Codexis
+commonlit|Commonlit
+confluence|Confluence (confluence.com)
+crcna|Christian Reformed Church in North America
+dfat-gov|Department of Foreign Affairs and Trade (Australia)
+digitalscience|Digital Science
+eberjey|Eberjey
+encompass|Encompass Corporation UK
+everi|Everi Holdings
+franklin-electric|Franklin Electric
+fulwell73|Fulwell 73
+gentrack|Gentrack
+gig|Gaming Innovation Group
+girlsontherun|Girls on the Run International
+gmesupply|GME Supply
+grasshopper|Grasshopper Bank
+greenergy|Greenergy Fuels
+greenwoodproject|Greenwood Project
+groupo|Group O
+gsttfoundation|Impact on Urban Health
+harpercollins|HarperCollins
+herrs|Herr's Snacks
+hollandamericagroup|Holland America Group
+idtus|Innovative Defense Technologies
+ihie|Indiana Health Information Exchange
+impulsespace|Impulse Space
+inmusicbrands|inMusic Brands
+jed|The Jed Foundation
+karpstrategies|Karp Strategies
+kempinski|Kempinski
+krestonreeves|Kreston Reeves
+magic|Magic (getmagic.com)
+mbhealthcare|MB Healthcare
+medic|Medic
+midkent|MidKent College
+mimeo|Mimeo
+moleonline|Mole Valley Farmers
+naimaudio|Naim Audio
+nccgroup|NCC Group
+nfamilyclub|N. Family Club
+nmc|Nursing and Midwifery Council
+northernbedrockcorps|Northern Bedrock Conservation Corps
+nyx|NYX (nyxinc.com)
+oilchange|Oil Change International
+ownershipworks|Ownership Works
+oxfordmetrics|Oxford Metrics
+partnersforhome|Partners for Home
+pbp|Participatory Budgeting Project
+pipeworks|Pipeworks Software
+polfed|Police Federation of England and Wales
+pridefoundation|The Pride Foundation
+projectcanary|Project Canary
+pxlimited|px Group
+reconomy|Reconomy
+reimaginedcareers|Reimagined Parking
+richmondpharmacology|Richmond Pharmacology
+rossstrategic|Ross & Associates Environmental Consulting
+russellgroup-ac-uk|Russell Group
+sandpiperci|Sandpiper CI
+sans|SANS Institute
+savannainstitute|Savanna Institute
+scandiweb|Scandiweb
+scottishfa|Scottish Football Association
+skims|SKIMS
+sunking|Sun King
+thorne|Thorne HealthTech
+trialimpact|Trial Impact Project
+trilongroup|Trilon Group
+trinidadbenham|Trinidad Benham
+uktv|U&W
+weiweico|Wei, Wei & Co., LLP
+
+# Nonprofits with 10+ staff from IRS Form 990 filings (not in impact categories)
+impactassets|ImpactAssets
+
+# From Common Crawl's URL index (*.pinpointhq.com, newest 10 crawls), 2026-10-02: validated through the scraper endpoint and preflighted (noindex, Content-Signal, employer terms); names from each board's own page.
+accenture|Accenture
+agencyanalytics|AgencyAnalytics
+americanexcelsior|American Excelsior Company
+anthesisgroup|Anthesis Group
+appquantum|AppQuantum
+armstrongwatson|Armstrong Watson
+astonmartinf1|Aston Martin F1
+avaaz|Avaaz
+bactobio|Bactobio
+bathcollege|Bath College
+bathspa|Bath Spa University
+bedellcristin|Bedell Cristin
+bighatbiosciences|BigHat Biosciences
+birchesgroup|Birches Group
+bnc-ox-ac|Brasenose College
+bright|Bright (bright.pinpointhq.com)
+carto|CARTO
+cdlsoftware|CDL Software
+cmap|CMap
+cottonholdings|Cotton Holdings
+dbrand|dbrand
+deister|deister UK
+enva|Enva
+eptura|Eptura
+esss|ESSS
+fulwellentertainment|Fulwell Entertainment
+gembaadvantage|Gemba Advantage
+gloryglobal|Glory Global Solutions
+gordonmurraygroup|Gordon Murray Group
+gravityglobal|Gravity Global
+hcbrands|HC Brands
+helpr|Helpr
+hollandamericaprincess|Holland America/Princess Alaska-Yukon Land Operations
+icario|Icario
+indrive|inDrive
+innovetivepetcare|Innovetive PetCare
+ipsos|Ipsos
+isginc|Information Services Group
+iwbi|International WELL Building Institute (IWBI)
+jerseywater|Jersey Water
+judge-priestley|Judge & Priestley LLP
+kenwayconsulting|Kenway Consulting
+lingoda|Lingoda
+lvcaregroup|LV Care Group
+mcbains|McBains
+menzies|Menzies LLP
+mosaicvet|Mosaic Veterinary Partners
+nasstar|Nasstar
+newfireglobal|Newfire Global Partners
+notonthehighstreet|Not On The High Street
+ouswre|Under Secretary of War for Research & Engineering
+peninsula360|Peninsula (peninsula360.pinpointhq.com)
+pinnbank|Pinnacle Bank/Bank of Colorado
+porterdodson|Porter Dodson
+priceofoil|Oil Change International
+princesscruises|Princess Cruises
+qualitylogic|QualityLogic
+recycle|RRS (recycle.pinpointhq.com)
+robertson|Robertson Foundation
+roofsbyaspen|Aspen Contracting
+rowdentech|Rowden
+rwdi|RWDI
+safetywing|SafetyWing
+seras|Seras
+seymourhotels|Seymour Hotels
+sjsustudentunion|SJSU Student Union
+sobencc|Soben
+spektrix|Spektrix
+spiralyze|Spiralyze
+systematica|Systematica Investments
+tabby|Tabby
+teaching-strategies|Teaching Strategies
+thearchco|The Arch Company
+thebulwark|The Bulwark
+thecfocentre|The CFO Centre
+togethergroup|Together Group
+tradingtechnologies|Trading Technologies
+trainwell|Trainwell
+twiningsovocareers|Twinings Ovaltine
+wearehuman8|Human8
+weoneil|W.E. O'Neil Construction
+wmhsolutions|WMH Solutions
+xeneta|Xeneta
+ynab|YNAB
+
+# From open seed lists (Wikidata hospitals, NGOs and organisations; IRS Form 990 websites) not scanned before, 2026-10-02: links on each organisation's own site, validated through the scraper endpoint and preflighted (noindex, Content-Signal, employer terms).
+keck|W. M. Keck Observatory
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); read through /postings.json (robots.txt allows it), named from each board's "Jobs at X" title; noindex boards, staffing agencies and duplicate boards left out; 314 boards, ~6.5k jobs
+vgroup|V.Group
+neptuneretailsolutions|Neptune Retail Solutions
+holtgrp|HOLT Group
+davies|Davies
+keystoneclear|Keystone Clearwater Solutions
+greenlightplanet|Sun King
+natcen|the National Centre for Social Research
+networkplus|Network Plus
+utilitiesone|Utilities One
+reliablesfc|Reliable Safety and Flow Corporation
+foxconnwi|Foxconn WI
+reefcareers|Reimagined Parking
+scorpiogroup|Scorpio
+navigatepower|Navigate Power & Verde Solutions
+rlb|Rider Levett Bucknall
+cfc|CFC
+upway|Upway
+alliancehealthsystem|Alliance Health Systems
+continentalserves|Continental Services
+confidencems|Confidence Management Systems
+bryanfagan|Law Office of Bryan Fagan
+intermedia|Intermedia Intelligent Communications
+themischgroup|The Misch Group
+gardiner|Gardiner and Theobald LLP
+superiorgroup|Superior
+thecoteam|TheCoTeam, LLC
+forterro|Forterro
+eslandcare|Esland
+nxcus|NexCore
+trowers|Trowers & Hamlins
+aspireallergy|Aspire Allergy & Sinus
+miller|Miller Homes
+littleelmsdaycare|Little Elms Daycare
+astrolab|Astrolab
+dnata|dnata
+victors|Victors Home Solutions
+stonefieldeng|Stonefield Engineering and Design
+fiveandfly|Five and Fly
+carma|Carma
+skinspirit|SkinSpirit
+lush|Lush
+clareps|Chuck Latham Associates
+alternativeheat|Alternative Heat
+stacywitbeck|Stacy Witbeck
+bluemantis|Blue Mantis
+thoughtlogic|Thought Logic Consulting
+aciedge|Augustine Consulting Inc.
+ovme|OVME
+lakesidetrucks|Lakeside International Trucks
+migso-pcubed|MIGSO-PCUBED
+exactech|Advita Ortho
+eastlandsvsl|Eastlands Venue Services Limited
+yuenergy|Yü Group
+plessey|Plessey Semiconductors
+mooreks|Moore Kingston Smith
+medneo|medneo UK
+made-tech|Made Tech
+youlend|YouLend
+tiro|Tiro
+imagemaker|Imagemaker
+greenstarexteriors|Green Star Exteriors
+ci-designinc|Ci Design, Inc.
+roofingsource|RoofingSource
+mpdn|Monkey Puzzle Day Nurseries
+liv-coll|The City of Liverpool College
+gitmeidlaw|Safeguard Law Group, PLLC.
+bluejayaba|Blue Jay ABA
+thompsonslaw|Thompsons Solicitors
+receptive|Receptive
+mmgapts|Metropolitan Companies
+arrowglobal|Arrow Global Group
+sensiba|Sensiba
+c10labs|C10 Labs
+vintagecashcow|Vintage.com
+holdinghandsinc|Holding Hands OpCo LLC
+gps-dental|GPS Dental
+zincwork|Zinc
+updatepromise|UpdatePromise
+legalmatch|LegalMatch
+jbs-ltd|Jaguar Building Services
+highfivecares|High Five Cares
+fidelitone|FIDELITONE
+ardentprinciples|Ardent Principles, Inc.
+woodrodgers|Wood Rodgers
+shieldtp|Shield
+avidaba|Avid ABA
+poloworks|PoloWorks
+pence|Pence Companies
+jimersonfirm|Jimerson Birr, P.A.
+d1a|Day One Agency
+codec|Codec
+bdo-malta|BDO Malta
+wigan-leigh-ac-uk|Wigan & Leigh College
+heffernan|Heffernan Insurance Brokers
+lbresearch|Centellic
+hiverhq|Hiver
+field|FIELD
+dea|DEA Aviation Ltd
+corston|Corston Architectural Detail
+together-uk|Together for Mental Wellbeing
+rise-collective|Rise Collective
+rangeline|Rangeline Group
+joe-testing|Joe's Test Platform
+in-telecom|In-Telecom
+actica|Actica Consulting
+slifcoelectric|Slifco Electric
+rewardgateway|Reward Gateway
+guernseyelectricity|Guernsey Electricity
+driverondemand|Driver on Demand
+anthonycollins|Anthony Collins
+wellpsyche|WellPsyche
+wearemapp|MAPP
+securiancanada|Securian Canada
+londonhireltd|London Hire Group
+kwi|KWI
+benchmarkgc|Benchmark Construction Company
+aeriz|Aeriz
+abdynamics|AB Dynamics
+3173|3173
+wfs|Worldwide Flight Services
+sabio|Sabio Group
+mainstreetanesthesia|Main Street Anesthesia
+jmw|JMW Solicitors
+factbird|Factbird
+ebiquity|Ebiquity
+praxisgroup|Praxis Real Estate Management Ltd
+orangutech|Orangutech
+nfamilyschool|N Family School
+ncheurope|NCH Europe
+lichfields|Lichfields
+invictus-verus|Invictus Capital Partners / Verus Mortgage Capital
+hughbaird|Hugh Baird College
+hazelcast|Hazelcast
+gitwit|Gitwit
+emergn|Emergn
+emeraldtransformer|Emerald Transformer
+ameswellhotel|The Ameswell Hotel
+theboxcarbar|Boxcar Bar + Arcade
+surgohealth|Surgo Health
+pricebrotherskc|Price Brothers
+peverelcourtcare|Peverel Court Care
+flatironssolutions|Flatirons Solutions
+envisionageinc|EnvisionAge
+dmchealthcare|DMC Healthcare
+disturbia|Disturbia
+compregroup|Compre Group
+bateswells|Bates Wells
+ascensusspecialties|Ascensus Specialties
+arthurcox|Arthur Cox
+activpayroll|activpayroll
+wanstor|Wanstor
+ttep|TTEP UK&I Investments Ltd
+trulygoodfoods|Truly Good Foods
+taxalchemy|Tax Alchemy
+snapanalytics|Snap Analytics
+sevenpointscapital|Seven Points Capital
+portnox|Portnox
+oxts|OXTS
+leadingedgeaviation|Leading Edge Aviation
+ifx|IFX Payments
+hopwood|Hopwood Hall
+harnham|Harnham
+groupgti|Group GTI
+fscurtis|FS-Curtis
+escalon-services|Escalon Services, LLC.
+bluestreamfiber|Blue Stream Fiber
+bdoireland|BDO Ireland
+wmtrains|WM Trains
+transformuk|Transform
+swagelok|Swagelok Northern California
+stint|Stint
+sandwell|Sandwell College
+nuvitek|Nüvitek
+convexin|Convex Insurance
+colegsirgar|Coleg Sir Gâr and Coleg Ceredigion
+adamarchitecture|ADAM Architecture
+zappi|Zappi
+xantura|Xantura
+whiteswandata|White Swan Data
+vanskitchen|Van's Kitchen
+rhonutrition|Rho Nutrition
+ravelin|Ravelin Technology
+qac|Queen Alexandra Charity
+propellerindustries|Propeller Industries
+pflugerarchitects|Pfluger Architects
+napier|Napier AI
+gdenergyproducts|GD Energy Products
+fundapps|FundApps
+embark|Embark Student Corp.
+concordance|Concordance
+coforma|Coforma
+bcs365|BCS365
+teachmichigan|TeachMichigan
+stratom|Stratom
+rockitmotors|Rockit Motors
+nodalexchange|Nodal Exchange
+masteryprep|MasteryPrep
+hercampusmedia|Her Campus Media
+hcfraudshield|Healthcare Fraud Shield
+doradosoftwaregroup|Optitex
+cartesian|Cartesian
+vinesgroup|Vines Group
+ukagritechcentre|The UK Agri-Tech Centre
+tithely|Tithely
+simpleclub|simpleclub
+malaa|Malaa
+looklab|Look Lab Med Spa
+investorhub|InvestorHub
+howe|Howe, Inc.
+hearingdogs|Hearing Dogs for Deaf People
+galbraithsinc|Galbraith's Landscaping & Lawn Care
+futuregroup|Future Group
+fs-elliott|FS-Elliott
+endsight|Endsight
+chartwell-consulting|Chartwell
+centerbase|Centerbase
+canogaperkins|Canoga Perkins
+cannabiscareers|Battle Green
+atlanticaviation|Atlantic Aviation Group
+apd|APD Engineering & Architecture, PLLC
+workwithus|Pinpoint
+tatachemicals|Tata Chemicals Europe
+summitk12|Summit K12
+squareone|Square One Insurance Services
+smartthings|SmartThings
+skibeat|Ski Beat
+scurri|Scurri
+saffery|Saffery Trust
+repdata|Rep Data
+pssg|Payroll Software & Services Group
+mojomortgages|Mojo Mortgages
+mjhughes|MJ Hughes Construction
+mayo|Mayo Employees Federal Credit Union
+matter|Matter
+magdalencareers|Magdalen College
+made4net|Made4net
+lumensol|Lumensol
+iventure|iVenture Solutions
+itchen|Itchen Sixth Form College
+impruvonhealth|Impruvon
+harmeny|Harmeny Education Trust
+hallmarkhcs|Hallmark Health Care Solutions
+freeda|Freeda
+crisissupport|Crisis Support Services of Alameda County
+creativeforce|Creative Force
+crawfordtech|Crawford Technologies
+cdao|
+bighappy|Big Happy
+airtanker|AirTanker
+ahelpinghome|A Helping Home
+agomab|Agomab
+zencargo|Zencargo
+thehazelproject|The Hazel Project
+quietly|Quietly
+prophetexchange|ProphetX
+ports|Ports of Jersey
+nssohio|North Shore Services
+hirasmus|Hi Rasmus
+gkc|Glasgow Kelvin College
+frontline|Frontline
+frazil|Frazil
+dixonwilson|Dixon Wilson
+designline|Design Line Construction
+cvtechnology|CV Technology
+continuum|Continuum
+chetwood-bank|Chetwood Bank
+cgt|CGT U.S. Limited
+carmel|Carmel College
+bucksmindcareers|Buckinghamshire Mind
+bloodcanceruk|Blood Cancer UK
+academicapproach|Academic Approach
+wealthwizards|Wealth Wizards
+trivandi|Trivandi
+tick42|interop.io
+theidol|The Idol
+thecrossinglv|The Crossing Church
+tccatx|Texas Construction Career Academy
+tactileinc|Tactile
+stubbers|Stubbers Adventure Centre
+stpetrocs|St Petrocs
+staris|Staris AI
+serefin|Serefin
+saotg|Staying Ahead of the Game
+rocksteadyau|Rocksteady Music School - Australia
+relationshipone|Relationship One
+redassociates|ReD Associates
+poolebayholdings|Poole Bay Holdings Management Ltd
+pathify|Pathify
+nextgenskills|NextGen Skills Academy
+murphysnaturals|Murphy's Naturals
+mimeo-in|Mimeo.Inc
+loccitane|L'OCCITANE EN PROVENCE
+lldc|Queen Elizabeth Olympic Park - LLDC
+leski|Le Ski
+leighton|Leighton
+iuoelocal793|IUOE Local 793
+huddnewcoll|HNC
+gtci|Grant Thornton Channel Islands
+flexspace|Flexspace
+elevategroup|Elevate Group
+digitaljersey|Digital Jersey
+desteia|Desteia
+ctidigital|CTI Digital
+crossfuze|Crossfuze
+clearviewresearch|ClearView Research
+cinven|Cinven
+cellandgenetherapycatapult|Cell and Gene Therapy Catapult
+bsr|British Society for Rheumatology
+bluesentry|BSC Analytics
+bizimply|Bizimply
+arkatechture|Arkatechture
+aireon|Aireon
+adaptix|Adaptix
+accesspay-careers|AccessPay

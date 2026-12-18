@@ -1,0 +1,56 @@
+/* HoverTip.tsx: the dark tooltip on tile badges and labels. Above the page and its sticky bars (up to 80) and the
+   search settings panel (200); below dialogs (2000) and the job drawer (9000), so opening a job covers its tile's tip. */
+.hover-tip {
+  position: fixed;
+  z-index: 1000;
+  width: max-content;
+  max-width: min(280px, calc(100vw - 16px));
+  padding: 5px 8px;
+  border-radius: 6px;
+  color: #fff;
+  background: #283044;
+  box-shadow: 0 4px 12px #131b2e24;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 15px;
+  text-align: left;
+  white-space: normal;
+  pointer-events: none;
+}
+
+.hover-tip--wide {
+  width: 260px;
+}
+
+/* A tip on something inside the job drawer (9000): above it, below the legacy popovers opened from it (9999). */
+.hover-tip--over-drawer {
+  z-index: 9500;
+}
+
+/* The pay note: where the figure comes from, then a line of detail. */
+.hover-tip--salary {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px 9px;
+  font-weight: 500;
+}
+
+.hover-tip--salary strong {
+  font-weight: 700;
+}
+
+/* A score pill's preview of its report: a light card. */
+.hover-tip--card {
+  width: min(280px, 72vw);
+  padding: 10px 12px;
+  border: 1px solid #dce5f5;
+  border-radius: 10px;
+  color: #182236;
+  background: #fff;
+  box-shadow: 0 12px 28px #131b2e24, 0 2px 6px #131b2e12;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+

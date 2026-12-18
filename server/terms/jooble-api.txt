@@ -1,0 +1,24 @@
+Try Jooble REST API
+Jooble allows webmasters of an internet portal or search engine to extend the functionality of their website. Our REST API allows you to take search queries from Jooble and post the results on your website in your own design. With this mechanism, your users will be able to look for jobs all over the Internet.
+How to get started?
+To get started with the Jooble REST API, please fill out the following form. This is required to obtain a key.
+Your name
+Position
+Email
+Website
+Phone
++_ (___)___-____
+Examples of using
+Use any convenient code you like. Just show this part to your programmer.
+• Php
+• Javascript
+• Ruby
+• C# (.NET 4 or later)
+• Python 3.5
+• Python 2.7
+Sign up to access all features of our service.
+• Job search
+• Favorites
+• Create a CV New
+• Salaries
+• Subscriptions

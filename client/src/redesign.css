@@ -1,0 +1,2876 @@
+/* ── Redesign: sidebar shell, top bar, hero job and job cards ─────────────────
+   Tokens and measurements follow the "Open Source for Good" target design
+   (Material-3-style palette: lavender surfaces, teal primary, mint accents).
+   Loaded after App.css so it wins ties; new markup uses sf-*, topbar, jc-* names
+   so it does not depend on the legacy .app rules. */
+
+:root {
+  --bg: #faf8ff;
+  --white: #fff;
+  --ink: #131b2e;
+  --ink-2: #3f4945;
+  --muted: #6f7975;
+  --line: #eaedff;
+  --card-border: #dce1e8;
+  --soft: #f2f3ff;
+  --primary: #00685f;
+  --teal: #008378;
+  --green: #006c49;
+  --bright: #10b981;
+  --mint: #90edbc;
+  --lavender: #eaedff;
+  --neutral-badge: #dee5f0;
+  --blue: #2b5ce0;
+  --shadow: 0 1px 3px #131b2e0f, 0 6px 18px #131b2e0a;
+  --sidebar-width: 288px;
+
+  /* Impact-cause tones, shared by the job-card category icons and the sidebar cause list. */
+  --cat-green-fg: #006c49;
+  --cat-green-bg: #d9f9e5;
+  --cat-teal-fg: #0e7490;
+  --cat-teal-bg: #cff5f7;
+  --cat-blue-fg: #2b4dd0;
+  --cat-blue-bg: #dbe2fe;
+  --cat-amber-fg: #b45309;
+  --cat-amber-bg: #fdecc4;
+
+  /* Score chips by band (scoreColors.ts puts them in style attributes through these, so the dark theme reaches them). */
+  --score-none-bg: rgba(244, 244, 245, 0.8);
+  --score-none-border: #d4d4d8;
+  --score-none-fg: #a1a1aa;
+  --score-top-bg: rgba(204, 251, 241, 0.8);
+  --score-top-border: #10b981;
+  --score-top-fg: #065f46;
+  --score-top-shadow: 0 0 6px rgba(16, 185, 129, 0.2);
+  --score-high-bg: rgba(219, 234, 254, 0.8);
+  --score-high-border: #34d399;
+  --score-high-fg: #1e40af;
+  --score-good-bg: rgba(239, 246, 255, 0.8);
+  --score-good-border: #34d399;
+  --score-good-fg: #2563eb;
+  --score-mid-bg: rgba(239, 246, 255, 0.8);
+  --score-mid-border: #93c5fd;
+  --score-mid-fg: #3b82f6;
+  --score-low-bg: rgba(244, 244, 245, 0.8);
+  --score-low-border: #93c5fd;
+  --score-low-fg: #6b7280;
+
+  /* The copy-text and notes dialogs (GlobalAIButton, JobTileDropdown, UserNotesPopover), the same way. */
+  --dialog-scrim-bg: rgba(15, 23, 42, 0.55);
+  --dialog-bg: #ffffff;
+  --dialog-line: #cbd5e1;
+  --dialog-line-soft: #e2e8f0;
+  --dialog-shadow: 0 24px 80px rgba(2, 6, 23, 0.35);
+  --dialog-soft-bg: #f8fafc;
+  --dialog-ink: #0f172a;
+  --dialog-ink-2: #334155;
+  --dialog-muted: #475569;
+  --dialog-done-fg: #0f766e;
+}
+
+/* ── Icons (Material Symbols Outlined) ──────────────────────────────────── */
+.icon {
+  display: inline-block;
+  flex: none;
+  font-family: 'Material Symbols Outlined';
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  user-select: none;
+  font-feature-settings: 'liga';
+  -webkit-font-feature-settings: 'liga';
+  font-variation-settings: 'FILL' 0, 'wght' 450;
+}
+
+.icon--filled {
+  font-variation-settings: 'FILL' 1, 'wght' 450;
+}
+
+/* ── Shell ──────────────────────────────────────────────────────────────── */
+.app-shell {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--ink);
+  background: var(--bg);
+  font-size: 14px;
+}
+
+:where(.app-shell) :where(button, input, select) {
+  font-family: inherit;
+}
+
+.app-main {
+  width: calc(100% - var(--sidebar-width));
+  min-height: 100vh;
+  margin-left: var(--sidebar-width);
+  padding-top: 61px;
+  overflow-x: clip;
+}
+
+/* ── Sidebar ────────────────────────────────────────────────────────────── */
+.sf-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  /* Above the top bar (20), so the sections' flyouts aren't cut off under it (a visitor's report, 2026-10-08); below the job
+     drawer and dialogs (30 and up). */
+  z-index: 25;
+  display: flex;
+  width: var(--sidebar-width);
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+  background: var(--white);
+}
+
+.sf-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 64px;
+  padding: 0 24px;
+}
+
+.sf-brand__name {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.sf-brand__mark {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 10px;
+  color: #fff;
+  background: var(--primary);
+}
+
+.brand-leaf {
+  display: block;
+}
+
+.sf-brand__mark .brand-leaf {
+  width: 30px;
+  height: 30px;
+}
+
+.topbar__brand .brand-leaf {
+  width: 34px;
+  height: 34px;
+}
+
+.sf-sidebar__scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 8px 16px 0;
+}
+
+.sf-sidebar__content {
+  display: flow-root;
+}
+
+.sf-nav {
+  display: grid;
+  gap: 4px;
+}
+
+.sf-nav__link {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 12px;
+  color: var(--ink-2);
+  background: transparent;
+  text-align: left;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  cursor: pointer;
+}
+
+.sf-nav__link .icon {
+  font-size: 20px;
+}
+
+.sf-nav__link:hover:not(:disabled):not(.sf-nav__link--active) {
+  background: var(--soft);
+}
+
+.sf-nav__link:disabled {
+  cursor: default;
+}
+
+.sf-nav__link--active {
+  color: #fff;
+  background: var(--teal);
+}
+
+.sf-nav__count {
+  min-width: 24px;
+  margin-left: auto;
+  padding: 2px 7px;
+  border-radius: 99px;
+  color: var(--ink-2);
+  background: var(--lavender);
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.sf-nav__count--mint {
+  color: var(--green);
+  background: var(--mint);
+}
+
+.sf-filters {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+/* Saved Jobs (and any other non-Discover tab) — filters only affect the Discover search. */
+.sf-filters--disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.sf-filters__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 14px;
+  color: var(--ink-2);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.sf-filters__close-all {
+  padding: 0;
+  border: 0;
+  color: var(--green);
+  background: none;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+
+.sf-work-filters {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 12px 14px;
+  border: 1px solid #e8ebfd;
+  border-radius: 12px;
+  background: var(--soft);
+  box-shadow: 0 2px 6px #131b2e0d;
+}
+
+.sf-work-filters--compact {
+  display: none;
+}
+
+.sf-sidebar--compact-work .sf-work-filters--expanded {
+  display: none;
+}
+
+/* flow-root: the section's own margin stays inside, so the sidebar's layout measures its whole height (Sidebar.tsx). */
+.sf-sidebar--compact-work .sf-work-filters--compact {
+  display: flow-root;
+}
+
+.sf-secondary {
+  display: flow-root;
+}
+
+.sf-work-filters__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.sf-work-filters__title .icon {
+  color: var(--primary);
+  font-size: 20px;
+}
+
+.sf-check-row--work-filter {
+  padding: 0;
+  font-size: 12px;
+}
+
+.sf-check-row--show-hidden {
+  padding: 2px 0 0;
+  font-size: 12px;
+}
+
+.sf-accordion {
+  position: relative;
+  margin-bottom: 9px;
+}
+
+.sf-accordion__trigger {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 7px;
+  padding: 9.5px 14px 9.5px 15px;
+  border: 1px solid #e8ebfd;
+  border-radius: 12px;
+  color: var(--ink);
+  background: var(--soft);
+  box-shadow: 0 2px 6px #131b2e0d;
+  text-align: left;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 17px;
+  cursor: pointer;
+}
+
+.sf-accordion__trigger:hover,
+.sf-accordion--open .sf-accordion__trigger {
+  border-color: #d5dcf7;
+  background: #eef0ff;
+}
+
+.sf-accordion__icon {
+  color: var(--primary);
+  font-size: 20px;
+}
+
+.sf-accordion__title {
+  min-width: 0;
+}
+
+.sf-accordion__chevron {
+  margin-left: auto;
+  color: var(--ink-2);
+  font-size: 20px;
+  transition: transform 0.2s;
+}
+
+.sf-accordion--open .sf-accordion__chevron {
+  transform: rotate(180deg);
+}
+
+.sf-badge {
+  min-width: 18px;
+  margin-left: auto;
+  padding: 0 6px;
+  border-radius: 99px;
+  color: var(--ink);
+  background: var(--neutral-badge);
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.sf-badge--mint {
+  padding: 0 9px;
+  color: var(--green);
+  background: var(--mint);
+}
+
+.sf-badge + .sf-accordion__chevron {
+  margin-left: 0;
+}
+
+.sf-accordion__panel {
+  display: grid;
+  gap: 9px;
+  position: fixed;
+  z-index: 40;
+  top: 0;
+  left: 0;
+  width: min(560px, calc(100vw - 24px));
+  padding: 12px;
+  border: 1px solid #d7ddf6;
+  border-radius: 14px;
+  background: var(--white);
+  box-shadow: 0 12px 26px #131b2e20;
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+.sf-check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.sf-check-row input {
+  accent-color: var(--primary);
+}
+
+.sf-panel-note {
+  margin: 0;
+  padding: 0 8px;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sf-select-row {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 9px;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sf-select-row select {
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  background: var(--white);
+  font-size: 12px;
+}
+
+.sf-db-proof {
+  margin: 0;
+  padding: 8px 2px 16px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 14px;
+}
+
+/* Expanded "Prioritize Cause" card */
+.sf-cause {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.sf-cause__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sf-cause__title {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  background: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sf-cause__title .icon {
+  color: var(--primary);
+}
+
+/* The seniority filter's note under its levels (Sidebar.tsx). */
+.sf-seniority__note {
+  margin: 8px 2px 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.sf-cause__clear {
+  padding: 0;
+  border: 0;
+  color: var(--primary);
+  background: none;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.sf-cause__clear:disabled {
+  color: var(--muted);
+  opacity: 0.6;
+  cursor: default;
+}
+
+.sf-cause__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 10px;
+}
+
+.sf-cause__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 5px 4px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--ink);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sf-cause__row:hover {
+  background: #f1f3ff;
+}
+
+.sf-cause__row:focus-visible {
+  outline: 2px solid var(--bright);
+  outline-offset: 1px;
+}
+
+.sf-cause__box {
+  display: grid;
+  width: 13px; /* same as the native checkbox in Work Arrangement */
+  height: 13px;
+  flex: none;
+  place-items: center;
+  border: 1px solid #6f7975;
+  border-radius: 3px;
+  color: #fff;
+  background: var(--white);
+}
+
+.sf-cause__box .icon {
+  font-size: 12px;
+  font-variation-settings: 'FILL' 0, 'wght' 700;
+}
+
+.sf-cause__row[aria-checked='true'] .sf-cause__box {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+.sf-cause__icon {
+  display: grid;
+  width: 19px;
+  height: 19px;
+  flex: none;
+  place-items: center;
+  border-radius: 5px;
+  color: var(--cat-green-fg);
+  background: var(--cat-green-bg);
+}
+
+.sf-cause__icon .icon {
+  font-size: 12px;
+}
+
+.sf-cause__icon--teal {
+  color: var(--cat-teal-fg);
+  background: var(--cat-teal-bg);
+}
+
+.sf-cause__icon--blue {
+  color: var(--cat-blue-fg);
+  background: var(--cat-blue-bg);
+}
+
+.sf-cause__icon--amber {
+  color: var(--cat-amber-fg);
+  background: var(--cat-amber-bg);
+}
+
+.sf-cause__label {
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+/* Reuse the existing filter widgets inside the narrow sidebar panel. */
+.sf-accordion__panel .employer-category-filter,
+.sf-accordion__panel .score-weight-sliders {
+  min-width: 0;
+  padding: 2px 4px;
+  border: 0;
+  background: transparent;
+}
+
+.sf-accordion__panel .employer-category-filter__grid {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.sf-accordion__panel .employer-category-filter__tile {
+  padding: 8px 6px;
+  border: 1px solid #e8ebfd;
+  border-radius: 12px;
+  background: var(--white);
+  cursor: pointer;
+}
+
+.sf-accordion__panel .employer-category-filter__tile:hover {
+  border-color: #6ee7b7;
+}
+
+.sf-accordion__panel .employer-category-filter__tile--active {
+  border-color: var(--bright);
+  background: #ecfdf5;
+}
+
+.sf-accordion__panel .employer-category-filter__tile-label {
+  color: var(--ink-2);
+  font-size: 11px;
+}
+
+.sf-accordion__panel .employer-category-filter__action-btn,
+.sf-accordion__panel .score-weight-sliders__reset-btn {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink-2);
+  background: var(--white);
+  cursor: pointer;
+}
+
+.sf-accordion__panel .score-weight-slider__input {
+  accent-color: var(--primary);
+}
+
+.sf-tag-filter-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+}
+
+.sf-tag-filter-row {
+  padding: 0;
+}
+
+.sf-tag-filter-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  flex: none;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.sf-tag-filter-swatch--red { background: #ef4444; }
+.sf-tag-filter-swatch--orange { background: #f97316; }
+.sf-tag-filter-swatch--yellow { background: #eab308; }
+.sf-tag-filter-swatch--green { background: #22c55e; }
+.sf-tag-filter-swatch--blue { background: #3b82f6; }
+.sf-tag-filter-swatch--purple { background: #a855f7; }
+
+.sf-accordion__panel .score-weight-sliders__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+}
+
+.sf-accordion__panel--weights {
+  border-color: #d6def8;
+  background: var(--white);
+}
+
+.sf-accordion__panel--weights .score-weight-sliders {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.sf-accordion__panel--weights .score-weight-sliders__list {
+  gap: 7px 12px;
+}
+
+.sf-accordion__panel--weights .score-weight-slider__header {
+  margin-bottom: 2px;
+}
+
+.sf-accordion__panel--weights .score-weight-slider__label {
+  color: #233245;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.sf-accordion__panel--weights .score-weight-slider__value {
+  color: #00685f;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.sf-accordion__panel--weights .score-weight-slider__input {
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #10b981 0%, #2563eb 100%);
+  accent-color: #0f766e;
+}
+
+.sf-accordion__panel--weights .score-weight-slider--disabled .score-weight-slider__input {
+  background: #d9dee9;
+}
+
+.sf-accordion__panel--weights .score-weight-slider__input::-webkit-slider-thumb {
+  width: 10px;
+  height: 10px;
+  border: 2px solid #0f766e;
+  background: #f8fbff;
+  box-shadow: 0 1px 2px #131b2e2b;
+}
+
+.sf-accordion__panel--weights .score-weight-slider__input::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: 2px solid #0f766e;
+  background: #f8fbff;
+  box-shadow: 0 1px 2px #131b2e2b;
+}
+
+.sf-accordion__panel--weights .score-weight-sliders__actions {
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top-color: #d1d9f5;
+}
+
+.sf-accordion__panel--weights .score-weight-sliders__reset-btn {
+  border-color: transparent;
+  color: #00685f;
+  background: transparent;
+}
+
+.sf-accordion__panel--weights .score-weight-sliders__reset-btn:hover {
+  border-color: #c5d1f7;
+  background: #f2f5ff;
+}
+
+.sf-sidebar__footer {
+  display: grid;
+  gap: 12px;
+  padding: 14px 16px 16px;
+  border-top: 1px solid var(--line);
+}
+
+.sf-footer-meta {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.sf-footer-tag-cloud {
+  position: relative;
+}
+
+.sf-footer-tag-cloud__link {
+  padding: 0;
+  border: 0;
+  color: rgb(200, 200, 200);
+  background: transparent;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.sf-footer-tag-cloud__popover {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  z-index: 80;
+  width: min(340px, calc(100vw - 24px));
+  max-height: 420px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.18);
+}
+
+/* ── Top bar ────────────────────────────────────────────────────────────── */
+.topbar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: var(--sidebar-width);
+  z-index: 20; /* above card overflow menus (z-index 5) so the top bar popovers cover them */
+  padding: 10px 24px;
+  border-bottom: 1px solid var(--line);
+  background: #fffffff2;
+  box-shadow: 0 4px 14px #131b2e0a;
+  backdrop-filter: blur(12px);
+}
+
+.topbar__inner {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 16px;
+}
+
+.topbar__search {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid #e8ebfd;
+  border-radius: 20px;
+  background: #f4f5ff;
+  box-shadow: 0 1px 3px #131b2e0d;
+}
+
+.topbar-refine-hint {
+  position: absolute;
+  left: 52px;
+  top: calc(100% + 8px);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(360px, calc(100vw - 48px));
+  padding: 9px 10px 9px 13px;
+  border: 1px solid #dbe4f0;
+  border-radius: 10px;
+  color: var(--ink);
+  background: #fff;
+  box-shadow: 0 10px 24px #131b2e18, 0 2px 6px #131b2e0d;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.topbar-refine-hint::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  bottom: calc(100% - 5px);
+  width: 10px;
+  height: 10px;
+  border-top: 1px solid #dbe4f0;
+  border-left: 1px solid #dbe4f0;
+  background: #fff;
+  transform: rotate(45deg);
+}
+
+.topbar-refine-hint__dismiss {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  color: var(--muted);
+  background: #f4f5ff;
+  cursor: pointer;
+}
+
+.topbar-refine-hint__dismiss:hover {
+  color: var(--primary);
+  background: #ecfdf5;
+}
+
+.topbar-refine-hint__dismiss .icon {
+  font-size: 15px;
+}
+
+.topbar__search:focus-within,
+.topbar__search--highlight {
+  border-color: #6ee7b7;
+  background: var(--white);
+  box-shadow: 0 0 0 3px #10b9811a;
+}
+
+/* Saved Jobs (and any other non-Discover tab) — search doesn't apply, so the whole bar reads as inert. */
+.topbar__search--disabled {
+  border-color: var(--line);
+  background: var(--soft);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.topbar__search--highlight {
+  animation: topbar-search-empty-pulse 2.8s ease-in-out infinite;
+}
+
+.topbar__search--highlight:focus-within {
+  animation: none;
+}
+
+@keyframes topbar-search-empty-pulse {
+  0%, 100% {
+    border-color: #6ee7b7;
+    box-shadow: 0 0 0 3px #10b9811a, 0 0 0 0 #10b98100;
+  }
+  50% {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 3px #60a5fa24, 0 0 18px 2px #10b98126;
+  }
+}
+
+.search-text-entry {
+  position: relative;
+  display: flex;
+  min-width: 140px;
+  flex: 1;
+  align-items: center;
+}
+
+.topbar__search > .tp {
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+.topbar__search > .tp .tp-trigger--location {
+  max-width: 100%;
+}
+
+.search-text-entry--disabled {
+  opacity: 0.55;
+}
+
+.search-input-shell {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-input {
+  width: 100%;
+  min-width: 60px;
+  flex: 1 1 0%;
+  padding: 9px 0;
+  border: 0;
+  outline: 0;
+  color: var(--ink);
+  background: transparent;
+  font-size: 14px;
+}
+
+.search-button {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--ink-2);
+  background: transparent;
+  cursor: pointer;
+}
+
+.search-button:hover {
+  color: var(--primary);
+}
+
+.search-input:disabled,
+.search-button:disabled {
+  cursor: not-allowed;
+}
+
+.search-button:disabled:hover {
+  color: var(--ink-2);
+}
+
+.search-button .icon {
+  font-size: 22px;
+}
+
+.search-button-results-popover {
+  right: auto;
+  left: 0;
+  top: calc(100% + 6px);
+  border-color: var(--line);
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.search-suggestions-panel {
+  top: calc(100% + 10px);
+  border-color: var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+.search-suggestion-option {
+  font-size: 13px;
+}
+
+.search-suggestion-option:hover,
+.search-suggestion-option--active {
+  color: var(--primary);
+  background: #ecfdf5;
+}
+
+/* ── Content ────────────────────────────────────────────────────────────── */
+.content {
+  width: min(100%, 1600px);
+  margin: 0 auto;
+  padding: 25px 24px 40px;
+}
+
+.content__heading {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.content__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: -0.02em;
+}
+
+.content__title .icon {
+  color: var(--primary);
+  font-size: 20px;
+}
+
+.content__count {
+  padding: 3px 8px;
+  border-radius: 999px;
+  color: var(--ink-2);
+  background: var(--neutral-badge);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.content__back-row {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 12px;
+}
+
+.content__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--white);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.content__back:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.content__back .icon {
+  font-size: 18px;
+}
+
+.jc--employer.jc--hero {
+  cursor: default;
+}
+
+.jc--employer.jc--hero:hover {
+  border-color: #e6e9f5;
+  box-shadow: 0 2px 10px #131b2e0d, 0 8px 24px #131b2e0a;
+}
+
+.content__empty {
+  margin: 40px 0;
+  color: var(--muted);
+  text-align: center;
+  font-size: 14px;
+}
+
+.content__empty-reset {
+  padding: 0;
+  border: none;
+  color: var(--primary);
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.content__empty-reset:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* The legacy insights/debug widgets still rely on the old .app scope for their button
+   styling. Keep the scope but strip the old card chrome. */
+.legacy-scope.app {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.legacy-scope.app:empty {
+  display: none;
+}
+
+.legacy-scope .app-debug-pane {
+  margin: 0 0 14px;
+}
+
+/* "Advanced options" now sits in the heading row instead of the old card corner. */
+.content__heading .advanced-options {
+  position: relative;
+  top: auto;
+  right: auto;
+}
+
+.content__heading .advanced-options__toggle {
+  gap: 4px;
+  padding: 4px 14px !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 99px !important;
+  color: var(--ink-2) !important;
+  background: var(--white) !important;
+  font-size: 12px !important;
+  font-weight: 500;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.content__heading .advanced-options__toggle:hover,
+.content__heading .advanced-options__toggle--searched:hover {
+  border-color: #6ee7b7 !important;
+  color: var(--primary) !important;
+  background: #ecfdf5 !important;
+}
+
+.content__heading .advanced-options__toggle--searched {
+  border-color: var(--line) !important;
+  color: var(--ink-2) !important;
+  background: var(--white) !important;
+}
+
+/* ── Job card + hero ────────────────────────────────────────────────────── */
+.hero-job {
+  margin-bottom: 24px;
+}
+
+.job-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.jc {
+  position: relative;
+  min-width: 0;
+  border: 1px solid var(--card-border);
+  background: var(--white);
+  cursor: pointer;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.jc:has(.job-tile-dropdown--open),
+.jc:has(.jc-pill--clickable:hover),
+.jc:has(.jc-pill--clickable:focus-visible) {
+  z-index: 15;
+}
+
+.jc:hover {
+  border-color: #a7d9c8;
+  box-shadow: var(--shadow);
+}
+
+.jc:focus-visible {
+  outline: 0;
+  border-color: #6ee7b7;
+  box-shadow: 0 0 0 3px #10b9811f;
+}
+
+.jc--card {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border-radius: 14px;
+  box-shadow: 0 2px 6px #131b2e0a;
+}
+
+.jc--hero {
+  padding: 16px;
+  border-color: #e6e9f5;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px #131b2e0d, 0 8px 24px #131b2e0a;
+}
+
+.jc--highlighted {
+  border-color: #6fa8a0;
+  box-shadow: 0 0 0 1px #6fa8a0, var(--shadow);
+}
+
+.jc--applied {
+  border-color: #93c5fd;
+  background: #f8fbff;
+}
+
+.jc--rejected {
+  border-color: #fca5a5;
+  background: #fffafa;
+}
+
+.jc--user-created {
+  border-color: #86efac;
+}
+
+.jc__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.jc__title {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.jc--hero .jc__title {
+  display: block;
+  font-size: 17px;
+  line-height: 22px;
+  letter-spacing: -0.02em;
+}
+
+.jc__title--viewed {
+  text-decoration: underline;
+  text-decoration-color: #93c5fd;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.jc__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  margin: -2px -4px 0 0;
+}
+
+.jc__icon-btn {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  color: var(--ink-2);
+  background: transparent;
+  cursor: pointer;
+}
+
+.jc__icon-btn:hover,
+.jc__icon-btn--saved {
+  color: var(--primary);
+}
+
+.jc__icon-btn .icon {
+  font-size: 21px;
+}
+
+/* Overflow menu trigger (rendered by JobTileDropdown) */
+.jc .job-tile-dropdown {
+  position: relative;
+  top: auto;
+  right: auto;
+}
+
+.jc .job-tile-dropdown-trigger {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 6px;
+  color: var(--ink-2);
+  background: transparent;
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.jc .job-tile-dropdown-trigger:hover {
+  color: var(--primary);
+  background: transparent;
+}
+
+.jc__company {
+  margin: 14.5px 0 0;
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.jc__company strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.jc--employer .jc__company {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+}
+
+.jc--employer .jc__company strong {
+  flex: none;
+}
+
+.jc__employer-location {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jc__company .jc__employer-location {
+  flex: 1;
+}
+
+/* A staffing agency or job board shown as the employer (MiddlemanBadge.tsx). */
+.jc__company .jc__middleman,
+.jc__hero-meta .jc__middleman {
+  margin-left: 6px;
+  vertical-align: 1px;
+}
+
+.jc--employer .jc__company .jc__middleman {
+  flex: none;
+}
+
+.jc__dot {
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  margin: 0 7px;
+  border-radius: 1px;
+  vertical-align: middle;
+  background: #9aa5a0;
+}
+
+.jc__body {
+  margin-top: 14px;
+  padding-bottom: 8.5px;
+}
+
+.jc__description {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 16.5px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.jc__body .job-user-notes {
+  margin-bottom: 8px;
+}
+
+.jc__footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.jc__scores-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.jc__scores-label {
+  flex: none;
+  color: #2a3532;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.jc__total {
+  flex: none;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.jc__total strong {
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.jc__pills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.jc--card .jc__pills {
+  padding: 0 11px;
+}
+
+.jc-pill {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6.5px 11px;
+  border: 1.5px solid #6a9bf4;
+  border-radius: 99px;
+  color: var(--blue);
+  background: #f0f5ff;
+  font-size: 11px;
+  line-height: 14px;
+  text-align: left;
+}
+
+button.jc-pill {
+  margin: 0;
+  cursor: pointer;
+}
+
+.jc-pill--clickable:hover {
+  filter: brightness(0.97);
+}
+
+.jc-pill__value {
+  color: inherit;
+  font-weight: 600;
+}
+
+.jc-pill--emerald {
+  border-color: #3fb47e;
+  color: #2f8f68;
+  background: #e7fbf4;
+}
+
+.jc-pill--emerald .jc-pill__value {
+  color: #1a4d3b;
+}
+
+.jc-pill--pale {
+  border-color: #b9cdf6;
+  color: #4e73d8;
+  background: #f0f4ff;
+}
+
+.jc-pill--pale .jc-pill__value {
+  color: #1e3a8a;
+}
+
+.jc-pill--none {
+  border-color: var(--line);
+  color: var(--muted);
+  background: #f8f9ff;
+}
+
+.jc__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid #f3f4fe;
+  color: var(--ink-2);
+  font-size: 11px;
+  line-height: 14px;
+}
+
+.jc__meta-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.jc__meta-left {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+/* The job's source, credited and linked (sourceCredits.ts). */
+.jc__source {
+  overflow: hidden;
+  color: var(--muted);
+  font-weight: 500;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jc__source:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+/* Adzuna's terms ask for "Jobs by Adzuna" at 116 x 23 pixels or more. */
+.jc__source--badge {
+  display: inline-flex;
+  min-width: 116px;
+  min-height: 23px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+.jc-score-text {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: help;
+}
+
+/* A long location wraps inside its tile instead of running over the right edge (round 15, 2026-12-11). */
+.jc-score-text--wrap {
+  display: inline;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Stale jobs: red label (and a wider tooltip, hover-tip--wide, to explain why). */
+.jc-score-text--warning {
+  color: #dc2626;
+}
+
+.jc-score-text:focus-visible {
+  outline: 2px solid var(--bright);
+  outline-offset: 2px;
+}
+
+/* A tile's pay: green when the employer posted it, grey when it's an estimate (ours or the job site's). */
+.jc-salary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  cursor: help;
+}
+
+.jc-salary--employer {
+  color: var(--green);
+}
+
+.jc-salary--estimate {
+  color: var(--muted);
+}
+
+.jc-salary:focus-visible {
+  outline: 2px solid var(--bright);
+  outline-offset: 2px;
+}
+
+.jc__categories {
+  display: flex;
+  gap: 4px;
+}
+
+.jc-category {
+  position: relative;
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border-radius: 99px;
+  color: var(--cat-green-fg);
+  background: var(--cat-green-bg);
+}
+
+.jc-category .icon {
+  font-size: 13px;
+}
+
+.jc-category--teal {
+  color: var(--cat-teal-fg);
+  background: var(--cat-teal-bg);
+}
+
+.jc-category--blue {
+  color: var(--cat-blue-fg);
+  background: var(--cat-blue-bg);
+}
+
+.jc-category--amber {
+  color: var(--cat-amber-fg);
+  background: var(--cat-amber-bg);
+}
+
+.jc-category:focus-visible {
+  outline: 2px solid var(--bright);
+  outline-offset: 1px;
+}
+
+/* Hero layout */
+.jc__hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.jc__employer-icon {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  flex: none;
+  place-items: center;
+  border-radius: 14px;
+  color: var(--primary);
+  background: #e5faf2;
+}
+
+.jc__employer-icon .icon {
+  font-size: 30px;
+}
+
+.jc__hero-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.jc__hero-meta {
+  margin: 4px 0 0;
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.jc--hero .jc__description {
+  display: -webkit-box;
+  margin-top: 10px;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 19.5px;
+  line-clamp: 4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.jc--employer.jc--hero .jc__description {
+  display: block;
+  overflow: visible;
+  line-clamp: unset;
+  -webkit-line-clamp: unset;
+}
+
+.jc--hero .job-user-notes {
+  margin-top: 9px;
+}
+
+.jc__hero-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
+}
+
+.jc__hero-actions .jc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.jc__hero-actions .jc-btn .icon {
+  font-size: 18px;
+}
+
+.jc-btn {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--ink);
+  background: #e2e7ff;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  cursor: pointer;
+}
+
+.jc-btn:hover {
+  filter: brightness(0.97);
+}
+
+.jc-btn--primary {
+  color: #fff;
+  background: #283044;
+}
+
+.jc-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.jc__hero-scores {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+  padding: 10px;
+  border-top: 1px solid var(--line);
+  border-radius: 10px;
+  background: #f9f9ff;
+}
+
+.jc__hero-lead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.jc__hero-scores .jc__pills {
+  display: flex;
+  flex: none;
+  gap: 7px;
+}
+
+.jc__hero-scores .jc-pill {
+  width: 122px;
+}
+
+.jc__hero-scores .jc__meta {
+  justify-self: end;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.jc__employer-insights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.jc__employer-insight {
+  min-width: 0;
+  padding: 18px 20px;
+  border: 1px solid #e6e9f5;
+  border-radius: 14px;
+  background: #f9f9ff;
+}
+
+.jc__employer-insight--audit {
+  grid-column: 1 / -1;
+}
+
+.jc__employer-insight-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--line);
+}
+
+.jc__employer-insight h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.jc__employer-insight h3 .icon {
+  color: var(--primary);
+  font-size: 20px;
+}
+
+.jc__employer-insight p {
+  margin: 12px 0 0;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.jc__employer-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.jc__employer-tags .jc-category {
+  position: relative;
+}
+
+/* Overflow menu: scale the legacy menu down to the compact card typography. */
+.jc .job-tile-dropdown-menu {
+  min-width: 220px;
+  z-index: 10000;
+  border-color: var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.jc .job-tile-dropdown-item {
+  gap: 8px;
+  padding: 6px 8px !important;
+  font-size: 13px;
+}
+
+.jc .dropdown-item-icon {
+  width: 26px;
+  height: 26px;
+  font-size: 13px;
+}
+
+/* Legacy inline badges still rendered inside the tile */
+.jc .employer-impact-badge-eligibility {
+  flex: none;
+}
+
+/* ── Pagination ("load more" area) ──────────────────────────────────────── */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 28px 0 12px;
+  padding: 0;
+  border: 0;
+}
+
+.pagination button,
+.pagination .pagination-btn,
+.pagination .pagination-number,
+.pagination .pagination-jump-btn {
+  height: 34px;
+  margin: 0;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 99px;
+  color: var(--ink-2);
+  background: var(--white);
+  box-shadow: var(--shadow);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.pagination .pagination-number {
+  min-width: 34px;
+  padding: 0;
+}
+
+.pagination button:hover:not(:disabled) {
+  color: var(--primary);
+}
+
+.pagination button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.pagination .pagination-number.active {
+  color: #fff;
+  background: var(--teal);
+}
+
+.pagination-numbers,
+.pagination-jump {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pagination-ellipsis {
+  color: var(--muted);
+}
+
+.pagination-jump-input {
+  width: 68px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: var(--ink);
+  background: var(--white);
+  font-size: 12px;
+}
+
+.pagination-info {
+  width: 100%;
+  color: var(--muted);
+  text-align: center;
+  font-size: 11px;
+}
+
+/* ── Footer ─────────────────────────────────────────────────────────────── */
+.app-legal-footer {
+  max-width: 720px;
+  margin: 28px auto 0;
+  padding: 0;
+  border: 0;
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ── Phone-only pieces: the mobile bar, the top bar's brand mark, the drawer's close button and backdrop ── */
+.mobile-bar,
+.topbar__brand,
+.sf-brand__close,
+.sf-backdrop {
+  display: none;
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 1280px) {
+  .job-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .jc__hero-scores {
+    grid-template-columns: 1fr auto;
+  }
+
+  .jc__hero-scores .jc__pills {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 1000px) {
+  :root {
+    --sidebar-width: 248px;
+  }
+
+  .content {
+    padding-inline: 18px;
+  }
+
+  .topbar {
+    padding-inline: 18px;
+  }
+
+  .app-main {
+    padding-top: 112px;
+  }
+
+  .topbar__inner {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .topbar__search {
+    order: 1;
+    flex-basis: 100%;
+  }
+
+  .tp--resume {
+    order: 0;
+    margin-left: auto;
+  }
+
+  .jc__hero-scores .jc__pills {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .jc__hero-scores .jc-pill {
+    width: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-main {
+    width: 100%;
+    margin-left: 0;
+    padding-top: 104px;
+  }
+
+  .sf-sidebar {
+    z-index: 60;
+    width: min(340px, 88vw);
+    visibility: hidden;
+    transform: translateX(-104%);
+    transition: transform 0.22s ease, visibility 0s linear 0.22s;
+    box-shadow: 0 16px 48px #131b2e38;
+  }
+
+  .sf-sidebar--mobile-open {
+    visibility: visible;
+    transform: none;
+    transition: transform 0.22s ease;
+  }
+
+  .sf-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    display: block;
+    background: #131b2e59;
+  }
+
+  .sf-brand__close {
+    display: inline-flex;
+    width: 36px;
+    height: 36px;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    border: 0;
+    border-radius: 50%;
+    color: var(--muted);
+    background: #f4f5ff;
+    cursor: pointer;
+  }
+
+  .sf-sidebar--compact-work .sf-work-filters--expanded {
+    display: grid;
+  }
+
+  .sf-sidebar--compact-work .sf-work-filters--compact {
+    display: none;
+  }
+
+  /* In the drawer, a section's panel opens in place below its button (on desktop it pops out beside the sidebar,
+     placed by Sidebar.tsx's inline styles, which these override). */
+  .sf-sidebar .sf-accordion__panel {
+    position: static !important;
+    width: auto !important;
+    margin-top: 8px;
+    box-shadow: none;
+  }
+
+  .topbar {
+    right: 0;
+    left: 0;
+    padding: 8px 12px;
+  }
+
+  .topbar__brand {
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    color: var(--white);
+    background: var(--primary);
+    text-decoration: none;
+  }
+
+  .mobile-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: -8px 0 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .mobile-bar__link,
+  .mobile-bar__filters {
+    display: inline-flex;
+    height: 36px;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--ink);
+    background: var(--white);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .mobile-bar__link .icon,
+  .mobile-bar__filters .icon {
+    font-size: 18px;
+  }
+
+  .mobile-bar__link--active {
+    border-color: var(--primary);
+    color: var(--white);
+    background: var(--primary);
+  }
+
+  .mobile-bar__filters {
+    margin-left: auto;
+    color: var(--primary);
+  }
+
+  .content {
+    padding: 20px 12px 30px;
+  }
+
+  .job-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (max-width: 520px) {
+  .jc__hero-top {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .jc__hero-main {
+    width: 100%;
+  }
+
+  .jc__hero-actions {
+    width: 100%;
+  }
+
+  .jc__hero-actions .jc-btn {
+    flex: 1;
+    text-align: center;
+  }
+
+  .jc__employer-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .jc__employer-insights {
+    grid-template-columns: 1fr;
+  }
+
+  .jc__employer-insight--audit {
+    grid-column: auto;
+  }
+
+  .job-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .jc__hero-scores .jc__pills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .jc__hero-lead {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+
+  .tp-trigger--location {
+    max-width: 130px;
+  }
+}
+
+/* ── Search bar: cause chip, keyboard hint, and the cause + job-title browse panel ─
+   Extends .search-input-shell / .search-suggestions-* from above; uses the same
+   --cat-*-fg/-bg tokens as the job-card category badges and the sidebar cause list. */
+
+.search-tag {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 6px 5px 10px;
+  border: 1px solid;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.search-tag .icon {
+  font-size: 15px;
+}
+
+.search-tag--green {
+  border-color: var(--cat-green-fg);
+  color: var(--cat-green-fg);
+  background: var(--cat-green-bg);
+}
+
+.search-tag--teal {
+  border-color: var(--cat-teal-fg);
+  color: var(--cat-teal-fg);
+  background: var(--cat-teal-bg);
+}
+
+.search-tag--blue {
+  border-color: var(--cat-blue-fg);
+  color: var(--cat-blue-fg);
+  background: var(--cat-blue-bg);
+}
+
+.search-tag--amber {
+  border-color: var(--cat-amber-fg);
+  color: var(--cat-amber-fg);
+  background: var(--cat-amber-bg);
+}
+
+/* The other search modifiers that are on (score weights, seniority, agencies, hidden tags): chips beside the cause, scrolling
+   sideways when there are many, so the text field keeps its room (the owner's ask, 2026-10-10). */
+.search-modifiers {
+  display: flex;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 55%;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.search-modifiers::-webkit-scrollbar {
+  display: none;
+}
+
+.search-tag--modifier {
+  border-color: #d7ddf6;
+  color: var(--ink-2);
+  background: #f3f5fc;
+}
+
+.search-tag--modifier .sf-tag-filter-swatch {
+  width: 10px;
+  height: 10px;
+}
+
+/* The index's size (jobs, employers, sources): a small line at the page's bottom right (the owner's ask, 2026-10-10). */
+.site-totals {
+  position: fixed;
+  right: 12px;
+  bottom: 8px;
+  z-index: 30;
+  padding: 3px 9px;
+  border: 1px solid var(--line, #e3e7f3);
+  border-radius: 999px;
+  color: var(--ink-2);
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 11.5px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.search-tag__remove {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+}
+
+.search-tag__remove:hover {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.search-tag__remove .icon {
+  font-size: 13px;
+}
+
+.search-input-clear {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--ink-2);
+  background: var(--soft);
+  cursor: pointer;
+}
+
+.search-input-clear:hover {
+  color: var(--primary);
+  background: #ecfdf5;
+}
+
+.search-input-clear .icon {
+  font-size: 15px;
+}
+
+.search-combo-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  z-index: 45;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+  box-shadow: var(--shadow), 0 16px 40px #131b2e1f;
+}
+
+.search-combo-panel__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.search-combo-panel__heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.search-combo-panel__heading > .icon {
+  color: var(--primary);
+  font-size: 20px;
+}
+
+.search-combo-panel__heading div {
+  display: grid;
+  gap: 1px;
+}
+
+.search-combo-panel__heading strong {
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.search-combo-panel__heading span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.search-combo-panel__header-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+}
+
+.search-combo-panel__clear {
+  padding: 0;
+  border: 0;
+  color: var(--primary);
+  background: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.search-combo-panel__clear:disabled {
+  color: var(--muted);
+  opacity: 0.6;
+  cursor: default;
+}
+
+.search-combo-panel__close {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  color: var(--ink-2);
+  background: transparent;
+  cursor: pointer;
+}
+
+.search-combo-panel__close:hover {
+  background: var(--soft);
+}
+
+.search-combo-panel__close .icon {
+  font-size: 17px;
+}
+
+.search-combo-panel__label {
+  margin: 14px 16px 8px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* 2026-10-16: searches built from the uploaded résumé, while the field is empty. */
+.search-resume-suggestions {
+  padding-bottom: 12px;
+}
+
+.search-resume-suggestions .search-combo-panel__label {
+  margin-top: 4px;
+}
+
+.search-resume-suggestions__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 16px;
+}
+
+.search-resume-suggestion {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface, transparent);
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.search-resume-suggestion:hover,
+.search-resume-suggestion:focus-visible {
+  border-color: var(--accent, currentColor);
+}
+
+.search-resume-suggestion .material-symbols-outlined,
+.search-resume-suggestion svg {
+  font-size: 16px;
+  opacity: 0.7;
+}
+
+.search-combo-panel__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.search-cause-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-2);
+  background: var(--soft);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.search-cause-pill:hover {
+  border-color: #c9d0ea;
+  background: #eceefc;
+}
+
+.search-cause-pill > .icon:first-child {
+  font-size: 16px;
+}
+
+.search-cause-pill--green > .icon:first-child { color: var(--cat-green-fg); }
+.search-cause-pill--teal > .icon:first-child { color: var(--cat-teal-fg); }
+.search-cause-pill--blue > .icon:first-child { color: var(--cat-blue-fg); }
+.search-cause-pill--amber > .icon:first-child { color: var(--cat-amber-fg); }
+
+.search-cause-pill--selected {
+  font-weight: 600;
+}
+
+.search-cause-pill--selected:hover {
+  background: var(--cat-green-bg);
+}
+
+.search-cause-pill--selected.search-cause-pill--green {
+  border-color: var(--cat-green-fg);
+  color: var(--cat-green-fg);
+  background: var(--cat-green-bg);
+}
+
+.search-cause-pill--selected.search-cause-pill--teal {
+  border-color: var(--cat-teal-fg);
+  color: var(--cat-teal-fg);
+  background: var(--cat-teal-bg);
+}
+
+.search-cause-pill--selected.search-cause-pill--teal:hover { background: var(--cat-teal-bg); }
+.search-cause-pill--selected.search-cause-pill--blue:hover { background: var(--cat-blue-bg); }
+.search-cause-pill--selected.search-cause-pill--amber:hover { background: var(--cat-amber-bg); }
+
+.search-cause-pill--selected.search-cause-pill--blue {
+  border-color: var(--cat-blue-fg);
+  color: var(--cat-blue-fg);
+  background: var(--cat-blue-bg);
+}
+
+.search-cause-pill--selected.search-cause-pill--amber {
+  border-color: var(--cat-amber-fg);
+  color: var(--cat-amber-fg);
+  background: var(--cat-amber-bg);
+}
+
+.search-cause-pill__check {
+  font-size: 16px;
+}
+
+.search-combo-panel__titles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 14px 16px;
+}
+
+.search-combo-panel > .search-suggestions-menu,
+.search-combo-panel > .search-suggestions-state-message {
+  margin: 0;
+}
+
+.search-title-option {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  background: var(--white);
+  text-align: left;
+  cursor: pointer;
+}
+
+.search-title-option:hover {
+  border-color: #c9d0ea;
+  background: var(--soft);
+}
+
+.search-title-option__icon {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink-2);
+  background: var(--white);
+}
+
+.search-title-option__icon .icon {
+  font-size: 16px;
+}
+
+.search-title-option__text {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-combo-panel__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.search-combo-panel__footer span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.search-combo-panel__footer .icon {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.search-combo-panel__footer kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--white);
+  box-shadow: 0 1px 0 #131b2e0d;
+  color: var(--ink-2);
+  font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+}
+
+.search-combo-panel__footer span:last-child {
+  color: var(--primary);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 1000px) {
+  /* Below this width .topbar__search itself gets squeezed by its siblings; anchor the panel to the
+     search bar's left edge with its own comfortable width instead of stretching edge-to-edge of it. */
+  .search-combo-panel {
+    left: 0;
+    right: auto;
+    width: min(420px, calc(100vw - 24px));
+  }
+}
+
+@media (max-width: 760px) {
+  .search-combo-panel__titles {
+    grid-template-columns: 1fr;
+  }
+
+  .search-combo-panel__footer {
+    flex-wrap: wrap;
+  }
+}
+
+.app-legal-footer p {
+  margin: 0 0 6px;
+}
+
+.app-legal-footer a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* A section's title keeps its room; a long badge (a place's name) is cut short instead (a visitor's report, 2026-10-08:
+   "San Mateo overwrites the location text"). */
+.sf-accordion__trigger .sf-accordion__title {
+  flex: 0 0 auto;
+}
+
+.sf-accordion__trigger .sf-badge {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The sidebar's Location and Resume sections (2026-10-08): compact flyouts in the other sections' style. */
+.sf-loc__search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  padding: 6px 9px;
+  border: 1px solid #d7ddf6;
+  border-radius: 9px;
+  color: var(--muted);
+  background: var(--white);
+}
+
+.sf-loc__search:focus-within {
+  border-color: var(--primary);
+}
+
+.sf-loc__search .icon {
+  font-size: 17px;
+}
+
+.sf-loc__search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  color: var(--ink);
+  background: transparent;
+  font: inherit;
+  font-size: 12.5px;
+}
+
+.sf-loc__detect {
+  margin-bottom: 4px;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.sf-loc__detect .icon {
+  font-size: 16px;
+}
+
+.sf-loc__list {
+  grid-template-columns: minmax(0, 1fr);
+  max-height: 232px;
+  overflow-y: auto;
+}
+
+.sf-loc__detail {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.sf-loc__credit a {
+  color: inherit;
+}
+
+.sf-resume__status {
+  padding: 0 8px;
+  border-radius: 99px;
+  color: var(--ink-2);
+  background: var(--neutral-badge);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.sf-resume__status--on {
+  color: var(--green);
+  background: var(--mint);
+}
+
+.sf-resume__card {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.sf-resume__drop {
+  padding: 12px 10px;
+}
+
+.sf-resume__recalc {
+  width: 100%;
+  margin-top: 8px;
+}
+
+/* When the sidebar is short of room, the sections after Work Arrangement become a 2-wide grid of small tiles (a visitor's
+   ask, 2026-10-08); Location, Resume and Work Arrangement stay full size. */
+.sf-sidebar--grid .sf-secondary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.sf-accordion--tile {
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.sf-accordion--tile .sf-accordion__trigger {
+  gap: 5px;
+  padding: 7px 8px;
+  border-radius: 10px;
+  font-size: 11.5px;
+  line-height: 15px;
+}
+
+.sf-accordion--tile .sf-accordion__icon {
+  font-size: 17px;
+}
+
+.sf-accordion--tile .sf-accordion__trigger .sf-accordion__title {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sf-badge-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.sf-badge-dot--mint {
+  background: var(--bright);
+}

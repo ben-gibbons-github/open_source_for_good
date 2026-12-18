@@ -1,0 +1,11 @@
+{
+ "about": "The pipeline version (python/pipeline_version.py VERSION) and the post-scoring weights version (WEIGHTS_VERSION) for the server: ScoringVersions.ts stamps them on every saved scorecard and the dev server's startup check compares them. Written by `python3 python/pipeline_version.py export` and every weights bump; never edit by hand.",
+ "version": "9.129.0",
+ "weightsVersion": "1.9.0",
+ "weightFiles": {
+  "layer.json": "5e466db2ff370ba5493effacb2914aa895aa1155524dffa1d9dd5751844b088a",
+  "category_balance.json": "e69bfed0ed241b9558c7e9fbc7b2e343512f149673d3dd889a768f2ec363813e",
+  "display_layer.json": "ca09a597e62753d4a0c29c4f1dcdf1eeab21c408c2ee960c86a29cbcfc0abb21"
+ },
+ "weightsNote": "1.9.0 (2026-11-04, pipeline 9.129.0): fit_display_layer (changed: display_layer.json)"
+}

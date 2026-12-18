@@ -1,0 +1,491 @@
+{
+ "_source": "ILOSTAT, monthly minimum wage in local currency (EAR_INEE_NOC_NB_A); CC BY 4.0. Written by python/minimum_wages.py.",
+ "countries": {
+  "albania": {
+   "monthly": 50000.0,
+   "currency": "ALL",
+   "year": 2026,
+   "iso3": "ALB"
+  },
+  "angola": {
+   "monthly": 70000.0,
+   "currency": "AOA",
+   "year": 2024,
+   "iso3": "AGO"
+  },
+  "argentina": {
+   "monthly": 271571.0,
+   "currency": "ARS",
+   "year": 2024,
+   "iso3": "ARG"
+  },
+  "australia": {
+   "monthly": 4023.44,
+   "currency": "AUD",
+   "year": 2024,
+   "iso3": "AUS"
+  },
+  "azerbaijan": {
+   "monthly": 345.0,
+   "currency": "AZN",
+   "year": 2024,
+   "iso3": "AZE"
+  },
+  "bahamas": {
+   "monthly": 1125.8,
+   "currency": "BSD",
+   "year": 2024,
+   "iso3": "BHS"
+  },
+  "bangladesh": {
+   "monthly": 12500.0,
+   "currency": "BDT",
+   "year": 2024,
+   "iso3": "BGD"
+  },
+  "belgium": {
+   "monthly": 2234.0,
+   "currency": "EUR",
+   "year": 2026,
+   "iso3": "BEL"
+  },
+  "bolivia": {
+   "monthly": 2500.0,
+   "currency": "BOB",
+   "year": 2024,
+   "iso3": "BOL"
+  },
+  "bolivia, plurinational state of": {
+   "monthly": 2500.0,
+   "currency": "BOB",
+   "year": 2024,
+   "iso3": "BOL"
+  },
+  "bosnia and herzegovina": {
+   "monthly": 626.0,
+   "currency": "BAM",
+   "year": 2024,
+   "iso3": "BIH"
+  },
+  "brazil": {
+   "monthly": 1412.0,
+   "currency": "BRL",
+   "year": 2024,
+   "iso3": "BRA"
+  },
+  "bulgaria": {
+   "monthly": 620.0,
+   "currency": "EUR",
+   "year": 2026,
+   "iso3": "BGR"
+  },
+  "cambodia": {
+   "monthly": 200.0,
+   "currency": "KHR",
+   "year": 2024,
+   "iso3": "KHM"
+  },
+  "canada": {
+   "monthly": 2884.0,
+   "currency": "CAD",
+   "year": 2024,
+   "iso3": "CAN"
+  },
+  "chile": {
+   "monthly": 500000.0,
+   "currency": "CLP",
+   "year": 2024,
+   "iso3": "CHL"
+  },
+  "china": {
+   "monthly": 1930.0,
+   "currency": "CNY",
+   "year": 2024,
+   "iso3": "CHN"
+  },
+  "colombia": {
+   "monthly": 1300000.0,
+   "currency": "COP",
+   "year": 2024,
+   "iso3": "COL"
+  },
+  "croatia": {
+   "monthly": 1050.0,
+   "currency": "EUR",
+   "year": 2026,
+   "iso3": "HRV"
+  },
+  "cyprus": {
+   "monthly": 1088.0,
+   "currency": "EUR",
+   "year": 2026,
+   "iso3": "CYP"
+  },
+  "czech republic": {
+   "monthly": 22400.0,
+   "currency": "CZK",
+   "year": 2026,
+   "iso3": "CZE"
+  },
+  "czechia": {
+   "monthly": 22400.0,
+   "currency": "CZK",
+   "year": 2026,
+   "iso3": "CZE"
+  },
+  "côte d'ivoire": {
+   "monthly": 75000.0,
+   "currency": "XOF",
+   "year": 2024,
+   "iso3": "CIV"
+  },
+  "ecuador": {
+   "monthly": 470.0,
+   "currency": "USD",
+   "year": 2024,
+   "iso3": "ECU"
+  },
+  "egypt": {
+   "monthly": 6000.0,
+   "currency": "EGP",
+   "year": 2024,
+   "iso3": "EGY"
+  },
+  "estonia": {
+   "monthly": 946.0,
+   "currency": "EUR",
+   "year": 2026,
+   "iso3": "EST"
+  },
+  "france": {
+   "monthly": 1867.0,
+   "currency": "EUR",
+   "year": 2026,
+   "iso3": "FRA"
+  },
+  "germany": {
+   "monthly": 2343.0,
+   "currency": "EUR",
+   "year": 2026,
+   "iso3": "DEU"
+  },
+  "ghana": {
+   "monthly": 471.53,
+   "currency": "GHS",
+   "year": 2024,
+   "iso3": "GHA"
+  },
+  "greece": {
+   "monthly": 1073.0,
+   "currency": "EUR",
+   "year": 2026,
+   "iso3": "GRC"
+  },
+  "hungary": {
+   "monthly": 322800.0,
+   "currency": "HUF",
+   "year": 2026,
+   "iso3": "HUN"
+  },
+  "india": {
+   "monthly": 4628.0,
+   "currency": "INR",
+   "year": 2024,
+   "iso3": "IND"
+  },
+  "indonesia": {
+   "monthly": 5067381.0,
+   "currency": "IDR",
+   "year": 2024,
+   "iso3": "IDN"
+  },
+  "ireland": {
+   "monthly": 2391.0,
+   "currency": "EUR",
+   "year": 2026,
+   "iso3": "IRL"
+  },
+  "israel": {
+   "monthly": 5880.02,
+   "currency": "ILS",
+   "year": 2024,
+   "iso3": "ISR"
+  },
+  "ivory coast": {
+   "monthly": 75000.0,
+   "currency": "XOF",
+   "year": 2024,
+   "iso3": "CIV"
+  },
+  "japan": {
+   "monthly": 182726.0,
+   "currency": "JPY",
+   "year": 2024,
+   "iso3": "JPN"
+  },
+  "jordan": {
+   "monthly": 260.0,
+   "currency": "JOD",
+   "year": 2024,
+   "iso3": "JOR"
+  },
+  "korea": {
+   "monthly": 2060740.0,
+   "currency": "KRW",
+   "year": 2024,
+   "iso3": "KOR"
+  },
+  "latvia": {
+   "monthly": 780.0,
+   "currency": "EUR",
+   "year": 2026,
+   "iso3": "LVA"
+  },
+  "lithuania": {
+   "monthly": 1153.0,
+   "currency": "EUR",
+   "year": 2026,
+   "iso3": "LTU"
+  },
+  "luxembourg": {
+   "monthly": 2771.0,
+   "currency": "EUR",
+   "year": 2026,
+   "iso3": "LUX"
+  },
+  "malaysia": {
+   "monthly": 1500.0,
+   "currency": "MYR",
+   "year": 2024,
+   "iso3": "MYS"
+  },
+  "malta": {
+   "monthly": 994.0,
+   "currency": "EUR",
+   "year": 2026,
+   "iso3": "MLT"
+  },
+  "mexico": {
+   "monthly": 6467.2,
+   "currency": "MXN",
+   "year": 2024,
+   "iso3": "MEX"
+  },
+  "moldova": {
+   "monthly": 6300.0,
+   "currency": "MDL",
+   "year": 2026,
+   "iso3": "MDA"
+  },
+  "morocco": {
+   "monthly": 3120.0,
+   "currency": "MAD",
+   "year": 2024,
+   "iso3": "MAR"
+  },
+  "netherlands": {
+   "monthly": 2338.0,
+   "currency": "EUR",
+   "year": 2026,
+   "iso3": "NLD"
+  },
+  "new zealand": {
+   "monthly": 4009.58,
+   "currency": "NZD",
+   "year": 2024,
+   "iso3": "NZL"
+  },
+  "nigeria": {
+   "monthly": 65000.0,
+   "currency": "NGN",
+   "year": 2024,
+   "iso3": "NGA"
+  },
+  "paraguay": {
+   "monthly": 2798309.0,
+   "currency": "PYG",
+   "year": 2024,
+   "iso3": "PRY"
+  },
+  "peru": {
+   "monthly": 1025.0,
+   "currency": "PEN",
+   "year": 2024,
+   "iso3": "PER"
+  },
+  "philippines": {
+   "monthly": 8302.0,
+   "currency": "PHP",
+   "year": 2024,
+   "iso3": "PHL"
+  },
+  "poland": {
+   "monthly": 4806.0,
+   "currency": "PLN",
+   "year": 2026,
+   "iso3": "POL"
+  },
+  "portugal": {
+   "monthly": 1073.0,
+   "currency": "EUR",
+   "year": 2026,
+   "iso3": "PRT"
+  },
+  "qatar": {
+   "monthly": 1000.0,
+   "currency": "QAR",
+   "year": 2024,
+   "iso3": "QAT"
+  },
+  "republic of korea": {
+   "monthly": 2060740.0,
+   "currency": "KRW",
+   "year": 2024,
+   "iso3": "KOR"
+  },
+  "republic of moldova": {
+   "monthly": 6300.0,
+   "currency": "MDL",
+   "year": 2026,
+   "iso3": "MDA"
+  },
+  "romania": {
+   "monthly": 4325.0,
+   "currency": "RON",
+   "year": 2026,
+   "iso3": "ROU"
+  },
+  "rwanda": {
+   "monthly": 2600.0,
+   "currency": "RWF",
+   "year": 2024,
+   "iso3": "RWA"
+  },
+  "serbia": {
+   "monthly": 87207.0,
+   "currency": "RSD",
+   "year": 2026,
+   "iso3": "SRB"
+  },
+  "slovakia": {
+   "monthly": 915.0,
+   "currency": "EUR",
+   "year": 2026,
+   "iso3": "SVK"
+  },
+  "slovenia": {
+   "monthly": 1482.0,
+   "currency": "EUR",
+   "year": 2026,
+   "iso3": "SVN"
+  },
+  "south korea": {
+   "monthly": 2060740.0,
+   "currency": "KRW",
+   "year": 2024,
+   "iso3": "KOR"
+  },
+  "spain": {
+   "monthly": 1425.0,
+   "currency": "EUR",
+   "year": 2026,
+   "iso3": "ESP"
+  },
+  "sri lanka": {
+   "monthly": 17500.0,
+   "currency": "LKR",
+   "year": 2024,
+   "iso3": "LKA"
+  },
+  "taiwan": {
+   "monthly": 27400.0,
+   "currency": "TWD",
+   "year": 2024,
+   "iso3": "TWN"
+  },
+  "taiwan, china": {
+   "monthly": 27400.0,
+   "currency": "TWD",
+   "year": 2024,
+   "iso3": "TWN"
+  },
+  "thailand": {
+   "monthly": 8963.0,
+   "currency": "THB",
+   "year": 2024,
+   "iso3": "THA"
+  },
+  "turkey": {
+   "monthly": 33030.0,
+   "currency": "TRY",
+   "year": 2026,
+   "iso3": "TUR"
+  },
+  "turkiye": {
+   "monthly": 33030.0,
+   "currency": "TRY",
+   "year": 2026,
+   "iso3": "TUR"
+  },
+  "türkiye": {
+   "monthly": 33030.0,
+   "currency": "TRY",
+   "year": 2026,
+   "iso3": "TUR"
+  },
+  "ukraine": {
+   "monthly": 8647.0,
+   "currency": "UAH",
+   "year": 2026,
+   "iso3": "UKR"
+  },
+  "united kingdom": {
+   "monthly": 1981.4,
+   "currency": "GBP",
+   "year": 2024,
+   "iso3": "GBR"
+  },
+  "united kingdom of great britain and northern ireland": {
+   "monthly": 1981.4,
+   "currency": "GBP",
+   "year": 2024,
+   "iso3": "GBR"
+  },
+  "united states": {
+   "monthly": 1257.0,
+   "currency": "USD",
+   "year": 2026,
+   "iso3": "USA"
+  },
+  "united states of america": {
+   "monthly": 1257.0,
+   "currency": "USD",
+   "year": 2026,
+   "iso3": "USA"
+  },
+  "uruguay": {
+   "monthly": 22268.0,
+   "currency": "UYU",
+   "year": 2024,
+   "iso3": "URY"
+  },
+  "uzbekistan": {
+   "monthly": 1050000.0,
+   "currency": "UZS",
+   "year": 2024,
+   "iso3": "UZB"
+  },
+  "viet nam": {
+   "monthly": 4960000.0,
+   "currency": "VND",
+   "year": 2024,
+   "iso3": "VNM"
+  },
+  "vietnam": {
+   "monthly": 4960000.0,
+   "currency": "VND",
+   "year": 2024,
+   "iso3": "VNM"
+  }
+ }
+}

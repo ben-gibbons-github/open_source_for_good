@@ -1,0 +1,535 @@
+{
+ "about": "The questions asked of each organisation type beside those asked of every employer (pipeline 9.101.0, the owner's consistency pillar of 2026-10-22: every employer of a type is scored on the same questions, whoever wrote its answer). A question listed for some types is read for them alone (ScoreLayer.askedOfType) and listed in their medals tray alone. askedWhen (2026-10-25): a listed question asked only when the named answer holds one of the levels (a missing answer reads as `missing`). Written by python/experiments/consistency_2026_10_22/export_types.py from python/hand_score.TYPE_QUESTIONS; do not edit by hand.",
+ "groups": {
+  "care": "Care",
+  "learning": "Learning",
+  "public good": "Public good",
+  "business": "Business"
+ },
+ "askedWhen": {
+  "agency_standing": {
+   "part": "audit",
+   "field": "organisation_size",
+   "levels": [
+    "medium_100_to_999",
+    "small_10_to_99",
+    "micro_under_10",
+    "unknown"
+   ],
+   "missing": "unknown"
+  },
+  "purpose_customers": {
+   "part": "impact",
+   "field": "product_purpose",
+   "levels": [
+    "business_product",
+    "business_services"
+   ],
+   "missing": "none"
+  }
+ },
+ "types": {
+  "hospital_or_health_system": {
+   "name": "Hospital or health system",
+   "plural": "hospitals and health systems",
+   "group": "Care",
+   "questions": [
+    "purpose_hospital_or_health_system",
+    "hospital_main_role",
+    "hospital_quality_rating"
+   ]
+  },
+  "childrens_hospital": {
+   "name": "Children's hospital",
+   "plural": "children's hospitals",
+   "group": "Care",
+   "questions": [
+    "purpose_childrens_hospital"
+   ]
+  },
+  "community_health_or_clinic": {
+   "name": "Community health centre or clinic",
+   "plural": "community health centres and clinics",
+   "group": "Care",
+   "questions": [
+    "purpose_community_health_or_clinic"
+   ]
+  },
+  "mental_health_services": {
+   "name": "Mental-health service",
+   "plural": "mental-health services",
+   "group": "Care",
+   "questions": [
+    "purpose_mental_health_services"
+   ]
+  },
+  "senior_or_long_term_care": {
+   "name": "Senior or long-term care",
+   "plural": "senior and long-term care providers",
+   "group": "Care",
+   "questions": [
+    "purpose_senior_or_long_term_care"
+   ]
+  },
+  "home_or_disability_care": {
+   "name": "Home, hospice or disability care",
+   "plural": "home, hospice and disability care providers",
+   "group": "Care",
+   "questions": [
+    "purpose_home_or_disability_care"
+   ]
+  },
+  "health_tech_or_services": {
+   "name": "Health technology or services",
+   "plural": "health technology and services firms",
+   "group": "Care",
+   "questions": [
+    "purpose_health_tech_or_services",
+    "what_the_product_is_used_for",
+    "main_customer_and_end_use"
+   ]
+  },
+  "pharma_or_biotech": {
+   "name": "Pharma or biotech",
+   "plural": "pharma and biotech firms",
+   "group": "Care",
+   "questions": [
+    "purpose_pharma_or_biotech",
+    "what_the_product_is_used_for",
+    "main_customer_and_end_use"
+   ]
+  },
+  "medical_devices": {
+   "name": "Medical devices",
+   "plural": "medical device makers",
+   "group": "Care",
+   "questions": [
+    "purpose_medical_devices"
+   ]
+  },
+  "university_or_college": {
+   "name": "University or college",
+   "plural": "universities and colleges",
+   "group": "Learning",
+   "questions": [
+    "purpose_university_or_college",
+    "trains_for_public_service_jobs",
+    "tuition_band",
+    "special_mission_designation",
+    "runs_hospital_or_medical_school",
+    "university_main_field",
+    "college_graduation_outcome"
+   ]
+  },
+  "school_or_district": {
+   "name": "School or school district",
+   "plural": "schools and school districts",
+   "group": "Learning",
+   "questions": [
+    "purpose_school_or_district",
+    "pupils_served",
+    "school_fee_band"
+   ]
+  },
+  "childcare_or_early_education": {
+   "name": "Childcare or early education",
+   "plural": "childcare and early education providers",
+   "group": "Learning",
+   "questions": [
+    "purpose_childcare_or_early_education",
+    "runs_head_start"
+   ]
+  },
+  "research_institute": {
+   "name": "Research institute",
+   "plural": "research institutes",
+   "group": "Learning",
+   "questions": [
+    "purpose_research_institute",
+    "research_main_use"
+   ]
+  },
+  "education_services": {
+   "name": "Education services",
+   "plural": "education services organisations",
+   "group": "Learning",
+   "questions": [
+    "purpose_education_services"
+   ]
+  },
+  "museum_library_or_heritage": {
+   "name": "Museum, library or heritage body",
+   "plural": "museums, libraries and heritage bodies",
+   "group": "Learning",
+   "questions": [
+    "purpose_museum_library_or_heritage"
+   ]
+  },
+  "government_or_public_agency": {
+   "name": "Government or public agency",
+   "plural": "governments and public agencies",
+   "group": "Public good",
+   "questions": [
+    "purpose_government_or_public_agency",
+    "mandate_focus",
+    "direct_service_to_individuals",
+    "jurisdiction_scale"
+   ]
+  },
+  "human_services_nonprofit": {
+   "name": "Human-services nonprofit",
+   "plural": "human-services nonprofits",
+   "group": "Public good",
+   "questions": [
+    "purpose_human_services_nonprofit",
+    "change_delivered_per_person",
+    "change_beyond_individual_cases",
+    "main_human_service",
+    "services_free_to_people_served",
+    "fee_paid_membership_service",
+    "survivor_or_legal_programme"
+   ]
+  },
+  "international_aid_or_human_rights": {
+   "name": "International aid or human rights",
+   "plural": "international aid and human-rights organisations",
+   "group": "Public good",
+   "questions": [
+    "purpose_international_aid_or_human_rights",
+    "main_way_it_works"
+   ]
+  },
+  "conservation_or_animal_welfare": {
+   "name": "Conservation or animal welfare",
+   "plural": "conservation and animal-welfare organisations",
+   "group": "Public good",
+   "questions": [
+    "purpose_conservation_or_animal_welfare",
+    "iucn_member_or_red_list_work"
+   ]
+  },
+  "climate_or_clean_energy": {
+   "name": "Climate or clean energy",
+   "plural": "climate and clean-energy employers",
+   "group": "Public good",
+   "questions": [
+    "purpose_climate_or_clean_energy",
+    "what_the_product_is_used_for",
+    "main_customer_and_end_use",
+    "early_stage_climate_technology"
+   ]
+  },
+  "military_or_defence": {
+   "name": "Military or defence",
+   "plural": "military and defence employers",
+   "group": "Public good",
+   "questions": [
+    "purpose_military_or_defence"
+   ]
+  },
+  "fundraising_or_giving_platform": {
+   "name": "Fundraising or giving platform",
+   "plural": "fundraising and giving platforms",
+   "group": "Public good",
+   "questions": [
+    "purpose_fundraising_or_giving_platform",
+    "funded_fraud"
+   ]
+  },
+  "advocacy_or_policy": {
+   "name": "Advocacy or policy organisation",
+   "plural": "advocacy and policy organisations",
+   "group": "Public good",
+   "questions": [
+    "purpose_advocacy_or_policy"
+   ]
+  },
+  "membership_or_professional_body": {
+   "name": "Membership or professional body",
+   "plural": "membership and professional bodies",
+   "group": "Business",
+   "questions": [
+    "purpose_membership_or_professional_body",
+    "public_beyond_members"
+   ]
+  },
+  "emergency_medical_or_rescue_services": {
+   "name": "Emergency medical or rescue service",
+   "plural": "emergency medical, ambulance and rescue services",
+   "group": "Care",
+   "questions": [
+    "purpose_emergency_medical_or_rescue_services"
+   ]
+  },
+  "community_finance": {
+   "name": "Community finance",
+   "plural": "community finance providers",
+   "group": "Business",
+   "questions": [
+    "purpose_community_finance"
+   ]
+  },
+  "retail_or_grocery": {
+   "name": "Retail or grocery",
+   "plural": "retailers and grocers",
+   "group": "Business",
+   "questions": [
+    "purpose_retail_or_grocery",
+    "what_the_product_is_used_for",
+    "main_customer_and_end_use"
+   ]
+  },
+  "professional_services": {
+   "name": "Professional services",
+   "plural": "professional services firms",
+   "group": "Business",
+   "questions": [
+    "purpose_professional_services",
+    "what_the_product_is_used_for",
+    "main_customer_and_end_use"
+   ]
+  },
+  "construction_or_real_estate": {
+   "name": "Construction or real estate",
+   "plural": "construction and real-estate firms",
+   "group": "Business",
+   "questions": [
+    "purpose_construction_or_real_estate",
+    "what_the_product_is_used_for",
+    "main_customer_and_end_use"
+   ]
+  },
+  "software_or_internet": {
+   "name": "Software or internet",
+   "plural": "software and internet firms",
+   "group": "Business",
+   "questions": [
+    "product_purpose",
+    "what_the_product_is_used_for",
+    "main_customer_and_end_use",
+    "purpose_customers"
+   ]
+  },
+  "logistics_or_transport": {
+   "name": "Logistics or transport",
+   "plural": "logistics and transport firms",
+   "group": "Business",
+   "questions": [
+    "purpose_logistics_or_transport",
+    "what_the_product_is_used_for",
+    "main_customer_and_end_use"
+   ]
+  },
+  "staffing_or_recruiting": {
+   "name": "Staffing or recruiting",
+   "plural": "staffing and recruiting firms",
+   "group": "Business",
+   "questions": [
+    "staffing_placement",
+    "worker_pathways",
+    "agency_standing"
+   ]
+  },
+  "it_services_or_consulting": {
+   "name": "IT services or consulting",
+   "plural": "IT services and consulting firms",
+   "group": "Business",
+   "questions": [
+    "product_purpose",
+    "what_the_product_is_used_for",
+    "main_customer_and_end_use",
+    "purpose_customers"
+   ]
+  },
+  "health_insurer_or_benefits": {
+   "name": "Health insurer or benefits",
+   "plural": "health insurers and benefits firms",
+   "group": "Business",
+   "questions": [
+    "purpose_health_insurer_or_benefits"
+   ]
+  },
+  "religious_organisation": {
+   "name": "Religious organisation",
+   "plural": "religious organisations",
+   "group": "Business",
+   "questions": [
+    "purpose_religious_organisation"
+   ]
+  },
+  "utility": {
+   "name": "Utility",
+   "plural": "utilities",
+   "group": "Business",
+   "questions": [
+    "purpose_utility"
+   ]
+  },
+  "fossil_fuels": {
+   "name": "Fossil fuels",
+   "plural": "fossil-fuel firms",
+   "group": "Business",
+   "questions": [
+    "purpose_fossil_fuels"
+   ]
+  },
+  "mining_or_metals": {
+   "name": "Mining or metals",
+   "plural": "mining and metals firms",
+   "group": "Business",
+   "questions": [
+    "purpose_mining_or_metals"
+   ]
+  },
+  "bank_or_credit_union": {
+   "name": "Bank",
+   "plural": "banks",
+   "group": "Business",
+   "questions": [
+    "purpose_bank_or_credit_union",
+    "what_the_product_is_used_for",
+    "main_customer_and_end_use"
+   ]
+  },
+  "insurer": {
+   "name": "Insurer or broker",
+   "plural": "insurers and brokers",
+   "group": "Business",
+   "questions": [
+    "purpose_insurer",
+    "what_the_product_is_used_for",
+    "main_customer_and_end_use"
+   ]
+  },
+  "investment_or_financial_services": {
+   "name": "Investment or financial services",
+   "plural": "investment and financial services firms",
+   "group": "Business",
+   "questions": [
+    "purpose_investment_or_financial_services",
+    "what_the_product_is_used_for",
+    "main_customer_and_end_use"
+   ]
+  },
+  "high_cost_lending": {
+   "name": "High-cost lending",
+   "plural": "high-cost lenders",
+   "group": "Business",
+   "questions": [
+    "purpose_high_cost_lending"
+   ]
+  },
+  "consumer_lending": {
+   "name": "Consumer lending",
+   "plural": "consumer lenders",
+   "group": "Business",
+   "questions": [
+    "purpose_consumer_lending"
+   ]
+  },
+  "gambling": {
+   "name": "Gambling",
+   "plural": "gambling firms",
+   "group": "Business",
+   "questions": [
+    "purpose_gambling"
+   ]
+  },
+  "crypto": {
+   "name": "Crypto",
+   "plural": "crypto firms",
+   "group": "Business",
+   "questions": [
+    "purpose_crypto"
+   ]
+  },
+  "restaurants_or_food_service": {
+   "name": "Restaurant or food service",
+   "plural": "restaurants and food-service firms",
+   "group": "Business",
+   "questions": [
+    "purpose_restaurants_or_food_service",
+    "what_the_product_is_used_for",
+    "main_customer_and_end_use"
+   ]
+  },
+  "hospitality_or_travel": {
+   "name": "Hospitality or travel",
+   "plural": "hospitality and travel firms",
+   "group": "Business",
+   "questions": [
+    "purpose_hospitality_or_travel",
+    "what_the_product_is_used_for",
+    "main_customer_and_end_use"
+   ]
+  },
+  "consumer_products": {
+   "name": "Consumer products",
+   "plural": "consumer products makers",
+   "group": "Business",
+   "questions": [
+    "purpose_consumer_products",
+    "what_the_product_is_used_for",
+    "main_customer_and_end_use"
+   ]
+  },
+  "alcohol_tobacco_or_cannabis": {
+   "name": "Alcohol, tobacco or cannabis",
+   "plural": "alcohol, tobacco and cannabis firms",
+   "group": "Business",
+   "questions": [
+    "purpose_alcohol_tobacco_or_cannabis"
+   ]
+  },
+  "media_or_entertainment": {
+   "name": "Media or entertainment",
+   "plural": "media and entertainment employers",
+   "group": "Business",
+   "questions": [
+    "purpose_media_or_entertainment",
+    "what_the_product_is_used_for",
+    "main_customer_and_end_use"
+   ]
+  },
+  "telecom": {
+   "name": "Telecom",
+   "plural": "telecom providers",
+   "group": "Business",
+   "questions": [
+    "purpose_telecom"
+   ]
+  },
+  "business_services": {
+   "name": "Business services",
+   "plural": "business services firms",
+   "group": "Business",
+   "questions": [
+    "product_purpose",
+    "what_the_product_is_used_for",
+    "main_customer_and_end_use",
+    "purpose_customers"
+   ]
+  },
+  "manufacturing_or_industrial": {
+   "name": "Manufacturing or industrial",
+   "plural": "manufacturers",
+   "group": "Business",
+   "questions": [
+    "purpose_manufacturing_or_industrial",
+    "what_the_product_is_used_for",
+    "main_customer_and_end_use",
+    "manufacturing_product_line",
+    "clean_or_health_kind"
+   ]
+  },
+  "other": {
+   "name": "Other employer",
+   "plural": "employers of no listed type",
+   "group": "Business",
+   "questions": [
+    "purpose_other",
+    "main_activity_other"
+   ]
+  }
+ }
+}

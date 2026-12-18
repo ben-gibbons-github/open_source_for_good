@@ -1,0 +1,129 @@
+# added 2026-10-07 by the agent: Common Crawl CC-MAIN-2026-39 (sjobs.brassring.com); Disney's board is titled 'Disney Worldwide Services', its services subsidiary, 903 jobs listed
+25348|5048|The Walt Disney Company
+# BrassRing career sites (BrassRingAPI.ts): partnerid|siteid|employer. From Common Crawl 2026-09-28, checked by running the scraper;
+# left out: MSCCN (a job board for other employers), a Kenexa template site, a read-only Murphy USA site, and Bechtel/Disney/Starbucks (scraped elsewhere).
+26336|5014|Walgreens
+25526|5032|Home Depot
+25632|5649|Best Buy
+25771|5403|BAE Systems
+26281|6657|Harbor Freight Tools
+25633|5439|Infosys
+26350|6930|Performance Food Group
+26628|5691|TeamHealth
+25879|5295|Hobby Lobby
+26003|5325|GardaWorld
+25539|5313|General Atomics and Affiliated Companies
+26235|5374|Edward Jones
+26336|5019|Walgreens
+25416|5998|Archer Daniels Midland
+# added 2026-10-07 by the agent: Common Crawl CC-MAIN-2026-39 (sjobs.brassring.com); Disney's board is titled 'Disney Worldwide Services', its services subsidiary, 5 jobs listed
+26639|5552|Bechtel
+26656|5008|Infinite Computer Solutions
+25949|5707|Helzberg
+25519|5215|American Greetings Corporation
+26173|5197|Publix
+25813|5079|GUESS?
+25416|5429|Archer Daniels Midland
+26224|5247|Kendra Scott
+455|185|Transformco
+368|5205|Boston Children's Hospital
+25307|5238|United States Steel Corporation
+25940|5203|Highland Hospital
+25212|5163|Army & Air Force Exchange Service
+25987|5297|MicroVention
+25332|5414|Peace Corps
+26209|5179|EdgeVerve Systems Limited
+25898|5283|Texas Tech University System
+26623|5686|Osceola County Schools
+82|5242|Westat
+25790|5083|UnityPoint Health-Meriter
+25898|5635|Texas Tech University System
+25898|5625|Texas Tech University System
+25965|5168|Wildlife Conservation Society
+25212|5164|Army & Air Force Exchange Service
+25397|5259|Deltek
+25416|5764|Archer Daniels Midland
+25103|5019|Fairfax County Public Schools
+25752|5542|University of Kansas
+25416|5430|Archer Daniels Midland
+26281|6660|Harbor Freight Tools
+25752|5541|University of Kansas
+25898|5281|Texas Tech University System
+25103|5042|Fairfax County Public Schools
+25320|5064|Wynn Macau
+25898|5637|Texas Tech University System
+26053|5396|Habitat for Humanity
+25950|5192|Dollar Bank
+25416|6007|Archer Daniels Midland
+25749|5764|Halifax Regional Municipality
+25872|5512|Hexagon Geosystems
+26261|5328|Five Star Senior Living
+25806|5117|Teichert
+25539|5311|General Atomics and Affiliated Companies
+26684|5029|City of Bowling Green
+25752|5539|University of Kansas
+25949|5709|Helzberg
+25539|5757|General Atomics and Affiliated Companies
+25103|5041|Fairfax County Public Schools
+82|5197|Westat
+25212|6061|Army & Air Force Exchange Service
+25965|5169|Wildlife Conservation Society
+368|5874|Boston Children's Hospital
+25813|5178|GUESS?
+25632|5798|Best Buy
+25264|5259|Savannah River Nuclear Solutions LLC
+25667|5417|HCL Technologies
+26652|5740|Highlands at Brighton
+25898|5284|Texas Tech University System
+25749|5765|Halifax Regional Municipality
+25898|5639|Texas Tech University System
+26654|5752|Highlands Living Center
+26653|5746|Highlands at Pittsford
+25771|5408|BAE Systems
+25879|5298|Mardel
+25749|5762|Halifax Public Libraries
+25212|6075|Army & Air Force Exchange Service
+25633|5440|Infosys
+26684|5030|City of Bowling Green
+25806|5759|Teichert
+25595|5216|Bright Horizons
+25879|5768|Hobby Lobby
+25749|5763|Halifax Public Libraries
+26235|5375|Edward Jones
+455|5154|Transformco
+25137|5371|Stantec
+25103|5415|Fairfax County Public Schools
+26144|5497|Progress Rail
+25279|5271|Boart Longyear
+25212|6062|Army & Air Force Exchange Service
+25667|5418|HCL Technologies
+25332|5415|Peace Corps
+25632|5832|Best Buy
+25297|5450|Pearson
+25898|5285|Texas Tech University System
+
+# Added 2026-09-28: boards found on employers' own websites (US colleges from IPEDS; impact-sector organisations from Wikidata), read through the scraper's endpoint and checked for noindex, Content-Signal and the employer's terms first.
+25196|5146|Applied Biosystems
+
+# From Wikidata (CC0): organisations with 1,000+ employees and a website, 2026-09-28: each board checked through its scraper's endpoint and preflighted (employers whose terms forbid bots or reuse left out); names checked by hand against the platform; staff-only portals and sites that repeat a listed site left out.
+25539|5310|General Atomics
+
+# From B Corp/EU register, IRS nonprofits, listed companies and colleges, 2026-09-28: each board checked and preflighted; names from the platform or checked (Oracle sites, ADP settings, Lever/Ashby/Greenhouse boards).
+16018|5548|Western New York Rural Area Health Education Center
+30195|5160|Zain Saudi Arabia
+26579|7047|Bonner Springs
+
+# US city, county, state and tribal government sites from the CISA .gov domain list (public domain)
+25117|5039|Sangamon County
+
+# Research organisations from the Research Organization Registry (CC0), tier A
+25162|5198|South Florida Water Management District
+
+# Wikidata businesses with 2+ Wikipedia links and a website (CC0)
+26513|5661|Colony Brands
+
+# Wikidata public companies, companies and enterprises with a website (CC0), part 1
+26282|5682|Shape Corp.
+
+# Wikidata pharma, tech, telecom, airline, retail, publishing and other company types (CC0)
+30167|5293|A+E Networks

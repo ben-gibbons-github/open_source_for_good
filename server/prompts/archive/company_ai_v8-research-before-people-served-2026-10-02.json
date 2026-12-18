@@ -1,0 +1,69 @@
+{
+ "profile": "review_rich_v5",
+ "provider": "parallel-fast",
+ "mode": "fast",
+ "pricePerRequest": 0.001,
+ "queryTemplates": {
+  "identity": [
+   "{name} {location}",
+   "{name} about",
+   "{name} {domain}"
+  ],
+  "reviews": [
+   "{name} employee reviews ratings",
+   "{name} Indeed reviews work-life balance pay management",
+   "{name} Glassdoor pros cons recommend CEO approval",
+   "{name} interview experience process"
+  ],
+  "risks": [
+   "{name} lawsuit settlement",
+   "{name} OSHA EEOC NLRB labor violation fine penalty",
+   "{name} investigation scandal layoffs news",
+   "{name} data breach"
+  ],
+  "impact": [
+   "{name} mission impact",
+   "{name} annual report outcomes"
+  ]
+ },
+ "objectives": {
+  "identity": "What \"{name}\" ({location}) is: what it does, who owns or runs it, how big it is, where it is based, its official website.",
+  "reviews": "What employees and job candidates say about \"{name}\": the overall rating and number of reviews on each review site; sub-ratings (work-life balance, pay and benefits, job security, management, culture, career); the share who would recommend it and who approve of the CEO; recurring praise and complaints; how ratings have changed; and the interview experience (fairness, respect, time demanded).",
+  "risks": "Problems involving \"{name}\": lawsuits and settlements; government enforcement or penalties (OSHA, EEOC, NLRB, Department of Labor, FTC, SEC, state regulators); investigations, scandals and critical news; layoffs, closures and financial trouble; data breaches.",
+  "impact": "The real-world social and environmental impact of \"{name}\": its mission, who it serves, its results, and any criticism of them."
+ },
+ "facetTitles": {
+  "identity": "What the employer is",
+  "reviews": "Employee reviews and workplace",
+  "risks": "Lawsuits, layoffs and controversies",
+  "impact": "Mission and real-world impact"
+ },
+ "maxResultsPerQuery": 8,
+ "maxChars": 800,
+ "noResults": "(no relevant public results found)",
+ "evidenceInstructions": "## Research evidence\nYou have no web search tool for this task. The web search results below were gathered for you about this employer\n(numbered, with each source's domain and date where known). Base the evaluation on this evidence and on well-established\nfacts you are confident about. Where a section has no results, no public evidence was found: say so rather than guessing.\nAttribute claims as the legal guidelines above require, and cite them as [n].\n",
+ "invalidJsonLine": "If you can't find any information on the company, just return invalid json so we can retry.",
+ "employerHint": {
+  "intro": "The employer meant: ",
+  "website": "its website is {domain}",
+  "title": "it is hiring for roles such as \"{title}\"",
+  "about": "its job ad describes it as \"{about}\"",
+  "join": "; ",
+  "outro": ". Leave out other organisations with a similar name.",
+  "aboutChars": 160,
+  "titleLine": "- A job it is hiring for: \"{title}\"",
+  "aboutLinePrefix": "- How the job ad describes the employer: \""
+ },
+ "unidentifiedLine": "Set \"identified\" to true when you can tell which employer this is. If you can't (the company name is a job title or a placeholder, or it matches several unrelated organisations and nothing here settles which), set \"identified\" to false, write \"Employer could not be identified.\" in each summary: it won't be asked again.",
+ "publicRecords": {
+  "sources": [
+   "sec",
+   "propublica"
+  ],
+  "years": 5,
+  "secBankruptcyAlarm": true,
+  "title": "### Public records (government and nonprofit data)",
+  "noRecords": "(nothing found under this name in the public records checked)",
+  "numbered": true
+ }
+}

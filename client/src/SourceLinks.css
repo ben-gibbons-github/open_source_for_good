@@ -1,0 +1,148 @@
+/* SourceLinks.tsx: an answer's sources in the score breakdowns. */
+.source-links {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.source-links a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.source-links a:hover,
+.source-links a:focus-visible {
+  text-decoration: underline;
+}
+
+/* SourceList: every source behind a score. */
+.source-list {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.source-list summary {
+  color: var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.source-list ol {
+  margin: 6px 0 0;
+  padding-left: 28px;
+}
+
+.source-list li {
+  margin: 2px 0;
+  overflow-wrap: anywhere;
+}
+
+.source-list a {
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.source-list a:hover,
+.source-list a:focus-visible {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.source-list__domain {
+  color: var(--muted);
+}
+
+/* What the research checked behind an answer that found nothing. */
+.checked-note {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  font-style: italic;
+}
+
+/* CitationsDrawer: an answer's sources, opened from "Citations (N)" (2026-10-05). */
+.citations {
+  display: block;
+  margin-top: 2px;
+}
+
+.citations__toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primary);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.citations__toggle:hover,
+.citations__toggle:focus-visible {
+  text-decoration: underline;
+}
+
+.citations__drawer {
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--primary);
+  border-radius: 4px;
+  background: var(--surface-2, rgba(127, 127, 127, 0.08));
+  font-size: 12px;
+}
+
+.citations__item {
+  display: grid;
+  gap: 3px;
+  overflow-wrap: anywhere;
+}
+
+.citations__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: baseline;
+}
+
+.citations__head a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.citations__head a:hover,
+.citations__head a:focus-visible {
+  text-decoration: underline;
+}
+
+.citations__title {
+  color: var(--ink, inherit);
+}
+
+.citations__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.citations__excerpt {
+  margin: 2px 0 0;
+  padding: 4px 8px;
+  border-left: 2px solid var(--muted);
+  color: var(--ink, inherit);
+  font-style: italic;
+}
+
+.citations__label {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.citations__none { display: inline-block; margin-left: 8px; padding: 1px 8px; border: 1px dashed currentColor; border-radius: 10px; font-size: 11px; opacity: 0.7; white-space: nowrap; }

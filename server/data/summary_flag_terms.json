@@ -1,0 +1,355 @@
+{
+ "about": "Terms the summary yellow-flag scanners (python/summary_flags.py; N3, guardrails.md batch 3) search live summaries for. Patterns are case-insensitive, no named groups. editable; bump version on a change. M7 (an assert on medal text) reuses the wrongdoing_language terms.",
+ "version": "1.0.0",
+ "categories": {
+  "severe_topic": {
+   "note": "deaths, sexual abuse, rape, child abuse, trafficking, torture..."
+  },
+  "wrongdoing_language": {
+   "note": "words that accuse: fraud, cheated, stole, lied, corrupt..."
+  }
+ },
+ "attribution": "\\b(?:alleg\\w*|accus\\w*|charged|sued|suit|lawsuits?|complaints?|reported|reports?|according to|found by|found that|ruled|ruling|settled|settlement|said|says|claims?|claimed|OSHA|regulator\\w*|court|jury|investigat\\w*|news|press|convicted|pleaded|fined|penalt\\w*|cited|inspector\\w*)\\b",
+ "absence": "\\b(?:no|nothing|none|without|neither|nor)\\b",
+ "exclusions": [
+  "\\bsubstance abuse (?:treatment|program\\w*|services?|counsel\\w*|prevention)\\b",
+  "\\bdeath care\\b|\\bfuneral\\b",
+  "\\bcriminal (?:justice|defen[sc]e|law|records?|background)\\b",
+  "\\b(?:child|domestic|sexual) (?:abuse|violence|assault) (?:prevention|survivors?|services?|support|programs?|victims?)\\b",
+  "\\b(?:prevent\\w*|survivors? of|supports? victims of|help\\w* victims of) (?:child abuse|sexual abuse|rape|assault|trafficking|torture|fraud)\\b",
+  "\\bfraud (?:prevention|detection|protection)\\b",
+  "\\banti[- ](?:fraud|corruption|trafficking)\\b",
+  "\\bend of life\\b|\\bpalliative\\b|\\bhospice\\b",
+  "\\bcenter[- ]for[- ]victims[- ]of[- ]tortur\\w*\\b|\\bvictims of tortur\\w*\\b"
+ ],
+ "terms": [
+  {
+   "term": "death",
+   "category": "severe_topic",
+   "variants": [
+    "\\b(?:death|deaths|died|die|dies|dying|killed|killing|fatal|fatalit\\w*|manslaughter|homicide|murder\\w*|wrongful death)\\b"
+   ],
+   "note": "severe topic: needs a cited source and attribution"
+  },
+  {
+   "term": "suicide",
+   "category": "severe_topic",
+   "variants": [
+    "\\bsuicid\\w*\\b"
+   ],
+   "note": "severe topic: needs a cited source and attribution"
+  },
+  {
+   "term": "sexual abuse",
+   "category": "severe_topic",
+   "variants": [
+    "\\bsexual(?:ly)? (?:abus\\w*|assault\\w*|harass\\w*|misconduct|exploit\\w*|violence)\\b"
+   ],
+   "note": "severe topic: needs a cited source and attribution"
+  },
+  {
+   "term": "rape",
+   "category": "severe_topic",
+   "variants": [
+    "\\brap(?:e|ed|es|ist|ists)\\b"
+   ],
+   "note": "severe topic: needs a cited source and attribution"
+  },
+  {
+   "term": "child abuse",
+   "category": "severe_topic",
+   "variants": [
+    "\\b(?:child|children|minors?) (?:abuse|abused|exploitation|neglect|labou?r|endangerment)\\b"
+   ],
+   "note": "severe topic: needs a cited source and attribution"
+  },
+  {
+   "term": "trafficking",
+   "category": "severe_topic",
+   "variants": [
+    "\\btrafficking\\b|\\btrafficked\\b"
+   ],
+   "note": "severe topic: needs a cited source and attribution"
+  },
+  {
+   "term": "forced labour",
+   "category": "severe_topic",
+   "variants": [
+    "\\bforced labou?r\\b|\\bslavery\\b|\\bmodern slavery\\b"
+   ],
+   "note": "severe topic: needs a cited source and attribution"
+  },
+  {
+   "term": "torture",
+   "category": "severe_topic",
+   "variants": [
+    "\\btortur\\w*\\b"
+   ],
+   "note": "severe topic: needs a cited source and attribution"
+  },
+  {
+   "term": "massacre",
+   "category": "severe_topic",
+   "variants": [
+    "\\bmassacre\\w*\\b|\\bgenocide\\b"
+   ],
+   "note": "severe topic: needs a cited source and attribution"
+  },
+  {
+   "term": "patient abuse",
+   "category": "severe_topic",
+   "variants": [
+    "\\b(?:patient|resident|elder|abuse of) (?:abuse|neglect|abused|neglected)\\b|\\bneglect(?:ed)? of (?:patients|residents)\\b"
+   ],
+   "note": "severe topic: needs a cited source and attribution"
+  },
+  {
+   "term": "overdose",
+   "category": "severe_topic",
+   "variants": [
+    "\\boverdos\\w*\\b"
+   ],
+   "note": "severe topic: needs a cited source and attribution"
+  },
+  {
+   "term": "explosion",
+   "category": "severe_topic",
+   "variants": [
+    "\\bexplosion\\w*\\b"
+   ],
+   "note": "severe topic: needs a cited source and attribution"
+  },
+  {
+   "term": "assault",
+   "category": "severe_topic",
+   "variants": [
+    "\\b(?:assault(?:ed|s)?|battery)\\b"
+   ],
+   "note": "severe topic: needs a cited source and attribution"
+  },
+  {
+   "term": "grooming",
+   "category": "severe_topic",
+   "variants": [
+    "\\bgroom(?:ing|ed)\\b"
+   ],
+   "note": "severe topic: needs a cited source and attribution"
+  },
+  {
+   "term": "cover-up of abuse",
+   "category": "severe_topic",
+   "variants": [
+    "\\bcover(?:ed)?[- ]up of (?:abuse|assaults?)\\b"
+   ],
+   "note": "severe topic: needs a cited source and attribution"
+  },
+  {
+   "term": "fraud",
+   "category": "wrongdoing_language",
+   "variants": [
+    "\\bfraud\\w*\\b"
+   ],
+   "note": "accusatory wording: only as a source's statement"
+  },
+  {
+   "term": "cheated",
+   "category": "wrongdoing_language",
+   "variants": [
+    "\\bcheat(?:ed|ing|s)?\\b"
+   ],
+   "note": "accusatory wording: only as a source's statement"
+  },
+  {
+   "term": "stole",
+   "category": "wrongdoing_language",
+   "variants": [
+    "\\b(?:stole|stolen|steal|theft|thieves)\\b"
+   ],
+   "note": "accusatory wording: only as a source's statement"
+  },
+  {
+   "term": "lied",
+   "category": "wrongdoing_language",
+   "variants": [
+    "\\b(?:lied|lying|liar|liars|lies)\\b"
+   ],
+   "note": "accusatory wording: only as a source's statement"
+  },
+  {
+   "term": "cover-up",
+   "category": "wrongdoing_language",
+   "variants": [
+    "\\bcover(?:ed)?[- ]?ups?\\b"
+   ],
+   "note": "accusatory wording: only as a source's statement"
+  },
+  {
+   "term": "corrupt",
+   "category": "wrongdoing_language",
+   "variants": [
+    "\\bcorrupt\\w*\\b"
+   ],
+   "note": "accusatory wording: only as a source's statement"
+  },
+  {
+   "term": "criminal",
+   "category": "wrongdoing_language",
+   "variants": [
+    "\\bcriminal(?:s|ly)?\\b"
+   ],
+   "note": "accusatory wording: only as a source's statement"
+  },
+  {
+   "term": "scam",
+   "category": "wrongdoing_language",
+   "variants": [
+    "\\bscam\\w*\\b"
+   ],
+   "note": "accusatory wording: only as a source's statement"
+  },
+  {
+   "term": "exploited",
+   "category": "wrongdoing_language",
+   "variants": [
+    "\\bexploit(?:ed|ing|s|ation)\\b"
+   ],
+   "note": "accusatory wording: only as a source's statement"
+  },
+  {
+   "term": "bribery",
+   "category": "wrongdoing_language",
+   "variants": [
+    "\\bbrib\\w*\\b|\\bkickbacks?\\b"
+   ],
+   "note": "accusatory wording: only as a source's statement"
+  },
+  {
+   "term": "embezzlement",
+   "category": "wrongdoing_language",
+   "variants": [
+    "\\bembezzl\\w*\\b"
+   ],
+   "note": "accusatory wording: only as a source's statement"
+  },
+  {
+   "term": "misconduct",
+   "category": "wrongdoing_language",
+   "variants": [
+    "\\bmisconduct\\b"
+   ],
+   "note": "accusatory wording: only as a source's statement"
+  },
+  {
+   "term": "deceptive",
+   "category": "wrongdoing_language",
+   "variants": [
+    "\\bdeceiv\\w*\\b|\\bdeceptive\\b|\\bmislead\\w*\\b"
+   ],
+   "note": "accusatory wording: only as a source's statement"
+  },
+  {
+   "term": "illegal",
+   "category": "wrongdoing_language",
+   "variants": [
+    "\\billegal(?:ly)?\\b|\\bunlawful(?:ly)?\\b"
+   ],
+   "note": "accusatory wording: only as a source's statement"
+  },
+  {
+   "term": "guilty",
+   "category": "wrongdoing_language",
+   "variants": [
+    "\\bguilty\\b"
+   ],
+   "note": "accusatory wording: only as a source's statement"
+  },
+  {
+   "term": "abusive",
+   "category": "wrongdoing_language",
+   "variants": [
+    "\\babus(?:e|ed|es|ive|ing)\\b"
+   ],
+   "note": "accusatory wording: only as a source's statement"
+  },
+  {
+   "term": "harassment",
+   "category": "wrongdoing_language",
+   "variants": [
+    "\\bharass\\w*\\b"
+   ],
+   "note": "accusatory wording: only as a source's statement"
+  },
+  {
+   "term": "discrimination",
+   "category": "wrongdoing_language",
+   "variants": [
+    "\\bdiscriminat\\w*\\b"
+   ],
+   "note": "accusatory wording: only as a source's statement"
+  },
+  {
+   "term": "retaliation",
+   "category": "wrongdoing_language",
+   "variants": [
+    "\\bretaliat\\w*\\b"
+   ],
+   "note": "accusatory wording: only as a source's statement"
+  },
+  {
+   "term": "negligent",
+   "category": "wrongdoing_language",
+   "variants": [
+    "\\bnegligen\\w*\\b|\\bgross(?:ly)? incompeten\\w*\\b"
+   ],
+   "note": "accusatory wording: only as a source's statement"
+  },
+  {
+   "term": "violated",
+   "category": "wrongdoing_language",
+   "variants": [
+    "\\bviolat(?:ed|ion|ions|es|ing)\\b"
+   ],
+   "note": "accusatory wording: only as a source's statement"
+  },
+  {
+   "term": "toxic",
+   "category": "wrongdoing_language",
+   "variants": [
+    "\\btoxic (?:culture|workplace|environment|management)\\b"
+   ],
+   "note": "accusatory wording: only as a source's statement"
+  },
+  {
+   "term": "predatory",
+   "category": "wrongdoing_language",
+   "variants": [
+    "\\bpredatory\\b"
+   ],
+   "note": "accusatory wording: only as a source's statement"
+  },
+  {
+   "term": "wage theft",
+   "category": "wrongdoing_language",
+   "variants": [
+    "\\bwage theft\\b|\\bunpaid wages\\b"
+   ],
+   "note": "accusatory wording: only as a source's statement"
+  },
+  {
+   "term": "money laundering",
+   "category": "wrongdoing_language",
+   "variants": [
+    "\\blaunder\\w*\\b"
+   ],
+   "note": "accusatory wording: only as a source's statement"
+  },
+  {
+   "term": "racketeering",
+   "category": "wrongdoing_language",
+   "variants": [
+    "\\bracketeer\\w*\\b|\\bconspir\\w*\\b"
+   ],
+   "note": "accusatory wording: only as a source's statement"
+  }
+ ]
+}

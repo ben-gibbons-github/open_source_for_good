@@ -1,0 +1,32 @@
+/* "Jobs by Adzuna" with Adzuna's logo, at least 116 x 23 pixels as its terms ask (AdzunaCredit.tsx). */
+.adzuna-credit {
+  display: inline-flex;
+  align-items: center;
+  min-width: 116px;
+  min-height: 23px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.adzuna-credit a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.adzuna-credit a:hover,
+.adzuna-credit a:focus-visible {
+  text-decoration: underline;
+}
+
+.adzuna-credit__logo-link {
+  display: inline-flex;
+  align-items: center;
+}
+
+.adzuna-credit__logo {
+  display: block;
+  height: 23px;
+  width: auto;
+}

@@ -1,0 +1,575 @@
+# ADP MyJobs career sites (AdpMyJobsAPI.ts): site|employer. Found in Common Crawl 2026-09-28; names checked by hand.
+abelwomack|Abel Womack
+acadianambulance|Acadian Ambulance
+acadianhealth|Acadian Health
+acbjcareers|American City Business Journals
+advancelocalcareersite|Advance Local
+# added 2026-10-08 by the agent: Common Crawl CC-MAIN-2026-39 (myjobs.adp.com); one site per ADP organisation (orgoid), named from its clientName, 70 jobs listed
+advantagedentalcareers|Advantage Dental+
+advantestcareers|Advantest
+ahfexternalcareers|AIDS Healthcare Foundation
+aisincareers|AISIN
+alamogroupexternal|Alamo Group
+albanyjobs|Albany International
+ameritasexternal|Ameritas
+aptim-professional-careers|APTIM
+archamenitiescareers|Arch Amenities Group
+aticareers|ATI
+atlanticarecareers|AtlantiCare
+bankunitedexternal|BankUnited
+# added 2026-10-08 by the agent: Common Crawl CC-MAIN-2026-39 (myjobs.adp.com); one site per ADP organisation (orgoid), named from its clientName, 100 jobs listed
+beaconbankjobs|Beacon Bank
+bessemer|Bessemer Trust
+blockbyblock|Block by Block
+bloominsurance|Bloom Insurance Agency
+# added 2026-10-08 by the agent: Common Crawl CC-MAIN-2026-39 (myjobs.adp.com); one site per ADP organisation (orgoid), named from its clientName, 63 jobs listed
+bluskycareers|BluSky Restoration Contractors
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 1688 jobs listed
+boottbarnext|Boot Barn
+bphccareers|Boston Public Health Commission
+carolinahandling|Carolina Handling
+carrierenterprise|Carrier Enterprise
+casinodelsolcareers|Casino Del Sol
+checkpointcareers|Checkpoint Systems
+childdevelopmentschoolsexternal|Child Development Schools
+conservicecareers|Conservice
+corpfollettexternal|Follett
+cscexternalcareersite|Canam Steel Corporation
+cuttingedgeservices|Cutting Edge Services
+cypresspointe|Cypress Pointe
+designerbrands|Designer Brands
+distributioncc|Citi Trends
+doncastersexternalcareersite|Doncasters
+eckerdconnects|Eckerd Connects
+ephraimmcdowell|Ephraim McDowell Health
+esacareers|Extended Stay America
+# added 2026-10-08 by the agent: Common Crawl CC-MAIN-2026-39 (myjobs.adp.com); one site per ADP organisation (orgoid), named from its clientName, 131 jobs listed
+evergreenslccareers|Heritage Operations Group
+externaleasee|Mosaic (mosaicinfo.org)
+# added 2026-10-08 by the agent: Common Crawl CC-MAIN-2026-39 (myjobs.adp.com); one site per ADP organisation (orgoid), named from its clientName, 48 jobs listed
+externalfxi|FXI
+# added 2026-10-08 by the agent: Common Crawl CC-MAIN-2026-39 (myjobs.adp.com); one site per ADP organisation (orgoid), named from its clientName, 17 jobs listed
+externalhaincareersite|Hain Celestial Group
+externallodestar|PMA Companies
+externalpmacompanies|PMA Companies
+fanuc|FANUC America
+fhcexternal|Forefront Healthcare
+frandsencareersite|Frandsen Corporation
+# added 2026-10-08 by the agent: Common Crawl CC-MAIN-2026-39 (myjobs.adp.com); one site per ADP organisation (orgoid), named from its clientName, 76 jobs listed
+fsafederal|FSA Federal
+ftdcareers|FTD
+gecucareers|GECU Federal Credit Union
+genscocareers|Gensco
+goodwilltacomajobs|Goodwill of the Olympics and Rainier Region
+gotofoodsjobs|GoTo Foods
+gratonresortcasino|Graton Resort & Casino
+greateraustinyexternal|Greater Austin YMCA
+greatwestcareers|Great West Casualty Company
+# added 2026-10-08 by the agent: Common Crawl CC-MAIN-2026-39 (myjobs.adp.com); one site per ADP organisation (orgoid), named from its clientName, 296 jobs listed
+grimaldiexternal|Grimaldi's
+grinnellcollege|Grinnell College
+heico|HEICO
+hillerexternal|Hiller Companies
+holdenincjobs|Holden Industries
+hubbardbroadcasting|Hubbard Broadcasting
+idlogistics|ID Logistics
+impeljobs|IMPEL
+# added 2026-10-08 by the agent: Common Crawl CC-MAIN-2026-39 (myjobs.adp.com); one site per ADP organisation (orgoid), named from its clientName, 58 jobs listed
+innovairre|Innovairre
+inspiracareers|Inspira Financial
+# added 2026-10-08 by the agent: Common Crawl CC-MAIN-2026-39 (myjobs.adp.com); one site per ADP organisation (orgoid), named from its clientName, 122 jobs listed
+ipgjobs|IPG Photonics
+jasperproducts|Jasper Products
+jhmremploymentcenter|Jackson Hole Mountain Resort
+jilbertdairy|Jilbert Dairy
+kayandassociates|Kay & Associates
+# added 2026-10-08 by the agent: Common Crawl CC-MAIN-2026-39 (myjobs.adp.com); one site per ADP organisation (orgoid), named from its clientName, 38 jobs listed
+kellerwilliamscareers|Keller Williams Realty
+lifewisecareers|LifeWise Academy
+marcocareers|Marco Technologies
+marianna|Marianna Health
+mhnetwork|Mountain Health Network
+moduslinkexternalcareers|ModusLink
+mtnaexternalscareers|Moriroku Technology North America
+ncha|North Country Healthcare
+neapcojobs|Neapco
+# added 2026-10-08 by the agent: Common Crawl CC-MAIN-2026-39 (myjobs.adp.com); one site per ADP organisation (orgoid), named from its clientName, 282 jobs listed
+nexion|Nexion Health
+# added 2026-10-08 by the agent: Common Crawl CC-MAIN-2026-39 (myjobs.adp.com); one site per ADP organisation (orgoid), named from its clientName, 136 jobs listed
+northwoodoffice|Northwood Investors
+optaliscareers|Optalis Healthcare
+pace|Hudson Headwaters Health Network
+pacificstatesmarinecareers|Pacific States Marine Fisheries Commission
+palmettogoodwill|Palmetto Goodwill
+pbna|PepsiCo Beverages North America
+popeyes|Dhanani Group
+# added 2026-10-08 by the agent: Common Crawl CC-MAIN-2026-39 (myjobs.adp.com); one site per ADP organisation (orgoid), named from its clientName, 294 jobs listed
+ppcpartnersexternal|PPC Partners
+# added 2026-10-08 by the agent: Common Crawl CC-MAIN-2026-39 (myjobs.adp.com); one site per ADP organisation (orgoid), named from its clientName, 1391 jobs listed
+premiumvelocity|Premium Velocity Auto
+raymondcorpcareers|The Raymond Corporation
+rayusexternalcareers|RAYUS Radiology
+# added 2026-10-08 by the agent: Common Crawl CC-MAIN-2026-39 (myjobs.adp.com); one site per ADP organisation (orgoid), named from its clientName, 73 jobs listed
+regalgroup|Heritage Provider Network
+retailexternalfollett|Follett
+# added 2026-10-08 by the agent: Common Crawl CC-MAIN-2026-39 (myjobs.adp.com); one site per ADP organisation (orgoid), named from its clientName, 507 jobs listed
+rjwlogistics|RJW Logistics Group
+# added 2026-10-08 by the agent: Common Crawl CC-MAIN-2026-39 (myjobs.adp.com); one site per ADP organisation (orgoid), named from its clientName, 148 jobs listed
+robisoncareers|Robison
+rti|RTI International
+ruralmetrofire|Rural Metro Fire
+salvarmycareers|The Salvation Army Central Territory
+scacareers|Student Conservation Association
+schultehotelcareers|Schulte Hospitality Group
+signatureperformancecareers|Signature Performance
+slakeycareers|Slakey Brothers
+# added 2026-10-08 by the agent: Common Crawl CC-MAIN-2026-39 (myjobs.adp.com); one site per ADP organisation (orgoid), named from its clientName, 20 jobs listed
+spsservicing|Select Portfolio Servicing
+stellantisexternalcx|Stellantis
+stevemaddenretailcareers|Steve Madden
+stfcareers|Seaboard Triumph Foods
+stinkerstores|Stinker Stores
+storesalesassociate|Citi Trends
+suvetocareers|Suveto
+symetraexternal|Symetra
+# added 2026-10-08 by the agent: Common Crawl CC-MAIN-2026-39 (myjobs.adp.com); one site per ADP organisation (orgoid), named from its clientName, 210 jobs listed
+thegoodmangroupexternalcs|The Goodman Group
+thelegalaidsociety|The Legal Aid Society
+tmhcareers|Toyota Material Handling
+tnacareers|Toyo Tire North America
+triumphcareers|Triumph Foods
+usrenalcareexternalcx|U.S. Renal Care
+vallenext|Vallen
+vnbcareers|Valley National Bank
+wasteprocareers|Waste Pro
+westloop|Suveto
+# added 2026-10-08 by the agent: Common Crawl CC-MAIN-2026-39 (myjobs.adp.com); one site per ADP organisation (orgoid), named from its clientName, 211 jobs listed
+williamsonhealthcareers|Williamson Health
+ymcapkccareers|YMCA of Pierce & Kitsap Counties
+ymcasvcareers|YMCA of Silicon Valley
+
+# Added 2026-09-28: boards found on employers' own websites (US colleges from IPEDS; impact-sector organisations from Wikidata), read through the scraper's endpoint and checked for noindex, Content-Signal and the employer's terms first.
+udmercycareers|University of Detroit Mercy
+facultyandstaffmaryvilleuniversityexternalcs|Maryville University of Saint Louis
+adjunctmaryvilleuniversityexternalcs|Maryville University of Saint Louis
+maryvilleustudentemploymentopportunities|Maryville University of Saint Louis
+
+# From Common Crawl, 2026-09-28: each site's requisitions checked (open jobs) and preflighted. Names from each site's ADP settings, checked by hand (site titles like 'Site' or 'Store' replaced with the employer's name); ADP's own, test, internal and LinkedIn-channel sites left out.
+800flowerscareers|1-800-Flowers.com
+800flowersseasonalcareers|1-800-Flowers.com
+academybank|Academy Bank
+acadiancompanies|Acadian Companies
+acadiantotalsecurity|Acadian Total Security
+accesscorpcareers|Access Information Services
+accruitcareers|Accruit
+acfordcareers|Cavender Ford & Polaris
+acmefreshexternalcareercenter|Acme Fresh Market
+afniexternalcareers|Afni
+agbinvestigativeservices|AGB Investigative Services
+ahcexternalsite|AHC Hospitality
+ahscareers|Automated Health Systems
+aiu|American Intercontinental University
+alicartcareers|Alicart
+amnav|AmNav
+andyfrain|Andy Frain Services
+armedforcesbank|Armed Forces Bank
+asarco|Asarco
+asmexternalcareersite|ASM Research
+associacareers|Associa
+associated|The Raymond Corporation
+associatedmaterialsall|All Associated Materials
+associatedmaterialsinnovations|Associated Materials Innovations
+astellas|Astellas
+atiexternal|ATI Restoration
+atlanticshores|Atlantic Shores Nursing and Rehab
+atlascareersite|Atlas Roofing Corporation
+audidominioncareers|Audi Dominion
+audilubbock|Audi of Lubbock
+auduboncorporatecareers|Audubon Companies
+audubonfieldbasecareers|Audubon Companies
+augustagajobs|Augusta-Richmond County
+autocountrycbgcareers|Cavender Auto Country CBG
+babcockwilcoxcareers|Babcock & Wilcox
+bakercollegecareers|Baker College
+bayclubexternal|Bay Club
+bci|Blackstone Consulting
+bearcreekexternalcareers|Bear Creek
+belforfranchisegroup|Belfor Franchise Group
+bellbank|Bell Bank
+bioreference|BioReference
+bitcocareers|Bitco Insurance Companies
+boulevard|Boulevard Rehab
+bradycorp|Brady Corporation
+brcoffeejobs|Black Rock Coffee Bar
+brickyardhealthcare|Brickyard Healthcare
+brownandrootexternal|Brown and Root
+bulktransport|Bulk Transport Company
+burgerking|Dhanani Group
+butlertirecareers|Butler Tire
+cardonassociates|CarDon & Associates
+carlislecompanies|Carlisle Companies
+caseysstore|Casey's
+caseysstoresupportcenter|Casey's
+cassclay|Cass Clay
+catoolcareers|C&A Tool
+cavcadillaccareers|Cavender Cadillac of Lubbock
+cavendercarquest|CarQuest
+cavenderinterests|Cavender Auto Family Corporate
+cavendertoyota|Cavender Toyota
+cavlexuscareers|Cavender Lexus of Lubbock
+cccpartscareers|TruckPro
+ccgc|Cutter Creek Golf Club
+ccpcareers|Community Care Physicians
+centralbancompany|Central Bancompany
+championaerospace|Champion Aerospace
+charterschoolsusa|Charter Schools USA
+chcwcareer|Tire Discounters
+chipsautoglass|Chip's Autoglass
+churchmutual|Church Mutual Insurance, S.I.
+cjkjobs|CJK Group
+clarkdietrichcareers|ClarkDietrich
+cmacareers|Associa
+cmpcareers|Cleveland Metroparks
+collegeofcentralfloridaexternalcs|College of Central Florida
+columbiaexternalcareersite|Columbia Distributing
+constellationinsurancecareers|Constellation
+constelliscareers|Constellis
+coushattajob|Coushatta
+creamlanddairy|Creamland Dairy
+crestview|Crestview Rehab
+csdentalext|Carestream Dental
+ctu|Colorado Technical University
+dataaxle|Data Axle
+dataaxleindia|Data Axle India
+dbucareers|Dallas Baptist University
+denverwaterexternalcs|Denver Water
+dfa|Dairy Farmers of America
+didlakecareers|Didlake
+dioceseoforangecareers|Diocese of Orange
+dioceseofvenicecareers|Diocese of Venice
+dionspizzaexternalcareercenter|Dion's Pizza
+directtravel|Direct Travel
+directtravelcanada|Direct Travel
+dodi|Diamond Offshore Drilling
+dousmancs|Landmark Student Transportation
+dtgexternal|Downtown Grand Las Vegas
+eastersealsmidwest|Easterseals Midwest
+eccdenvercollegeofnursing|Denver College of Nursing
+eccedaff|Education Affiliates
+ecsfederal|Everforth ECS
+edenhealthexternalcs|Eden Health
+elwyn|Elwyn
+everbank|Everbank
+extcsskbatteryam|SK Battery America
+exterity|Exterity
+externalmosaic|Mosaic
+fcajobs|Fellowship of Christian Athletes
+fedex|FedEx Supply Chain
+fmgexternaljobs|Fincantieri Marine Group
+fmindustries|FM Industries
+fnbtandfcbcareers|First National Bank Texas
+fordokccareers|Cavender Ford of OKC
+fortis|Fortis College
+fortwalton|Fort Walton
+foundationpartners|Foundation Partners Group
+fsbuilderresources|FS Builder Resources
+gcfs|Garden City Food Services
+ghemmco|GHEMM Company
+ghirardelli|Ghirardelli Chocolate Company
+gnc|GNC
+goldenchickcareers|Golden Tree Restaurants
+gpaexternalcareers|Georgia Ports Authority
+granitecareers|Granite Telecommunications
+granitecitycareers|Granite City Food & Brewery
+guidewellsourcejobs|GuideWell Source
+guitarcenterexternal|Guitar Center
+haecareers|Helena Agri-Enterprises
+hautdeuextcs|Hendrickson
+hcanextcs|Hendrickson
+hccexternal|Crystal Clean
+heartland|HeartLand
+heimatexternal|RSG Group
+hendrickson|Hendrickson
+henrybroch|Henry Broch Foods
+heritagecareersite|Heritage Grocers Group
+heritagelandscapeservices|Heritage Landscape Services
+herocareers|Hero Practice Services
+hhhn|Hudson Headwaters Health Network
+hlmlandscapeservices|HLM Landscape Services
+hmexextcs|Hendrickson
+hmsacareers|Hawaii Medical Service Association
+hobackemploymentcenter|Jackson Hole Mountain Resort
+hoshizakiexternalcx|Hoshizaki America
+hunterscreek|Hunters Creek
+huntregional|Hunt Regional Healthcare
+iemcareers|IEM
+illumifinexternalcareers|illumifin
+infocisionexternal|InfoCision
+infocisionexternalwah|InfoCision
+jarnikcs|Landmark Student Transportation
+jhrlemploymentcenter|Jackson Hole Mountain Resort
+jmllandscape|JML Landscape
+johnsoncs|Landmark Student Transportation
+joinaegvision|AEG Vision
+jsmcareers|Jacent
+jt4currentopeningscx3|JT4
+jwm|JW Mills Management
+keesenlandscape|Keesen Landscape
+kimballcareers|Kimball International
+kimptonhotelsandrestaurantscareers|Kimpton Hotels & Restaurants
+kmmboonville|Kawasaki Motors Manufacturing
+kmmmaryville|Kawasaki Motors Manufacturing
+kmwcareers|Kimball Midwest
+knowles|Knowles
+kochfoods|Koch Foods
+laidlawcarrier|Laidlaw
+landscapeconcepts|Landscape Concepts
+landscapeservices|Landscape Services
+landscapeservicesgroup|Landscape Services Group
+leachcorp|Leach International
+leadeccareers|Leadec Corp
+libertyenergyservices|Liberty Energy Services
+lottehotelsusajobs|Lotte Hotels
+lucasmilhauptcareers|Lucas Milhaupt
+maslowmedia|Maslow Media
+mcphs|Massachusetts College of Pharmacy and Health Sciences
+medicana|Medicana Nursing
+merakeycareers|Merakey
+mercedeslubbock|Mercedes-Benz of Lubbock
+mercedesmidland|Mercedes-Benz of Midland
+meritlandscapeoftexas|Merit Landscape of Texas
+meritlandscapesolutions|Merit Landscape Solutions
+mesaexternal|Mesa Air Group
+metalsusacareers|Metals USA
+midcocareers|Midco
+midlandsubaru|Subaru of Midland Odessa
+millermfgcareersite|Frandsen Corporation
+mlccareers|HBM Holdings
+modex|ModeX
+mohelacareers|MOHELA
+monroerehab|Monroe Rehab
+mticareers|MTI
+nandosrestgroup|Nando's
+nhbbcareers|NHBB
+nittotire|Nitto Tire
+northforkmonocasinocareers|North Fork Mono Casino
+northwoodretail|Northwood Retail
+npgexternalcareers|News-Press & Gazette Company
+nspcexternal|National Spine and Pain Centers
+ocalaoaks|Ocala Oaks Rehab
+omroncareerexternal|Omron
+opko|OPKO Health
+opryentertainment|Opry Entertainment Group
+orangecity|Orange City Nursing
+pacecareers|Pace Analytical Services
+palmcity|Palm City Nursing
+pe|Phillips Enterprises
+pec|Perdoceo Education Corporation
+pennengineering|Penn Engineering
+pennoniexternalcareers|Pennoni
+peoplescs|Landmark Student Transportation
+petiqcorp|PetIQ
+pfs|Palmetto Food Services
+ph|Peach House
+pictureshop|Picture Shop
+pinellaspoint|Pinellas Point
+pipglobalsafetycareers|PIP Global Safety
+plastechcareersite|Frandsen Corporation
+plymouthrock|Plymouth Rock Assurance
+powerback|Powerback Rehab
+prattexternalcareersite|Pratt Industries
+primecareers|Prime Communications
+primesourceexternalcareers|PrimeSource Building Products
+purposecareexternalsite|PurposeCare
+qualitycare|Quality Care
+racbrandsexternal|RAC Brands
+raymondcentralcareers|Heubel Shaw
+raymondstorageconcepts|Raymond Storage Concepts
+raymondwestnorth|Raymond Handling Concepts Corp
+rcymcaexternal|River Crossing YMCA
+remingtonhotelscareers|Remington Hotels
+rhfs|Rolling Hills Food Services
+ridenowpowersports|RideNow Powersports
+rivervalleyrehab|River Valley Rehab
+rkkcareers|RK&K
+rlgcareers|Resource Label Group
+roarklandscape|Roark Landscape
+ruan|Ruan
+safetymanagementsystems|Safety Management Systems
+saludecareers|Salude
+santaritalandscaping|Santa Rita Landscaping
+sarasotapoint|Sarasota Point Rehab
+scentispherecareers|Scentisphere
+sdgecareers|SDG&E
+semprainfcareers|Sempra Infrastructure
+sentinelcareers|Sentinel Real Estate
+sharpslandscaping|Sharp's Landscaping
+shellmobilityandconvenience|Texas Petroleum Group
+shook-careers|Shook, Hardy & Bacon
+signaturelandscape|Signature Landscape
+skyrivermyjobs|Sky River Casino
+smithandwessoncareers|Smith & Wesson
+smshc|SMS Holdings
+socalgascareers|SoCalGas
+solisexternalcareersite|Solis Mammography
+soroc|Soroc
+ssacareers|SSA Marine
+ssfcucareers|Security Service Federal Credit Union
+stevemaddencareers|Steve Madden
+sunnybrookrehab|Sunnybrook Rehab
+superstarcarwash|Super Star Car Wash
+talcareers|Toyota Automated Logistics
+talentcommunitytrinitysolar|Trinity Solar
+tecometireland|Tecomet Ireland
+tecometmalaysia|Tecomet Malaysia
+tecometuk|Tecomet United Kingdom
+tecometunitedstates|Tecomet United States
+tirediscounters|Tire Discounters
+tlgcareers|The Larson Group
+tmgextcs|The Millennium Group
+togetherwecancareers|AC Employment
+topcarelandscape|Top Care Landscape
+totalenvironment|Total Environment
+townsqcareers|TownSq
+toyotaliftnw|Toyota Lift NW
+tpxcareers|TPx Communications
+treyburnrehab|Treyburn Rehab
+trinityservicesinc|Trinity Services, Inc.
+truckprocareers|TruckPro
+tulaskitchenexternalcareercenter|Tula's Kitchen
+tuskawillanursing|Tuskawilla Nursing
+unitedgroundexpressexternal|United Ground Express
+useleccareers|US Electrical Services
+utzexternalcareer1|Utz Brands
+valiantexternalcareersite|Valiant Integrated Services
+vandbci|Vaughn and BCI
+venablebluecareers|Venable LLP
+verdego|VerdeGo
+versovacareers|Versova
+vetteralliancecareers|Vetter Senior Living
+vetterbrokenbow|Vetter Senior Living
+vettergrandislecareers|Vetter Senior Living
+vhshomeoffice|Vetter Senior Living
+virginlvcareers|Virgin Hotels Las Vegas
+vlscareers|VLS Environmental Solutions
+voaohincareers|Volunteers of America Ohio and Indiana
+volarehealth|Volare Health
+vslcareers|Vetter Senior Living
+wabashcareers|Wabash
+walserjobs|Walser Automotive Group
+websteruniversity|Webster University
+wesbancocareers|WesBanco
+westlibertyfoodscareers|West Liberty Foods
+whitsonsculinarygroup|Whitsons Culinary Group
+winberiesprinceton|Winberie's Princeton
+winchesterinterconnect|Aptiv
+wingatelivingcareers|Wingate Living
+winwastejobs|WIN Waste Innovations
+wispakcareers|Wis-Pak
+work-for-archdiocese-of-los-angeles|Archdiocese of Los Angeles
+wpbeveragescareers|WP Beverages
+wsacareers|West Star Aviation
+wwtexternalcareersite|World Wide Technology
+yamahaexternalcareersite|Yamaha Motor
+youngbrothers|Young Brothers
+zebulonrehab|Zebulon Rehab
+zumiezhomeoffice|Zumiez
+zumiezstores|Zumiez
+
+# From IRS Form 990 open data (US nonprofits with 100+ staff in health, education, social and community services, disability, veterans and environment), 2026-09-28: each board checked through its scraper's endpoint and preflighted. Names are the platform's own, or checked by hand against the platform (a nonprofit's site sometimes links another organisation's jobs); student, staff-only and test boards left out.
+brc|Bowery Residents' Committee
+gaudenzia|Gaudenzia
+ccchicagocareers|Catholic Charities of the Archdiocese of Chicago
+spurwink|Spurwink Services
+fingerlakes|Finger Lakes Health
+archcarecareers|ArchCare
+villasseniorcarecareers|Villas Senior Care
+heritagecareers|Heritage Operations Group
+
+# From Wikidata (CC0): organisations with 1,000+ employees and a website, 2026-09-28: each board checked through its scraper's endpoint and preflighted (employers whose terms forbid bots or reuse left out); names checked by hand against the platform; staff-only portals and sites that repeat a listed site left out.
+altafibercareers|Altafiber
+claritevcareers|Claritev
+
+# From B Corp/EU register, IRS nonprofits, listed companies and colleges, 2026-09-28: each board checked and preflighted; names from the platform or checked (Oracle sites, ADP settings, Lever/Ashby/Greenhouse boards).
+stclaracastlecareers|Heritage Operations Group
+ucarecareers|UCare Minnesota
+fossmaritime|Foss Maritime
+americanwoodmarkcareerscollegeportal|American Woodmark
+hawaiiantelcomcareers|Hawaiian Telcom
+lincolntech|Lincoln Tech
+nadc|Lincoln Tech
+pepboyscareers|Pep Boys
+mercurysystemscareers|Mercury Systems
+murphyusa|Murphy USA
+matthewsintljobs|Matthews International Corporation
+taherjobs|Taher
+
+# Banks (FDIC BankFind, public domain), 2026-09-29: each board checked and preflighted; names from the platform or FDIC, checked.
+academybankcareers|Academy Bank
+armedforcesbankcareers|Armed Forces Bank
+
+# Wikidata charities, co-ops, foundations and NGOs (CC0)
+dfatalentcommunity|Dairy Farmers of America
+
+# Research organisations from the Research Organization Registry (CC0), tier A
+washingtonradiologyexternalcs|Washington Radiology
+
+# Wikidata businesses with 2+ Wikipedia links and a website (CC0)
+giiiretailcareers|G-III Apparel Group
+goldsgymexternal|Gold's Gym
+svpjobs|SVP Worldwide
+belforusa|BELFOR Holdings
+algagamericas|Alamo Group
+vitrocareers|Vitro Flat Glass
+raymourotp|Raymour and Flanigan
+pcrichard|P.C. Richard & Son
+
+# Research organisations from the Research Organization Registry (CC0), tier B
+scoularcareers|The Scoular Company
+
+# Wikidata public companies, companies and enterprises with a website (CC0), part 1
+1ffccareers|1st Franklin Financial Corporation
+
+# Wikidata government agencies and municipalities (CC0)
+sandiegometro|San Diego Metropolitan Transit System
+
+# Wikidata public companies, companies and enterprises with a website (CC0), part 2
+kearfott|Kearfott
+
+# Research organisations from the Research Organization Registry (CC0), tier C
+lighteracareers|Lightera
+tecometfrance|Tecomet
+astronautics|Astronautics Corporation of America
+conair|Conair
+pipestonecareers|Pipestone
+
+# Wikidata businesses with a website (CC0), part 3
+belletire|Belle Tire
+
+# Wikidata businesses with a website (CC0), part 4
+maximcranecareers|Maxim Crane Works LP
+nextcare|NextCare Urgent Care
+nextcareprovider|NextCare Urgent Care
+
+# Nonprofits, nursing homes, colleges and clean-energy contractors from city and state open-data directories
+metrowest|Southern Healthcare Management
+parkviewrehab|Southern Healthcare Management
+bonifay|Southern Healthcare Management
+tiffanyhall|Southern Healthcare Management
+rivierapalms|Southern Healthcare Management
+jacksonville|Southern Healthcare Management
+bayshorepointe|Southern Healthcare Management
+northdalerehab|Southern Healthcare Management
+macclennynursing|Southern Healthcare Management
+boyntonbeach|Southern Healthcare Management
+moultriecreek|Southern Healthcare Management
+arbortrail|Southern Healthcare Management
+portorange|Southern Healthcare Management
+bradenriver|Southern Healthcare Management
+
+# Mental-health and addiction treatment providers from SAMHSA's FindTreatment.gov (public domain)
+rcacareers|Recovery Centers of America
+llboexternalcareersite|Leech Lake Band of Ojibwe
+
+# (2026-09-29) small US nonprofits from IRS 990 e-file data (chunk 2 of 3)
+pathgroup|PathGroup

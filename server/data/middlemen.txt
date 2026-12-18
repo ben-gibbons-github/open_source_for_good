@@ -1,0 +1,1678 @@
+# Job boards, ad platforms, staffing agencies and feeds named as the employer of jobs that are other organisations (server/src/scraping/core/MiddlemanEmployers.ts).
+# A job whose ad plainly names its employer is filed under that employer; one whose ad names none stays under the middleman, except a feed job,
+# which has no name to show (Employer not named). One per line:
+#
+#   Name | kind [| Source]
+#
+# kind board: a job board, aggregator or ad platform; agency: a recruitment or staffing agency (its own recruiting and sales roles stay its own);
+# feed: hiring software, a feed, a placeholder or a template. Source limits a line to one scraper component; !Source to every other (an agency
+# career site that lists its staff jobs). A name with a staffing word (Staffing, Recruitment, Interim...) needs no line. Found by
+# python/employer_names.py and reviewed by hand (python/experiments/2026-10-02_employer_name_fixes.ipynb).
+
+Particulier Employeur | feed
+LTd | agency
+Jobgether | board
+Dynamics ATS | feed
+Paycom - ATS | feed
+jobs.lever.co - ATS | feed
+TravelNurseSource | board
+Appcastenterprise | board
+HOUSE OF RECRUITMENT SOLUTIONS BV | agency
+ADECCO MEDICAL | agency
+Aerotek | agency
+Synergie | agency
+Start People | agency
+GI GROUP S.P.A. | agency
+KONVERT HR NV | agency
+Adecco | agency
+mercor | agency
+YO AI Labs | agency
+Actalent | agency
+My Premium Consulting | agency
+Manpower | agency
+MANPOWER FRANCE | agency
+FORUM JOBS NV | agency
+Hays Specialist Recruitment Limited | agency
+TEKsystems | agency
+Accent | agency
+Gojob | agency
+Insight Global | agency
+JOBZ NV | agency
+ITOL Recruit | agency
+Quess Corp | agency
+Pulse Healthcare | agency
+CRIT INTERIM | agency
+Crit | agency
+Appel Medical | agency
+LGA HR NV | agency
+ADECCO FRANCE | agency
+AIB NV | agency
+Jobot | agency
+Proman | agency
+Collective.work | board
+Academics | agency
+Virtual Vocations Inc | board
+Robert Half | agency
+VIVALDIS | agency
+NOEL FRANKLIN BV | agency
+VIVALDIS INTERIM NV | agency
+Acestack | agency
+Liquid Personnel | agency
+ACCENT CONSTRUCT NV | agency
+ADEQUAT INTERIM | agency
+ACCENT Jobs For People NV | agency
+Valor Capital Group | board
+TowardJobs | agency
+Aston Carter | agency
+ADECCO PERSONNEL SERVICES NV | agency
+Pavago | agency
+SaidGig | board
+Sonsoft | agency
+JobFIXers NV | agency
+LE MERCATO DE L EMPLOI | agency
+Tradewind Recruitment | agency
+eFinancialCareers | board
+FORUM JOBS LOMMEL NV | agency
+Socket | feed
+gpac | agency
+Huzzle | agency
+Konvert Interim | agency
+ACTIEF CONSTRUCT NV | agency
+PARTNAIRE | agency
+The Legists | board
+LA CENTRALE D'APPELS ET TELECOMMUNICATIO | agency
+VIND NV | agency
+Samprasoft | agency
+Bluebird | feed
+Randstad Belgium NV | agency | !Workday
+Software Technology Inc | agency
+Targeted Talent | agency
+Genuine Search Group | agency
+Ernest Gordon Recruitment Limited | agency
+La Solution Médicale | agency
+IT Career Switch | agency
+Actief Interim NV | agency
+ISCOD | agency
+SynergisticIT | agency
+Lifelancer | board
+Gotham Enterprises Ltd | agency
+GreenLife Healthcare Staffing | agency
+Rise Technical Recruitment Limited | agency
+FHF | board
+Schwertfels Consulting GmbH | agency
+Vivo HealthStaff | agency
+EXPERTNET TECHNOLOGIES SA | board
+Kreyco | agency
+ALTINEO | agency
+ATOUT TRAVAIL TEMPORAIRE | agency
+US Government Jobs | board
+JobLink BV | agency
+G2 Legal Limited | agency
+Aspire People Limited | agency
+Start People NV | agency
+FORUM JOBS | agency
+Tradesmen International, LLC | agency
+Artech | agency
+Prospero Teaching | agency
+Talent Trader Group | agency
+Meridial | agency
+Bath Concepts Independent Dealers | board
+Socket.dev | feed
+Solution SFT | agency
+Reeson Education | agency
+Michael Page Finance | agency
+FORUM JOBS BREE NV | agency
+C3 Trucking | agency
+Gramian Consulting | agency
+Kingfisher Recruitment BV | agency
+NorthPoint Search Group | agency
+20four7va | agency
+Winsearch | agency
+Absolute Jobs Oostende | agency
+Absolute Jobs | agency
+Eliassen Group | agency
+LE CABRH | agency
+Acara Solutions | agency
+Randstad professional | agency
+Infinity Quest UK | agency
+Penguin Recruitment Ltd | agency
+HARRY HOPE | agency
+PROMAN Agilitas NV | agency
+Asap.be | agency
+Next Job Abroad | agency
+Jobleads-US | board
+Fuku | agency
+Weekday AI | agency
+GovernmentJobs.com | board
+DN8 Solutions LTD | agency
+Jobtailor | board
+Mindlance | agency
+Aquila Rh | agency
+Sterk in Matches B.V. | agency
+Two95 International Inc. | agency
+PASSION WORKS! BV | agency
+EDITX BV | agency
+Motion Recruitment | agency
+Office Angels | agency
+Michael Page | agency
+ENGINEERING CONCEPTION MAINTENANCE | board
+Wyndy LLC | agency
+GECO RECRUTEMENT | agency
+LTD INTERNATIONAL | agency
+Uptalent.io | agency
+Clera | agency
+Workana | agency
+ITZU | agency
+Truelogic | agency
+Achil | agency
+Iziwork | agency
+Pragmatike | agency
+SYNERGIE BELGIUM NV | agency
+Cross Border Talents | agency
+3B Staffing LLC | agency
+Q jobs | agency
+Pareto | agency
+Job-Room | board
+TECHNICAL HR EXPERTS BV | agency
+ARCHIMED - CARRIERES SANTE | agency
+Apex Systems | agency
+Wing Assistant | agency
+FINVISORS BV | agency
+SRI Tech | agency
+asap.work | agency
+Infinity Jobs | agency
+J M Group Inc | agency
+Groupe JTI | agency
+Sitly | board
+Jobsbridge | agency
+Herewith Caregivers | board
+Purple Cow Recruiting | agency
+Intersources | agency
+Kforce | agency
+LADGOV CORPORATION | agency
+GrabJobs | board
+Omni Inclusive | agency
+GROUPE MORGAN SERVICES | agency
+Fed Group | agency
+TRIXXO JOBS BV | agency
+COTENTIN RH | agency
+Mercier Consultancy Group | agency
+PENSAERT & PARTNERS BV | agency
+Zachary Daniels | agency
+Kia Veterans Technician Apprenticeship Program (VTAP) | board
+Match West-Vlaanderen | agency
+SANTECH | agency
+Sage Haus | agency
+ABSOLUTE@WORK BV | agency
+Academic Work Sweden AB | agency
+System One | agency
+RemoteJobsOne | board
+DOMINO RH ACADEMY | agency
+Actief Construct Herentals | agency
+Express Employment Professionals Defunct | agency
+Syntricate Technologies | agency
+ManpowerGroup | agency
+ManpowerGroup Colombia | agency
+HAN Staffing | agency
+AUGUSTIN NOHA | agency
+JobLink | agency
+Randstad Construction & Property | agency
+Harnham - Data & Analytics Recruitment | agency
+HMG Careers | board
+ScaleJet | agency
+OLYDES | agency
+ASTORIA RECRUTEMENT | agency
+FeldCare Connects | agency
+Taxtalente.de | agency
+Actief Construct Turnhout | agency
+Quality Jobs@work BV | agency
+INTERACTION | agency
+Openkyber | agency
+Delan Associates, Inc | agency
+TEMPORIS | agency
+Hays | agency
+COMPETENCES + INTERIM | agency
+Jobs for Humanity | board
+Remote | feed
+LHH Recruitment Solutions | agency
+Spade Recruiting | agency
+MENWAY EMPLOI | agency
+Kimmel & Associates | agency
+AMN Healthcare | agency | !Workday
+NavitasPartners | agency
+Connectt Travail Temporaire | agency
+Pacifica Continental | agency
+Essel | agency
+CyberCoders | agency
+TRIXXO Jobs | agency
+Saxon Global | agency
+Eram Talent | agency
+PEAKH | agency
+UNIQUE NV | agency
+DaJobs NV | agency
+Leverdemo 8 | feed
+Robert Walters | agency
+Weekday | agency
+KARE | agency
+CAMO GROUPE | agency
+TechDigital Group | agency
+RiseMe | board
+Nextep HR | agency
+Match Oost-Vlaanderen | agency
+LET'S WORK BV | agency
+Alexander James Recruiting Ltd. | agency
+XTRA Interim NV | agency
+Jobcase | board
+ISMIRA Recruitment Agency | agency
+Querentia | agency
+PIMENT INTERIM | agency
+Addison Group | agency
+YOUSCHOOL | agency
+D2B | agency
+Ladder | agency
+Mediix | agency
+Next Ventures | agency
+SD Worx Jobs | agency
+Gi Group France | agency
+Trenkwalder Personaldienste | agency
+MICHAEL PAGE INTERNATIONAL (BELGIUM) | agency
+NOEL FRANKLIN | agency
+Everstar (everstar.in.ua) | agency
+MLee Healthcare Staffing and Recruiting, Inc | agency
+MY Humancapital GmbH | agency
+PradeepIT Consulting Services Pvt Ltd | agency
+Cynet Health | agency
+Aya Healthcare | agency
+TheHiveCareers | agency
+Domino's Franchise | feed
+Metz emploi | agency
+LHH | agency
+TALENTS GROUPE | agency
+RIT Solutions | agency
+ADEQUAT INTERIM ET RECRUTEMENT | agency
+ASAP.be NV | agency
+AMELICE CONSEIL | agency
+Crossing Hurdles | agency
+Kforce Technology Staffing | agency
+Actief Construct Gent | agency
+ACTIEF JOBMADE | agency
+Cloud Analytics Technologies LLC | agency
+CTRL-F NV | agency
+RANDSTAD INHOUSE | agency
+E-Solutions | agency
+Aura Personal AB | agency
+Remedy Recruitment Group | agency
+PROMAN 229 | agency
+Hirehangar | agency
+Astra North Infoteck Inc. | agency
+Randstad Education | agency
+Alex Staff Agency | agency
+TEMPORIS FUNDATION | agency
+Avomind | agency
+DAENENS JOBS & INTERIM BV | agency
+vTech Solution | agency
+Brook Street | agency
+Placements24 | board
+SAPSOL Technologies Inc | agency
+TRIANGLE SOLUTIONS RH | agency
+SOLIX BV | agency
+BCG Attorney Search | agency
+Apptad Inc | agency
+Dynamic Jobs BV | agency
+Go RH | agency
+ENTHALPIA RHONE ALPES | agency
+Mercier Consultancy | agency
+Remote Talent LATAM | agency
+Triage Staffing | agency
+StudentConsulting Sweden AB (publ) | agency
+DLSI | agency
+Kingfisher Recruitment | agency
+Hill Minimal 112022 | feed
+Mercato de l'emploi | agency
+TradeJobsWorkForce | board
+DBA Web Technologies | agency
+TEKsystems c/o Allegis Group | agency
+UPTOO | agency
+CloudDevs | agency
+FAKTOR BV | agency
+JobFIXers Construct NV | agency
+United IT | agency
+Anyone AI | agency
+My3Tech Inc | agency
+Temporis Pont Audemer | agency
+AGO CONSTRUCT NV | agency
+Momenti | feed
+APEX SERVICES BV | agency
+Fab Group | agency
+Friday Recruitment | agency
+Staff Financial Group | agency
+Keylent Inc | agency
+Latitudeinc | agency
+ATOMS Careers page | board
+Rinvio | agency
+Absolute Jobs Roeselare | agency
+Actief Construct Waregem | agency
+VITALIANS | agency
+Belcan | agency
+Matchtech | agency
+Manpower (Belgium) NV | agency
+Tab med GmbH | agency
+TEMPO-TEAM NV | agency
+PAGE INTERIM (BELGIUM) NV | agency
+Elevation Recruitment Group | agency
+SYNERGIE Personal Austria | agency
+ROCK ONE BV | agency
+Saratoga Medical Center | agency
+Top Support Nederland BV | agency
+Asteria HR Group BV | agency
+Noir | agency
+ClifyX | agency
+Exasoft Pte Ltd | agency
+HireHawk | agency
+AUSTIN BRIGHT BV | agency
+Actief Construct Ieper | agency
+Vanguard-IP | agency
+QED Legal | agency
+Aureol Global Connections | agency
+Wallace Hind Selection | agency
+Ampcus | agency
+HIKINEX | agency
+Surge Staffing | agency
+AUREIS FORMATION | agency
+OnHires | agency
+Uniflex AB | agency
+SPONSOR RH | agency
+Adéquat Belgium NV | agency
+VDart Inc | agency
+Match Digital Talent Hunters | agency
+Paylocity | feed
+CompHealth | agency
+Yellowstone Local | agency
+speakit | agency
+Young World Physical Education | feed
+SST Direct | agency
+LYNX RH | agency
+SELECT HUMAN RESOURCES NV | agency
+24/7 drive BV | agency
+Manpower Servicios Integrales | agency
+GEZIM INTERIM | agency
+Actief Construct Torhout | agency
+Liberty Personnel Services, Inc. | agency
+Experis | agency
+Wolfson Recruitment BV | agency
+Absolute Jobs Gent | agency
+NEXTGEN RH | agency
+JoberGroup | agency
+Brandon James Ltd | agency
+Elwood Staffing | agency
+Eezy Henkilöstöpalvelut Oy | agency
+IntelliPro Group Inc. | agency
+Temporis Nancy | agency
+Intelliswift | agency
+British American Household Staffing | agency
+TechBiz Global GmbH | agency
+HOUSE OF TALENTS | agency
+Mitchell Maguire | agency
+SCIENTECH Intérim | agency
+Judge Group, Inc. | agency
+Veterankraft AB | agency
+SF Partners | agency
+Argyle Infotech | agency
+Spectrum Healthcare Resources | agency
+eTeam | agency
+SYNERGIE CARE | agency
+SANTAIS LEA | agency
+WORKR P & O BV | agency
+Wulff Works Oy | agency
+US Tech Solutions | agency
+Quality Jobs @ Construct NV | agency
+Michael Page Business Support | agency
+Vaco | agency
+Pioneer Selection Ltd | agency
+Katalyst HealthCares & Life Sciences | agency
+The Supply Register Ltd | agency
+DGE INTERIM | agency
+Scale Army | agency
+Volga Partners | agency
+The Archetype Strategy | agency
+Compunnel | agency
+Akaasa Technologies | agency
+Lernia Bemanning AB | agency
+TIWAZ CONSEIL | agency
+Actief Construct Houthalen | agency
+SGS Consulting | agency
+RANDSTAD CONSTRUCT NV | agency
+USM Systems | agency
+Clough AMEC. | feed
+Hudson Manpower | agency
+Itzu Jobs NV | agency
+Integrated Resources | agency
+Experis AB | agency
+Jose Merciline | feed
+United States Digital Space LLC | board
+Diverse Lynx | agency
+Akkodis | agency
+NEW NET 3D | board
+Bolt.Works Oy | agency
+Tetranergy Business School Réunion | agency
+teampool personal service | agency
+Acorn by Synergie | agency
+Apex Informatics | agency
+ACTIEF CONSTRUCT | agency
+Morgan Hunt Recruitment | agency
+ACTIRIS | board
+Adecco Sweden Aktiebolag | agency
+The Portfolio Group | agency
+Angel City VA | agency
+AA2IT | agency
+Randstad Care | agency
+Berry Recruitment | agency
+Robert Half BV | agency
+JOBUP BV | agency
+LANDES INTERIM | agency
+We and Work CV | agency
+IntelyCare | board
+DE PILOTEN BV | agency
+System Canada Technologies | agency
+Lorven Technologies | agency
+GROUPE PARTNAIRE | agency
+Keller Executive Search | agency
+Adjusting Appointments Limited | agency
+Vivaldis Interim | agency
+K.A. Recruiting | agency
+LES INTERIMAIRES PROFESSIONNELS INDUSTRI | agency
+Decircle | agency
+We Power America | agency
+Axiom Talent Platform | agency
+Princeton Staffing Solutions | agency
+Advanced Resource Managers Limited | agency
+Fusion Medical Staffing | agency
+Example Corp | feed
+POWERSERV Austria | agency
+Spectraforce Technologies | agency
+Trucking People | agency
+Staffing the Universe | agency
+Sanderson | agency
+Kruger NearShore LLC - Rekluti | agency
+US Department of War | feed
+DISCIPLINA | agency
+ManpowerGroup Global, Inc. | agency
+eNL Legal Recruitment | agency
+Medical Solutions | agency
+Georgia IT Inc | agency
+Direct Counsel | agency
+CAVA - IQLA - ISCA | feed
+Cogent Analytics | agency
+Mestarit Henkilöstöpalvelut Oy | agency
+ADP | feed
+FocusKPI | agency
+AceStack LLC | agency
+Talentus | agency
+ANGEHEUERT GmbH | agency
+ACTIEF INTERIM | agency
+NPAworldwide | agency
+Yantran LLC | agency
+Atlean World | agency
+Nashville Public Radio | feed
+Let's Work | agency
+Techforce Personnel | agency
+IMPACT NV | agency
+Keller Williams/CA Realty Training | board
+Cornerstone OnDemand | feed
+Ago Jobs & HR | agency
+Xcellink Pte Ltd | agency
+Phase2 Technology | feed
+Kids For The Future | feed
+DLM Pro | agency
+Yochana | agency
+Host Healthcare | agency
+rated traders ltd | agency
+Inabia Software & Consulting Inc. | agency
+Blue Recruitment Personnel Ltd. | agency
+MICHAEL PAGE ADVERTISING | agency
+GROUPE IGF | agency
+AQUILA RH PILOTE | agency
+VTS Consulting BVBA | agency
+Path Arc | agency
+Forums Talents Handicap | board
+Unlimited Instruction | agency
+Recutify Inc. | agency
+Temporis Valence | agency
+Actief Interim Turnhout | agency
+Kasmo Global | agency
+HEALTHCARE RECRUITMENT COUNSELORS | agency
+ARTUS INTERIM TOURS | agency
+Recruiting from Scratch | agency
+AXE RESSOURCE FORMATION | agency
+Bright Plus NV | agency
+Actief Construct Beveren | agency
+Hunt St | agency
+Careerswift | agency
+AKZENTE Personal | agency
+hands.on | agency
+GCB Recruitment | agency
+Skalbach GMBH | agency
+Yolk Recruitment Ltd | agency
+TALENTBOXX BV | agency
+SILKHOM SAS | agency
+Ikett Personalpartner AB | agency
+Mediness | agency
+Job Expert NV | agency
+Randstad AB | agency | !Workday
+Kraftsam Rekrytering & Bemanning AB | agency
+Viva Bemanning AB | agency
+Kaav Inc. | agency
+Shorterm Group | agency
+robusta | agency
+TeacherActive | agency
+Angard Staffing | agency
+AGEPAC | agency
+Actual Talent | agency
+Kelly Services | agency
+Salmonjobs | board
+US Gov Careers | board
+Gleeson Recruitment Group | agency
+Consortia | agency
+Friday Väst AB | agency
+talentpluto | agency
+VP, INC | agency
+Absolute Jobs Kortrijk | agency
+Pinnacle Group | agency | !Workday
+Truck with Jed Logistics | agency
+Manpower Group Inc. | agency
+Venn Group | agency
+Tenth Revolution Group | agency
+Almia AB | agency
+Navtech | agency
+Absolute Jobs Eeklo | agency
+Domino RH - Médicare Saint-Etienne | agency
+Creative Financial Staffing | agency
+Paired | agency
+LanceSoft | agency
+Hays France | agency
+The Judge Group | agency
+Supplemental Health Care | agency
+Ochotnicze Hufce Pracy | board
+Gramian Consulting Group | agency
+EROS Technologies | agency
+Orion Placement | agency
+Pontoon | agency
+VBeyond | agency
+Skillforce | agency
+HR GO Recruitment | agency
+RANDSTAD SERVICIOS LTDA | agency | !Workday
+Time Recruitment | agency
+Job Bridge Global | agency
+Food Talents BV | agency
+Purple Hires Inc | agency
+Tecjobz West-Vlaanderen | agency
+PHI-RH | agency
+VIVALDIS CONSTRUCT NV | agency
+Express Employment Professionals | agency
+Remote Recruitment | agency
+NIKKI HANSENS & CO | agency
+PARKER INTERIM | agency
+Herewith Inc. | agency
+Leap Brands | agency
+MedPro Healthcare Staffing | agency
+DAENENS JOBS & INTERIM | agency
+Framtiden i Sverige AB | agency
+APP'INES | agency
+ACCENT CONSTRUCT | agency
+TotalMed RN | agency
+Turing | agency
+Assist World | agency
+Healthforce | agency
+Wellthy Care Network | board
+EQR | feed
+Perfict Global, Inc. | agency
+Randstad Digital | agency
+Lokki Henkilöstöpalvelut Oy | agency
+Bullseye Uitzendbureau | agency
+MaxAccelerate | agency
+Hackajob | board
+GLOBE DIFFUSION | agency
+DUO VENANDI | agency
+F-Prime Capital | board
+ME AND MY BOSS | agency
+Zen Educate | agency
+LA RISORSA UMANA.IT S.R.L. | agency
+Workstream | feed
+Info Way Solutions | agency
+KMC Solutions Inc | agency
+Phenom People | feed
+SELECT T.T. | agency
+WolfTrek Corp | agency
+Exchange Street Claims & Financial Services | agency
+Only Data Entry | feed
+Affinity Executive Search | agency
+Royal Ocean Marine | agency
+Hunting Lebanese | feed
+FlexCare | agency
+Typeform | feed
+INFINITY JOBS BV | agency
+Jonathan Lee Recruitment | agency
+Shadow Light Studios | agency
+Invictus People | agency
+CYNET SYSTEMS | agency
+Hearing Healthcare Recruiters, LLC | agency
+Ambition Europe Limited | agency
+Morgan McKinley | agency
+Concord IT Systems | agency
+Temporis Toul | agency
+R2T INDUSTRIE ET SERVICES | agency
+A & Associates | agency
+IPRACUJZDALNIE.PL SPÓLKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ | agency
+OCTOJOBS Personalmanagement | agency
+ICTJOB BV | board
+Staffmark Group | agency
+AWD Online | agency
+Right Talent Right Now | agency
+GLOBAL Jobs | agency
+CHAMPAGNE SANTE RH | agency
+Actalent Services | agency
+OneStaff Medical | agency
+Grace Federal Solutions LLC | agency
+IKIWAY | agency
+4P Consulting Inc. | agency
+JConnect Infotech | agency
+Bravura Sverige AB | agency
+hekro Personalservice | agency
+Simplex Bemanning AB | agency
+SUP INTERIM | agency
+TKL FORMA | agency
+MTrec Recruitment | agency
+RESEAU TALENTS | agency
+ATH FORMATION | agency
+ACS Recruitment Solutions Ltd | agency
+Pro-Finance | agency
+STUDENT | feed
+Clients Blackbox, Inc. | agency
+KS Consulting Belgium BV | agency
+China Global Connections | agency
+Labor Finders | agency
+Nordic Investin Group Aktiebolag | agency
+OUTREMER ACADEMY | agency
+Valce Talent Solutions | agency
+Lancesoft Inc | agency
+Idealforce | agency
+Morson Edge | agency
+Essential Employment | agency
+Genesis10 | agency
+Postal Recruiters | board
+Bamboo Works | agency
+Omega Solutions Inc | agency
+Client of Manpower | feed
+Pure Resourcing Limited | agency
+Owen Daniels | agency
+Sequoia Connect | agency
+Knack Solutions | agency
+Rehire | agency
+Bonsai Rehab | agency
+PROAVENIR RECRUTEMENT | agency
+PrideStaff | agency
+Maintec Technologies | agency
+Purple Drive | agency
+The Boutique COO | agency
+Pear VC | board
+Saviance | agency
+Sphere Digital Recruitment | agency
+SFE | board
+Hiring Drivers Now | agency
+1872 Consulting | agency
+Temporis Quimper | agency
+Glowi Jobs | agency
+Blue United Sourcing | agency
+RXinsider LTD. | board
+Atria Group | agency
+Stellent IT LLC | agency
+TekWissen LLC | agency
+DBB GROUP BV | agency
+Boardroom Appointments | agency
+New Day Executive Search | agency
+Impellam | agency
+QUALITEACH EDUCATION GROUP LTD | agency
+CONESSENCE | agency
+LES INTERIMAIRES PROFESSIONNELS TERTIAIR | agency
+MRINetwork Jobs | agency
+Medium | feed
+Ten Eleven Ventures | board
+Collabera | agency
+Fusion People Ltd | agency
+G2i | agency
+Client Server | agency
+RIT Solutions, Inc. | agency
+RGB Recruitment | agency
+Day Webster | agency
+Clear Legal & Financial Recruitment | agency
+Domino RH | agency
+Montico HR Partner AB | agency
+NearYou Sverige AB | agency
+Seasoned Recruitment | agency
+FORUM JOBS-FOOD-CONSTRUCT ROESELARE | agency
+Pyramid Consulting | agency
+TEAM EMPLOI | agency
+MRA Recruiting Services | agency
+MLabs | agency
+CHS Recruiting | agency
+Navstar | agency
+Exaways Corporation | agency
+Veracity | agency
+START&JOBS | agency
+Lago | agency
+Free-Work | board
+Agile Resources AB | agency
+Vaco by Highspring | agency
+Insite Public Practice Recruitment Limited | agency
+Macildowie Recruitment and Retention | agency
+Career Guidant | agency
+Magic | agency
+Cedent | agency
+Yoh | agency
+Eterni Sweden AB | agency
+LGA Engineering | agency
+Temporis Le Havre | agency
+Somewhere | agency
+MCS Group | agency
+Anson McCade | agency
+Qualify Nation Recruitment | agency
+Sales Focus Inc. | agency
+BENOIST STEPHANIE | agency
+Academic Work Finland Oy | agency
+Konnekt | agency
+4Recruitment Services | agency
+Anveta | agency
+HealthOp Solutions | agency
+ENITEQ NV | agency
+Next Level Business Services, Inc. | agency
+DERMAUT RECRUITMENT & SELECTION BV | agency
+10x Team | agency
+VIQU IT Recruitment | agency
+FLZR GmbH | agency
+Kyyba | agency
+JBM Médical | agency
+YES Your Excellent Staff Oy | agency
+Temporis Port-Jérôme-sur-Seine | agency
+Green Key Resources | agency
+Smartworking | agency
+Fairway Staffing Solutions | agency
+Satellite Office | agency
+ACTUA HAGUENAU | agency
+Unknown Planner | feed
+Selexions BV | agency
+GITEC HUMAN RESOURCES | agency
+Niyaa People | agency
+The Associated Engineers Group | board
+OCHO | agency
+Supply Staff Limited | agency
+Breitenfellner Personal | agency
+RED Global | agency
+Software Engineering, Data Science | feed
+Temporis Concarneau | agency
+USG Professionals | agency
+SSP STARK personal service | agency
+KWERY BV | agency
+Sofitex | agency
+StaffMill | agency
+Randstad Technologies | agency
+Jobfixers | agency
+Hire Overseas | agency
+Weatherby Healthcare | agency
+System One Holdings, LLC | agency
+GetMed Staffing | agency
+AppIQ Technologies | board
+Hackajob Ltd | agency
+Temporis Saint-Romain de Colbosc | agency
+Forgepoint Capital | board
+WIPA | agency
+LEIHIA | agency
+The Global Talent Co | agency
+Trucking Group UTAH | feed
+ISEAH FORMATION | agency
+Oscar Technology | agency
+Zortech Solutions | agency
+Nexus People | agency
+MOTIV INTERIM LA CLAYETTE | agency
+The Recruitment 2.0 Group | agency
+Trillium Staffing | agency
+MDA Edge | agency
+Aquent | agency
+Brooksource | agency
+Cedent Consulting | agency
+JF008 - Waregem Industry | agency
+Critical Nurse Staffing | agency
+ACTIEF INTERIM WAREGEM | agency
+Jobandtalent Sweden AB | agency
+Q Construct Dilsen-Stokkem | agency
+Bikeshift | agency
+INSTITUT FORMAT CARRIERES COMMUN VENTE | agency
+Netpace | agency
+Temporis Lorient | agency
+Expert Technology Services | agency
+Apt Resources | agency
+Jovie of CA, WA, and MN | agency
+Skill Sourcing BV | agency
+BEE'Z PRO | agency
+Jobmatch | agency
+FindCore | agency
+Pearl Talent | agency
+Teamified | agency
+Temporis Pont l'Abbé | agency
+SSC HR Solutions | agency
+Reliant Mission | agency
+Select HR | agency
+AHS Staffing | agency
+Rehire Solutions | agency
+Bennett & Game Recruitment | agency
+Mekdam Technical Services | agency
+WorkFit Medical | agency
+Jobway AB | agency
+WYSER S.R.L. | agency
+Skill Kompetenspartner AB | agency
+REGIUS Personalmanagement | agency
+Spectrum IT Recruitment | agency
+TXP Technology x People | agency
+The Dignify Solutions, LLC | agency
+INSPYR Solutions | agency
+Robert Half International | agency
+Les Colettes Sourcing | agency
+Nigel Wright Group | agency
+Temporis Fécamp | agency
+IICRC | board
+apply2day | agency
+ReCrewtment NV | agency
+Osuma Henkilöstöpalvelut Oy | agency
+JOB LINK EXTEND | agency
+Pradeepit consulting services pvt Itd. | agency
+SATIS TT COLMAR | agency
+Salt Search | agency
+EmergencyMD | feed
+Ernest Gordon Recruitment | agency
+WOW Remote Teams | agency
+Q Construct Beringen | agency
+SENSACE | agency
+360 IT Professionals Inc. | agency
+Symicor Group | agency
+CrewBloom | agency
+Elix Sourcing Solutions Limited | agency
+Adaptive Teams | agency
+Ideal BM AB | agency
+Externatic | agency
+LS DEVELOPPEMENT | agency
+hireVouch | agency
+UPERCUT | agency
+First Military Recruitment | agency
+Temporis Quimperlé | agency
+Marchant Recruitment | agency
+LinkedIn Job Wrapping | feed
+Michael Page Legal | agency
+ABOUTIR EMPLOI | agency
+Q Jobs Bree | agency
+JWD Palvelut Oy | agency
+Wikan Personal AB | agency
+Flying Services BV | agency
+Apolis | agency
+APROJOB CHAZELLES | agency
+4Chain Consulting | agency
+ECR GROUP | agency
+Global Pacific Support | agency
+JOB NICOLAS | agency
+Noblesoft Technologies | agency
+Maximizd | agency
+Pure Resourcing Solutions | agency
+HiFyve | agency
+Selectek | agency
+Groupe Piment | agency
+PLANIT Group | agency
+Top-Job Personalmanagement | agency
+ClinDCast LLC | agency
+Perfect Placement Uk Ltd | agency
+NSI Healthcare | agency
+AAS Locum Tenens | agency
+Qode | agency
+Itlearn360 | board
+Postal Jobs Source (a division of Labor Services) | board
+Flatgigs | agency
+FLEXTRA INTERIM NV | agency
+HonorVet Technologies | agency
+Randstad Delivery (GBS) | agency | !Workday
+Kenniscentrum Sociaal Domein | agency
+Techniek Waregem | agency
+Kingfisher Engineering | agency
+Third-Party Job Posts | feed
+Human Intelligence | board
+Government Jobs | board
+Staffmark | agency
+Fall Creek Farm & Nursery | feed
+SupportFinity | board
+David Kennedy Recruitment | agency
+Xinnovit | agency
+Carrie Rikon & Associates | agency
+Actief Interim Roeselare | agency
+Referral Board | board
+Comptalents | agency
+InstantServe LLC | agency
+Nava Software Solutions | agency
+Evolving Solution Services | board
+Careerscape | agency
+Hunter Super Techs - TurnPoint | feed
+Temporis Tours Loire | agency
+CHAMBRE DE COMMERCE INDUSTRIE DORDOGNE | board
+Crowe Watson Recruitment | agency
+ACTIEF INTERIM Eeklo | agency
+SD Worx Staffing Solutions NV | agency
+SYNERGIE OI | agency
+Aethon Zorg | agency
+G MASS | agency
+Opus People Solutions | agency
+Philosophy Education Ltd | agency
+ROBERT WALTERS PEOPLE SOLUTIONS NV | agency
+Worth Recruiting - Property Industry Recruitment | agency
+Team Work RRHH | agency
+AIESEC Mexico | agency
+Searchability NS&D | agency
+Manpower Inc | agency
+VirtuHire | agency
+Next Generation Inc | agency
+Rekrymesta Henkilöstöpalvelut Oy | agency
+Butler Rose | agency
+TPF Recruitment | agency
+Capitex | agency
+Forum Jobs Forum International West-Vl | agency
+Pertemps Royal Mail | agency
+Randstad RIS | agency
+TAC RECRUTEMENT | agency
+PROESA CONSEIL ET RECRUTEMENT | agency
+Techrytera AB | agency
+Fordonsakademin Sverige AB | agency
+LOGI - TECHNIC NV | agency
+ACTUA | agency
+TriOptus LLC | agency
+3M HEALTHCARE | feed
+NurseCore | agency
+Feedinkoo | board
+APROJOB BOURGOIN | agency
+NESCO Inc | agency
+ShiftKey | agency
+Het Uitzendbureau | agency
+Accent Jobs NV | agency
+Temporis Luçon | agency
+ClearanceJobs | board
+Coast Medical Service | agency
+Lloyd Richards Personnel | agency
+Burjline Builders | feed
+Forum Jobs Forum Jobs Roeselare | agency
+C&M Travel Recruitment | agency
+TopWork Sverige AB | agency
+Ontario Trillium Foundation | feed
+WGNSTAR | agency
+D2B Groups | agency
+TalentMovers | agency
+Marks Sattin | agency
+TEAM INTERIM | agency
+Absolis Intérim Sud-Loire | agency
+Wajong Talenten | agency
+ViziRecruiter,LLC. | board
+KurzSolutions | agency
+Yeb Payroll LLC | board
+COOPEMPLOI | agency
+International Executive Service Corps | board
+Trueline | agency
+RXinsider | board
+CMA Recruitment Group | agency
+Handle Recruitment | agency
+Flow Recruitment | agency
+Astral Recruitment | agency
+Talents AEC | agency
+Eccera Professionals AB | agency
+AD'HOC RH | agency
+FABRIK EMPLOI, MON AVENIR DANS L'INDUSTR | agency
+Reteam | feed
+Mitchell Martin | agency
+SATIS TT NANTES | agency
+Titan Medical Group | agency
+OpenDataJobs | agency
+Forum Jobs Forum Jobs Avelgem | agency
+BALTHAZAR SELECTION | agency
+workidentity | agency
+Harnham | agency
+Gables Search Group | agency
+Lorien | agency
+Whitecollars | agency
+Venturefizz Product Management Community | board
+Rapinno Tech | agency
+Skilled Trades Partners | agency
+OakGar Recruitment | agency
+IPS Group | agency
+TopAngels NV | agency
+EdEx - Education Recruitment | agency
+1PACT | agency
+latitude | feed
+CAP INTER Saint-Lô | agency
+Inside Out Hiring | agency
+Portfolio Payroll | agency
+Oxida | agency
+ETRE EMPLOI | agency
+Advanced American Technologies, Inc | agency
+Redolent | agency
+Temporis Les Herbiers | agency
+Manila Recruitment | agency
+Büroring Personalmanagement | agency
+Universal Business Team | agency
+Talents Santé | agency
+Xtra | agency
+CARRIERE RH | agency
+GROUPEMENT FRANCE DEFI | board
+Maania Consultancy Services | agency
+Peregrine Team | agency
+Bridgepoint, LLC (bridgepoint.isolvedhire.com) | agency
+AHU Technologies Inc | agency
+Limitlessli | agency
+Future Engineering Recruitment Ltd | agency
+HGV Training Network | agency
+Sonoma Consulting | agency
+Dormont Manufacturing Co | feed
+Temporis Metz | agency
+Academee CFA | agency
+Randstad | agency | !Workday
+Oxford Global Resources | agency | !Workday
+Andela | agency | !Workday
+Insperity | agency
+Nyman Associates | agency
+Job Duck | agency
+WilsonHCG | agency
+Catalyte | agency
+Loop Recruiting | agency
+Jackson Healthcare | agency
+Internal Job Board | feed
+Private Job Board | feed
+Current Job Openings | feed
+Regular Employee Career Page | feed
+Experienced Professionals Career Page | feed
+Strategic HR Client Job Openings | feed
+Alumni Network Job Board | board
+Provider Career Opportunities | feed
+People Talent Acquisition | feed
+HR & Talent Acquisition | feed
+LP External Career Page | feed
+MACNY's Job Board | board
+American StaffCorp Job Board | agency
+Strivector | agency
+Fountain | feed
+Eightelevengroup | agency
+zipdev | agency
+Brightwing | agency
+Blackhornvc | board
+Remotely | agency
+Infojini | agency
+Sbhonline | board
+Synergis | agency
+Verigent | agency
+Fairygodboss | board
+Protingent | agency
+Icreatives | agency
+Medasource | agency
+Outsourcey | agency
+Remotebase | agency
+Verstela | agency
+Automationtechies | agency
+Bonfirevc | board
+mthree | agency
+Remotestar | agency
+Pertemps | agency
+Hireology | feed
+Corecruitment | agency
+Searchability | agency
+Investigo | agency
+Conexess | agency
+divihn.com | agency
+Workable | feed
+Staffosaurus | agency
+Hiretruss | agency
+Prediktive | agency
+Thirstysprout | agency
+Sonicjobs | board
+campus4tech | agency
+Salesdemo | feed
+Centraprise | agency
+Orangepeople | agency
+Dreambound | board
+Alevistarjobs | agency
+Unavailable | feed
+Equiliem | agency
+company | feed
+Calqulate | agency
+Datamasters | agency
+Tnbankers | board
+Kavaliro | agency
+Peregrine | agency
+Coolsoft | agency
+Workstreet | feed
+thejosefgroup.com | agency
+Globalchannelmanagement | agency
+twenty80.io | agency
+3coast | agency
+Airswift | agency
+scalr | agency
+Talascend | agency
+Consilio | agency
+Compugain | agency
+jobr.pro | board
+Glocomms | agency
+Blackbird | board
+Technamo | agency
+sprysquared.com | agency
+Leoforce | feed
+Tricehealthcare | agency
+division50 | agency
+Ascendion | agency
+Synectics | agency
+Pdclegal | board
+Excelgens | agency
+Hirebridge | feed
+blockchaincapital.com | board
+Talentlab | agency
+Navartis | agency
+stanleyreid.com | agency
+Veriipro | board
+Tekberry | agency
+Pcstalent | agency
+Kaztronix | agency
+Underpin | agency
+Saragossa | agency
+Tekwissen | agency
+Employbridge | agency
+Aditistaffing | agency
+Softpath | agency
+Selectminds | feed
+Certifiedarchivists | board
+Techoundsllc | agency
+Talencore | agency
+Govserviceshub | agency
+Lumicity | agency
+Spinvirtualsolutions | agency
+Pearster | agency
+innovitusa | agency
+Talentry | agency
+Workhoppers | board
+Tranzeal | agency
+ingenium.agency | agency
+Technipower | agency
+Nerdleveltech | board
+Polarits | agency
+Levelociti | agency
+Principled | agency
+Zemsania | agency
+Intellyk | agency
+Tekshapers | agency
+Starapple | agency
+jobright.com | board
+Darbytek | agency
+Esrhealthcare | agency
+Diamondpick | agency
+Codertal | agency
+Talentgrator | agency
+Mybridge | board
+Proviniti | agency
+thehivecareers.co | board
+Tribonet | board
+Traveltechessentialist | board
+Worthland | agency
+Notodoanimacion | board
+jobspromotor | board
+Talentoma | agency
+3mkllc-softwaresolutions | agency
+Victrays | board
+Israelvcforum | board
+Rustsyndi | agency
+Comtello | agency
+Sotalent | agency
+Youritrecruiter | agency
+Aaratech | agency
+Freelanceshop | board
+Linuxconfig | board
+agent | feed
+Jobcertify | agency
+Applicantz | board
+Sparktek | agency
+Mechanicaldesigndirectory | board
+Nexthire | agency
+Talentlink | feed
+Vitalsearchgroup | agency
+Jobsonboard | agency
+Outforce | agency
+Itconsulting | agency
+Riderflex | agency
+Exceptionly | agency
+Inuplands | board
+talent4health | agency
+Talently | agency
+Buzzclan | agency
+Biogensys | agency
+trustaff | agency
+Archinect | board
+Promotive | agency
+Donatech | agency
+Vibehackers | board
+Hobbsnews | board
+Fullscope | agency
+Multicoin | board
+Zohorecruit | feed
+Careerwebsite | feed
+Creandum | board
+Hirewell | agency
+Centstone | agency
+Artinfoland | board
+Staffing | feed
+Talantir | board
+Indotronix | agency
+External | feed
+Ativesite | board
+Nightingale | agency
+Sakerhetsvarlden | board
+Relevante | agency
+raydar | agency
+Gosnaphop | board
+Novacruitix | agency
+Applitrack | feed
+Apexcaretalentsolutions | agency
+Rightech | agency
+Devconnectplatform | board
+Profiles | agency
+Truepear | agency
+Rockforce | agency
+head-huntress.com | agency
+Snelling | agency
+Enboarder | feed
+Remotetravelcareers | agency
+Professions | agency
+Infostride | agency
+Staffworthy | agency
+Zobility | agency
+Treantly | agency
+Ummahjobs | board
+Trakstar | feed
+Augmentis | agency
+Vctavern | board
+Gofractional | agency
+Coinscapture | board
+Tintschl | agency
+aitrainer | board
+Volarify | agency
+re-zoo-me | board
+Globalelitecareers | agency
+Remotedxb | board
+Humanepro | board
+Emploive | board
+Resourceful | agency
+Apscareerportal | feed
+Flmedical | board
+Tradermath | board
+Cedarparktexasedc | board
+Unclassified | board
+Harvestaff | agency
+recruiterboom | agency
+Miningamigos | board
+swipejobs | agency
+Grahamjobs | agency
+Guidedstudies | board
+Moonfire | board
+Savvyherb | board
+Computech | agency
+Chattyvets | board
+Berkshirejobs | board
+Federallabs | board
+Worksourceheartofgeorgia | board
+vaaridatech | agency
+Choosecolumbusga | board
+Thecentermemphis | board
+unizontechnology | agency
+Togetherhood | board
+srecruiting | agency
+Orangutech | agency
+Linuxcareers | board
+Symmetrio | agency
+Tekgence | agency
+Teamficient | agency
+Afpnccfr | board
+Jobandtalent | agency
+Talentmark | agency
+Brainworks | agency
+Talentful | agency
+Whosonthemove | board
+Icehouseventures | board
+hyrusinc | agency
+Aisafety | board
+Recruitometry | agency
+Ubiminds | agency
+Therobotage | board
+Skillerszone | agency
+Stepstone | board
+Recruitment | feed
+Teacheroo | board
+Outsource | agency
+Sdbonline | board
+Teamswell | agency
+Upcoresolutions | agency
+Synkriom | agency
+Appworkshub | agency
+Sittercity | board
+xponentiate | agency
+efficiently | agency
+Scalepex | agency
+Peoplegig | agency
+Permhunt | agency
+apricot | agency
+Boosthire | agency
+hireworks | agency
+pyramid8 | agency
+Careerxtra | agency
+Apprenticely | agency
+Tokalent | agency
+Rekryteringsspecialisten | agency
+Supersourcing | agency
+Dikshatek | agency
+Allegisgroup | agency
+Intrastaff | agency
+Precisionsolutions | agency
+Softworld | agency
+Phizenix | agency
+nahc.io | agency
+Pinnaclegroup | agency
+156436 | feed
+Oxfordcorp | agency
+Pointquestgroup | agency
+Babysits | board
+Democorp | feed
+Talentuch | agency
+Inteldot | agency
+Breakmark | agency
+hirehire | agency
+Rockcruit | agency
+Confidencial | feed
+Apprentify | agency
+hireful. | agency
+Insignis | agency
+itecopeople | agency
+Swiftsource | agency
+Datatech | agency
+eps.recruitment | agency
+Versorecruitment | agency
+Emponics | agency
+Staffline | agency
+talentcentric.com | agency
+Huntswood | agency
+Jobheron | agency
+Headstar | agency
+Brainforce | agency
+Partnerscale | agency
+Blusource | agency
+Creideas | agency
+Macstaff | agency
+vertex-it-solutions | agency
+Employal | agency
+mbf. | agency
+Spotlightjobs | agency
+air-recruitment | agency
+Freightserve | agency
+Ncounter | agency
+Gotpeople | agency
+2coms | agency
+deverellsmith | agency
+Klickstarters | agency
+Thefutureworks | agency
+Fintelligent | agency
+topnanny.net | board
+Demorecruiting | feed
+Komforce | agency
+Careerbloc | agency
+Markeeters | agency
+Alongside | agency
+Khibraty | agency
+Newbridge | agency
+Talentsis | agency
+domestiko.com | board
+Adsearch | agency
+Jobbydoo | board
+Nortempo | agency
+ayuntamiento | feed
+Empleoxpertxs | agency
+Crewlink | agency
+Stellenangebote | feed
+Programmed | agency
+Austcorp | agency
+expertum | agency
+pi-jobs | agency
+Fonhauser | agency
+headwayaustria | agency
+Nexxumana | agency
+trio-jobs | agency
+Powerwork | agency
+conbex | agency
+Performas | agency
+Jobhunters | agency
+Jobliner | agency
+rk-management | agency
+p-dl | agency
+Regionalpersonal | agency
+Personalservice | agency
+Flextime | agency
+Westwork | agency
+Talentcrew | agency
+Powermont | agency
+Recrewtment | agency
+Strattmont | agency
+Talentboxx | agency
+Talentforces | agency
+ictjob.be | board
+Truewill | agency
+notaris.jobs | board
+Enginity | agency
+Virtucruit | agency
+Pathfind | agency
+Jobportal | feed
+Talentwave | agency
+Staffice | agency
+Relizont | agency
+Technicum | agency
+Eurointerim | agency
+Personalfactory | agency
+Sustainergies | agency
+Kulturhoder | agency
+Talenteeds | agency
+Primeforge | agency
+Futuretek | agency
+Attaineo | agency
+Thinkoutsidethevalley | agency
+Pebblebed | board
+Talentmanagementsolution | feed
+Talentfinder | agency
+Humanizer | agency
+Rekrytalo | agency
+Saleshub | agency
+Rekryluuri | agency
+hunt. | agency
+hinq | agency
+Assistalents | agency
+Expectra | agency
+Franchisetori | agency
+Talenteer | agency
+Maxiplan | agency
+Unifadom | agency
+talentconcept | agency
+wabcon | agency
+Assentio | agency
+pplwise | agency
+Savvital | agency
+Vacaturebankgelderland | board
+Helprise | agency
+Apluspersoneel | agency
+Technodeal | agency
+Workbuddy | agency
+Grensarbeid | agency
+Employability | agency
+Riverflex | agency
+Personalica | agency
+Konsultia | agency
+Connectis | agency
+Personeelszaken | feed
+Mindboxgroup | agency
+Hireframe | agency
+virtualstaff36 | agency
+Featmate | agency
+Winningassistants | agency
+Twoconnect | agency
+Psybergate | agency
+Assessit | agency
+Headhunters | agency
+Praesignis | agency
+Jobsplus | board
+Job&Talent | agency
+# Feed labels found 2026-10-02 (the long tail): a name a feed gives ads of many unrelated employers
+Mainerafting | feed
+Agupdate | feed
+Austincc | feed
+Friendsofkerhonkson | feed
+emergemarket.com | feed
+Monroechamber | feed
+Nbutexas | feed
+Gulfshoresal | feed
+Theuniversityunion | feed
+Abqpetcarehospital | feed
+Purchaseyourfreedom | feed
+Plazahotelelpaso | feed
+Integratedcooling | feed
+Sdsoybean | feed
+Aluminiosteverga | feed
+Melrosehoteldc | feed
+Edjuster | feed
+Illinoiscomptroller | feed
+Vadenchevroletpooler | feed
+Scrolllaunch | feed
+Sylvania | feed | Jooble
+Sylvania | feed | JoobleV2
+Fairweather | feed | Jooble
+Commercial | feed | Adzuna
+Matchflow | agency | Adzuna
+hireful | feed | Adzuna
+occy | feed | Reed
+kaishaservice | feed | JoobleV2
+Cacheflow | feed | Jooble
+Cacheflow | feed | JoobleV2
+Monograph | feed | Jooble
+Monograph | feed | JoobleV2
+Gotrsanantonio | feed | Jooble
+HOCO | board | EURES
+Commerce | agency | EURES
+# Venture firms posting their portfolio companies' jobs
+Transformcap | board
+Kindredventures | board
+Blackwing | board
+atlantic.vc | board
+# Found in the scoring pilot's sample (2026-10-02): agencies writing for unnamed clients, job boards, feed labels
+Noel Franklin | agency   # Belgian staffing agency: 298 of 300 ads "voor onze klant"
+Achil | agency   # French recruitment firm ("Notre client, un cabinet d'expertise comptable")
+Olydes | agency   # French recruitment firm
+Hikinex | agency   # recruiter ads ("For a leading manufacturer of suspension systems")
+ScaleJet | agency   # "Our client, an international e-commerce company"
+Placements24 | agency   # "Our client is seeking"
+RemoteJobsOne | board   # a job board
+Sitly | board   # babysitting platform: families' ads
+n8n | feed | Jooble   # a label on ~3,000 Jooble ads of other companies (n8n's own jobs are on Ashby)
+n8n | feed | JoobleV2
+Global | feed | Jooble   # a label on unrelated ads
+Global | feed | JoobleV2
+US Government Jobs | feed   # federal agencies' ads under one label
+# Found in the rest of the top 5,000 (2026-10-02; python/experiments/2026-10-02_top5000_name_check.ipynb)
+Reed | agency | Reed   # Reed's own recruiters' ads for unnamed clients
+Reed | agency | Adzuna   # the same
+Appcast Enterprise | board | Reed   # the ad platform (as Appcastenterprise)
+Crescendo (France) | agency | EURES   # "Crescendo Lyon Vaise, Agence d'Emploi, recrute pour le compte de l'un de ses clients"
+e-Careers | agency   # "We have a pool of companies..."
+Accent Construct | agency   # Accent Jobs' construction agency
+Actief Construct | agency   # Actief's construction agency
+JobFIXers | agency   # Belgian staffing agency
+RIT Solutions | agency   # IT staffing ("Duration- 12 months")
+The Judge Group | agency   # staffing ("Our client is...")
+LanceSoft | agency   # IT staffing
+RXinsider | board   # a label on Inovalon's ads
+SPAR | board | Recruitee   # sparcareers: independent SPAR retailers' jobs (Corrib Oil, Appleby Westward)
+Jobup | agency | EURES   # "Voor een bedrijf in regio Wevelgem zoeken we..."
+Niyaa People Ltd | agency   # recruitment agency
+Dominari | agency | EURES   # Lithuanian ads for unnamed production companies
+Asap.be | agency   # Belgian temp agency
+asap.work | agency   # the same group
+ITZU | agency   # Belgian temp agency
+Gpac | agency   # recruiting firm ("Growing People and Companies")
+Weekday | agency   # "This role is for one of the Weekday's clients"
+LHH | agency   # Adecco's recruitment brand
+Fuku | agency   # "Client is a fast-growing..."
+GovernmentJobs.com | board   # NEOGOV's job board
+Taxtalente.de | board   # "Job-Matching Plattform"
+FHF | board | EURES   # the French hospital federation's job site
+Vaco | agency   # staffing
+Noir | agency | Reed   # UK tech recruitment
+Noir | agency | Adzuna   # the same
+Pontoon | agency   # Adecco's workforce solutions
+CAI | agency   # IT staffing
+talentpluto | agency   # recruitment platform
+hackajob | board   # tech hiring platform
+Go RH | agency   # French recruitment firm
+DLSI | agency   # French temp agency
+hands.on | agency | EURES   # Austrian staffing agency
+Yoh | agency   # staffing (Day & Zimmermann)
+G2i | agency   # developer staffing
+Somewhere | agency | Jooble   # remote staffing
+Somewhere | agency | JoobleV2   # the same
+WIPA | agency | EURES   # "Für einen Kunden suchen wir"
+apply2day | agency   # "Unser Kunde, ein weltweit führender..."
+Huntress Search | agency   # UK recruitment agency
+ABSOLUTE@WORK BV | agency   # Absolute Professionals, Roeselare: its own recruiters' ads and "Voor onze klant..." ads (found in review, 2026-10-02)
+ACHIL | agency   # a collective of freelance recruiters (achil.io, Paris): "Notre client, un cabinet..." and clients' jobs on EURES (found in review, 2026-10-02)
+Collective.work | agency   # freelance marketplace placing IT freelancers with unnamed clients ("Une grande institution financière...", day rates) (found in review, 2026-10-02)
+Robert Half Limited | agency   # Robert Half's UK arm (Robert Half and Robert Half International are listed above); most ads are written in its own voice, 10% say "Our client is looking" (found in review, 2026-10-02)
+Company Confidential | feed   # Jooble's and Adzuna's placeholder for an unnamed employer (963 jobs); ads that name one, as many name Gotham Enterprises Ltd, are filed under it (read in review, 2026-10-06)
+# Staffing and recruitment agencies among the Teamtailor boards added 2026-10-10 (names without a staffing word the code knows):
+Bemannia | agency | Teamtailor
+Bemannica | agency | Teamtailor
+Aura Personal | agency | Teamtailor
+Direct Medics | agency | Teamtailor
+CURA Vårdbemanning | agency | Teamtailor
+JobYard Sverige AB | agency | Teamtailor
+Ability Search and Selection Nordic AB | agency | Teamtailor
+Brillo Search | agency | Teamtailor
+Clicks Talent | agency | Teamtailor
+# Recruitment and staffing agencies among the Recruitee boards added 2026-10-10 (names without a staffing word the code knows):
+ANCIA | agency | Recruitee
+Invite Jobs B.V. | agency | Recruitee
+House of Peoplefinders | agency | Recruitee
+TalentMapper | agency | Recruitee
+SingularityTalents | agency | Recruitee
+The Part-Time Finance People | agency | Recruitee
+Peter Wolfram Personalberatung | agency | EmployerSites
+CRH Talento de IT | agency | Teamtailor
+Gerencia Selecta | agency | Teamtailor
+Umbral Capital Humano | agency | Teamtailor
+Inceed | agency | Teamtailor
+A-Players | agency | Teamtailor
+Virtual Staff Labs | agency | Teamtailor
+Puelche HC | agency | Teamtailor
+# 2026-10-10 (e47e63's hand-scoring): a recruitment-marketing agency whose ~2,100 Jooble ads are its clients' openings (a health promotion specialist in Saint Paul, a lead data engineer in Alexandria) under its own name
+Talentify.io | board
+# 2026-10-10 (31be2f's hand-scoring): the same agency's ads under the bare name in Jooble's feeds (~1,219 jobs: patient financial advocates, an administrative assistant in Yorktown, an inventory specialist in Vancouver, 646 titles); Jooble only, as talentifyhumanresources.com is another Talentify
+Talentify | board | Jooble
+Talentify | board | JoobleV2
+# 2026-10-10 (31be2f's hand-scoring): credenzahealth.com, a nursing job board ("130,000+ nurse jobs"), named as the employer of ~971 Jooble jobs that are other employers' (BAYADA home health LPNs, Cassia CNAs, medical assistants and nurse practitioners across many states)
+Credenza Health | board
+# 2026-10-10 (31be2f's climate check): Seeds Renewables, a small renewable-investment platform, named in Jooble's feeds as the employer of ~46 climate jobs that are other organisations' (field wildlife biologists, environmental geology consultants in Kentucky, a DC climate policy advocate; Terra.do lists First Street's data scientist under it); Jooble only
+Seeds Renewables | board | Jooble
+# 2026-10-10 (job sourcing, CC-MAIN-2026-39 Workable leads): agencies posting their clients' openings under their own names
+Hire Resolve | agency | Workable
+Secure IQ Services | agency | Workable
+Remote Talent Cloud | agency | Workable
+# 2026-10-10 (15a740's hand-scoring): a French recruitment firm and temp agency (9 agencies: engineering, construction management, support
+# functions) whose ~3,700 EURES ads describe unnamed clients ("LTD Recrutement recherche pour l'un de ses partenaires"); renamed from 'LTd'
+LTd Recrutement | agency
+Ladder | board | JazzHR   # meetladder.com, a construction labour job board (YC S20, acquired by Buildforce 2024): its JazzHR ads are contractors' jobs, titled "... with <contractor>" (2026-10-10, e47e63)
+Ladder | board | Jooble   # the same board's ads on Jooble (2026-10-10, e47e63)
+lecab-bfc | agency   # Le Cab' BFC, a recruitment firm in Burgundy-Franche-Comté placing chefs de mission, accountants, engineers and health staff for clients (2026-10-11, e47e63)

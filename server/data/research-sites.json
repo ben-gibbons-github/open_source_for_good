@@ -1,0 +1,15 @@
+{
+  "about": "Reviewed decisions on which sites employer research may use while RESEARCH_SITE_RULES is on (python/research_sites.py; ScrapingPolicy.md, 'Employer research'). Each entry: decision (allow or block), the clause or reason it rests on, the terms page, the date and who decided ('claude' or 'owner'). 'patterns' match every domain of one site.",
+  "sites": {},
+  "patterns": [
+    {
+      "match": "(^|\\.)glassdoor\\.[a-z.]+$",
+      "decision": "block",
+      "reason": "Its terms forbid collecting, scraping or crawling its information by automated means without its prior written consent, and commercial use; its robots.txt blocks every AI crawler it names (GPTBot, ClaudeBot, Google-Extended, CCBot, Perplexity, YouBot and others).",
+      "terms": "https://www.glassdoor.com/about/terms.htm",
+      "checked": "2026-10-03",
+      "by": "owner",
+      "note": "Glassdoor turns our crawler away (403); the clause was read from a record of its terms (conductatlas.com) and its robots.txt was read directly."
+    }
+  ]
+}

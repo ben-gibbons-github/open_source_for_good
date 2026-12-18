@@ -1,0 +1,301 @@
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 50 jobs listed
+adfinitashealth|Adfinitas Health
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 1 jobs listed
+adfinitashealthcorp|Adfinitas Health
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 1 jobs listed
+alamar|Alamar Senior Living
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 3 jobs listed
+azaleahealthandrehabilitation|Azalea Health and Rehabilitation
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 3 jobs listed
+barathaven|Barathaven
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 6 jobs listed
+birchesatlehighvalley|The Birches of Lehigh Valley
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 6 jobs listed
+bonterra|Bonterra Transitional Care and Rehabilitation
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 9 jobs listed
+bryant|Fox Ridge Bryant
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 5 jobs listed
+calveriaberryville|Calveria at Berryville
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 6 jobs listed
+calveriagreer|Calveria Living at Greer
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 20 jobs listed
+capitalhealthhomecare|Capital Health Home Care
+# added 2026-10-05 by the agent: linked from the websites of nonprofits with 100+ staff (IRS Form 990 e-file data, public domain), 120 jobs listed
+capricommunitiesaccount|Capri Communities
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 60 jobs listed
+cedarbrookseniorliving|Cedarbrook Senior Living
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 5 jobs listed
+chancellorsvillage|Chancellor's Village
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 2 jobs listed
+chenal|Fox Ridge Little Rock
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 9 jobs listed
+chestnut|Chestnut Knoll Personal Care and Memory Care
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 1 jobs listed
+chestnutknoll|Chestnut Knoll at Home
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 2 jobs listed
+companykeepers|Company Keepers
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 110 jobs listed
+crsl|CapRock Senior Living
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 7 jobs listed
+discoversarabella|Sarabella Senior Living
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 80 jobs listed
+ethicahealth|Ethica Health & Retirement Communities
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 130 jobs listed
+firstatlantic|First Atlantic Healthcare
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 20 jobs listed
+freedomvillageorangecounty|Freedom Village
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 40 jobs listed
+generationshh|Generations Home Healthcare
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 5 jobs listed
+gladesatchampionsgate|The Glades at Championsgate
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 5 jobs listed
+goldensands|Golden Sands
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 20 jobs listed
+goodsamaritanhealthcarecenter|Good Samaritan Health Care Center
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 7 jobs listed
+hawkeyecare|Hawkeye Care Center Dubuque
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 2 jobs listed
+hawthorneresidence|Hawthorne Inn of Lakeland
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 20 jobs listed
+hibbardnursinghome|Hibbard Skilled Nursing and Rehabilitation
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 2 jobs listed
+katahdinhealthcare|Katahdin Health Care
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 20 jobs listed
+kauaicarecenter|Kauai Care Center
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 8 jobs listed
+kewauneehs|Kewaunee Health Services
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 5 jobs listed
+keystonevillaatephrata|Keystone Villa at Ephrata
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 5 jobs listed
+keystonevillaatfleetwood|Keystone Villa at Fleetwood
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 9 jobs listed
+lakesidecrh|Lakeside Center for Rehabilitation & Healing
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 20 jobs listed
+laurelhillnursingcenter|Laurel Hill Nursing Center
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 7 jobs listed
+liorahenderson|Liora Henderson
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 5 jobs listed
+manoratms|The Manor at Market Square
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 4 jobs listed
+mapleridgehs|Maple Ridge Health Services
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 5 jobs listed
+marshallshealthcare|Marshall Health Care and Rehabilitation
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 9 jobs listed
+millington|Millington Health Care Center
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 20 jobs listed
+montellomanor|Montello Manor
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 1 jobs listed
+newcityslf|New City Supportive Living
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 20 jobs listed
+northbrookcr|Northbrook Center for Rehabilitation and Healing
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 4 jobs listed
+northlittlerock|Fox Ridge North Little Rock
+# symplr (HealthcareSource) career sites (SymplrAPI.ts): client|employer. From Common Crawl and web search, 2026-09-28.
+nshorehc|North Shore Healthcare
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 6 jobs listed
+nwiom|NW Monitoring
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 2 jobs listed
+oxleyparkhealthandrehabilitation|Oxley Park Health and Rehabilitation
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 30 jobs listed
+palatkarehab|Palatka Center for Rehabilitation and Healing
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 20 jobs listed
+parksidepar|ParkSide Post-Acute and Rehabilitation
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 7 jobs listed
+parkviewestates|Parkview Estates
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 3 jobs listed
+pcalmaine|Portland Center Assisted Living
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 30 jobs listed
+pinnaclebethesda|The Pinnacle North Bethesda
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 4 jobs listed
+powdermill|Senior Commons at Powder Mill
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 4 jobs listed
+prismhc|Prism Health Care Services
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 5 jobs listed
+providencefairfax|The Providence Fairfax
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 1 jobs listed
+providenceplacenc|Providence Place
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 2 jobs listed
+regencybirmingham|Regency Retirement Village of Birmingham
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 20 jobs listed
+regencycanyonlakes|Regency Canyon Lakes Rehabilitation and Nursing Center
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 7 jobs listed
+regencycareofcentraloregon|Regency Care of Central Oregon
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 20 jobs listed
+regencycareofroguevalley|Regency Care of Rogue Valley
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 6 jobs listed
+regencyflorence|Regency Florence
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 6 jobs listed
+regencyharmonyhouse|Regency Harmony House Rehabilitation and Nursing Center
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 20 jobs listed
+regencyhermiston|Regency Hermiston Nursing and Rehabilitation Center
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 9 jobs listed
+regencyhualalai|Regency at Hualalai
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 20 jobs listed
+regencyjackson|Regency Retirement Village of Jackson
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 9 jobs listed
+regencyolympia|Regency Olympia Rehabilitation and Nursing Center
+regencypacific|Regency Pacific
+accura|Accura HealthCare
+nyehealthservices|Nye Health Services
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 20 jobs listed
+regencypark|Regency at the Park
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 9 jobs listed
+regencyprinevillerehabilitationandnursingcenter|Regency Prineville Rehabilitation and Nursing Center
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 4 jobs listed
+regencypuakea|Regency at Puakea
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 9 jobs listed
+regencyredmond|Regency Redmond Rehabilitation and Nursing Center
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 2 jobs listed
+regencyvillageatprineville|Regency Village at Prineville
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 4 jobs listed
+regencywhidbey|Regency on Whidbey
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 20 jobs listed
+riversbendhs|River's Bend Health Services
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 2 jobs listed
+rivieraalexandria|The Riviera Alexandria
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 10 jobs listed
+rossmanor|Ross Manor
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 40 jobs listed
+santarosarc|Santa Rosa Center for Rehabilitation and Healing
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 140 jobs listed
+solariscares|Solaris HealthCare
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 7 jobs listed
+solarishealthcarecelebration|Solaris HealthCare
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 4 jobs listed
+sunscapebocaraton|Sunscape Boca Raton
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 6 jobs listed
+thebirchesatnewhope|The Birches at New Hope
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 4 jobs listed
+thebirchesatnewtown|The Birches at Newtown
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 9 jobs listed
+thecrossingsatbonair|Crossroads at Bon Air
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 6 jobs listed
+thepreserveatclearwater|The Preserve at Dunedin
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 2 jobs listed
+traditionsofhanover|Traditions of Hanover
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 7 jobs listed
+traditionsoflansdale|Traditions of Lansdale
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 10 jobs listed
+tuscangardensatpalmcoast|Sonata Palm Coast
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 4 jobs listed
+twinportshs|Twin Ports Health Services
+vancrest|Vancrest Health Care
+solarishealthcare|Solaris Healthcare
+centurypa|Century Park Associates
+nexionhealth|Nexion Health
+midwesthealth|Midwest Health
+wesley|Wesley
+elderlycarechattanooga|Health Center at Standifer Place
+rozeroomhospice|Roze Room Hospice
+boonehospital|Boone County Hospital
+pilotbutterehabilitationcenter|Pilot Butte Rehabilitation Center
+centuryhrc|Century Center for Rehabilitation and Healing
+sandyridgerehab|Sandy Ridge Center for Rehabilitation and Healing
+monarchrichardson|The Monarch at Richardson
+monarchcedarpark|The Monarch at Cedar Park
+monarchhenderson|The Monarch at Henderson
+thepavilionseniorliving|The Pavilion Senior Living
+sonatalakemary|Sonata Senior Living
+sonataeastatviera|Sonata Senior Living
+sonatabocaraton|Sonata Senior Living
+pioneertrace|Pioneer Trace
+trilliumtysons|The Trillium
+seasidehealthcare|Seaside Healthcare
+hawthornebrandonrehab|Hawthorne Center for Rehabilitation and Healing of Brandon
+newalbanyahepamgmt|Hellenic Senior Living of New Albany
+madisonhealthandrehab|Madison Health and Rehabilitation Center
+diamondridgehealthandrehab|Diamond Ridge Health and Rehabilitation Center
+heritagegreenlynchburg|Heritage Green Assisted Living
+elanwestpointe|Elan Westpointe
+epb|EPB
+keystonevillaatdouglassville|Keystone Villa at Douglassville
+independentlivingdouglassville|Keystone Villa at Douglassville
+friendshiphc|Friendship Manor
+
+# Added 2026-09-28: boards from Common Crawl, each read through the scraper's own endpoint (robots.txt, our crawler) and checked for noindex, Content-Signal and the employer's terms first.
+americanadvanced|American Advanced Management
+americareusa|AmeriCare
+arbucklehospital|Arbuckle Memorial Hospital
+colonialhealthcare|Colonial Health Care
+continuumcare|Continuum Care Services
+cwvillage|Carleton-Willard Village
+dexterhealthcare|Dexter Health Care
+elkartahepamgmt|Hellenic Senior Living
+fairviewseniorliving|Fairview Senior Living
+gracelutheranfound|Grace Lutheran Foundation
+hawthornehealthcare|Hawthorne House
+hawthorneocalarehab|Hawthorne Center for Rehabilitation and Healing of Ocala
+heritageofcare|Heritage of Care
+jeromehome|Jerome Home
+lagunahealthcare|Laguna Community Health Center
+lifecarecareers|Life Care Centers of America
+loomiscommunities|Loomis Village
+manoratbwb|The Manor at Bluewater Bay
+presbyterianseniorliving|Presbyterian Senior Living
+prestigecare|Prestige Care
+redlandshospital|Redlands Community Hospital
+regencyvillageatbend|Regency Village at Bend
+serenadesatlongwood|Sonata Senior Living
+serenadesatthevillages|Sonata Senior Living
+sinceriseniorliving|Sinceri Senior Living
+sonatacoconutcreek|Sonata Senior Living
+sonatadelraybeach|Sonata Senior Living
+sonataverobeach|Sonata Senior Living
+sonataviera|Sonata Senior Living
+stillwaterhealthcare|Stillwater Health Care
+thearborinn|The Arbor Inn
+traditionsofhershey|Traditions of Hershey
+volanteseniorliving|Volante of Las Vegas
+watsonclinic|Watson Clinic
+
+# From IRS Form 990 open data (US nonprofits with 100+ staff in health, education, social and community services, disability, veterans and environment), 2026-09-28: each board checked through its scraper's endpoint and preflighted. Names are the platform's own, or checked by hand against the platform (a nonprofit's site sometimes links another organisation's jobs); student, staff-only and test boards left out.
+nolandhealth
+homewood
+bmc
+smc
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 1 jobs listed
+westhartfordhealth|West Hartford Health & Rehabilitation Center
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 5 jobs listed
+woodlawnrehab|Woodlawn Rehabilitation & Nursing Center
+wrmc
+omcoh
+eaglecrestcommunities
+# (2026-09-29) not a live board: the preflight page was gone and no jobs ever came from it
+#stjohnsunited
+shalompark
+indianapolisahepamgmt
+mishawakaahepamgmt
+smithseniorliving
+americanlutheran
+happysiesta
+ruthvenccc
+communitypartnersnh
+
+# From B Corp/EU register, IRS nonprofits, listed companies and colleges, 2026-09-28: each board checked and preflighted; names from the platform or checked (Oracle sites, ADP settings, Lever/Ashby/Greenhouse boards).
+jewishhomefamily|The Jewish Home Family
+
+# Nonprofits, nursing homes, colleges and clean-energy contractors from city and state open-data directories
+beachhouse|Beach House Assisted Living & Memory Care
+regencymorristown|Regency Retirement Village
+addingtonplacecollegeharbor|Addington Place At College Harbor
+scottlakerehab|Scott Lake Health and Rehabilitation
+verandapensacola|Veranda of Pensacola
+riverside|Riverside Health Care Center
+thesprings|Springs At Lake Pointe Woods
+serenadeswestorange|Sonata Senior Living
+sonataboyntonbeach|Sonata Senior Living
+surreyplacehealthandrehab|Surrey Place Healthcare and Rehabilitation
+valenciahillshr|Valencia Hills Health and Rehabilitation Center
+heritagegreenhanover|Heritage Green Assisted Living
+springsbcb|Springs At Boca Ciega Bay
+victoryhousing|Victory Housing
+sapphirehealthservices|Sapphire Health Services
+rosewood|Rosewood Assisted Living
+sevenhillshealthandrehab|Seven Hills Health & Rehabilitation Center
+trinityregionalrehab|Trinity Regional Rehab Center
+regencyretirementvillagehuntsville|Regency Assisted Living
+timberridgerehab|Timberridge Nursing & Rehabilitation Center
+tampalakes|Tampa Lakes Health and Rehabilitation Center
+addingtonplaceeastlake|Addington Place of East Lake
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); named from each site's facility (multi-facility sites by their operator), staffing firms left out, 20 jobs listed
+yborcityrehab|Ybor City Center for Rehabilitation and Healing

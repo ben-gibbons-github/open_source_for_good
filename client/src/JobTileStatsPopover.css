@@ -1,0 +1,803 @@
+/* ── Job detail drawer (slide-over) ─────────────────────────────────────────
+   Rendered in a portal on <body>, so it relies on the :root tokens from redesign.css. */
+
+.slide-over {
+  position: fixed;
+  inset: 0;
+  z-index: 9000; /* below the legacy generic popovers (9999) opened from inside the drawer */
+  display: flex;
+  justify-content: flex-end;
+  background: rgba(19, 27, 46, 0.38);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  animation: slide-over-backdrop-in 260ms ease both;
+}
+
+.slide-over--closing {
+  animation: slide-over-backdrop-out 220ms ease both;
+}
+
+.slide-over__panel {
+  position: relative;
+  display: flex;
+  width: clamp(520px, 53vw, 860px);
+  max-width: 100%;
+  height: 100%;
+  flex-direction: column;
+  color: var(--ink);
+  background: var(--white);
+  box-shadow: -24px 0 60px rgba(19, 27, 46, 0.22);
+  animation: slide-over-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.slide-over--closing .slide-over__panel {
+  animation: slide-over-out 220ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+@keyframes slide-over-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes slide-over-out {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+
+/* Animate only the backdrop (not opacity) so the panel stays fully opaque while it slides. */
+@keyframes slide-over-backdrop-in {
+  from {
+    background-color: rgba(19, 27, 46, 0);
+    -webkit-backdrop-filter: blur(0);
+    backdrop-filter: blur(0);
+  }
+}
+
+@keyframes slide-over-backdrop-out {
+  to {
+    background-color: rgba(19, 27, 46, 0);
+    -webkit-backdrop-filter: blur(0);
+    backdrop-filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-over,
+  .slide-over__panel,
+  .slide-over--closing,
+  .slide-over--closing .slide-over__panel {
+    animation-duration: 1ms;
+  }
+}
+
+.slide-over button,
+.slide-over input,
+.slide-over select,
+.slide-over textarea {
+  font-family: inherit;
+}
+
+.slide-over__header {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.94);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.slide-over__body {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.slide-over__footer {
+  flex: none;
+  border-top: 1px solid var(--line);
+  background: var(--white);
+  box-shadow: 0 -8px 24px rgba(19, 27, 46, 0.05);
+}
+
+/* ── Top bar ────────────────────────────────────────────────────────────── */
+.jd-topbar {
+  display: flex;
+  height: 46px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 28px;
+}
+
+.jd-crumbs {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.jd-crumbs__sep {
+  color: #b5bdb9;
+}
+
+.jd-crumbs__company {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jd-company-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.jd-company-link:hover {
+  text-decoration: underline;
+}
+
+.jd-topbar__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+}
+
+.jd-icon-btn {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  color: var(--ink-2);
+  background: transparent;
+  cursor: pointer;
+}
+
+.jd-icon-btn:hover:not(:disabled) {
+  background: var(--soft);
+}
+
+.jd-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.jd-icon-btn--active {
+  color: var(--primary);
+}
+
+.jd-ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 4px;
+  padding: 5px 11px;
+  border: 0;
+  border-radius: 10px;
+  color: var(--ink);
+  background: #f0f1f9;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.jd-ghost-btn:hover:not(:disabled) {
+  background: #e6e8f5;
+}
+
+.jd-ghost-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.jd-ghost-btn .icon {
+  font-size: 18px;
+}
+
+.jd-close {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  margin-left: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  color: #fff;
+  background: var(--ink);
+  cursor: pointer;
+}
+
+.jd-close:hover {
+  background: #283044;
+}
+
+/* The existing job menu, reused as an icon button */
+.jd-topbar .job-tile-dropdown {
+  position: relative;
+  top: auto;
+  right: auto;
+}
+
+.jd-topbar .job-tile-dropdown-trigger {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0;
+  border-radius: 10px;
+  color: var(--ink-2);
+  background: transparent;
+  font-size: 0 !important;
+  cursor: pointer;
+}
+
+.jd-topbar .job-tile-dropdown-trigger:hover {
+  background: var(--soft);
+}
+
+.jd-topbar .job-tile-dropdown-menu {
+  right: 0;
+  border-color: var(--line);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(19, 27, 46, 0.16);
+}
+
+/* ── Content ────────────────────────────────────────────────────────────── */
+.jd-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  color: var(--ink);
+  background: #f0f1f9;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.jd-chip .icon {
+  color: var(--ink-2);
+  font-size: 18px;
+}
+
+.jd-chip--category {
+  padding: 6px 12px;
+  border: 1px solid #dfe3f1;
+  background: var(--white);
+}
+
+.jd-chip--strong {
+  font-weight: 600;
+}
+
+.jd-chip--strong.jd-company-link {
+  cursor: pointer;
+}
+
+.jd-chip--outline {
+  border: 1px solid #e3e6f3;
+  color: var(--ink-2);
+  background: var(--white);
+}
+
+.jd-chip--salary {
+  border: 1px solid #bfe9d3;
+  color: var(--green);
+  background: #ecfbf3;
+  font-weight: 600;
+}
+
+.jd-chip--salary .icon {
+  color: var(--green);
+}
+
+.jd-dot {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: #2ecf8a;
+}
+
+.jd-dot--live {
+  width: 8px;
+  height: 8px;
+}
+
+.jd-dot--stale {
+  background: #dc2626;
+}
+
+.jd-hero {
+  padding: 12px 28px;
+}
+
+.jd-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 16px;
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 22px;
+}
+
+.jd-meta__salary {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.jd-meta__stale {
+  color: #dc2626;
+  cursor: help;
+}
+
+
+.jd-title {
+  margin: 0;
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 28px;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+.jd-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 22px 28px 28px;
+}
+
+.jd-section {
+  padding: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.jd-section__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+/* "AI Match Intelligence" and, for a job shown under a staffing agency or job board, its label (MiddlemanBadge.tsx). */
+.jd-section__title {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.jd .jd-middleman {
+  padding: 2px 10px;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.jd-eyebrow-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.jd-eyebrow-title--muted {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.jd-iconbox {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--primary);
+  background: #e0f6ec;
+}
+
+.jd-iconbox .icon {
+  font-size: 18px;
+}
+
+.jd-eyebrow {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.jd-scores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.jd .jd-score {
+  width: auto;
+  gap: 8px;
+  padding: 9px 15px;
+  border-width: 1px;
+  border-radius: 10px;
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.jd .jd-score .jc-pill__value {
+  font-weight: 700;
+}
+
+.jd .jd-score--compact {
+  padding: 5px 12px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.jd .jd-score--link {
+  margin: 0;
+  cursor: pointer;
+}
+
+.jd-why {
+  margin-top: 24px;
+  padding: 20px 22px;
+  border: 1px solid #d5efe1;
+  border-radius: 14px;
+  background: #f3fbf7;
+}
+
+.jd-why h4 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.jd-why h4 .icon {
+  color: var(--primary);
+  font-size: 18px;
+}
+
+.jd-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid #bfe9d3;
+  border-radius: 10px;
+  color: var(--green);
+  background: #ecfbf3;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.jd-source:hover {
+  background: #dff6ea;
+}
+
+.jd-source .icon {
+  font-size: 16px;
+}
+
+.jd-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.jd-fact {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #f6f7fd;
+}
+
+.jd-fact__icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink-2);
+  background: var(--white);
+}
+
+.jd-fact__icon .icon {
+  font-size: 18px;
+}
+
+.jd-fact__text {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.jd-fact__label {
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.jd-fact__text strong {
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jd-h {
+  margin: 0;
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.jd-section > .jd-h {
+  margin-bottom: 16px;
+}
+
+.jd-section__head > .jd-h {
+  font-size: 20px;
+}
+
+.jd .job-stats-text-block {
+  margin: 0;
+  padding: 0;
+}
+
+.jd .job-stats-paragraph {
+  margin: 0 0 14px;
+  color: var(--ink-2);
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+
+.jd .job-stats-paragraph:last-child {
+  margin-bottom: 0;
+}
+
+.jd .job-stats-link {
+  color: var(--green);
+}
+
+.jd .job-stats-strong {
+  color: var(--ink);
+}
+
+.jd-why .job-stats-paragraph {
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.jd-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fbfbff;
+}
+
+.jd .job-stats-user-notes-textarea,
+.jd .job-stats-status-select,
+.jd .job-stats-user-notes-score-input {
+  border: 1px solid #dfe3f1;
+  border-radius: 10px;
+  background: var(--white);
+}
+
+/* Company notes card: replace the legacy blue accents with the drawer palette. */
+.jd .job-stats-user-notes-label,
+.jd .job-stats-status-history__label {
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.jd .job-stats-status-history {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #f4f5ff;
+}
+
+.jd .job-stats-company-tags__toggle {
+  border: 1px solid #dfe3f1;
+  border-radius: 10px;
+  color: var(--ink);
+  background: var(--white);
+}
+
+.jd .job-stats-user-notes-textarea:focus,
+.jd .job-stats-status-select:focus,
+.jd .job-stats-user-notes-score-input:focus {
+  border-color: #6ee7b7;
+  outline: 0;
+  box-shadow: 0 0 0 3px #10b9811a;
+}
+
+/* ── Footer ─────────────────────────────────────────────────────────────── */
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 1300px) {
+  .jd-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Match Scores, kept small (the owner, 2026-12-10). */
+.jd .jd-section--scores { padding-block: 10px 12px; }
+.jd-section--scores .jd-section__head { margin-bottom: 7px; }
+.jd-section--scores .jd-eyebrow-title { gap: 6px; color: var(--muted); font-size: 11.5px; }
+/* The same pills as on the tiles (the owner, 2026-12-10): 138 x 29, 11px, label left and score right. */
+.jd-section--scores .jd-scores { display: grid; grid-template-columns: repeat(auto-fill, 138px); gap: 7px; }
+.jd.jd .jd-section--scores .jd-score { justify-content: space-between; width: 138px; gap: 6px; padding: 6.5px 11px; border-radius: 99px; font-size: 11px; line-height: 14px; }
+.jd.jd .jd-section--scores .jd-score .jc-pill__label,
+.jd.jd .jd-section--scores .jd-score .jc-pill__value { font-size: 11px; }
+.jd.jd .jd-section--scores .jd-score .jc-pill__label { font-weight: 400; }
+.jd.jd .jd-section--scores .jd-score .jc-pill__value { font-weight: 600; }
+
+@media (max-width: 640px) {
+  .slide-over__panel {
+    width: 100%;
+  }
+
+  .jd-topbar {
+    padding-inline: 16px;
+  }
+
+  /* The icon alone on a phone, so the employer name keeps its room. */
+  .jd-ghost-btn__label {
+    display: none;
+  }
+
+  .jd-hero {
+    padding: 14px 16px;
+  }
+
+  .jd-chips {
+    padding: 18px 16px 22px;
+  }
+
+  .jd-section {
+    padding: 22px 16px;
+  }
+
+  .jd-title {
+    font-size: 19px;
+    line-height: 25px;
+  }
+
+
+}
+
+/* A job whose page doesn't offer its full text to job search engines shows an excerpt and this link. */
+.job-stats-excerpt-note {
+  margin: 10px 0 0;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.job-stats-excerpt-note a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* The (i) beside "AI Match Intelligence" and its scoring disclaimer. */
+.jd-info {
+  position: relative;
+  display: inline-flex;
+  margin-left: -4px;
+}
+
+.jd-info__button {
+  display: inline-grid;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+}
+
+.jd-info__button:hover,
+.jd-info__button:focus-visible {
+  color: var(--ink);
+  background: #f1f5f9;
+}
+
+.jd-info__button .icon {
+  font-size: 16px;
+}
+
+.jd-info__tip {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: -8px;
+  z-index: 20;
+  display: none;
+  width: 280px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.5;
+  text-transform: none;
+}
+
+.jd-info:hover .jd-info__tip,
+.jd-info__button:focus-visible + .jd-info__tip,
+.jd-info__tip--open {
+  display: block;
+}
+
+/* The scoring disclaimer at the bottom of the job details. */
+.jd-disclaimer {
+  margin: 24px 0 8px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* "Read more about this employer on Indeed · Glassdoor" (2026-10-05). */
+
+/* A score's breakdown below the score pills (ScoreBreakdown.tsx, 2026-10-17). */
+.jd-score--open { outline: 2px solid currentColor; outline-offset: 1px; }
+.score-breakdown { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.45; }
+.score-breakdown p { margin: 0; }
+.score-breakdown__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.score-breakdown__close { display: inline-flex; padding: 2px; border: 0; border-radius: 6px; color: var(--muted); background: none; cursor: pointer; }
+.score-breakdown__close:hover { background: var(--soft); }
+.score-breakdown__table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.score-breakdown__table th { padding: 3px 10px 3px 0; font-weight: 500; text-align: left; color: var(--ink-2); }
+.score-breakdown__table td { padding: 3px 0 3px 10px; text-align: right; white-space: nowrap; }
+.score-breakdown__sum th, .score-breakdown__sum td { padding-top: 6px; border-top: 1px solid var(--line); font-weight: 700; color: var(--ink); }
+.score-breakdown__note { font-size: 12px; color: var(--muted); }
+.score-breakdown__words { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); }
+.score-breakdown__word { padding: 1px 7px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); background: var(--white); }
+.score-breakdown__word--held { border-color: color-mix(in srgb, var(--primary) 40%, var(--line)); color: var(--primary); }

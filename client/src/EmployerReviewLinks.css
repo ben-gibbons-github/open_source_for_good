@@ -1,0 +1,36 @@
+.jd-review-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: -14px 28px 18px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.jd-review-links .icon {
+  font-size: 16px;
+}
+
+.jd-review-links a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.jd-review-links a:hover,
+.jd-review-links a:focus-visible {
+  text-decoration: underline;
+}
+
+.jd-review-links__sep {
+  margin: 0 4px 0 0;
+}
+
+/* On the employer page's hero, under its location and pay. */
+.jd-review-links.jd-review-links--hero {
+  margin: 6px 0 0;
+}
+
+/* In the job window's header line (JobTileStatsPopover.tsx). */
+.jd-review-links.jd-review-links--compact { display: inline-flex; margin: 0; padding: 0; gap: 4px; font-size: inherit; }

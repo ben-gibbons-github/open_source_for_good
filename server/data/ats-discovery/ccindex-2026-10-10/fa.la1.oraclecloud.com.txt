@@ -1,0 +1,3 @@
+epdm.fa.la1.oraclecloud.com
+epiw.fa.la1.oraclecloud.com
+hdck.fa.la1.oraclecloud.com

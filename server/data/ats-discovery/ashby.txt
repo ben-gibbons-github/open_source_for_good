@@ -1,0 +1,4936 @@
+01c
+0g|0g Labs
+0x
+10xteam|10x Team
+11x
+18c78c4427514cebaa7039bbf8a8c249
+1mind
+1password|1Password
+3imembers|3i Members
+3y-health|3Y Health
+42dot
+80000hours
+805title
+8fleet-inc|8Fleet Inc.
+8returns|8returns GmbH
+8vc|8VC
+9-mothers
+9fin
+a-place-for-mom|A Place for Mom
+a-team|A.Team
+aaron-school
+abacum
+abby-care
+abe
+abound
+abridge
+absentia-labs
+absorblms|Absorb
+abstraction
+abstraction-games
+abusix
+accelevents
+access|Access Destination Services
+accord
+accurx
+acd|AIA Contract Documents
+ace-1-media
+achira
+aclima
+acorns
+acquird|Acquird.io
+acquisition|Acquisition.com
+activesite|Active Site
+adapt|Adapt API
+adaption|adaption
+adaptive
+adaptive-ml
+adaptivesecurity|Adaptive Security
+adaptyv
+addi
+additiveai|Additive AI
+adelphi-ai|Adelphi
+adept-ai
+adthena
+aduro-advisors
+aegis-ai
+aerovect|AeroVect
+aerovy
+aescape
+agavegames|Agave Games
+agent|Agent (getagents.co)
+agentio
+agentis-capital-advisors
+agentmail|AgentMail
+agi-inc|AGI, Inc.
+agility
+agora
+agreena
+agrigistics
+aibidia
+aida
+aidkit|AidKit
+aim4hire|Aim4Hire
+aiprise|AiPrise
+airapps|Air Apps
+airbyte
+airgarage|AirGarage
+airkit
+airops|AirOps
+airplane
+airspace-intelligence-com
+airtasker
+airwallex
+airweave
+aisle
+aiwyn
+aizen
+ajax
+akasa|AKASA
+akur8
+alan|Alan
+alby
+alcazar-energy
+alchemy
+alembic
+aleph
+alephalpha|Aleph Alpha
+aletiq
+alexai|Alex AI
+algo1|algo1
+algorithmiq-fi
+allarahealth|Allara
+allica-bank
+allinbits
+allium
+alljoined
+alloyenterprises|Alloy Enterprises
+allspice|AllSpice
+almabase
+almedia
+alotten-inc|Alotten
+alpaca
+alpacahealth|Alpaca Health
+alpenlabs|Alpen Labs
+alpic
+alpinex
+altera-al
+altercall
+alternativepayments|Alternative Payments
+altimate|Altimate.ai
+altura
+alva-energy|Alva Energy, Inc
+amber|amber
+ambiencehealthcare|Ambience Healthcare
+ambient-ai
+amboss|AMBOSS
+ambral
+ambrook
+amca
+ameba
+americaachieves
+american-housing|The American Housing Corporation
+americanoperator|American Operator
+ami|AMI
+amicus
+amidon
+amo|amo
+amper
+amperos
+ampersand
+amplitude|Amplitude
+amplo
+anagram
+anam
+anara
+andela
+ando
+andotechnologies|Ando Technologies, Inc
+andromeda|Andromeda Cluster
+angelinvest
+angi|Angi
+anglehealth|Angle Health
+anima
+ankar
+ankorstore
+annaautismcare|Anna Autism Care
+anomaly
+anon
+anrok
+ansiblehealth|AnsibleHealth Inc.
+answersnow|AnswersNow Inc
+antaiventures|Antai Ventures
+antares
+anterior
+anthelioncap|Anthelion Capital
+antimetal
+antithesis
+anuvaya|Anuvaya Labs
+anyscale|Anyscale
+anysignal|AnySignal
+anysource
+anything
+anyvan|AnyVan
+apart
+apella
+apex-technology-inc|Apex Technology, Inc.
+apexgrowth|Apex Growth
+apexx|APEXX Global
+apfusion
+apify|Apify Technologies s.r.o.
+aplo-io
+apolink|Apolink Communcations
+apollo-graphql|Apollo GraphQL
+apollo-information-systems
+applied-behavioral-services
+appliedlabs|Applied Labs
+apply-opengradient
+appsmith
+appsumo
+april|april
+apron
+aptible
+aptosfoundation|Aptos Foundation
+aquant
+aquarianlp|Aquarian
+aquark|Aquark Technologies Ltd
+arago
+arb-interactive|ARB Interactive
+arbiter-ai
+arbitrumgamingventures
+arbitrumgcp
+arbor
+arcada
+arcade
+arcade-ai|Arcade (arcade.ai)
+arcadeai|Arcade (arcade.dev)
+arch|Arch (getarch.com)
+arch-co
+archil
+archive
+arcturus
+ardea-partners
+arena|Arena Intelligence, Inc.
+argolabs
+argon-ai
+argus
+ario
+arizent
+arketa
+arlo
+armory
+aro-homes
+arqu
+arrakis|Arrakis Finance
+array-behavioral-care
+artafinance|Arta Finance
+artemis|Artemis
+artemisanalytics
+artemisxyz
+artian|Artian AI
+articul8
+artifact
+artisan
+artsy|Artsy and Artnet
+aryahealth-ai
+asari-ai
+ascend
+ascend-io
+ascertain
+ashby
+ashgro
+asimov
+asklio
+aspora
+assemble
+assembledhq|Assembled
+assorthealth|Assort Health
+assured
+astera|Astera Institute
+asteriai|Asteri AI, Inc.
+astra
+astral
+astro-mechanica
+astrocade
+astronomer
+asula|Asula Labs
+asymmetric-re
+ataraxis-ai
+atg|ATG
+athelas
+athena-hq|AthenaHQ
+athenaactuarial|Athena Actuarial Consulting
+atlan
+atlas|Atlas (atlascard.com)
+atlas-privacy
+atlasonc|Atlas Oncology Partners
+atlasresidential|Atlas Residential
+atmoicindustries
+atmos
+atob|AtoB
+atolio
+atomic
+atomic-financial|Atomic Fi
+atomic-invest
+atomicindustries
+atomicsemi
+atrato
+atroposhealth|Atropos Health
+attention|Attention Engineering
+atticus|Atticus
+attio|Attio
+auctor
+auditboard
+aufinity-group-gmbh
+auger
+augmodo
+august
+august-health
+aurelian
+aureliussystems|Aurelius Systems
+aurorasolar|Aurora Solar
+authenticins
+authzed|AuthZed
+automat|Automat, Inc.
+autone
+autonomybio
+autoscience
+ava-labs
+avala
+avalanchefusion
+avaprotocol
+avelios-medical
+aven
+aventure
+avenue
+aviator
+avid4|Avid4 Adventure
+avida
+avoca
+avra
+away
+awesomic-com
+awlstrategies
+axelera|Axelera AI
+axilon
+axiom|Axiom
+axiom-co
+axiombio|Axiom (axi.om)
+axion
+axionray
+axle-careers|Axle Energy
+axle-health
+axle-mobility
+axlora
+baba
+babylonchain
+babylonlabs
+backflip
+backflip-ai
+backmarket|Back Market
+backpack
+badrobotgames
+bags
+bankjoy
+bantamcommunications|Bantam Communications
+bardo
+bariendo
+barkbus
+barnes|Barnes & Thornburg LLP
+barti
+basata|Basata Inc
+base
+base-operations
+base-power|Base Power Company
+base0
+baseten|Baseten
+basiccapital|Basic Capital
+basis-ai
+basis-research|Basis Research Institute
+bastion
+baton|Baton
+batoncorporation|Baton Corporation Ltd (batoncorporation.com)
+battle-creek-games
+bayesianhealth|Bayesian Health, Inc.
+beacon
+beaconai|Beacon AI
+beacons
+beakon
+beam
+beam-up|Beam
+beamery
+beamimpact|Beam Impact
+bear
+beavr
+bedrock
+bedrock-robotics|Bedrock Robotics Inc
+bedrockocean|Bedrock Ocean Exploration
+beeper
+believer
+belvo
+bem|bem
+ben
+bench
+benchling
+benepass
+bentoml
+bereal|BeReal
+beside
+bespokelabs|Bespoke Labs
+bestow
+better-mortgage
+bettercloud
+bettermile
+bettermoney|The Better Money Company
+betterup|BetterUp
+bevel
+beyondmath|BeyondMath
+beyondsports
+bhblasted
+biconomy
+bifrost
+big-leap-health
+bigeye
+biggergames|Bigger Games
+billie
+billups|billups
+binalyze
+binance-us
+bind
+binti
+bio|BIO
+biofire
+bioptimizers|BIOptimizers
+biorender
+bird
+birdie
+bitcoin-talent-co
+bitewell
+bitnomial
+bitstack
+bitvavo
+bivacor-inc|BiVACOR Inc
+bizly
+bjak
+bjakcareer|Bjak
+blackbird-labs-inc
+blackbox-strategies|BlackBox Strategies
+blackpointcyber
+blacksemiconductor|Black Semiconductor GmbH
+blacksmith
+bland
+bland-ai
+blank-metal
+blankashby2
+blankexampleinstance|Blank Instance
+blast-io
+blaxel
+blink
+bliro|Bliro GmbH
+blissway|Blissway Inc.
+blitzy|Blitzy
+block-labs
+blockdaemon|Blockdaemon
+blockhouse
+blockit|Blockit AI
+blockparty
+blockstream
+blockworks
+blooming-health
+blossom-health
+bloxd
+blp-digital|BLP Digital AG
+blue-energy
+blueberry
+blueberrypediatrics|Blueberry Pediatrics
+bluenote
+bluesky
+blumen|Blumen Systems
+boam|Boam AI
+bobsled
+bobyard
+bodyard
+bold
+bolt-farm|Bolt Farm Treehouse
+bonfire
+bookkeeper360
+boom
+boomandbucket
+boon|Boon Technologies, Inc.
+boost
+botanictonics|Botanic Tonics
+bounce
+braiins
+brainbaselabs|Brainbase Labs
+brainco|Brain Co. (brain.co)
+brainly|Brainly
+braintrust
+brale
+branchinsurance|Branch Financial, LLC
+branchlab|BranchLab
+brandlight
+bratte
+bravehealth|Brave Health
+breadboard
+breaker
+breakmark
+bree
+brelle
+brellium
+brettonai|Bretton AI
+bridge
+bridger
+brightharbor
+brightmeds
+brightstar-ai|Brightstar.AI
+brightwheel|brightwheel
+brigit
+brimstone|Brimstone
+brinc|BRINC
+brisk-teaching
+brm-ai
+broccoli|Broccoli AI
+brooklyn-health
+brookwood
+browse-ai
+browserbase
+bubble|Bubble
+buena
+buffer
+builder-prime
+buildlinx|Buildlinx GmbH
+buildout
+buildwithfern
+built-robotics|Built Robotics Inc
+bullpen-talent
+bunch|bunch
+bunkerhillhealth|Bunkerhill Health
+buoyant
+bureau
+burklandassociates|Burkland Associates
+buspatrol|BusPatrol
+butterflymx|ButterflyMX
+button
+bynder
+c-side
+c0ffee
+c1
+caldera
+callosum
+camber
+cambio|Cambio AI Inc.
+cambium
+cambly|Cambly
+campfire
+campus
+camunda
+canals
+candidate-fyi
+candidhealth|Candid Health
+candidintelligence|Candid Intelligence
+cantina
+cantina-xyz
+canvas-medical
+capchase
+cape|Cape (cape.co)
+capimoney|Capi Money
+capital-v-strategies
+capsule
+captions
+capy
+cara-ai|Cara
+carbonre
+carbonx
+cardless
+carecar
+careers-azx-io
+careerstrengo|Trengo
+careswift
+cargado
+cargo-one|cargo.one
+caribou
+carnot-ai|Jinba.io
+carry
+cartesia
+cartloop
+carwow
+cas|Cloud Accountant Staffing
+casa
+casap
+casca
+casdin-capital
+cased
+cashmereai
+casium
+cassidy
+castle
+catalog
+catchafire
+category-labs
+catena-labs
+catio
+causal|Causal Labs
+causallabs
+causaly
+cbai|Cambridge Boston Alignment Initiative
+cchn|Carolina Complete Health Network
+ceartas
+ceilix|CeiliX
+cellular-intelligence
+census
+centari
+center
+centerfield
+centivo
+centralhq
+centreforeffectivealtruism|Centre for Effective Altruism
+centuro-global-careers|Centuro Global
+ceremonia
+certifyos|CertifyOS
+certn
+cerve|Cerve Global Ltd
+chaidiscovery|Chai Discovery
+chainalysis
+chainalysis-careers|Chainalysis
+chainlink-labs
+chainlinklabs
+chainopera
+chakra-labs
+chalice|Chalice Custom Algorithms
+chalk|Chalk
+chalkboard
+chambercardio|Chamber Cardio
+change|Change.org
+chapter
+character|Character.AI
+characterbio
+charge-robotics
+charthop|ChartHop
+chatbase
+chattermill|Chattermill Analytics Limited
+checkatrade
+checkly
+chestnut
+chief
+chilipiper|Chili Piper
+chillchat
+chipstack
+choco
+chromatic
+chronosphere
+chronospherejobs
+cinder
+circle-health
+circleback|Circleback
+circuithub|CircuitHub
+circulareconomysystems|Circular Economy Systems
+ciroos
+citadel-ai
+citizen
+civicmarketplace|CivicMarketplace
+civilgrid|CivilGrid
+claim-co
+claim-health
+claimsorted|ClaimSorted
+clair
+clarasight
+clarify
+clarion
+clarisights
+clarity
+claritypay|ClarityPay
+claritypediatrics|Clarity Pediatrics
+clarium
+clasp
+clasp-group|Clasp
+classavo
+classdojo|ClassDojo
+claylabs|Clay Labs
+clean-nutraceuticals
+clearbank|ClearBank
+clearco|Clearco
+clearvector|ClearVector
+cleric
+clerk|Clerk
+clicklease
+clickup|ClickUp
+climate-finance-solutions
+climatiq
+clinicallyai|Clinically AI
+clipboard
+clipbook
+cloaked
+close
+closetamerica
+closingtheory
+cloudscaler
+cloudtrucks|CloudTrucks
+cloudzero|CloudZero
+clove
+clubhouse
+cluby
+cluely
+cmi
+cmr-london
+coactive
+coalesce
+coastal|Coastal Community Bank
+coastal-carbon
+cobot
+cocodelivery|Coco
+cocreate
+codametrix|CodaMetrix
+codat|Codat
+codegen
+codeium
+coder
+coderabbit|CodeRabbit
+codes-health
+coefficientgiving|Coefficient Giving
+coframe
+cogent-security
+cognition
+cohere|Cohere
+coinflow
+coinhako
+cointracker
+collective|Collective
+collegevine-com
+colonist
+color-health|Color Health
+column
+columntax
+comfy-org|Comfy
+comind|CoMind
+comity
+comm
+commandbar
+commit
+common-fund|Common Fund for Commodities
+commonroom
+commons
+commonware
+communityphone
+commure|Commure
+commure-athelas
+compa
+compass-reg
+compass-surgical-partners
+complement
+complete
+composio
+composite
+compound|Compound Planning, Inc.
+compscience|CompScience
+comstruct|comstruct ICT
+comulate
+comun
+conception
+concourse
+condor-software
+conduct
+conductorai|ConductorAI
+conductorone
+conduit
+conduit-health
+conetic-group
+confiant
+confido
+confluent
+confusioncapital
+connecthum
+connectly|Connectly Inc
+conscious-talent
+console
+constellationspace|Constellation Space
+contentoo|contentoo
+context
+continua
+continue
+continuum
+contoro|Contoro Inc.
+contra|Contra
+contrast-security
+contribution-labs
+conveo|Conveo.ai
+convergence-ai
+conversion
+convex-dev|Convex
+convey|Convey (formerly Message Broadcast)
+convictional
+coperniq|Coperniq Inc.
+copilot
+copilot-money
+coral
+coralai|Coral AI
+coram-ai
+coreflow|coreflow
+coreoftheheart|Core of the Heart
+coretylynt
+corevc
+coris
+cortex
+corti|Corti
+corvus
+corvus-robotics
+cosine
+cosmic-robotics
+costanoavc|Costanoa Ventures
+cosuno
+counsel|Counsel Health
+count
+coursecareers|CourseCareers
+courtly
+coval
+covenal
+coverbase
+coverdash
+cow-dao
+coworker|Coworker.ai
+cradlebio|Cradle
+craft-co
+craftdocs
+create-xyz
+creatify|Creatify Lab Inc
+creatoriq|CreatorIQ
+credal
+creditgenie|Credit Genie
+credo-ai
+creem|Armitage Labs
+crete-professionals-alliance
+crispgrowth|Crisp
+critical-energy
+criticalloop|Critical Loop
+crogl
+crosby
+crossjoin-solutions
+crosswire
+crunchdao
+crusoe
+cruxclimate|Crux
+cryptio
+cside
+ctgt|CTGT
+cube|CUBE
+cubesoftware|Cube
+cubic3|Cubic³
+cuesta-partners
+cultureai
+curri
+cursor
+cuspai|CuspAI
+customuse
+cybcube|CyberCube
+cyber-fund
+cyberhaven
+cybernut
+cybersyn
+cybret|CYBRET AI
+cydea
+cygnify
+cylinderhealth
+cytora-com
+cyvl
+d-matrix|d-Matrix
+d2iq
+dahlia-labs
+dailypay|DailyPay
+dakota
+dandelion|Dandelion Energy
+dandy
+dapper
+dapster
+darkroom
+darwin
+dash0
+dashworks
+datacurve
+datafold
+dataguard|DataGuard
+datalab
+dataleap
+datalogics
+dataplor
+# added 2026-10-04 by the agent: Common Crawl URL index CC-MAIN-2026-39, 1 jobs listed
+dataro
+datasnipper-com
+datastealth
+datatonic
+datawizz|Gamut
+datologyai|DatologyAI
+dave
+davidenergy|David Energy
+davistechnologymanagement|Davis Technology Management
+day9
+daydream|DayDream
+daydream-ai
+daydreamlive
+dclimate
+decagon
+decimal
+decodahealth|Decoda Health
+dedale
+dedale-intelligence
+deductive
+deel
+deepgram|Deepgram
+deepjudge|DeepJudge
+deepl|DeepL
+deeploy
+deepnote
+deeptune
+deepwalk
+default
+definelycareers
+dehazelabs
+delfa|Delfa AI
+delian|Delian Alliance Industries
+delinea
+deliveroo
+delos-data|Delos Data Inc
+delphi
+delphina
+delphos-labs
+deltia
+delve
+demandbase
+demo-talentlink
+demo-uipath-com
+deno
+dentology
+deposco
+deposely
+depthfirst|DepthFirst
+designworkstalent|Designworks Talent
+develop-health
+devsavant|DevSavant Inc.
+dex
+dexmate
+dgpt
+di-ati
+diagrid
+dialo
+dialogueai|Dialogue AI
+didask
+diffit
+dimred
+directive
+dispatch
+distributed-spectrum
+distyl|Distyl AI
+ditto
+dittoai|Ditto (ditto.ai)
+diversified-botanics
+divineresearch|Divine
+docebo
+docker
+docplanner
+docstation
+doctronic
+doe
+doinstruct|doinstruct
+doji
+dolarapp
+dons-garage-doors|Don's Garage Doors
+donut
+doodles
+doowii
+doppel
+doppler
+dorafactory
+dorahacks
+dosespot
+doss|DOSS
+dosu|Dosu, Inc.
+dot-product
+dotfile
+dottxt|dottxt
+double
+double-the-donation|Double the Donation
+doubledusk
+doublezero|DoubleZero
+dourolabs-xyz
+dovetail
+dovly
+doxy-me
+drata
+dreamthree|Dream Three
+dryft
+dstlry
+dualentry|DualEntry
+dubclub|DubClub
+duck-duck-go|DuckDuckGo
+duckbill
+duckduckgo
+duet
+duffel
+duna
+dune
+dune-security
+dusk
+dust
+duvo|Duvo Inc
+dweet
+dyna-robotics
+dynamic
+dyneti
+e2b|E2B
+eagle
+earnedwealth
+earthforce|Earth Force
+easygenerator
+easyllama-com
+ecarxgroup
+echo
+echotwin
+ecosia-org
+edge-node-ventures
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 5 jobs listed
+edgerunner-ai|EdgeRunner AI
+edgetier-com
+edia
+ediphi
+edited|EDITED
+edlink
+edra
+edsights|EdSights
+educationsuperhighway|EducationSuperHighway
+eigen
+eigen-labs
+eightsleep|Eight Sleep
+ekho
+ekumenlabs|Ekumen
+electric
+electricai
+electricair|Electric Air
+electronx|ElectronX
+element451
+element84|Element 84
+elevate-labs
+elevenlabs|ElevenLabs
+eli|Eli Health
+elicit
+eliseai|EliseAI
+eliza
+ellamind|ellamind
+ellipsislabs|Ellipsis Labs
+elliptic
+ello
+eloquentai|Eloquent AI
+elorian-ai-inc|Elorian
+ema
+embeddable
+embedding-vc|Embedding VC
+emberot
+emerald-ai
+emergence-capital-partners
+emidat
+empirical
+empirical-security
+empora
+empowerfinance
+encord|Encord
+endeavor
+endeavorai|endeavorai.com
+endeavorflow|Endeavor (endeavorflow.com)
+endex
+endgame
+endurance-energy
+engflow|EngFlow
+enode
+ens-labs
+ent-security|Ent
+enter-ai|Enter (getenter.ai)
+envoy
+enzo-health
+eos-atomics
+eotlabs
+epay-policy|ePayPolicy
+ephemera
+epidemic-sound
+episteme
+epistemix
+eppo
+epsilon-health
+equal-ventures
+equal1
+equallytalent
+equals
+equi
+equip|Equip Health
+ernest
+erp-ai
+escape|Escape Technologies
+espresso|Espresso AI
+essentialai
+etched
+ether-fi
+ethereum-foundation
+ethglobal
+ethyca
+euclid-power
+euphoric|Euphoric Global
+ev-energy
+eventual
+eventualcomputing|Eventual (eventualcomputing.com)
+evenup
+everai|EverAI
+everfield
+evergrow
+everops|EverOps
+everself
+everstar
+evertune
+every-io|Every.io
+everywai
+exa
+exegy
+exofreight
+expa
+exponential
+expressable
+extend
+eye-security
+eyebot
+eztexting
+f-actor
+f2-ai|F2
+fable|Fable Security
+fabrion
+facilityone
+faction
+factor-eleven
+factorhouse
+factory
+faculty
+fairing
+fairsquaremedicare
+fal
+falconer
+fama-technologies-inc|Fama Technologies
+fanalysis
+fanvue-com
+far
+far-ai
+farewill
+farmersd40|Farmers District 40
+farmlend-co-uk
+farmraise
+faros-ai|Faros
+farsight|Farsight AI
+fastapicloud
+fastino-ai
+fathom|Fathom (fathomhealth.com)
+fathom-video
+fauna-robotics
+favorited
+featherlessai|Featherless AI
+feathr
+feedbackfruits|FeedbackFruits
+felicity
+felix
+fella
+fermat
+fermataenergy
+fern
+fernstone
+ferovinum
+fetch-pet-health|Fetch Pet
+fhiaremodeling
+fidamy
+fiddler-ai
+fiducial
+fieldguide
+filed
+filigran
+filmhub
+fin
+finalis
+finally
+finalroundai
+finary
+finch|Finch Care
+finch-legal|Finch (finchlegal.com)
+findanomaly
+findarbor|Arbor
+finmid-com
+finni-health
+finnihealth
+finout
+finto
+fintool
+finvari
+finvest
+fira-health|Adaptive Home Health
+firecrawl
+firetiger
+firewall
+fireworks|Fireworks
+fireworks-ai
+first-resonance
+firstbase
+firstbaseio
+firsthand
+firstprinciples|FirstPrinciples
+firstround|First Round Capital
+firststreet|First Street
+fitt|Fitt Talent Partners
+five-ai
+fizz
+flaglerhealth|Flagler Health
+flagright-com
+flagshiprtl
+flai
+flankai
+flashbots-net
+flashpoint-io
+flatfile
+flawless
+fleek
+fleetcraft
+fleetpulse|FleetPulse
+fleetworks|FleetWorks
+flex-living
+flexspace
+flick
+flink|Flink Robotics
+flint
+flipper
+flipsidecrypto
+flipturn
+float
+floatme
+flocksafety
+flora|FLORA
+flosports|FloSports, Inc.
+flowcarbon
+flowengineering|Flow Engineering
+flowhub
+flox
+fluency
+fluenthq-com
+fluidstack
+flutterflow|FlutterFlow
+flux
+flux-computing
+fnatic
+focal
+focus
+focus-ai
+focused|Focused (focused-energy.co)
+focused-energy
+foley
+folio
+fonoa
+fonzi-ai
+foodhealthco
+footprint
+foresight
+foresite-labs-fl2024-006
+forge
+forma|Forma (joinforma.com)
+formal
+formance
+formenergy
+forto
+fortreum
+fortuna-health
+fortytwo
+forum-ventures
+found
+foundation
+foundational
+foundationhealthcareers|Foundation Health
+founders-factory
+foundry-for-good|Foundry for Good
+foundry-robotics
+fourier
+foursquare
+fourth-power
+foxelligroup|Foxelli Group
+foxglove
+fractional
+fractional-ai
+frameai
+framenergy
+frameplay
+freckle
+freeagency
+freed
+freeplay
+freetrade
+frequence
+freshpaint
+friendliai|FriendliAI
+frontcareers|Front
+fruitist
+fs-studio|FS Studio
+ftmo
+fuel-cycle
+fulcrum|Fulcrum (wearefulcrum.com)
+fulcrum-inc|Fulcrum (fulcrum.inc)
+fulcrum-research
+fullstory
+fundamentalresearchlabs
+fundamentalxr|fundamentalXR
+fundingcircle|Funding Circle
+fundwell
+furiosa-ai
+further|FURTHER (talkfurther.com)
+furtherai|FurtherAI
+fuse
+fuser
+future-find
+futureaudioworkshop
+futurefitai|FutureFit AI
+futurice
+fwd-people|FWD People
+fyno
+fyxer
+g2
+g2i|G2i Inc.
+gadget
+gaiafamily|Gaia Family Inc
+gallatin
+galvany|GALVANY
+game-plan-tech
+gamechanger|GameChanger
+gamma
+garage
+garage-door-doctor
+garden
+gardens
+gecko-robotics
+gelato
+gem-technologies|GEM Technologies, Inc.
+gen-digital|Gen Digital Inc.
+gendo
+general-counsel-ai
+general-medicine
+generalintelligencecompany|The General Intelligence Company of New York
+generalist
+generalrobotics|General Robotics
+generaltranslation|General Translation
+generate
+generatorhealth|Generator Health
+genesis|Genesis
+genesis-ai
+genesis-molecular-ai
+genesis-therapeutics
+genies
+genmo
+genomics
+genomicsplc
+genpeach|GenPeach AI
+geobrowser|Geo Browser
+geoforce
+get-ivy
+getground|GetGround
+getpluto
+getscope|Scope AI
+getshogun
+getting-attention
+ghost|Ghost (tryghost.ai)
+gigaml|Giga
+gimlet|Gimlet Labs
+gitbook|GitBook
+gitpod
+gitstart
+givebutter
+glacier
+gladia
+glaredb
+glia
+glide
+glimp-se
+glimpse|Glimpse (tryglimpse.com)
+glomo|Glomopay
+glow25
+glyphic
+go-augment
+go-nimbly
+goanagram|Anagram
+gohenry
+going
+goldsky
+golinks|GoLinks
+goodcover
+gooddata|GoodData.AI
+goodie-ai
+goodlord
+goodparty|GoodParty.org
+goodship
+goodstack
+goody
+gorgias
+gorilla
+goteleport|Teleport
+gotphoto|GotPhoto
+govdash|GovDash
+goveagle|GovEagle
+goventi|Venti Technologies
+govsignals|GovSignals
+govwell|GovWell
+govworx|GovWorx
+gptzero|GPTZero
+gradia
+gradient
+gradient-labs
+gradientnetwork
+grafbase-com
+grand|Grand Intelligence
+granica
+granola|Granola
+grantassistant
+granted
+granular-energy-com
+grapevine|Grapevine (go-grapevine.com)
+graphite
+graphitehq|Graphite
+gratia
+gravityclimate|Gravity
+gravitysketch
+grayce
+graymatter-robotics|GrayMatter Robotics
+grayswanai
+greatquestion|Great Question
+green-tree-school-and-services|Green Tree School & Services
+greenlite
+greenlitecareers|GreenLite
+greenskygames
+greptile
+gretel
+gridcare|GridCARE
+gridium
+gridunity|GridUnity
+gridverify|Grid (gridverify.com)
+gridwise
+griffin
+gritt|Gritt Robotics
+groombuggy
+grotto|Grotto AI
+groundnews|Ground News
+groundtruthlabs
+growtherapy
+growthtroops
+gruntwork|Gruntwork
+grvt|GRVT TECHNOLOGIES
+gt-hq|GT
+gtv
+guaranteed
+guardrailsai
+guidelabs-ai
+guild|Guild.ai
+gumloop
+h2analytics|H2 Analytics
+h3x-technologies|H3X Technologies
+haast
+hackerone|HackerOne
+hadrian-automation
+halasystems-com
+halborn
+halliday
+halo-cures
+halobraid|Halo
+halter
+hamilton-ai
+hamster
+handshake
+handspring
+hang
+hanover-park
+happeo
+happl
+happyrobot-ai
+happyscribe-com
+harmattan-ai
+harmonic
+harmonic-security-inc|Harmonic Security, Inc
+harperinsure|Harper
+harrison-ai
+hartbeat
+harvey|Harvey
+hatch
+hauler-hero|Hauler Hero Inc.
+haus|Haus Analytics
+havocai|HavocAI
+hawk
+hawkeyeinnovations|Hawk-Eye Innovations (HEI)
+haydenai|Hayden AI
+haystacknews|Haystack News
+hcompany|H Company
+headstart
+healnow
+health-universe
+healthaxis|HealthAxis Group, LLC
+healthleap|HealthLeap
+healthmatch|HealthMatch
+healthsherpa|HealthSherpa
+healthtech-1|Healthtech-1
+hedra
+heidihealth-com-au
+heirloomcarbon|Heirloom Carbon
+helika
+helion
+helius
+heliux|Heliux Inc.
+hellobrightline|Brightline
+hellohera|Hera
+hellopatient|Hello Patient
+helpscout|Help Scout
+her
+hercules
+herdora
+herojourneyclub
+heron-power
+herondata|Heron Data
+hexa
+heyjobs
+heymarket
+heymilo
+heypinnacle
+hifi
+higgsfieldai|Higgsfield
+higharc
+highbeam
+highlight
+highlightai|Highlight AI
+highlightta|HighlightTA
+hightouch|Hightouch - Analytics [old]
+hiive|Clarity
+hike-medical
+hilberts|Hilbert's AI
+hims-and-hers|Hims & Hers
+himsandhers
+hinge-health
+hint
+hipeople-official|HiPeople
+hirehangar|Hire Hangar
+hiring-pros
+hitpayapp-com
+hive-co
+hivehealth|Hive Health
+hivemq|HiveMQ GmbH
+hiverge|Hiverge Ltd
+hivesmart-consulting|HiveSmart Consulting
+hiya
+hockeystack|HockeyStack
+hokodo-co
+holywater|HOLYWATER TECH
+homebase
+homebound
+homera-health
+homevision|HomeVision
+honeydew
+hook
+hopae
+hoplynk
+hopper
+horizon
+horizon3ai|Horizon3
+hospitalio
+hotspexmedia
+hoxhunt
+hoxtonfarms
+hqo
+httpie|HTTPie
+hubstaff
+hud|HUD
+hudu
+hum-ai|hum.ai
+humaans
+human|HUMAN
+human-capital
+human-computer-lab
+humandelta
+humanitec
+humanitru
+humanly
+humans-and|humans&
+humatahealth|Humata Health, Inc
+hustlewing
+hyde
+hyperbolic|Hyperbolic Labs
+hypercubic
+hyperexponential|hyperexponential
+hyperhug|HyperHug
+hyperliminal
+hyperscale
+hyperscience
+hypha
+i-onx
+i3d|i3D.net
+iacollaborative
+iambic-therapeutics|Iambic Therapeutics, Inc
+ibbx
+iceye|ICEYE
+icon|Icon (icon.me)
+iddqd|IDDQD CAPITAL
+ideals
+ideogram
+idler|idler
+ignite-reading
+ignition
+illumio
+imagineart|ImagineArt
+immersivelabs|Immersive
+impossible-foods
+imprint
+improbable
+impulse|Impulse Labs
+inato
+inbeat-agency|inBeat Agency
+incandescent
+incard
+incention
+inceptive
+incident|incident.io
+indent
+inductive-bio
+industrious
+ineffable|Ineffable Intelligence
+inertia
+inferact
+inference
+infinite
+infinite-machine
+infinitefield|Field Technologies FZCO
+infinitus|Infinitus Systems
+infinity-constellation|Infinity (infinityconstellation.com)
+infisical
+inflectionio|Inflection.io
+influxdata|InfluxData
+infracost
+injective
+injective-labs
+inkeep
+innate
+innatera|Innatera Nanosystems
+inngest
+inq
+inrange
+inscribeai|Inscribe
+insight-browser
+insighthealth
+insitro|insitro
+inspectiv
+inspiration-commerce-group
+instil|Instil Software Ltd
+instructure|Instructure, Inc.
+insurgrid
+intangible-ai
+integral
+integrationapp
+intellistack
+interaction
+interface
+interplay
+interrahealth|Interra Health
+intology
+intrinsic-safety|Variance
+intrinsictech
+intro
+introzy
+intus|IntusCare
+inversion-cap
+invert
+investa
+investorsheritage|Investors Heritage
+invopop
+inworld-ai|Inworld
+io-net
+iodinesoftware
+ionlace
+iris
+ironcladhq|Ironclad
+irreducible
+irregular
+isometric
+italic
+iterative
+ithaca
+iverify|iVerify
+iwoca-co-uk
+iyo|iyo
+jaaq
+jack-jill-external-ats|Jack & Jill
+jampack-ai
+jamssoftware|JAMS Software
+jane
+january
+jasper
+jasperai
+jbs-dev|JBS Dev
+jellyfish
+jellyfishcareers|Jellyfish
+jenni-ai
+jerry
+jerry-ai
+jigsaw|Jigsaw Tech
+jimdo-com
+jitter-video|Jitter
+jobber
+jobs-page-4dc2685b-eb82-46d1-a3f9-1f0764dba814|The L Suite
+jobs-valence|Valence
+join9am|9amHealth
+joinarc
+joinaxe
+joinbetter|Better Health
+joinforage
+joinkular
+joinsherpa
+jointangelo
+joist-ai
+joko
+joko-com
+joor|JOOR
+jordandigitalmarketing
+josys
+joyfulhealth|Joyful Health
+joyteractive
+jua
+judge-me
+judgmentlabs|Judgment Labs
+juicebox
+julius|Julius AI
+jump
+jump-app|Jump
+junction|Junction
+juni
+junior|Junior AI
+junipersquare|Juniper Square
+jupiter
+juro
+justplay-gmbh
+justwin
+k2space
+k42
+kaizenlabs|Kaizen Labs
+kalder
+kale
+kalibri-labs
+kalos
+kalshi
+katana
+katana-network
+katapult-labs
+kayak|KAYAK
+keel
+keep
+keeper
+kepler-ai|Kepler (kepler.ai)
+kernel
+keru-ai
+kestra|Kestra Technologies
+kevins-natural-foods|Kevin's Natural Foods
+keycard-labs
+keyrock
+khan-tech
+kick
+kikoff
+kiln-fi
+kilocode
+kin|Kin Insurance
+kindred
+kingdom
+kingdomsupercultures
+kins
+kinship
+kinsteadhealth|Kinstead
+kintsugi
+kira
+kirin
+kiso-technology
+kissmyapps|Kiss My Apps
+kit
+kittl
+kiwi|Kiwi Financial Inc
+kiwi-com|Kiwi.com
+klarity
+klarity-ai|Within
+kled-ai
+kleinerperkinsfellows|Kleiner Perkins
+klim|Klim GmbH
+klue
+knock|Knock (knock.app)
+knoetic|CPOHQ + Knoetic AI
+knot
+knowledge-road
+knowlix
+known
+knowtex
+knowunity|Knowunity GmbH
+knox-systems
+koahlabs|Koah
+kodex
+kodif
+kodifly
+kog
+kognitos
+kognity
+koho|KOHO
+kojo
+kombo
+kong
+konvu
+kota
+kovo
+koyfin
+kpr|KP Reddy Co.
+kraken-com
+kraken-kinetics
+krea
+krepling
+krew
+kuru-labs
+kustomer
+kyanhealth
+kyra
+labhouse|LABHOUSE
+ladder
+lai|Lead Allies Inc
+lakera-ai
+lambda
+laminar
+lanai
+lancedb|LanceDB
+landbase
+langchain|LangChain
+langdock
+langfuse
+lap|LAP Coffee
+lapel
+lark|Lark Health
+lassie
+latamcent|LatamCent
+latchbio|LatchBio
+latent
+latentlabs|Latent Labs
+latitud
+latitude
+latitude-global|Latitude (latitude.xyz)
+latitudecareers
+laurel
+lavendo
+lawhive
+layerfi|Layer (layerfi.com)
+layern
+lazer
+leadbank|Lead
+leadx-pro
+leandata|LeanData
+leanlayer|Lean Layer
+leanscale|LeanScale
+leantech|Lean Technologies
+leantechniques|Lean TECHniques
+leap
+leapsome
+learn-ashby
+ledger
+legend-xyz|Legend Labs, Inc.
+legionhealth|Legion Health
+legora
+leland
+lemfi|LemFi
+lemlist|lemlist
+lemon-markets|lemon.markets
+lemonade
+lempire
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 8 jobs listed
+lemrock|Lemrock
+lendable
+leona|Leona Health
+leonardo-ai
+letta
+levelpath
+leveragedmedia|Leveraged Media
+levyelectric
+lexroom
+lgads|LG Ad Solutions
+li-fi
+liblab
+lido-fi
+life-space-digital
+light-inc|Light
+lightdash
+lightfield
+lightning|Lightning Labs
+lightsource|LightSource
+lightspark
+lightspeedhq|Lightspeed Commerce, Inc.
+lilt
+lilt-corporate|LILT
+lilt-production|LILT
+limbic
+limble
+lime
+limelight-steel|Limelight Steel, Inc.
+limitless
+linda
+lindushealth
+lindy
+linear|Linear
+linera-io
+lingopal
+links-academy
+linktree
+linkup
+lio
+liquid
+liquid-ai
+listenlabs|Listen Labs
+litellm|LiteLLM
+literati
+litmus
+liv-golf
+liveflow|LiveFlow
+liveitup|Live it Up
+livekit|LiveKit
+liven
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 55 jobs listed
+liveramp-inc|LiveRamp
+livinghr|livingHR
+llamaindex|LlamaIndex
+lm-studio|LM Studio
+lmarena
+loancrate
+localkitchens
+loft-labs
+logiqal
+loopio|Loopio Inc.
+lorikeet
+lottie
+lotushealth|Lotus AI
+loula
+lovable
+loveholidays|loveholidays
+lovelace|Lovelace AI
+lpadesignstudios|LPA, Inc.
+ltv|LTV
+lucidlink|LucidLink
+lucis
+lucra-sports
+luma-ai
+lumana
+lumen-energy
+lumilens
+luminai
+luminary
+luminoai
+luminovo
+lumos
+lunar
+lunar-solar-group
+luxor|Luxor Technology Corporation
+lydian
+lynk
+lyra
+lyric
+m-kopa|M-KOPA
+m13
+mach
+mach9
+machinery-partner
+machinify
+macquarie-airfinance-careers
+macroscope
+madcitywindows
+madecard
+madhive
+magentic
+magic-dev
+magical
+magiceden|Magic Eden
+magicpatterns|Magic Patterns
+magicschool|MagicSchool AI
+magna
+magnadigital
+mahway
+mai|MAI
+maihem
+maincode
+mainshares
+mainstay|Mainstay Labs Inc.
+maintainx|MaintainX (An Autodesk Company)
+maisa
+makai-labs
+maki|MakiPeople
+mandolin
+mandrel
+maneuver-marketing
+manex|Manex AI GmbH
+mangomint
+manifest-law
+manusai
+mapbox
+maple
+marble
+marcohire|Marco
+marianaminerals|Mariana Minerals
+mariner-careers|Mariner (mariner.com)
+markarch|Marketing Architects
+marloo
+marshmallow|marshmallow
+martian
+masabi
+mastodon
+materia
+materialsecurity|Material Security
+mathgpt
+matia
+matician
+maticrobots|Matic (maticrobots.com)
+matter-intelligence
+matter-labs
+matterlabs
+matterworks|Matterworks, Inc.
+maven
+maven-agi|Maven AGI
+maverickbiometals
+maxhome
+maxima
+maxima-consulting
+maximustribe|Maximus Health, Inc.
+maxrewards
+maybern
+mazedesign|Maze
+mazehq|Maze (mazehq.com)
+meadow
+meadowmemorials
+mebe|MeBe
+mechanism-ventures
+mechanize|Mechanize, Inc.
+medal
+medbill-ai
+medely
+medialicious
+medicircle|MediCircle
+mednet|Mednet, Inc.
+medraai|Medra
+medscout|MedScout
+medsender
+meetmarvin|Marvin Behavioral Health
+meetpace
+meliora-academy
+melotech
+mem
+mem-ai
+mem0
+membrane
+memgpt
+mend-io|Mend.io
+menlosecurity|Menlo Security
+mentava
+mentis
+merciv
+mercor
+mercura
+meridian
+meridian-ai
+meridianlink|MeridianLink
+meridio
+merkle
+meshcapade
+meshy|Meshy LLC
+messa|Messa, Inc.
+message-broadcast
+metadao
+metaforms
+metal
+metalbear
+metalenz
+metamap
+metaplane
+metaview
+metawork
+meter
+method|Method Financial
+method-crm
+method-security
+methodical-careers
+meticulous
+metriport
+mexdigital|Multibank Group
+mia-labs|Mia Labs, Inc.
+miaplaza
+miashare
+middesk
+midstream|Midstream Health
+miga
+migaku
+mikmak
+mimica
+mind-company
+mindbeam
+mindly
+mindpeak|Mindpeak
+mindrobotics|Mind Robotics
+mindvalley
+minerva-ai
+mintlify
+mintmcp|MintMCP
+miovision
+mirage
+miramace|Mira Mace
+mirelo|Mirelo AI
+mirendil
+miri|Machine Intelligence Research Institute
+miter
+mithrl
+mitiga-solutions
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 34 jobs listed
+mitti|Mitti
+mnemonic
+mobasi
+mobbin-com
+mobilefirst|The Mobile-First Company
+modal|Modal
+modefair
+modernfi|ModernFi
+moderntreasury|Modern Treasury
+modus
+moego|MoeGo
+molecule|molecule.xyz
+molecule-software
+molg
+mollie
+moment
+momentic
+momentum-io
+mona
+monaco
+monad-foundation
+monarchcrops|Monarch (monarchlabs.org)
+monarchmoney|Monarch Money
+mondoo
+moneyworld
+monitaur
+monq
+monsters
+montauk-capital
+montauk-climate
+montecarlodata|Monte Carlo
+montu-uk
+monumental
+moonlake
+moonshot
+moonshot-ai
+moonvalley-ai
+moov
+moovx
+moraleshr|MoralesHR
+mosaic
+mosey
+moss
+motherduck|MotherDuck
+motion
+motorway
+moveindustries
+movementlabs
+moxfive|MOXFIVE
+moxie
+mparticle
+msquared
+mubi|MUBI
+mudflap
+mui|MUI
+multion
+multiply
+multiverse
+multivmlabs
+munich-electrification
+mural
+mutiny
+mux
+myedspacecareers|MyEdSpace
+myriad-ai
+mystenlabs|Mysten Labs
+mytomorrows|myTomorrows
+myurbanjungle-com
+myvillage
+n1
+n43-studio
+n8n|n8n
+nabihealth|Nabi
+nabla|Nabla
+nabucasa|Nabu Casa
+nace-ai
+nango
+naptha
+nascent
+nash
+natcast
+nationgraph|NationGraph
+nativemarkets
+natter
+nautical-commerce
+nautilus
+nava-benefits
+navattic
+navi|Navi AI
+ndeavour|NDEAVOUR CONSULTING
+neara
+nectar-social
+negotiate-ai|Aron
+neko-health
+nelo
+nen
+nen-creative
+neofinancial|Neo Financial
+neon|Neon (neonpay.com)
+neon-health
+neon-tech
+neonredwood|Neon Redwood
+neotaste|NeoTaste
+nerdwallet|NerdWallet
+nessolabs
+nest-health
+nestmed
+nestveterinary|Nest Veterinary
+netboxlabs|NetBox Labs
+netgear|NETGEAR
+nethermind
+netic
+netpreme
+netwealth
+networkright|Network Right
+neuralconcept|Neural Concept
+neurons-lab-com
+neuroscale|Neuroscale AI
+nevis|Nevis Wealth
+nevoya
+new-culture
+new-story
+new-story-schools-oh|New Story Schools (OH)
+new-story-schools-pa|New Story Schools
+newform
+newfront
+newlantern|New Lantern
+neworbit|NewOrbit Space
+newschoolfoods
+newtendermint
+newxel
+nextdata
+nextlinklabs
+nextmatter
+nextpatient|NextPatient
+nexus-cognitive|Nexus One
+nexus-marketing
+nexus-xyz
+nexxa|Nexxa.AI
+nexxen
+niantic-spatial
+nidus-technologies
+nightfall-ai
+nimbl
+niramedical|Nira Medical
+nirvana|Nirvana Insurance
+nivoda
+nodle
+noetica
+noise-labs
+nollahealth|Nolla Health
+nomad|Nomad Labs Inc
+nomic|nomic
+nomic-ai
+nomic-foundation
+nomos
+nooks
+norm-ai|Norm Ai
+normalcomputing|Normal Computing Corporation
+normalcomputingai
+northflank-com
+northslope-technologies|Northslope
+northvectordynamics|North Vector Dynamics Inc.
+northwoodspace|Northwood Space
+nory
+nory-co
+nosisbio|Nosis Bio
+notabene
+notable
+notablefi
+notion|Notion
+noto
+novaintelligence|Nova Intelligence
+novaprime
+novel
+novellia
+novita-ai
+novo
+nox-metals|NOX METALS
+noya
+noyo
+npx|Nuclear Promise X
+ntegrity|ntegrity
+nucleus
+numeral
+numeric
+numerixs-quant|NumerixS Quant
+numosai|Numos AI, inc.
+nuna
+nuon
+nura-studios
+nursa
+nuveaux-trading
+nylas
+nymbl
+oak
+oakland-feather-river-camp
+oakslab|OAK'S LAB
+oboe
+obrio|OBRIO
+observable-space
+observeinc
+obsidiansystems|Obsidian Systems
+obviant
+obvio
+occam
+ocp
+octoml
+oden-technologies
+odys-aviation|Odys
+odyssey
+odysseyml|Odyssey
+offdeal|OffDeal
+office-hours
+offstream
+oh
+old-well-labs
+oligo|Oligo Space
+olive
+olix|OLIX
+ollama|Ollama
+omafertility|Oma Fertility
+omaze
+omi
+omnea
+omni
+omnilex
+omniscient
+ona
+ondeck-ai
+one-pass-solutions
+one-text
+oneapp|OnePay
+onebrief
+onecrew|OneCrew
+onehealth
+oneleet
+onepay
+oneschema|OneSchema
+onhires|OnHires
+onoshealth|Onos Health
+onramp|OnRamp
+ontic
+ontologize
+onton
+onyx
+opal|Opal Security
+opal-os|Opal
+open-ledger
+openai|OpenAI
+openblock
+openevidence|OpenEvidence
+opengov|OpenGov
+opengovsg
+openhands|OpenHands
+openhomefoundation
+openloophealth|OpenLoop Health
+openobserve-careers|OpenObserve Inc.
+openphilanthropy
+openrouter|OpenRouter
+opensea|OpenSea
+openstore
+operator
+opfoundation
+oplabs|OP Labs
+opslevel|OpsLevel
+optery|Optery, Inc.
+optimum
+optro
+opus-training|Opus Training Inc.
+opus1
+opusclip|OpusClip
+orb
+orbem
+orbit|Orbit Neuro Co.
+orbital
+orbitalindustries|Orbital Industries
+orbitalmaterials
+orby-ai
+orca
+orchard|Orchard Robotics
+orchestra-bio
+orderful
+ordio
+orita
+orum
+oscilar
+osmo
+oso
+ostium
+ostrom
+oumi
+ourritual|OurRitual
+outersignal|OuterSignal
+outliant
+outpost
+outset
+outsmart
+outtake
+overflow
+overjet
+overview|Overview Corporation
+overviewenergy|Overview Energy
+owkin
+owner|Owner.com
+oxio|OXIO Corporation
+oxman|OXMAN
+oyster
+ozone
+p2p-org
+pacificfusion
+pactfi|PactFi
+paddle
+padlet
+pageport
+pagos
+pahdo
+paireyewear|Pair Eyewear, Inc.
+palette-media
+palettelabs
+palladio|Palladio AI
+pallon-com
+palmstreet
+palup|Palup.ai
+pangramlabs|Pangram Labs
+pano-ai
+panoplialabs
+panoptyc
+parable
+parabola-io|Parabola
+paradigm
+paradigm-ai
+paradigmai|Paradigm (paradigmai.com)
+paradox
+parafin
+paraform
+paragon
+parallel|Parallel Web Systems
+parallel-bio
+parallel-biosystems
+parallel-fluidics|Parallel Fluidics, Inc.
+parasol
+parcha
+pareto-ai|Pareto (pareto.ai)
+parity
+pariveda
+parkade
+parker|Parker Group Inc
+parrot
+parspec
+partiful
+partisiablockchain|Partisia Blockchain Applications
+partly-com
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 30 jobs listed
+partly.com|Partly
+partsbase|PartsBase Inc.
+passage
+passes
+passport
+passthrough
+patch-io
+pathos|The Path (thepath.ai)
+pathwork
+patlytics|Patlytics, Inc.
+patreon
+patrianna
+patternlabs
+pavebank|Pave Bank
+pawp
+paxos
+paxoslabs|Paxos Labs
+payabli
+payflip
+payrails|Payrails GmbH
+paysail
+payscale
+payzen-inc|PayZen
+pcg
+peakmetrics
+pear
+pear-vc|Pear VC
+pearl
+pearlhealth|Pearl Health
+pearlyplan|Pearly
+pearmill
+pearpop
+pebl
+peec|Peec AI
+peek
+peggy
+pemberton
+pennylane|Pennylane SAS
+people-culture-talent
+people-data-labs
+peopleup
+peppr
+percepta
+perchwell
+percona
+perfect-venue
+periodic-labs
+perk
+permitflow|PermitFlow
+permutive
+perplexity|Perplexity
+persimmons-ai
+persona
+persona-ai
+personainc-ai
+personio
+petra-labs
+phantom
+phare
+phare-r1-r37
+phasebiolabs|Phase Biolabs
+phia
+phil|PHIL
+phlair
+phoebe
+phoenix
+phonely
+phonic
+phosphorus-io
+photoroom
+phylax
+phylo|Phylo, Inc.
+physicalintelligence|Physical Intelligence
+pickaxe
+pickle
+picknik
+picogrid
+pika|Pika
+pilgrim
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 5 jobs listed
+pillarspace|Pillarspace
+pilot-fiber
+pinecone
+pirros
+pivot
+pivotal-health
+pivotrobotics|Pivot Robotics
+pixaera
+place-exchange
+plaid
+plain
+plane|Plane Software, Inc.
+planehr
+planera
+planetary-scale
+planteria|Planteria Group
+plantingspace|PlantingSpace
+plasma|Plasma (plasma.to)
+plasmidsaurus
+platformed
+platoapp
+plaud
+plaud-ai
+playai
+playbook
+playerzero
+playgig
+playground
+playht
+playlab
+playpowerlabs|Playpower Labs
+playquell
+playson
+please
+pledge-earth
+pleo
+plinth
+plot-pointe
+plots
+plume-network
+plumerai
+pluralfinance|Plural
+pluralis-research
+pluto
+pluto-health
+pml
+pmmalliance|Product Marketing Alliance
+pocket
+pocketprep
+pocus
+pod-network|pod.network
+podium-automation
+poesis
+poetiq
+point-one-navigation|Point One Navigation Inc
+pointe-advisory
+pointer
+polar
+polaranalytics|Polar Analytics
+polarsteps
+polene-paris|Polène Paris
+poliigon
+polly
+polyester
+polygon-labs
+polymarket
+polymath
+pomeloinc
+poolside
+popcorn
+popl|Popl Co
+popsql
+posh
+posh-ai|Posh
+poshmark
+positive-development
+post|Post.
+posthog
+potion
+powerlattice|Powerlattice Technologies Inc.
+powerline
+powerus|PowerUs
+pplwise|pplwise
+praecipio|Praecipio Consulting
+pragmaplatform
+pragmatike
+prairielearn|PrairieLearn, Inc.
+pravah|Pravāh
+praxipal|praxipal
+praxis
+prefect
+prelim
+prelude|Prelude
+preludesecurity
+prepared911
+preply
+preql|Preql AI
+primary
+prime
+primeintellect|Prime Intellect
+primer
+primer-io
+prior-labs
+prive
+privy
+privy-operations
+probably-good
+probablygenetic|Probably Genetic
+probook
+procurementsciences|Procurement Sciences
+procurify
+prodigy-education
+productwind|ProductWind
+profound
+project-expedition
+projecteleven|Project Eleven
+projectgrowth
+projectsbyif
+prokeep
+promise
+promise-studios
+prompt
+proofofplay
+proofs
+propagate
+propel
+propelus
+prophet-security
+prorata|ProRata.ai
+prosper-ai
+protectai
+protege
+protegrity
+protochain
+provable
+proxima|Proxima
+proxima-fusion
+proximaai|Proxima (proxima.ai)
+pryzm
+psi|Physical Superintelligence
+publiccloudgroup
+pulley
+pulselive
+puzzle-io
+pylon
+pylon-labs|Pylon
+pythnetwork
+pytho-ai
+pyyne
+qa-tech
+qawolf
+qdrant-tech
+qed-ai|QED.ai
+qih-group
+qontext
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 14 jobs listed
+quadric|Quadric
+quadrivia
+qualified
+qualified-health-pbc|Qualified Health PBC
+qualytics|Qualytics
+quant-aq
+quanta|Quanta
+quantilehealth
+quantstamp
+quantum
+quantumleap-education
+quantware|QuantWare
+quarks-tech|Quarks
+quartermaster
+quicknode
+quilter
+quindar
+quora
+quotewell|QuoteWell
+qventus
+qwilr
+rabbet
+rabbithole
+rabot
+rad-intel
+radai|Rad AI
+radar
+radiant|Radiant
+radiant-industries
+radiantgraph
+radiusai
+raft|Raft (raft.ai)
+raiku
+railway
+rain
+rain-ai-jobs
+rain-technologies|Rain Technologies Inc.
+raindrop
+rainfallhealth|Rainfall Health
+rainforest-pay|Rainforest
+rallyuxr
+rallyxyz
+ramp|Ramp
+range
+rapdev|RapDev
+rapid-pioneers
+rasa
+rattle
+ravenna
+ravio
+raycast
+raylu-ai
+re-cap|re:cap
+reach|Reach Security
+reacher
+read-ai|Read AI, Inc.
+readme|ReadMe
+ready
+reaktor
+real
+realfast
+realitydefender|Reality Defender
+realmalliance|Realm
+rebecca-school
+rebel-space-technologies
+rebuy|Rebuy, Inc.
+recall
+recraft
+red-gate|Redgate
+red-oak
+red6|Red 6
+reddit
+redpine
+reducto
+reedsy
+reevo
+reflect-orbital
+reflectionai|Reflection
+reflex
+reflexrobotics|Reflex Robotics
+reflow
+reframesystems|Reframe Systems
+regent|REGENT
+regressiongg
+rehire
+reindeer-ai|Reindeer
+reinforce-labs-inc|Reinforce Labs, Inc.
+reka
+relace
+relationrx|relationrx
+relay|Relay Technologies
+relayfi|Relay (relayfi.com)
+relayprotocol
+relevanceai|Relevance AI
+relevize
+reliable-robotics|Reliable Robotics Corporation
+remarcable-inc|Remarcable, Inc.
+rematter
+remberg|remberg
+remedyrobotics|Remedy Robotics
+remi
+remo|Remo Health
+render|Render
+renderfoundation
+rennscotmfg|Rennscot MFG
+renterra
+renuity
+reonic
+replay
+replicant
+replicate
+replicated
+replimune
+replit
+replo
+reprally|RepRally
+reprise
+rerun
+rescale
+resend
+reservoir
+reservoir-media
+reset
+resolvepay
+reson8
+resorcer-com
+resourcely
+response
+resq|ResQ
+restream
+resultstack
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 13 jobs listed
+resurgent-industries|Resurgent Industries
+resync-bio
+retell-ai
+retro
+rev
+revelxdstudio
+revenium
+revenuebase-inc|RevenueBase Inc
+revenuecat|RevenueCat
+revenuevessel|Revenue Vessel
+revic
+revin
+revive
+revv-hq|Revv
+rewind
+rewst
+rf-labs
+rho
+rhoda-ai
+rhythms
+ribbon-ai
+ridealso|ALSO
+rightfoot
+righthandtalent
+rilla
+rillet
+risczero
+risklabs|Risk Labs
+ritewindow
+ritual-foundation
+river
+river-rock-academy
+rivermont-schools
+riveron
+rivianvw-tech
+riza
+rize
+rnrs-solutions
+roadrunner
+roadsurfer-com
+roalddahl
+roam
+robin-ai
+robin-radar
+roboflow|Roboflow
+robot-learning-co
+rockerbox
+rocketplace
+rocketsciencegg|Rocket Science Group
+roebling
+rogerhealthcare|Roger Healthcare
+rogo
+rohlik
+rollstack
+roo-code
+roompricegenie|RoomPriceGenie
+rooser
+root-access
+rootglobal|Root Global
+rootine
+roots-automation
+rossum-ai
+rothys|Rothy's
+routefusion
+rowan|Rowan Digital Infrastructure
+rox-data-corp
+rubicon
+rubiconmd|RubiconMD
+ruby-labs
+rula
+runa
+rundoo
+runetech|Rune Technologies
+runlayer
+runna
+runway|cfo.ai
+runway-ml
+rutter
+rwa-xyz
+rwazi|Rwazi, Inc.
+rye
+rythm
+s2
+sable
+safe-global
+safebase
+safelease|SafeLease
+safety
+safetykit|SafetyKit
+safi
+sage-alliance
+sage-alliance-schools
+sagecare|Sage Care Inc
+sagelabs-ai
+sagetap
+sahara
+sailia
+sailorhealth|Sailor Health
+sailpeak
+sainapse
+sales-marker
+salesape-ai|SalesAPE.ai
+salesjack|SalesJack
+salespatriot|SalesPatriot
+salient
+salonkee
+saltz|Saltz Marketplace
+same
+sample-healthcare
+sana-roles|Sana (sanalabs.com)
+sanctuary
+sandbar
+sandboxaq|SandboxAQ
+sandstone
+sanguinesa
+sanity
+sapien
+sardine
+saris-ai|Saris
+saronic|Saronic Technologies
+satispay
+satoshilabs|SatoshiLabs
+saturn
+sauron
+savvy|Savvy Wealth
+savvyinsurance-trellis
+sazabi
+scale-to-win-inc|Scale to Win, Inc
+scaled-cognition
+scalemath|ScaleMath
+scaler
+scaleupfinance
+scan-com|Scan.com
+scarlet
+scholarly
+schoolhouse-world
+scicommedia
+scientech-research|Scientech Research LLC
+sciforium
+scoreplay|ScorePlay
+scratchpad
+screenverse
+scribd
+scribdinc|Scribd, Inc.
+scribe
+scrunch
+scrunch-ai
+se3|SE3 Labs
+sea12|Sea12 Technologies
+seal
+sealed
+seamflow
+searchable
+searchapi|SearchApi
+searchlight
+searchstax|SearchStax
+seccl
+secfix
+secoda
+second-front-systems
+second-nature
+seconddinner|Second Dinner
+secondnaturecomputing
+securebio|SecureBio
+sedna
+seekeasy
+sei-labs
+seifoundation
+seis
+seismic-change-com
+sekai
+select-labs
+sellfire
+sema4-ai
+semgrep
+semperis
+seneca
+sensat
+sensei
+sensmore
+sensorfact
+sensorita
+sent|Sent, Inc.
+sentient
+sentilink|SentiLink
+sentra
+sentry
+seqera-io
+sequence|Sequence (sequencehq.com)
+sequoia
+sereact
+seriesai
+serpapi
+serval
+servedwithhonor|Served With Honor
+serverobotics|Serve Robotics
+sesame
+sevaro
+sevenai|Seven AI
+sewer-ai|SewerAI Corporation
+seyna
+sf-tensor
+sfcompute|The San Francisco Compute Company
+sfg20
+sgnlai|SGNL.ai
+shadow
+shapes
+shapr3d|Shapr3D
+shasqi
+shepherd
+shift
+shiftkey|ShiftKey
+shiftsmart
+shook
+shortstory|Short Story
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 6 jobs listed
+shuttlebase|Shuttlebase
+shuttlelabs|Shuttle Labs
+sibill|Sibill Srl
+sidebar
+siena|Siena AI
+sierra
+sierra-studio
+sieve
+sifflet|SIFFLET
+sift
+siftstack|Sift Stack, Inc.
+siftwell-analytics
+signal-ai
+signalfire
+signalwire|SignalWire, Inc
+signoz|SigNoz
+sigp|Sigma Prime
+silktide
+silnahealth-com
+silver|Silver.dev
+sim
+simondata|Simon AI
+simple-ai
+simpleclosure|SimpleClosure
+simspace-corporation|SimSpace Corporation
+simular
+singular
+sio-logistics|SIO Logistics
+siro
+sisu
+sitemate
+siteminder|SiteMinder
+skalar
+skelar|SKELAR
+sketch
+skimmer
+skip-loans
+skipup
+skydio
+skydropx|Skydropx - Frenet
+skydropx-frenet
+skyebioscience
+skyflow
+skymavis|Sky Mavis
+skywatch|SkyWatch
+slab
+slant
+slash-financial
+slate|Slate (slateteams.com)
+sleeper
+slingshotai|Slingshot AI
+slope
+small-door-veterinary
+smallest
+smallpdf
+smalls
+smallstep
+smarkets
+smartrr
+smlxl
+snapdocs
+snappy
+snaptrude
+snd|Social News Desk
+snowball
+snowflake
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 22 jobs listed
+Snyk|Snyk
+soax
+sobek-ai
+socket
+socotra
+socure
+sofarocean|Sofar Ocean
+softwareappsinc
+sola
+solace
+solanalabs
+solcoa|Solcoa Industries
+solforge
+solidgate
+solidroad
+solink
+solva|Solva Technology
+solvd
+solve-ai
+solveintelligence|Solve Intelligence
+somethings
+somite-ai
+somnia
+sona
+sonar-us|Sonar (sonar.us)
+songpush
+sonio
+sorare
+sorcerer
+sosafe|SoSafe
+soshallwe|So Shall We
+sound-xyz
+sourgum
+southgeeks|South Geeks
+soxton
+space44|SPACE44
+spacecurve
+spaice-tech|SPAICE
+spaitial|SpAItial
+span|SPAN
+span-app
+spara
+spare
+speak
+speakeasy
+spear-ai
+spearbio|Spear Bio
+spearbit
+speckle
+specter
+spector-ai|Spector.ai
+spekit
+spellbook-legal
+spellbrush
+spexi
+sphere|Sphere (getsphere.com)
+spherecast
+spherical
+sphinx
+spikelabs|Spike Labs
+spiral
+spiritus
+splitmetrics|SplitMetrics
+spoton|SpotOn
+sprig
+springandbond
+sprinter-health
+sprout-ai|Sprout.ai
+spruce|Spruce (spruce.eco)
+spruceid|Spruce Systems, Inc.
+squad|Squad | Bowery
+squadai|Squad
+squadformers
+squads
+squint-ai
+ssi
+st-labs|Standard Template Labs
+stable
+stably-ai
+staceyboehman-com
+stack-ai|StackAI
+stacker
+stackfix
+stackone|StackOne
+stacks
+stageslearning
+stainlessapi
+stand
+standardbots|Standard Bots
+standardfleet|Standard Fleet
+standinsurance|Stand Insurance
+stanza
+starbridge
+stargate-foundation
+starknetfoundation|Starknet Foundation
+starpath-space
+startplaying|StartPlaying
+stash
+statewide
+stationlabs
+statisfy
+statista
+statsig
+stay22
+stayai|Stay AI
+staycation
+steadily
+stealth-healthtech-startup|Stealth HealthTech Startup
+stealth-start-up
+stealth-startup
+stealthventurecapitalfirm
+stedi
+steel
+stellar|Stellar Development Foundation
+stellar-health
+stellarentertainment|Stellar Entertainment Software Ltd
+stellic
+stelolabs
+stemma
+stepful
+stepwork
+steuerbot
+stickermule|Sticker Mule
+stimulus
+stndrd
+ston-fi
+stora
+stotles-com
+stradahq|Strada
+straia
+strala-ai|Strala
+strange-loop-labs
+strategic-growth-partners
+stratum-ai
+strava
+stream
+street-diligence
+streetgroup|Street Group
+strella
+strider-technologies
+strongdm
+stronghold
+struction
+structionsite
+studyfetch
+stuut-ai|Stuut
+stytch
+subconscious-ai
+sublime-security
+subsets
+substack
+subzero|Subzero Labs
+succinct
+suite-studios
+sully-ai
+summation
+summerhealth|Summer Health
+sunbound
+sunday|Sunday Robotics
+suno
+sunrise|Sunrise Robotics Corporation
+sunset
+supabase|Supabase
+super-com
+supercell
+superconductor
+superdial|SuperDial
+superduper
+superhuman
+supermodular
+superplane
+superpower
+surgimate
+surreal
+surveymonkey|SurveyMonkey
+susteon|Susteon Inc.
+svix
+swan
+swans
+swap
+swarmaero|Swarm Aero
+swarmer
+swarmia
+sweatpals
+sweedpos-com
+sweep
+switchboard|Switchboard (switchboardhiring.com)
+switchboard-foundation
+switchboard-hiring
+swoop|Swoop Technologies
+sxaler
+sybill-ai
+sydecar
+sygaldry-technologies
+sylvera
+symbiotic
+symbolica-ai
+symmetry|Symmetry AI
+sync-so
+syndica
+syndicate
+syndr
+synonym
+synquery
+synthesia
+synthflow
+syrup
+system-initiative
+system2
+t1-energy
+taaraconnect|Taara
+tabs
+tabz
+tacto
+taekus
+tailor
+tailwind
+tajir
+take2
+tako
+taktile
+talentdisruptors
+talentful
+talentsafari|Talent Safari
+talkiatry
+talntteam
+talos-network
+talos-trading|Talos
+tandem
+tandem-health
+tandempv|Tandem PV
+tango
+tapblaze|TapBlaze
+tapcart|Tapcart Inc.
+taptapsend|Taptap Send
+tarro
+tasman
+tavahealth|Tava Health
+tavily
+tavrn|Tavrn.ai
+tavus
+taxfix-com
+taxforce
+taxo
+tdv|The Deep View
+teachfx
+teal-health
+tealhq
+teamalembic
+teambridge
+teamdynamix|TeamDynamix
+teameigen|Eigen
+teamworks
+tebi
+technimove
+technitask
+techpolicyfellowship
+tectonai
+teero
+teleskope
+telli|telli
+tellos|Tellos, Inc.
+telus-digital|TELUS Digital
+tem|tem
+tempo
+tempo-io|Tempo (tempo.io)
+tempo-xyz|Tempo (tempo.xyz)
+tenderly|Tenderly
+tenex|TENEX.AI
+tenexlabs|Tenex
+tenjin
+tennr
+tenor
+tensec
+tensorlake-ai
+tensorwave|TensorWave
+tensorzero
+terac
+teraswitch
+terminal-industries
+tern|Tern Travel
+ternary
+terraai|Terra AI
+terradot
+terrafirma
+terramate
+terranova
+terrarium
+tessera-labs
+tesslcareers|Tessl
+texture
+teya
+teza-technologies
+tgc|The Generalist Company Ltd
+thaleron
+that1detailer
+thatgamecompany|thatgamecompany
+the-exploration-company
+the-flex
+the-global-talent-co
+the-learning-spectrum
+the-llm-data-company
+the-pinnacle-school
+the-spire-school
+the-studio|The Utopia Venture Platform
+thebotcompany|The Bot Company
+themindcompany
+thera
+thesis
+thewfsgroup
+third-space-therapy|Third Space
+thirdlaw|ThirdLaw, Inc.
+thirstysprout
+thndr
+thought-machine
+thoughtly
+thread-ai
+threesigma
+threev
+threev-ai
+thresh-power
+thrill-labs
+thrive-alliance-group
+tierzero
+tigerdata|Tiger Data
+tigereye
+tight
+tightrope
+tilde
+tilderesearch|Tilde Research
+tilla
+tillo
+tilt
+tilthq|Tilt Finance
+timely
+timescale
+tin-can
+tinkermode|MODE, Inc.
+tiplink
+titan|Titan (titan.com)
+titan-ai
+titan-msp|Titan (titanmsp.ai)
+tivita
+tldr-tech
+togal-ai
+tokenmetrics
+toku
+toma
+tome
+tomo|Tomo Mortgage
+toms|TOMS
+tonal
+tonicai|Tonic AI
+toogeza
+tools
+toolsforhumanity
+top-hat
+topline-pro
+topologic
+toposbio
+tortugaagtech-com
+tortus|TORTUS
+tourlane
+traba
+tracebit
+tracelabs|Trace
+tracer
+tractable
+tradeify
+trading212
+trainline
+transfr
+transgrid-energy|TransGrid Energy
+traversal
+traverse
+trawa|trawa
+tread
+treasure
+treefera
+tremendous
+tribe-ai
+tribe-xyz|Tribe.xyz
+triedge-investments|TriEdge Investments
+triggerdev|Trigger.dev
+triiodide
+trilitech
+triumph-arcade|Triumph
+trlyr-com
+trove
+troveo|Troveo AI
+trucksmarter
+truecircle
+truelinkfinancial|True Link Financial
+truelogic
+truemed
+trulioo
+trunktools
+truss
+trust-wallet
+trustlab
+truthsystems
+tryalma|Alma
+tryprospect
+tryroam|Roam
+tryvital
+tuesday-lab
+turbopuffer|turbopuffer
+turion-space
+turnkey
+turnstile
+turquoise-health|Turquoise
+tuza
+twelve|Twelve
+twelve-labs|TwelveLabs
+twenty
+twin-so|Twin Labs
+twine
+two-dots
+twosteptx|TwoStep Therapeutics
+tyba
+tycho-ai|Tycho.AI
+tydo
+typescouts
+tzafon
+uberall
+udisc
+uipath|UiPath
+ultralytics
+ulvetanna
+umbrel
+unblocked
+uncountable|Uncountable Inc.
+unicourt|UniCourt Inc
+unify
+union
+union-tech|Union Technologies
+uniswap|Uniswap Labs
+unit
+unit410
+united-talent-agency
+uniti|Uniti AI
+unitxlabs|UnitX
+unity-advisory
+universalagi|UniversalAGI
+universe-group
+unlearn
+unlikelyai|UnlikelyAI
+unlimitedindustries|Unlimited
+unmind
+unstructured|Unstructured Technologies Inc.
+unto-labs
+unwrap
+upchurch
+upcodes|UpCodes
+upflow
+uplane
+uplevel
+upside
+upside-tech
+upvest
+urban-health
+usebasis
+useful
+usekernel|Kernel
+usul
+v7labs-com
+vacuumgroup
+valence
+valeriehealth|Valerie Health
+valinor|Valinor Enterprises, Inc.
+valkai
+valon|Valon Tech
+valonvm
+valthos
+vana
+vance
+vandenboomassociates|van den Boom & Associates
+vanilla|Vanilla Technologies
+vanishid|VanishID
+vanta|Vanta
+vantage|Vantage (vantage.sh)
+vantageanalytics|Vantage (gotvantage.com)
+vantagediscovery
+vapi
+variant-fund
+vasco
+vaultplatform
+vcluster
+vector
+veev
+vega
+veho
+vellum
+velocity
+vend-park
+vendelux
+venn
+ventuals
+vercept
+verdance
+verge-genomics|Verge Labs
+verisoul
+versemedical|Verse Medical
+vertical-aerospace
+verticalsemi|Vertical Semiconductor
+vertice
+verto
+vessev
+vesta|Vesta Innovations Inc.
+vetcove
+vettura
+vibe
+vibecode
+vibiz
+vic-ai
+victorious
+videa-ai
+vidmob
+vidrush|VIDRUSH AI STUDIOS LLP
+viggle|Viggle AI
+viktor
+village-labs
+vinci4d
+vio
+violet
+virahealth|Vira Health
+virtahealth|Virta Health
+virtual-society-foundation
+virtue-ai
+virtuous
+visanahealth
+visiodigitalpartner
+vistar|Vistar Media
+vital
+vital-lyfe
+vitalize
+vitl|VITL
+vitvio|VitVio
+vivian-health
+vivun|Vivun Inc.
+vizcom
+vizzia
+vlogic|VLogic
+voicemod
+voize|voize
+voker
+voladynamics|Vola Dynamics
+voldex|Voldex Games
+volition-capital
+volka
+volley-automation
+volley-inc
+volopay
+voltagepark-com
+voltai-careers
+voltrac|Voltrac S.L.
+voodoo
+vooma
+voomi-supply
+vori
+vorto
+vote4anthony
+vouch
+vow
+voxel
+voyant-photonics
+vst
+vultr
+vultron
+vyn
+vynca
+vyro
+wa-technology
+wafer
+wagmo
+wallbit
+wallstreetbets
+walrus|Walrus Foundation
+walrusfi|Walrus (walrusfi.com)
+wand
+wander
+warp|Warp (warp.co)
+waterplan
+watershed|Watershed
+watneyrobotics
+waveforms-ai
+wayflyer
+we3
+wealth-com|Wealth.com
+wealthsimple|Wealthsimple Technologies
+weave
+weave-grid|WeaveGrid, Inc.
+weaviate|Weaviate
+webai|webAI
+weflow
+welborne-garage|Welborn Garage
+welfarefootprint
+wellsheet
+welltech
+wellth
+wemolo
+wetransfer
+wetravel|WeTravel
+what3words|what3words
+whatnot
+wheel
+wherobots
+whetstoneresearch|Whetstone Research
+whippy
+whitecircle|White Circle
+widgetfactory|Widget Factory
+willowvoice
+wilson|WilsonAI
+wincent
+windborne-systems|WindBorne Systems
+windmill
+windranger|Windranger Labs
+windsurf
+winona
+wiremock
+wirescreen|WireScreen
+wiseradvisor
+wisp
+wispr-flow
+wistia
+withcherry
+withclutch|Clutch
+withco
+withdaydream|daydream
+withdefault
+withflex
+withpulley|Pulley
+withwisdom|Wisdom
+witnessai|Witness AI
+woebot-health
+woflow
+wokelo-ai
+wonderbly-com
+woodhouse-academy
+wordsmith|Wordsmith AI
+wordware-ai
+workerbase|WORKERBASE
+workmatelabs
+workos|WorkOS
+workos-inc
+workshop-ventures
+workshoplabs
+workweave
+workwhilejobs|WorkWhile
+workyard
+world-foundation
+worldlabs|World Labs
+worldly
+worlds
+wormholelabs|Wormhole Labs
+woven
+wraithwatch|Wraithwatch Corporation
+wrapbook
+writer|WRITER
+wundergraph|WunderGraph, Inc.
+wursta
+www-qogita-com
+wynd-labs
+xalts
+xare
+xbowcareers|XBOW
+xds|XDS
+xelix
+xephyr
+xero
+xlabs
+xnrgy-climate-systems|XNRGY Climate Systems
+xona-space|Xona Space Systems
+xoul
+xpreso
+xyz-reality|XYZ Reality
+yazio
+ycombinator|Y Combinator
+yellow3d
+yendo
+yepoda
+yobi
+yondercard
+yondr
+yotta|Yotta Labs
+you-health
+youdotcom
+yourco|Yourco, Inc.
+yubo
+yuma
+yumaai
+yupp-ai
+yutori
+zania
+zapier
+zauber
+zayzoon|ZayZoon
+zeal-network
+zealy
+zed
+zedfinancial|Zed
+zeely|Zeely Inc.
+zefir
+zefr
+zeit-ai|Zeit AI (YC S24)
+zello
+zencastr
+zendar
+zenjob
+zeno
+zeromark
+zettabyte-space|Zettabyte
+zip|Zip
+ziplines|Ziplines, Inc.
+zippymh|Zippy
+zircuit
+zoe|ZOE
+zolplay
+zoomlogi
+zowie
+zyphra
+zzazz
+1bios
+1st
+1x|1X
+2ndwave|2ndWave LLC
+3e|3E
+51f67855-3ba7-445a-99bb-97e9f5093e4b
+5bluesoftware|5Blue Software
+829studios|829 Studios
+91b38662-e5a9-4bc3-ade7-44e29d01d343
+a1
+a16z-new-media|a16z New Media
+a37|a37
+aacigroup|AACI Group, Inc.
+abundant
+achilleshr|Achilles
+activeloop
+adaptive-innovations
+adapty-io|Adapty.io
+adclear
+adept
+adexis
+adjoe|adjoe
+adonis
+adtucon
+advanced-systems-group
+aetherflux
+afference|Afference Inc
+affinity
+afterquery|AfterQuery
+aidigest|AI Digest
+aim|AIM
+aion
+aios|AIOS (YC W20/S21)
+airbound
+airspace-intelligence
+aisle3
+aiuc|Artificial Intelligence Underwriting Company
+alaro
+aligned
+allen-control-systems
+allminds
+allocate
+alloyriver|Alloy River
+allwage|AllWage
+allwyn-corp
+almetra
+alpha-design-ai-inc|ChipAgents
+alta-ares
+altera
+altis
+ambient
+ambrosia-energy
+amenitiz
+american
+american-turbines
+amigo|Concurrence
+ampeers
+amplify
+andercore
+andi
+anomalo
+anthos
+anvilcarbon|Anvil Capture Systems Inc
+anyone-ai
+aphex
+aplazo
+aplo
+applied|Applied Intuition
+aptura
+aragorn|Aragorn AI
+arca
+arceus
+archerfaris
+architect|Architect Labs
+archy
+arclight-consulting|ArcLight Consulting
+arena-magazine
+arenanet|ArenaNet
+arini
+aro
+arq|ARQ
+arrive
+arthur-ai
+artie
+artificial|Artificial Labs
+aryahealth
+asari
+askdragonfly
+aso-careers|Agresta, Storms & O’Leary, PC
+asymmetric
+atalanta
+atira
+atlys
+audiohook
+augur|Augur Initiative Ltd
+augurai
+augustus
+auror
+authorium
+avantos|Avantos AI
+aveni
+awesomic
+axiommath|Axiom Math
+axleinsure|Axle (axle.insure)
+ayblehealth|Ayble Health
+aztec-labs
+azupay
+b2spin
+babbel
+basecamp-research
+basecompute|Base Compute
+beaconsoftware|Beacon Software
+beparallel|Parallel
+bevaya
+bicara-therapeutics
+bild-ai
+binance
+bioscope
+bite|Bite Engineering
+blackpoint
+blackstar|Blackstar Computers, Inc.
+blocktech|BlockTech
+bluedot|BlueDot Impact
+boldgames|Bold Games
+bolna|Bolna AI
+bonfireanalytics|Bonfire Analytics
+bootloop|BootLoop
+bowatt|BoWatt GmbH
+bridgepoint-consulting
+brm
+brodie
+browse
+build-ai
+buildforce
+buildwithfe
+buildwithfer
+bumbleinc|Bumble Inc.
+butter
+cadregs|CADRE GOVERNMENT SOLUTIONS
+callohttps
+candidate
+capsa|Capsa AI
+cardboard|Cardboard, Inc
+cardflight|CardFlight
+careerswift
+caruso
+casperstudios|Casper Studios
+cassihome|Cassi Home
+catena
+causaprima|Causa Prima
+cedar
+ceezer|CEEZER
+century
+cerebras|Cerebras Systems
+certa
+cge|Content Growth Engine
+chamelio
+check-technologies|Check
+checkout
+chiru
+cirrus
+civic
+claryo
+clearly-ai
+clera
+clerky
+clickhouse|ClickHouse
+clover-sonoma
+coachhub
+cobaltid
+code-metal
+codesphere
+codex
+cognita-imaging|Cognita Imaging Inc.
+collegevine
+collider
+comand-ai
+commonsense
+community
+community-preservation-corporation|The Community Preservation Corporation
+complir
+compresr
+constructor
+corgi|Corgi Insurance
+corridor
+cortea|Cortea AI
+cowboyspace|Cowboy Space Corp.
+crackenagi|Cracken
+craft
+cranston
+create
+cred
+credo
+cruva
+cubist
+curvionblue|Curvion Blue
+cyber
+cytora
+dandelionhealth|Dandelion Health Inc
+datasnipper|DataSnipper
+dealops
+deeter-analytics
+deligo
+depot
+dext-careers|Dext
+digichem
+discern|Discern Inc.
+discovery-loop
+dlc-inc|DLC
+dominion
+dourolabs
+doxy
+dragonfruit
+drogue
+e-source
+easyllama
+ecosia
+edison
+egra
+eisen
+ekarobotics|Eka
+eleos|Eleos AI Research
+elyos
+emanate
+emora-health
+empo
+empower
+enclave
+engram|Engram Lab
+enpal
+envision-horizons|Envision Horizons LLC
+epianeuro|Epia Neuro
+erebor
+erp
+ether
+ev
+everis
+evervault
+evolve|Evolve AI Ltd
+evvy
+extropic
+eyetell|EyeTell, Inc.
+fab2
+familiarmachines|Familiar Machines & Magic
+fanvue
+feathery
+feldera
+fence-finance|FENCE TECHNOLOGY INC
+fermi
+ferryhealth|Ferry
+fincentify
+finmid
+flagright
+flagstone
+flashbots
+flashpoint
+fleetline
+flock
+flowgen
+fnfm
+fomo-labs|fomo Labs
+fonio|fonio
+fordefijobs
+forerunner
+formula
+fort
+forus
+forward
+frec|Frec Markets, Inc.
+freda
+freewill|FreeWill
+frontier-health
+fundamental
+furo
+fyst
+gc-ai|GC AI
+gearset
+gen-trellis|Trellis Technologies
+geordieai|Geordie AI
+gigaton
+glinttglobal|Glintt Global
+gordian
+grafbase
+granular-energy
+gray
+greenboard
+greenlight-workforce-solutions|GreenLight Workforce Solutions Inc
+grindr
+grow-therapy
+growthx
+haastautonomous|Haast Autonomous
+hammerhead-ai
+hammes
+hamming
+hamstergarage|Hamster Garage
+happyhotel|happyhotel
+happyrobot
+happyscribe
+harmony
+harrison
+haven-headache
+hawkcell
+headway
+hebbia-ai
+heidihealth
+helicon
+hellyeah|Hellyeah AI
+helm-ai|Helm.ai
+hen-technologies|HEN Technologies
+heritage-holding
+hinoki|Hinoki Security
+hippocratic
+hirehire|hirehire
+hitpayapp
+hive
+hived|HIVED
+hokodo
+homebot
+honey
+honeybook|HoneyBook
+hookmusic|Hook Music
+hoopla
+horizenlabs
+hostinger
+humanarchive|Human Archive
+humanoid
+hyperliquid
+ibotta
+ice
+ideal
+imubiosciences|IMU Biosciences
+inception
+inclined
+inductive-automation-llc
+inherent
+inshur
+inspiren
+intangible
+integral-de|Integral Services GmbH
+intelligence
+iodine
+iota-bio
+irissoftwaregroup|IRIS
+ispeedtolead|iSpeedToLead
+iwoca
+jimdo
+joinpogo|Pogo Technologies, Inc.
+k-id|k-ID
+kairon-health
+kairos-project|Kairos
+kantiv|Kantiv (formerly Joist AI)
+karman
+kastle
+kelluu
+keragon
+keystone
+kiln
+kineticsystems|Kinetic Systems
+knownwell|knownwell
+kos
+kraken
+kranz-consulting
+kubera-health
+kueski
+kunin|Kunin Technologies
+lago
+lakera
+lapitopa
+latticepartners|Lattice Partners
+launchwellgroup|LaunchWell Group
+lawdepot|LawDepot
+learn-bedford|Bedford
+ledge
+legal-500
+leonardo
+level|Level (level.me)
+li
+lido
+light
+lighthousehq|Lighthouse
+lighttable|LightTable AI
+limetax
+lindus
+linera
+lithosquare
+local
+localstack|LocalStack
+loki|Loki Robotics
+long-lake
+loot-labs
+lslaw
+lumaai|Luma
+lumbermanufactory|The Lumber Manufactory
+lumen
+lumin-digital
+lupapets|Lupa Pets
+m7health|M7 Health
+magic
+magnitude
+make
+makermaker
+mako
+maniac
+manifest-os|Manifest OS
+marathon
+marblehealth|Marble Health
+mastra
+megazone|Megazone Cloud US
+melius
+mento
+meow
+merge
+minerva
+miodottore|MioDottore
+mirai-robotics
+mistral
+moab
+mobbin
+modelyst
+momentum
+monad
+monei|MONEI
+morningconsult|Morning Consult
+morpho
+movement
+multiplymii|MultiplyMii
+multitude
+myparadigm|Paradigm (myparadigm.com)
+myperch|Perch Mortgage Brokerage
+myurbanjungle
+nace
+namespace
+nano-qt|Nanofiber Quantum Technologies, Inc.
+nanonets
+nebari
+nebuly
+nelly|Nelly Solutions
+neno
+neo-tax|Neo.Tax
+netbird|NetBird
+neudata
+neural-earth
+neurons-lab
+new
+nexos-ai|nexos.ai
+nexus
+niural
+noda-ai|NODA AI
+noialabs|Noïa Labs
+nord-security
+normal
+normlaw|Norm Law
+northflank
+nous
+novig
+nuclearn
+nudge
+oaknorth|OakNorth
+oceanus|Oceanus Marine Technologies
+odewithanthropic|Ode with Anthropic
+odin-dynamics
+oktoberagency|OKTOBER
+olly-olly
+omnifold
+onestock|OneStock
+openai-deployment-company|OpenAI Deployment Company
+openart|OpenArt AI
+openclaw-foundation-inc|OpenClaw Foundation
+openlooppartners|OpenLoop Health Partners
+openly
+optimal
+options-it
+originhq|Origin
+orionsleep|Orion Sleep
+ouro
+outmarket|Outmarket AI
+outpostnow|Outpost Technologies
+output|Output Biosciences
+outro-health|Outro Health USA Inc.
+overtone
+p-1
+p2p
+paires
+pairtu
+pallon
+palo-it
+pantograph
+par
+parasail
+partly
+partyhat
+passagehealth|Passage Health
+passionfroot
+patch
+pathways
+pave-power
+pax-historia
+pelico
+pencil
+pensive
+pergolux
+perryweather|Perry Weather
+personainc
+petcircle
+petra-security
+petual
+phinitylabs|Phinity Labs
+phira-ventures
+phoebe-work|Phoebe
+phosphorus
+phrase
+pi-security
+pikl
+pillar
+pingo
+pixelmatters
+plan-bee-academy
+plancraft|plancraft
+plasiv
+platform-engineering|Platform Engineering Masters
+plenful
+pliant
+plot|Plot Technologies, Inc.
+plotly
+ployai|Ploy
+plugpagamentos
+poetic
+pointfive|PointFive
+pointone|PointOne
+pointr
+polarisgrowth|Polaris Growth
+porters
+poseidonaero|Poseidon Aerospace
+possible-finance
+preference
+preference-model
+pressw|PressW
+prevail-fund
+productgenius|Product Genius
+progress-partners
+prophecygov|Prophecy Gov
+prophet
+prophetic-technologies|Prophetic Technologies Inc
+prose
+proterahealth|Protera Health
+protex
+proto-town|Proto-Town
+protocol-cares|Protocol Behavioral Health
+proximal
+pulse
+pulsora
+puzzle
+puzzle-consulting-services
+qa
+qdrant
+qorelo
+quadrillion-labs|Quadrillion
+qualitate
+quantcast
+quantexa
+quantumleap
+queueinc|queueinc
+qumulo
+quorum
+raccoonai|Raccoon AI (JTCG)
+radical-numerics
+rainmaker|Rainmaker Technology Corporation
+raintree-systems|Raintree Systems, Inc.
+rarecandy|Rare Candy
+raspberry|Raspberry AI
+reactivemarkets|Reactive Markets
+rebar
+rec|Rec Technologies
+recharge
+redesign
+redis
+redmetals|Red Metals
+refer
+reflexai|ReflexAI
+regard
+releventfp|Relevent Football Partners
+rematiq-gmbh
+remedy
+remilia|Remilia Corporation
+rentana-io|Rentana
+repeatbuilders|Repeat Builders
+resilience
+resolution
+resolve
+resolveai|ResolveAI
+resorcer
+restate
+revecore
+revel
+revelrobotics|Revel Robotics
+rezi
+ricursive
+ridezoomo
+rime|Rime Labs
+riplo
+riseguide|RiseGuide
+rivertechnologies|River Technologies
+rivet|Rivet Industries
+rivianvw
+rnrs
+roadsurfer
+robco|RobCo
+rosariumhealth
+rose
+rossum
+rowspace
+rubie
+runpod
+runsybil-jobs|RunSybil
+rwa
+rwx|RWX
+rxvantage|RxVantage
+sabi
+safe|Safe Software
+sagefuture
+sagelabs
+sageox|SageOx
+salma-health
+salmon-group
+sampura|Sampura Research
+santermedia|SanterMedia
+sapiom
+sarjai|Sarj.ai
+sarvam
+sash|Singapore AI Safety Hub
+sauna
+savvymoney|SavvyMoney
+scalar
+scale
+scalera
+scorewarrior
+scrollmark
+secureframe
+security-level-5
+seismic-change
+sema4
+sensor-tower
+sentient-foundation
+sentradel
+seon
+seqera
+sequen-ai
+served
+shade-inc|Shade.inc
+sharedcontextlab|Shared Context Lab
+sharp
+shoponpickle|Pickle (shoponpickle.com)
+siepe
+sierra-jp|Sierra Japan
+silnahealth
+simetrik
+simile
+simply-wall-st
+singu|SINGU
+singulate
+sintra
+sitecore
+skiffra-ai
+skip
+skyecosystem
+skylo|Skylo Technologies
+skynrg|SkyNRG
+slingshot-aerospace
+smartleaf
+snapmagic|SnapMagic
+sol
+sola-insurance
+solana
+solstice
+solve
+sondermind|SonderMind
+soterinsure|Soter
+soulside
+sound
+sound-ventures
+sourcedev|source.dev
+sovereign-engineering|Obscura VPN
+sovra|SOVRA
+spaak|Spaak Technologies
+spacial|Spacial AI
+sparrow
+sparta-commodities|Sparta
+specright
+spellbook
+spotlight|Spotlight Media
+squint
+staceyboehman
+stack-infrastructure-apac-pte-ltd
+stackfuel|StackFuel
+standardsubsea|Standard Subsea
+starfish-space-inc|Starfish Space Inc.
+starpath
+statsports-careers|STATSports
+stemwave|StemWave
+stensul
+stigg
+stillbright|Still Bright
+stony
+stork|Stork Labs
+stotles
+strix
+stryker-digital
+subconscious
+sui
+summer-robotics
+sunday-gmbh
+sunday-natural
+sunnydata|SunnyData
+supa
+super
+superbolt
+superorder
+superseed
+suzy
+swamp-club
+swaprail
+sweedpos
+swoopapp|Swoop (swoop.com.ng)
+sylvan-labs
+synapse
+sync
+synctera
+synergy
+syntro|Syntro Inc
+t1energy|T1 Energy
+tabbed
+tabulabio|Tabula Bio
+tactiq
+tamarindbio|Tamarind Bio
+tamr
+taxfix
+taxwire
+tbc|The Biological Computing Co.
+teampascal|Pascal
+techtorch
+tekion
+telepatia
+tembo-health
+temper
+tensorlake
+tentens-tech|TENTENS Tech
+teragenenergy|Teragen Energy Corporation
+terminal
+terrafirma-inc|TerraFirma
+testgorilla|TestGorilla
+teton|Teton.ai
+tetrix
+textla
+the
+the-rec-hub
+the-suite
+the-token-company
+theflex|The Flex
+themuralgroup|Mural Group
+theori
+theydo|TheyDo
+thinkific
+thinkingmachines|Thinking Machines Lab
+thorin
+thorit
+threataware|ThreatAware
+thumbtack
+ticketure|Ticketure LLC
+tides|Tides Network
+tillster
+tiny-health
+tl
+tld
+tldr
+tldraw|tldraw
+toggl
+tolken
+tolmo
+tortugaagtech
+town|Town.com, Inc.
+trajectory
+tray-ai|Tray.ai
+traysar
+treeswift|Treeswift Inc
+trener-robotics|Trener
+trexo
+triomics
+trm-labs|TRM Labs
+tronic
+trovehq|Trove
+trovy
+trulioo-coopandinterns|Trulioo Co-op & Internship
+trunk
+trustly
+truva
+truvity
+tuesday-labs
+typesafe-ai|TypeSafe AI
+ubiquity-service
+uhp-unlockhumanpotential|UHP (Unlock Human Potential)
+unicornpro|Unicorn Pro
+universe
+upguard|UpGuard Inc.
+uprootclean|Uproot Clean
+us
+v7labs
+va4u|VA4U
+valency|Valency Systems Inc.
+valerie-group
+valid
+validio
+valiussciences|Valius Sciences
+vals-ai
+vanna-health-inc|Vanna Health, Inc
+vantheon
+varick-agents
+vastai|Vast.ai
+vaulted-deep
+vclusterlabs|vCluster Labs
+veda|Veda Tech Labs Inc
+veeda-ai
+veezu
+veho-tech-inc|Veho
+venatus
+verne
+vertanical|VERTANICAL
+vessl-ai|VESSL AI
+vibrant
+vic
+videa
+villagesql
+virio
+vitesse
+viz
+vmax|Vmax AI Corp
+vocca
+vogel
+voleon|The Voleon Group
+volta
+voltagepark
+voltai
+vorticity|Vorticity Inc.
+voya
+voyfai
+vrey|VREY
+vvd
+vytalize
+wa
+warpbuild
+warren
+watchpoint-labs
+watney
+wayve
+wearebeyondsports|Beyond Sports
+weekend
+welltheory|WellTheory
+whoop
+whop
+willow-health
+windfall|Windfall Trust
+wisdom
+wisdom-ai
+with-fulcrum|Fulcrum (withfulcrum.com)
+within-ai
+withpace|Pace
+wonderly
+wordly
+wordware
+workhero|WorkHero
+workshop-hiring
+worktrace
+x-idian
+xdof|XDOF
+xenon|Xenon Pharmaceuticals
+xmtp
+yadda
+ygo|YGO GmbH
+zenos
+zero|Zero RFI
+ziina
+zingage
+znanylekarz|ZnanyLekarz
+zodl|ZODL
+zuru|ZURU
+zus-health
+algorithmiq
+cmr
+flourish
+halasystems
+hotstuff
+lenny
+provision
+root
+trlyr
+
+# Added 2026-09-28: AI safety organisations, found from their own websites (hand-made list), checked for noindex, Content-Signal and terms first.
+far.ai|FAR.AI
+
+# From Common Crawl, 2026-09-28, with dots in board names kept (harrison.ai; earlier rounds cut them). Each checked through the posting API (open jobs) and preflighted.
+DiligenceSquared
+EYT
+Eragon
+Excelerate
+FINNY
+FronzaFrancis
+Gravity
+Harrison.ai
+Intelligence-Security-Laboratories
+Jerry.ai
+Novogaia
+affinity.co|Affinity
+airspace-intelligence.com|ASI
+ambient.ai
+arch.co|Arch (arch.com)
+aro.homes|Aro Homes
+aryahealth.ai|Arya Health
+asari.ai|Asari AI
+asymmetric.re
+backflip.ai|Backflip
+binance.us|Binance.US
+brm.ai|BRM
+careers.azx.io|AZX
+careerswift.ai|Careerswift
+century.health
+chariotclaims
+checkout.com
+ciridae
+clark
+codeway
+compyl
+constellation
+council-capital
+craft.co
+credo.ai
+current-advisors
+currentsurgical
+cyber.Fund
+cytix
+david-ai
+davischicago
+ddn
+deepsetai
+deepslate
+differential.bio
+distance
+doctolib
+doctoralia-brasil
+dourolabs.xyz
+droyd
+easyllama.com
+ecosia.org
+egym
+electricplant
+ellipsis-health
+emberai
+emergence
+endra
+eneba
+epackpro
+ether.fi
+extrac.ai
+fal-ai
+fanvue.com
+fathom.video
+fellowai
+ferocia
+finagra
+finmid.com
+flagright.com
+flashpoint.io
+flinn
+fonzi
+formbio
+futrue-neuroscience
+gainsight
+georgian
+gigi
+gismart
+goaly
+graphyte
+growthprotocol
+hall-cpa
+halluminate
+happyrobot.ai
+harmonic-ai
+hedge
+heidihealth.com.au
+hive-autonomy
+hive.co
+hyphametrics
+immunic-therapeutics
+intangible.ai
+ivo-inc
+iwoca.co.uk
+jameda
+jimdo.com
+jito-labs
+kantoko
+kijimea
+kinetic
+kraken.com
+krakentech
+kuro
+leovegasgroup
+level-ai
+libra
+liftoffrank
+linro
+liqid-lig
+lucidcomputing
+lumen.energy
+lyceum
+magic.dev
+magnitude.ai
+makermaker.ai
+manychat
+marqeta-inc
+mast
+materialize
+matx
+mdcalc
+menlo
+metal.so
+method.security
+midpage
+mirror-physics
+mistral.ai
+mobbin.com
+modulate
+monad.foundation
+monday.com
+monk
+moonactive
+mycroft
+nace.ai
+ncontracts
+neptune
+neura-robotics-gmbh
+neurons-lab.com
+newtonx
+nexus-intelligence
+nexus.xyz
+nomic.ai
+nomic.foundation
+noon-design
+northflank.com
+oath
+omegga
+ontra
+
+# From IRS Form 990 open data (US nonprofits with 100+ staff in health, education, social and community services, disability, veterans and environment), 2026-09-28: each board checked through its scraper's endpoint and preflighted. Names are the platform's own, or checked by hand against the platform (a nonprofit's site sometimes links another organisation's jobs); student, staff-only and test boards left out.
+impact-justice
+
+# From SBIR/STTR awards since 2018 (US federal R&D grants; health, energy, science, environment, education, agriculture, NASA, Commerce; 10+ staff), 2026-09-28: each board checked and preflighted; names from the platform or checked by hand.
+Empo%20Health
+
+# From B Corp/EU register, IRS nonprofits, listed companies and colleges, 2026-09-28: each board checked and preflighted; names from the platform or checked (Oracle sites, ADP settings, Lever/Ashby/Greenhouse boards).
+consensys|Consensys
+patch.io|Patch
+caremessage|CareMessage
+croporg|Creating Restorative Opportunities and Programs (CROP)
+sdsc|Surgical Data Science Collective
+nubank|Nubank
+
+# Wikidata employers with 8-29 staff (CC0)
+antioch|Antioch (antioch.com)
+
+# Research organisations from the Research Organization Registry (CC0), tier A
+Edison%20Scientific|Edison Scientific
+
+# Wikidata businesses with 2+ Wikipedia links and a website (CC0)
+glow|Glow (glow.io)
+koro|KoRo
+chainalysis-government-solutions|Chainalysis Government Solutions
+
+# Wikidata public companies, companies and enterprises with a website (CC0), part 1
+benevity|Benevity
+outschool|Outschool
+Eon|EON (endeavornetworks.com)
+synthetic|Synthetic (synthetic.ai)
+happyscribe.com|HappyScribe
+catalant|Catalant
+
+# Wikidata public companies, companies and enterprises with a website (CC0), part 2
+super.com|Super.com
+Elveo|Elveo
+philo|Philo (philo.com)
+
+# Research organisations from the Research Organization Registry (CC0), tier C
+polaroid|Polaroid
+
+# Wikidata businesses with a website (CC0), part 5
+publicit|Publicit Global
+ninjatech.ai|NinjaTech AI
+
+# Wikidata businesses with a website (CC0), part 3
+rossum.ai|Rossum
+HRS|HRS Group (hrs.com)
+
+# Wikidata businesses with a website (CC0), part 4
+stack-infrastructure-emea|STACK Infrastructure EMEA
+Brunswick|Sevaro Health
+A1%20Garage%20Door%20Service|A1 Garage Door Service
+oratomic|Oratomic, Inc.
+
+# Wikidata media, sports, record label, brewery and winery companies (CC0)
+sunset-studios|Sunset Studios
+
+# Wikidata pharma, tech, telecom, airline, retail, publishing and other company types (CC0)
+sisense|Sisense
+The%20Browser%20Company|The Browser Company
+
+# Wikidata organisations, hospitals and clinics with a website (CC0)
+LevHaolam|Lev Haolam World Ltd.
+Tools%20for%20Humanity|Tools for Humanity
+
+# Nonprofits, nursing homes, colleges and clean-energy contractors from city and state open-data directories
+PAR%20Technology|PAR Technology
+
+# Certified businesses, contractors and service providers from city and state open-data directories (NYC, NY State, Texas, Washington and others)
+ReklameHealth|ReKlame Health
+
+# English care providers from the CQC care directory (OGL v3.0)
+oviva|Oviva
+
+# From Wikidata (CC0) businesses with official websites, by country, not scanned before, 2026-10-02: links on each organisation's own site, validated through the scraper endpoint and preflighted (noindex, Content-Signal, employer terms).
+parisi-labs|Parisi Labs, Inc.
+pandektes|Pandektes

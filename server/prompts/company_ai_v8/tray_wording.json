@@ -1,0 +1,774 @@
+{
+  "about": "The medal tray's words, laid over the scorecard's and every layer's labels when the server loads them (CompanyScorecard.loadScorecardConfig, applyTrayWording). Wording only: no score reads this file. The owner, 2026-10-18: \"some medal categories need more positive language & more explination ... All negative / accusitory language needs to be rewritten into the 'no x found format' and vague descriptions need rich sub text\". Refits rewrite layer*.json and keep their labels; this file is never refitted, so its words last. Per question: label, ask, names (each level's name; a Baseline level's name is never shown) and details (what each level takes, shown under its name). Levels are named for what was not found (the medal model).",
+  "questions": {
+    "legal_severity": {
+      "label": "Legal History",
+      "ask": "Lawsuits, enforcement actions and regulatory problems that name it, at any age, from web search and public records. Settlements and fines count by their amount, whether or not fault was admitted; suits it brought against others, and merger reviews, don't count.",
+      "names": {
+        "none_found": "No legal matters found in web search",
+        "minor": "No notable settlements or serious suits found in web search",
+        "moderate": "No class actions or major enforcement found in web search",
+        "serious": "No criminal cases found in web search",
+        "severe": "Baseline"
+      },
+      "details": {
+        "none_found": "no lawsuit, enforcement action or regulatory problem naming it was found in web search or public records",
+        "minor": "nothing beyond routine disputes, fines under $100,000, or one person's suit or complaint was found",
+        "moderate": "nothing beyond a settlement, judgment or fine of $100,000 to $1 million, or one person's suit, was found",
+        "serious": "no prosecution was found; the most serious matter found is a class action, a settlement or fine of $1 million or more, major enforcement, or a matter alleging loss of life or maltreatment",
+        "severe": "a prosecution resolved against it (a plea, a conviction or a deferred prosecution) was found"
+      }
+    },
+    "regulatory_enforcement": {
+      "label": "Regulatory History",
+      "ask": "Actions by labour, safety, consumer, environmental or financial regulators that name it, at any age, from web search and public records.",
+      "names": {
+        "exemplary_compliance": "Signals of above-and-beyond compliance practices found in web search",
+        "none_found": "No government actions found in web search",
+        "minor": "No substantial penalties or consent orders found in web search",
+        "significant": "No criminal resolutions or sanctions beyond money found in web search",
+        "severe": "Baseline"
+      },
+      "details": {
+        "exemplary_compliance": "an outside source reports compliance practices beyond what the law asks",
+        "none_found": "no regulator's action naming it was found",
+        "minor": "nothing beyond warnings, citations or fines under $100,000 in all was found",
+        "significant": "nothing beyond fines or settlements with a regulator of $100,000 or more, consent orders or repeated citations was found",
+        "severe": "a prosecution resolved against it, a debarment or a sanction beyond money (a licence revoked, a monitor imposed) was found"
+      }
+    },
+    "allegation_gravity": {
+      "label": "Seriousness",
+      "ask": "What the most serious legal matter found is about, whatever the kind of case. A matter about paperwork weighs less than one about how people were treated.",
+      "names": {
+        "none_found": "No legal matters found in web search",
+        "technical": "No matters beyond paperwork or procedure found in web search",
+        "business_dispute": "No matters beyond disputes between companies found in web search",
+        "harm_to_people": "No allegations of deliberate wrongdoing found in web search",
+        "deliberate_wrongdoing": "No allegations of deaths or abuse found in web search",
+        "grave": "Baseline",
+        "missing": "Not found in web search"
+      },
+      "details": {
+        "none_found": "no legal matter naming it was found, so there is nothing to weigh",
+        "technical": "the most serious matter found is about a form, notice, filing or licence, with no one shown to have lost money or been hurt",
+        "business_dispute": "the most serious matter found is a dispute with other companies over contracts, intellectual property or competition",
+        "harm_to_people": "the most serious matter found is about how workers, customers, patients or the public were treated (pay, discrimination, safety, privacy or money); no allegation of deliberate dishonesty, bribery, concealment or reprisals was found",
+        "deliberate_wrongdoing": "no allegation of loss of life, maltreatment, forced or child labour, or endangering the public was found; the most serious matter found alleges deliberate dishonesty, price-fixing, bribery, concealment or reprisals",
+        "grave": "a matter alleging loss of life, maltreatment, forced or child labour, or endangering the public was found",
+        "missing": "no answer was recorded for it in the sources checked"
+      }
+    },
+    "product_service_health": {
+      "label": "Customer Reputation",
+      "ask": "How customers, patients and clients see what it sells or delivers: independent awards, ratings and rankings, and any regulator's action over its products or care.",
+      "names": {
+        "world_class_reputation": "Signals of a world-class customer reputation found in web search",
+        "exceptional_reputation": "Signals of an exceptional customer reputation found in web search",
+        "strong_reputation": "Signals of a strong customer reputation found in web search",
+        "normal": "Signals of steady customer standing found in web search",
+        "some_problems": "No regulator actions over its customers or harmful product failures found in web search",
+        "serious_problems": "Baseline"
+      },
+      "details": {
+        "world_class_reputation": "top independent rankings or ratings of what it sells or delivers, from outside sources",
+        "exceptional_reputation": "leading independent awards or ratings of what it sells or delivers",
+        "strong_reputation": "independent awards, rankings or customer ratings of 4.0 or more out of 5 from 100 or more reviews",
+        "normal": "no independent award or rating was found, and none of the problems below",
+        "some_problems": "no regulator's or attorney general's action over its customers, no FDA warning letter and no product defect or malfunction that hurt people was found; customer complaints, a recall or a small fine were",
+        "serious_problems": "a regulator's or attorney general's action over its customers, an FDA warning letter, repeated safety citations or a product defect or malfunction that hurt people was found"
+      }
+    },
+    "worker_protection": {
+      "label": "Workplace Practices",
+      "ask": "Wage, safety, discrimination and labour-law matters involving its own workers and applicants, at any age. Settlements, fines and back pay count by their amount, whether or not fault was admitted.",
+      "names": {
+        "exemplary_practices": "Signals of strong preventive workplace practices found in web search",
+        "none_found": "No workplace matters found in web search",
+        "minor": "No citations or back-wage orders found in web search",
+        "notable": "No wilful or repeated violations found in web search",
+        "serious": "Baseline"
+      },
+      "details": {
+        "exemplary_practices": "an outside source reports workplace practices that prevent problems before they start",
+        "none_found": "no wage, safety, discrimination or labour-law matter involving its workers was found",
+        "minor": "nothing beyond a single inspection or complaint, payouts under $100,000 in all, or one person's suit was found",
+        "notable": "nothing beyond citations, back pay or settlements of $100,000 to $1 million, or a workers' action not yet settled, was found",
+        "serious": "$1 million or more in settlements, fines or back pay, wilful or repeated breaches, or a worker's fatality was found"
+      }
+    },
+    "public_controversies": {
+      "label": "Press Coverage",
+      "ask": "Coverage beyond the courts: investigative reporting, campaigns and widely reported stories about it, good and bad.",
+      "names": {
+        "praised_for_the_vulnerable": "Signals of national press praise for serving the most vulnerable found in web search",
+        "very_positive": "Signals of widely positive press coverage found in web search",
+        "positive": "Signals of positive press coverage found in web search",
+        "none_found": "No controversies found in web search",
+        "minor": "No widely reported controversies found in web search",
+        "major": "Baseline"
+      },
+      "details": {
+        "praised_for_the_vulnerable": "national outlets praise its work for people most in need",
+        "very_positive": "widespread positive coverage in national or trade press",
+        "positive": "positive coverage in national, local or trade press",
+        "none_found": "no investigative reporting, boycott or widely reported story about misconduct was found",
+        "minor": "no story covered by two or more national news outlets was found; local, trade or single-outlet coverage was",
+        "major": "alleged wrongdoing reported by two or more national news outlets was found"
+      }
+    },
+    "organisation_size": {
+      "label": "Size",
+      "ask": "How many people it employs, from its filings, its own pages and outside directories. A payroll-based estimate is only ever a floor.",
+      "names": {
+        "large_1000_plus": "Signals of 1,000 or more staff found in search",
+        "medium_100_to_999": "Signals of 100 to 999 staff found in search",
+        "small_10_to_99": "Signals of 10 to 99 staff found in search",
+        "micro_under_10": "Signals of under 10 staff found in search"
+      },
+      "details": {
+        "large_1000_plus": "its filings, its own pages or an outside directory give 1,000 or more staff",
+        "medium_100_to_999": "the evidence gives 100 to 999 staff",
+        "small_10_to_99": "the evidence gives 10 to 99 staff",
+        "micro_under_10": "the evidence gives fewer than 10 staff"
+      }
+    },
+    "data_breaches": {
+      "ask": "Data breaches and privacy matters, at any age, a vendor's breach of its data included."
+    },
+    "layoffs": {
+      "ask": "Workforce steadiness: layoffs and restructuring, at any age, by their share of its staff."
+    },
+    "job_kind": {
+      "label": "What most of its jobs are",
+      "ask": "What most of the jobs it advertises on this site are: salaried and professional roles, skilled or clinical roles, hourly frontline work, temporary placements, or work paid only by commission.",
+      "names": {
+        "salaried_or_professional": "Signals of salaried or professional roles found in search",
+        "skilled_trades_or_clinical": "Signals of skilled trades or clinical roles found in search",
+        "hourly_frontline": "Signals of hourly frontline roles found in search",
+        "temporary_or_agency_placements": "Signals of temporary or agency placements found in search",
+        "commission_only_or_gig": "Signals of commission-only or gig work found in search",
+        "pay_to_join": "Signals of pay-to-join offers found in search"
+      }
+    },
+    "review rating": {
+      "ask": "Its staff's overall rating on the review site with the most reviews of it, from its main company page.",
+      "names": {
+        "4.5+": "Ratings of 4.5 or more found in search",
+        "4-4.5": "Ratings of 4 to 4.5 found in search",
+        "3.5-4": "Ratings of 3.5 to 4 found in search",
+        "3-3.5": "Ratings of 3 to 3.5 found in search",
+        "under 3": "Ratings under 3 found in search",
+        "<3.5": "Ratings of 3.5 or less found in search"
+      }
+    },
+    "product_purpose": {
+      "names": {
+        "saves_lives_or_prevents_grave_harm": "Signals of technology that saves lives or prevents grave harm found in search",
+        "serves_public_good": "Signals of serves people or the public good found in search",
+        "serves_public_services": "Signals of serves public services or keeps systems safe found in search",
+        "business_product": "Signals of its own product for ordinary use found in search",
+        "business_services": "Signals of work done for clients found in search",
+        "attention_or_data_trade": "Signals of attention or data platforms found in search",
+        "surveillance_force_or_betting": "Signals of monitoring, security or betting found in search"
+      },
+      "details": {
+        "saves_lives_or_prevents_grave_harm": "its main work is technology that directly saves lives or prevents grave harm to people, and a source outside the employer shows it in use: a count of cases handled, children or victims identified, calls or texts answered or people warned, or its use by law enforcement, a public body or an emergency service. Child-safety tools that identify child victims and find illegal images of them for removal, tools against human trafficking, crisis and suicide-prevention lines and platforms, emergency dispatch, emergency location and disaster-warning systems, and medical-alert, fall-detection and overdose-response technology are its usual holders. General security software, content moderation sold beside other services and wellness apps are not."
+      },
+      "medals": {
+        "saves_lives_or_prevents_grave_harm": 5
+      }
+    },
+    "staffing pay": {
+      "names": {
+        "95%+": "Pay posted on 95% or more of its job ads on this site",
+        "50-95%": "Pay posted on half or more of its job ads on this site",
+        "5-50%": "Pay posted on some of its job ads on this site",
+        "<5%": "Pay posted on few of its job ads on this site"
+      }
+    },
+    "posted pay": {
+      "names": {
+        "95%+": "Pay posted on 95% or more of its job ads on this site",
+        "50-95%": "Pay posted on half or more of its job ads on this site",
+        "5-50%": "Pay posted on some of its job ads on this site",
+        "<5%": "Pay posted on few of its job ads on this site"
+      }
+    },
+    "staffing size": {
+      "names": {
+        "large_1000_plus": "Signals of 1,000 or more staff found in search",
+        "medium_100_to_999": "Signals of 100 to 999 staff found in search",
+        "small or micro": "Signals of under 100 staff found in search"
+      }
+    },
+    "staffing rating": {
+      "names": {
+        "4.5+": "Ratings of 4.5 or more found in search",
+        "4-4.5": "Ratings of 4 to 4.5 found in search",
+        "3.5-4": "Ratings of 3.5 to 4 found in search",
+        "3-3.5": "Ratings of 3 to 3.5 found in search",
+        "under 3": "Ratings under 3 found in search",
+        "<3.5": "Ratings of 3.5 or less found in search"
+      }
+    },
+    "ceo approval": {
+      "names": {
+        "85+": "Approval of its leader by 85% or more of reviewers found in search",
+        "70-85": "Approval of its leader by 70% to 85% of reviewers found in search",
+        "50-70": "Approval of its leader by 50% to 70% of reviewers found in search",
+        "under 50": "Approval of its leader by under half of reviewers found in search"
+      }
+    },
+    "recommend": {
+      "names": {
+        "85+": "Recommendation by 85% or more of reviewers found in search",
+        "70-85": "Recommendation by 70% to 85% of reviewers found in search",
+        "50-70": "Recommendation by 50% to 70% of reviewers found in search",
+        "under 50": "Recommendation by under half of reviewers found in search"
+      }
+    },
+    "venture_round": {
+      "names": {
+        "yes": "Signals of venture funding found in search",
+        "no": "No venture round found in search"
+      }
+    },
+    "care_owners": {
+      "names": {
+        "care/education, other owners": "Signals of nonprofit, public or other non-investor owners found in search",
+        "care/education, investor or listed": "Signals of investor-owned or listed found in search"
+      }
+    },
+    "staffing_placement": {
+      "names": {
+        "care_education_public": "Signals of care, teaching or public services found in search",
+        "hands_on_work": "Signals of hands-on work found in search",
+        "office_or_mixed": "Signals of office work or a broad mix found in search",
+        "professional_it_executive": "Signals of professionals and IT found in search",
+        "private_or_cross_border": "Signals of households or work abroad found in search"
+      }
+    },
+    "worker_pathways": {
+      "names": {
+        "yes": "Signals of a named pathway into work found in search",
+        "no": "No pathway into work found in search"
+      }
+    },
+    "purpose_customers": {
+      "names": {
+        "makers_and_places": "Signals of makers and places found in search",
+        "general_operations": "Signals of company operations found in search",
+        "money_and_selling": "Signals of money and selling found in search"
+      }
+    },
+    "purpose_manufacturing_or_industrial": {
+      "names": {
+        "clean_or_health_products": "Signals of clean-energy, health or safety products found in search",
+        "general_industrial": "Signals of general manufacturing found in search",
+        "chemicals_packaging_print": "Signals of chemicals, packaging or print found in search",
+        "defence_supply": "Signals of defence supply found in search"
+      }
+    },
+    "purpose_hospital_or_health_system": {
+      "names": {
+        "safety_net_or_academic": "Signals of a public, safety-net or academic health system found in search",
+        "nonprofit_system": "Signals of a nonprofit or community health system found in search",
+        "for_profit": "Signals of a for-profit health system found in search"
+      }
+    },
+    "purpose_construction_or_real_estate": {
+      "names": {
+        "green_affordable_or_public": "Signals of clean-energy, affordable or public works found in search",
+        "general_building": "Signals of general building found in search",
+        "homes_rentals_or_fossil": "Signals of homes, rentals or fossil-fuel work found in search"
+      }
+    },
+    "purpose_consumer_products": {
+      "names": {
+        "essentials_or_outdoor": "Signals of everyday essentials or outdoor goods found in search",
+        "food_and_apparel": "Signals of food, apparel and home goods found in search",
+        "luxury_beauty_or_soda": "Signals of luxury, beauty or soft drinks found in search",
+        "meat_or_commodity_agri": "Signals of meat or commodity farming found in search"
+      }
+    },
+    "purpose_military_or_defence": {
+      "names": {
+        "civil_care_or_community": "Signals of civil, care or dual-use work found in search",
+        "services_and_it": "Signals of defence services and IT found in search",
+        "forces_or_intelligence": "Signals of forces or intelligence found in search",
+        "weapons_and_warships": "Signals of weapons found in search"
+      }
+    },
+    "purpose_insurer": {
+      "names": {
+        "carrier_or_motor_club": "Signals of an insurer or motor club found in search",
+        "broker_or_services": "Signals of broker or insurance services found in search",
+        "commission_agent_recruiting": "Signals of recruiting commission agents found in search"
+      }
+    },
+    "purpose_university_or_college": {
+      "names": {
+        "public_or_access": "Signals of public or community college found in search",
+        "private_research": "Signals of private research university found in search",
+        "small_private": "Signals of small private college found in search",
+        "for_profit_or_online": "Signals of a for-profit or online college found in search"
+      }
+    },
+    "purpose_investment_or_financial_services": {
+      "names": {
+        "payments_infrastructure_member": "Signals of payments, market infrastructure or member-owned found in search",
+        "capital_markets_and_advice": "Signals of capital markets and advice found in search",
+        "speculative_or_consumer_debt": "Signals of trading or consumer debt found in search"
+      }
+    },
+    "purpose_logistics_or_transport": {
+      "names": {
+        "people_and_care_transport": "Signals of moving people or care found in search",
+        "freight_and_distribution": "Signals of freight and distribution found in search",
+        "gig_or_parts_resale": "Signals of gig delivery or resale found in search"
+      }
+    },
+    "purpose_hospitality_or_travel": {
+      "names": {
+        "stays_and_fitness": "Signals of stays and fitness found in search",
+        "exclusive_or_contested_leisure": "Signals of cruises, casinos or private clubs found in search"
+      }
+    },
+    "purpose_retail_or_grocery": {
+      "names": {
+        "essentials_or_health": "Signals of everyday essentials or health found in search",
+        "general_merchandise": "Signals of general merchandise found in search",
+        "discretionary_or_luxury": "Signals of luxury, beauty or discretionary goods found in search",
+        "fuel_tobacco_or_liquor": "Signals of fuel, tobacco or liquor found in search"
+      }
+    },
+    "purpose_professional_services": {
+      "names": {
+        "public_works_or_environment": "Signals of infrastructure, environment or public-service work found in search",
+        "general_professional": "Signals of general professional services found in search"
+      }
+    },
+    "agency_standing": {
+      "names": {
+        "vetted": "Signals of licensed, registered or audited by an outside body found in search",
+        "member_or_rated": "Signals of member of a trade body, or well rated by outsiders found in search"
+      }
+    },
+    "purpose_childrens_hospital": {
+      "names": {
+        "free_or_charity_care": "Signals of care free to every family found in search",
+        "nonprofit_or_public_childrens": "Signals of a nonprofit or public children's hospital found in search",
+        "investor_owned_paediatric": "Signals of an investor-owned paediatric chain found in search"
+      }
+    },
+    "purpose_community_health_or_clinic": {
+      "names": {
+        "safety_net_or_free_clinic": "Signals of safety-net or free care found in search",
+        "primary_or_specialty_care": "Signals of primary or specialty care found in search",
+        "investor_owned_practice_chain": "Signals of an investor-owned practice chain found in search",
+        "elective_or_cosmetic": "Signals of elective or cosmetic services found in search"
+      }
+    },
+    "purpose_senior_or_long_term_care": {
+      "names": {
+        "nonprofit_or_public_homes": "Signals of nonprofit or public homes found in search",
+        "senior_living_operator": "Signals of a senior-living or care-home operator found in search",
+        "investor_owned_nursing_chain": "Signals of an investor-owned nursing-home chain found in search"
+      }
+    },
+    "purpose_home_or_disability_care": {
+      "names": {
+        "hospice_disability_or_recovery_nonprofit": "Signals of nonprofit hospice, disability or recovery care found in search",
+        "home_care_or_therapy_provider": "Signals of home care or therapy found in search",
+        "franchise_or_investor_chain": "Signals of a franchise or investor-owned chain found in search"
+      }
+    },
+    "purpose_mental_health_services": {
+      "names": {
+        "crisis_or_community_services": "Signals of crisis or community mental health care found in search",
+        "treatment_provider": "Signals of mental health treatment found in search",
+        "investor_owned_residential": "Signals of investor-owned residential treatment found in search",
+        "wellness_or_coaching_app": "Signals of a wellness or coaching product found in search"
+      }
+    },
+    "purpose_pharma_or_biotech": {
+      "names": {
+        "vaccines_or_essential_medicines": "Signals of vaccines or essential medicines found in search",
+        "novel_therapies": "Signals of new treatments found in search",
+        "general_pharma_or_services": "Signals of branded medicines or services to drug makers found in search",
+        "lifestyle_or_aesthetic": "Signals of lifestyle or aesthetic products found in search"
+      }
+    },
+    "purpose_medical_devices": {
+      "names": {
+        "life_sustaining_or_diagnostic": "Signals of life-sustaining or diagnostic devices found in search",
+        "general_medical_products": "Signals of general medical products found in search",
+        "cosmetic_or_wellness_devices": "Signals of cosmetic or wellness devices found in search"
+      }
+    },
+    "purpose_health_insurer_or_benefits": {
+      "names": {
+        "public_programme_or_nonprofit_plan": "Signals of a nonprofit or public-programme plan found in search",
+        "commercial_insurer": "Signals of a commercial health insurer found in search",
+        "pharmacy_benefit_or_claims_review": "Signals of pharmacy benefits or claims review found in search"
+      }
+    },
+    "purpose_health_tech_or_services": {
+      "names": {
+        "clinical_care_tools": "Signals of tools or services for care itself found in search",
+        "admin_or_support_services": "Signals of administrative or support services found in search",
+        "billing_collections_or_data_sale": "Signals of billing, collections or data sale found in search"
+      }
+    },
+    "purpose_school_or_district": {
+      "names": {
+        "public_or_free_schools": "Signals of public or free schools found in search",
+        "independent_nonprofit_school": "Signals of an independent nonprofit school found in search",
+        "tutoring_or_enrichment": "Signals of tutoring or enrichment found in search",
+        "for_profit_school_operator": "Signals of a for-profit school operator found in search"
+      }
+    },
+    "purpose_childcare_or_early_education": {
+      "names": {
+        "subsidised_or_head_start": "Signals of subsidised or free early education found in search",
+        "childcare_provider": "Signals of a childcare provider found in search",
+        "investor_owned_chain_or_franchise": "Signals of an investor-owned chain or franchise found in search"
+      }
+    },
+    "purpose_government_or_public_agency": {
+      "names": {
+        "care_safety_net_or_education": "Signals of care, safety net or education found in search",
+        "public_works_or_environment": "Signals of public works or the environment found in search",
+        "general_government": "Signals of general government found in search",
+        "peace_and_de_escalation": "Signals of de-escalation and peace work found in search",
+        "enforcement_or_corrections": "Signals of policing, corrections or immigration enforcement found in search"
+      }
+    },
+    "purpose_human_services_nonprofit": {
+      "names": {
+        "direct_basic_needs": "Signals of food, shelter, safety or care found in search",
+        "community_programmes": "Signals of community programmes found in search",
+        "membership_or_trade_body": "Signals of a membership or trade body found in search"
+      }
+    },
+    "purpose_international_aid_or_human_rights": {
+      "names": {
+        "emergency_or_health_aid": "Signals of emergency or health aid found in search",
+        "development_or_rights_work": "Signals of development or rights work found in search",
+        "aid_contractor": "Signals of an aid contractor found in search"
+      }
+    },
+    "purpose_conservation_or_animal_welfare": {
+      "names": {
+        "land_wildlife_or_rescue": "Signals of protects land or wildlife, or rescues animals found in search",
+        "zoo_education_or_advocacy": "Signals of a zoo, education or advocacy found in search",
+        "veterinary_or_pet_business": "Signals of a veterinary or pet business found in search"
+      }
+    },
+    "purpose_research_institute": {
+      "names": {
+        "health_or_climate_research": "Signals of health, climate or food research found in search",
+        "basic_or_general_research": "Signals of basic or general research found in search",
+        "defence_or_contract_research": "Signals of defence or contract research found in search"
+      }
+    },
+    "purpose_religious_organisation": {
+      "names": {
+        "social_services_ministry": "Signals of runs social services found in search",
+        "worship_or_religious_education": "Signals of worship or religious education found in search"
+      }
+    },
+    "purpose_climate_or_clean_energy": {
+      "names": {
+        "carbon_free_power_or_removal": "Signals of carbon-free power or carbon removal found in search",
+        "electrification_efficiency_or_recycling": "Signals of electrification, efficiency or recycling found in search",
+        "climate_software_or_services": "Signals of climate software, finance or advice found in search",
+        "offsets_or_crop_biofuels": "Signals of offsets or crop biofuels found in search"
+      }
+    },
+    "purpose_utility": {
+      "names": {
+        "water_or_public_power": "Signals of water, or public or mostly carbon-free power found in search",
+        "electric_or_multi_utility": "Signals of an electric or multi-utility found in search",
+        "gas_or_coal_heavy": "Signals of a gas utility, or coal-heavy power found in search"
+      }
+    },
+    "purpose_fossil_fuels": {
+      "names": {
+        "fuel_retail_or_delivery": "Signals of fuel retail or delivery found in search",
+        "pipelines_or_services": "Signals of pipelines or oilfield services found in search",
+        "extraction_refining_or_coal": "Signals of extraction, refining or coal found in search"
+      }
+    },
+    "purpose_mining_or_metals": {
+      "names": {
+        "transition_minerals_or_recycling": "Signals of minerals for the energy transition, or metal recycling found in search",
+        "aggregates_or_industrial_metals": "Signals of aggregates, steel or industrial minerals found in search",
+        "gold_gems_or_mine_contracting": "Signals of gold, gems or contract mining found in search"
+      }
+    },
+    "purpose_community_finance": {
+      "names": {
+        "cdfi_or_microfinance": "Signals of a community development lender or microfinance found in search",
+        "credit_union_or_mutual": "Signals of a credit union found in search"
+      }
+    },
+    "purpose_bank_or_credit_union": {
+      "names": {
+        "community_or_mutual_bank": "Signals of a community, mutual or development bank found in search",
+        "commercial_bank": "Signals of a commercial bank found in search",
+        "investment_or_private_bank": "Signals of an investment or private bank found in search"
+      }
+    },
+    "purpose_consumer_lending": {
+      "names": {
+        "fair_or_credit_building_loans": "Signals of fair or credit-building loans found in search",
+        "mortgages_or_small_business_loans": "Signals of mortgages or small-business loans found in search",
+        "pay_later_or_subprime": "Signals of pay-later or subprime loans found in search"
+      }
+    },
+    "purpose_high_cost_lending": {
+      "names": {
+        "pawn_or_rent_to_own": "Signals of pawn or rent-to-own found in search",
+        "payday_or_title_loans": "Signals of payday or title loans found in search"
+      }
+    },
+    "purpose_gambling": {
+      "names": {
+        "lottery_for_public_funds": "Signals of a lottery for public funds found in search",
+        "casinos_or_venues": "Signals of casinos or gaming venues found in search",
+        "online_betting_or_machines": "Signals of online betting or gaming machines found in search"
+      }
+    },
+    "purpose_crypto": {
+      "names": {
+        "infrastructure_or_compliance": "Signals of infrastructure or compliance found in search",
+        "exchange_tokens_or_lending": "Signals of an exchange, tokens or lending found in search"
+      }
+    },
+    "purpose_restaurants_or_food_service": {
+      "names": {
+        "institutional_meals": "Signals of meals for schools, hospitals or care found in search",
+        "restaurants_or_cafes": "Signals of restaurants or cafés found in search",
+        "fast_food_or_bars": "Signals of fast food, bars or delivery-only kitchens found in search"
+      }
+    },
+    "purpose_alcohol_tobacco_or_cannabis": {
+      "names": {
+        "alcohol": "Signals of alcohol found in search",
+        "cannabis": "Signals of cannabis found in search",
+        "tobacco_or_vaping": "Signals of tobacco or vaping found in search"
+      }
+    },
+    "purpose_media_or_entertainment": {
+      "names": {
+        "news_or_public_interest": "Signals of news or public-interest journalism found in search",
+        "education_books_or_arts": "Signals of education, books or the arts found in search",
+        "general_entertainment_or_sport": "Signals of entertainment or sport found in search",
+        "partisan_tabloid_or_ad_driven": "Signals of partisan, tabloid or advertising-driven content found in search",
+        "adult_or_betting_content": "Signals of adult or betting content found in search"
+      }
+    },
+    "purpose_telecom": {
+      "names": {
+        "rural_or_public_broadband": "Signals of rural, municipal or cooperative broadband found in search",
+        "network_operator": "Signals of a network operator found in search",
+        "resale_or_sales_agents": "Signals of resale or sales agents found in search"
+      }
+    },
+    "purpose_other": {
+      "names": {
+        "public_good": "Signals of a public good found in search",
+        "ordinary_business": "Signals of an ordinary business found in search",
+        "contested_line": "Signals of a contested line of business found in search"
+      }
+    },
+    "labour_relations": {
+      "names": {
+        "recognised_union_or_works_council": "Signals of a recognised union or works council found in search",
+        "organising_unrecognised": "Signals that staff organised without recognition found in search",
+        "recent_strike_or_dispute": "Signals of a strike or bargaining dispute in the last 5 years found in search",
+        "unlawful_anti_union_finding": "Signals of a finding of unlawful conduct against organising found in search"
+      },
+      "details": {
+        "unlawful_anti_union_finding": "a labour board, tribunal or court found it broke the law against staff who organised (reprisals, refusal to bargain, unlawful firings)"
+      }
+    },
+    "nonprofit_status": {
+      "names": {
+        "registered": "Signals of a registered nonprofit or charity found in search"
+      }
+    },
+    "depth_of_need": {
+      "names": {
+        "life_or_extreme_need": "Signals of life-saving work or the most extreme need found in search",
+        "serious_need": "Signals of a serious need found in search",
+        "everyday_need": "Signals of an everyday public need found in search"
+      }
+    },
+    "mandate_focus": {
+      "names": {
+        "single_protective_mission": "Signals of single protective mission found in search",
+        "broad_public_service_mandate": "Signals of broad public service mandate found in search",
+        "general_purpose_government": "Signals of general purpose government found in search"
+      }
+    },
+    "direct_service_to_individuals": {
+      "names": {
+        "direct_care_or_protection_of_individuals": "Signals of direct care or protection of individuals found in search",
+        "regulation_or_stewardship_for_public": "Signals of regulation or stewardship for public found in search",
+        "infrastructure_or_utility_supply": "Signals of infrastructure or utility supply found in search"
+      }
+    },
+    "jurisdiction_scale": {
+      "names": {
+        "national_or_international": "Signals of a national or international jurisdiction found in search",
+        "state_or_large_region": "Signals of a state or large-region jurisdiction found in search",
+        "county_or_city": "Signals of a county or city jurisdiction found in search"
+      }
+    },
+    "change_delivered_per_person": {
+      "names": {
+        "lasting_change_in_circumstances": "Signals of lasting change in circumstances found in search",
+        "ongoing_care_or_support": "Signals of ongoing care or support found in search",
+        "enrichment_or_short_programmes": "Signals of enrichment or short programmes found in search"
+      }
+    },
+    "change_beyond_individual_cases": {
+      "names": {
+        "litigation_or_policy_wins": "Signals of litigation or policy wins found in search",
+        "builds_housing_or_enterprises": "Signals of builds housing or enterprises found in search",
+        "individual_services_only": "Signals of individual services only found in search"
+      }
+    },
+    "what_the_product_is_used_for": {
+      "names": {
+        "enables_public_good_use": "Signals of enables public good use found in search",
+        "supports_everyday_needs": "Signals of supports everyday needs found in search",
+        "enables_neutral_commerce": "Signals of enables neutral commerce found in search",
+        "enables_contested_use": "Signals of enables contested use found in search"
+      }
+    },
+    "main_customer_and_end_use": {
+      "names": {
+        "public_or_households_for_wellbeing": "Signals of public or households for wellbeing found in search",
+        "businesses_building_clean_or_safe_systems": "Signals of businesses building clean or safe systems found in search",
+        "general_business_customers": "Signals of general business customers found in search",
+        "military_security_or_custody": "Signals of military security or custody found in search"
+      }
+    },
+    "trains_for_public_service_jobs": {
+      "names": {
+        "most_of_its_teaching": "Signals that most of its teaching trains for public-service jobs found in search",
+        "a_large_named_part": "Signals that a large named part of its teaching trains for public-service jobs found in search"
+      }
+    },
+    "tuition_band": {
+      "names": {
+        "free_or_under_5k": "Tuition free or under $5,000 found in search",
+        "5k_to_15k": "Tuition of $5,000 to $15,000 found in search",
+        "15k_to_30k": "Tuition of $15,000 to $30,000 found in search",
+        "30k_to_50k": "Tuition of $30,000 to $50,000 found in search",
+        "50k_plus": "Tuition of $50,000 or more found in search"
+      }
+    },
+    "special_mission_designation": {
+      "names": {
+        "chartered_for_a_group": "Signals of chartered for a group found in search",
+        "hbcu_or_tribal_college": "Signals of an HBCU or tribal college designation found in search",
+        "minority_serving_designation": "Signals of minority serving designation found in search"
+      }
+    },
+    "pupils_served": {
+      "names": {
+        "special_needs_or_disability": "Signals of special needs or disability found in search",
+        "reengagement_or_at_risk": "Signals of reengagement or at risk found in search",
+        "low_income_majority": "Signals of low income majority found in search",
+        "general_local_population": "Signals of general local population found in search",
+        "selective_or_affluent": "Signals of selective or affluent found in search"
+      },
+      "details": {
+        "reengagement_or_at_risk": "young people who left school early or were let down by it: dropouts, youth in the justice system, alternative or second-chance schooling"
+      }
+    },
+    "purpose_fundraising_or_giving_platform": {
+      "names": {
+        "basic_needs_or_health_charities": "Signals of charities for basic needs, health or relief found in search",
+        "charities_and_nonprofits": "Signals of charities and nonprofits found in search",
+        "public_good_projects": "Signals of public-good projects found in search",
+        "schools_or_public_institutions": "Signals of schools or public institutions found in search",
+        "not_shown": "Not found in search",
+        "personal_causes": "Signals of people's personal causes found in search",
+        "mixed_or_general": "Signals of any cause found in search",
+        "mainly_commercial": "Signals of mainly commercial projects found in search"
+      }
+    },
+    "purpose_museum_library_or_heritage": {
+      "names": {
+        "library_or_open_archive": "Signals of a library or an open archive found in search",
+        "museum_or_heritage_site": "Signals of a museum, science centre or historic site found in search",
+        "not_shown": "Not found in search",
+        "members_or_scholars_only": "Signals of open mainly to members or scholars found in search"
+      }
+    },
+    "purpose_education_services": {
+      "names": {
+        "free_curricula_or_programmes": "Signals of free curricula or programmes found in search",
+        "exams_admissions_or_accreditation": "Signals of exams, admissions or accreditation found in search",
+        "paid_curricula_training_or_exchanges": "Signals of paid curricula, training or exchanges found in search",
+        "not_shown": "Not found in search"
+      }
+    },
+    "purpose_advocacy_or_policy": {
+      "names": {
+        "health_safety_or_consumer_protection": "Signals of public health, safety or consumers' protection found in search",
+        "democracy_justice_or_accountability": "Signals of democracy, justice or accountable government found in search",
+        "workers_or_community_power": "Signals of workers' or communities' rights found in search",
+        "education_or_other_public_cause": "Signals of education or another public cause found in search",
+        "not_shown": "Not found in search",
+        "industry_or_party_interests": "Signals of an industry's or a party's interests found in search"
+      },
+      "details": {
+        "democracy_justice_or_accountability": "voting access, fair elections, government oversight, justice-system or legal-system reform, access to justice"
+      }
+    },
+    "purpose_membership_or_professional_body": {
+      "names": {
+        "labour_union": "Signals of a labour union found in search",
+        "professional_or_learned_society": "Signals of a professional or learned society found in search",
+        "association_of_institutions_or_trade_body": "Signals of an association of institutions or a trade body found in search",
+        "standards_accreditation_or_certification": "Signals of standards, accreditation or certification found in search",
+        "not_shown": "Not found in search"
+      }
+    },
+    "purpose_emergency_medical_or_rescue_services": {
+      "names": {
+        "public_or_nonprofit_emergency_service": "Signals of a public or nonprofit emergency service found in search",
+        "contracted_private_ambulance": "Signals of a private emergency ambulance company found in search",
+        "non_emergency_transport_only": "Signals of patient transport or first aid only found in search",
+        "not_shown": "Not found in search"
+      }
+    },
+    "hospital_main_role": {
+      "details": {
+        "public_safety_net": "a public, county, district or state hospital, or one its items call a safety-net hospital serving the uninsured or low-income patients"
+      }
+    },
+    "survivor_or_legal_programme": {
+      "details": {
+        "runs_survivor_or_legal_service": "an item states that THIS organisation itself provides, as its main work or as a named programme or service of its own, shelter, safe housing, advocacy, a hotline, counselling or crisis support for survivors of domestic or family violence, sexual assault, child maltreatment, human trafficking or crime, OR free legal representation, legal aid or legal clinics for people who cannot afford a lawyer"
+      }
+    },
+    "funded_fraud": {
+      "label": "Conduct of those it funds",
+      "ask": "Dishonest dealings by the campaigns, organisations or companies it raises money for: how much does the evidence show?",
+      "details": {
+        "systemic_pattern": "a pattern shown by more than single cases: its own statistics on dishonest dealings showing a recurring share, outside reporting of dishonest dealings on it as a pattern, or a regulator's or attorney general's action over dishonest dealings by those it funds (an action against the platform itself is its own legal matter, counted there and not again here)",
+        "repeated_cases": "several separate cases of dishonest dealings by those it funds (charges, convictions, a regulator's or court's finding, or outside reporting naming each), with no pattern shown",
+        "isolated_cases": "one or two cases of dishonest dealings by those it funds, each in a cited item; one dishonest campaign among very many is this level, never a pattern",
+        "none_found": "no item shows dishonest dealings by a campaign, organisation or company it raised money for"
+      }
+    }
+  }
+}

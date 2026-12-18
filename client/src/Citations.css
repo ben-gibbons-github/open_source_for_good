@@ -1,0 +1,227 @@
+/* Citation markers in employer summaries ([n]) and the popover listing their sources (Citations.tsx). */
+.citation-marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35em;
+  height: 1.35em;
+  margin: 0 0 0 2px;
+  padding: 0 4px;
+  border: none;
+  border-radius: 999px;
+  color: var(--primary);
+  background: var(--soft);
+  font: inherit;
+  font-size: 0.68em;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: super;
+  cursor: pointer;
+}
+
+.citation-marker:hover,
+.citation-marker--open {
+  color: var(--white);
+  background: var(--primary);
+}
+
+.citation-marker:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.citation-popover {
+  position: fixed;
+  z-index: 10050; /* above the job drawer (9000) and the legacy popovers (9999) */
+  width: min(320px, calc(100vw - 16px));
+  padding: 8px;
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  color: var(--ink);
+  background: var(--white);
+  box-shadow: 0 8px 28px #131b2e2e;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.citation-popover__head {
+  padding: 2px 6px 6px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.citation-popover__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.citation-popover__link {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 7px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.citation-popover__link:hover,
+.citation-popover__link:focus-visible {
+  background: var(--soft);
+}
+
+.citation-popover__n {
+  flex: none;
+  min-width: 1.6em;
+  padding: 1px 0;
+  border-radius: 999px;
+  color: var(--primary);
+  background: var(--soft);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.citation-popover__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.citation-popover__title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.citation-popover__meta {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.citation-popover__icon {
+  flex: none;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* While a results page's sources load (lazyCitationSources.ts), or when they can't. */
+.citation-popover__status {
+  padding: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* A marker whose source is pointed at in the sources list under its summary. */
+.citation-marker--highlighted {
+  color: var(--white);
+  background: var(--primary);
+  box-shadow: 0 0 0 2px var(--mint);
+}
+
+/* The sources list under a summary in the job drawer (SourcesDisclosure.tsx): small until opened. */
+.sources-disclosure {
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.sources-disclosure__summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px 2px 6px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.sources-disclosure__summary::-webkit-details-marker {
+  display: none;
+}
+
+.sources-disclosure__summary:hover,
+.sources-disclosure[open] .sources-disclosure__summary {
+  color: var(--primary);
+  background: var(--soft);
+}
+
+.sources-disclosure__summary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.sources-disclosure__icon,
+.sources-disclosure__chevron {
+  font-size: 15px;
+}
+
+.sources-disclosure__chevron {
+  transition: transform 0.15s ease;
+}
+
+.sources-disclosure[open] .sources-disclosure__chevron {
+  transform: rotate(180deg);
+}
+
+.sources-disclosure__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 6px 0 0;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  list-style: none;
+}
+
+.sources-disclosure__link {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 5px 6px;
+  border-radius: 6px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.sources-disclosure__link:hover,
+.sources-disclosure__link:focus-visible {
+  background: var(--soft);
+}
+
+.sources-disclosure__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sources-disclosure__title {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sources-disclosure__meta {
+  color: var(--muted);
+}

@@ -1,0 +1,191 @@
+/* Sources and Contact pages (SitePages.tsx), in the slide-over drawer. */
+
+.site-page__topbar {
+  display: flex;
+  height: 64px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+}
+
+.site-page__topbar h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.site-page__close {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--muted);
+  background: transparent;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.site-page__close:hover {
+  color: var(--ink);
+  background: var(--soft);
+}
+
+.site-page {
+  padding: 8px 28px 40px;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.site-page h2 {
+  margin: 24px 0 8px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.site-page h3 {
+  margin: 14px 0 6px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.site-page p {
+  margin: 0 0 10px;
+}
+
+.site-page a {
+  color: var(--primary);
+}
+
+.site-page code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--soft);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.site-page__lead {
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.site-page__muted {
+  color: var(--muted);
+}
+
+.site-page__sources,
+.site-page__facts,
+.site-page__blocked ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-page__sources li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.site-page__sources li > a:first-child {
+  font-weight: 600;
+}
+
+.site-page__sources li > span {
+  grid-column: 1 / -1;
+  font-size: 13px;
+}
+
+.site-page__terms {
+  grid-row: 1;
+  grid-column: 2;
+  font-size: 12px;
+}
+
+.site-page__facts li {
+  position: relative;
+  padding: 4px 0 4px 16px;
+}
+
+.site-page__facts li::before {
+  position: absolute;
+  top: 12px;
+  left: 2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--primary);
+  content: '';
+}
+
+.site-page__blocked li {
+  padding: 4px 0;
+  font-size: 13px;
+}
+
+.site-page__contact {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 16px;
+  margin: 0;
+}
+
+.site-page__contact dt {
+  color: var(--muted);
+}
+
+.site-page__contact dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .site-page,
+  .site-page__topbar {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+}
+
+/* The site pages open over everything, the job slide-in included (both are slide-overs; the one added last would win). */
+.slide-over:has(> .site-page-panel) {
+  z-index: 9100;
+}
+
+/* The Contact page's "Give feedback" button (it opens the feedback form, ReportDialog). */
+.site-page__button {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: var(--white);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* The privacy page's "Clear all local data" button (SitePages.tsx ClearLocalDataButton, 2026-10-15): a plain button. */
+.site-page__clear-data { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 18px; }
+.site-page__clear-data-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0.85;
+}
+.site-page__clear-data-btn:hover { opacity: 1; }
+.site-page__clear-data-btn .icon { font-size: 18px; }
+.site-page__clear-data-note { margin: 0; font-size: 13px; opacity: 0.75; }

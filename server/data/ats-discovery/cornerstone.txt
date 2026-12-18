@@ -1,0 +1,391 @@
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 73 jobs listed
+afflelou|1|Alain Afflelou
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 9 jobs listed
+agefiph|1|Agefiph
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 1 jobs listed
+agnsw|1|Art Gallery of New South Wales
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 9 jobs listed
+aguettant|1|Laboratoire Aguettant
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 7 jobs listed
+arc-human-capital|1|Arc International
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 1 jobs listed
+bancomontepio|1|Banco Montepio
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 60 jobs listed
+bankofafrica|1|Bank of Africa
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 51 jobs listed
+bepensa|1|Bepensa
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 71 jobs listed
+bil|1|Banque Internationale à Luxembourg
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 235 jobs listed
+biogroup|1|Biogroup
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 4 jobs listed
+bitdefender|1|Bitdefender
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 64 jobs listed
+blinn|1|Blinn College
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 61 jobs listed
+bpost|1|bpost
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 26 jobs listed
+carriere-crystal|1|Laplace
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 5 jobs listed
+carriere-nph2|1|Praemia REIM
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 2 jobs listed
+cheethamsalt|1|Cheetham Salt
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 142 jobs listed
+ducommun|1|Ducommun
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 49 jobs listed
+duq|1|Duquesne University
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 27 jobs listed
+ecms|1|ECMS
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 13 jobs listed
+egmont|1|Egmont
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 45 jobs listed
+eurazeo|1|Eurazeo
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 337 jobs listed
+familiehulp|1|Familiehulp
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 6 jobs listed
+fhlbcin|1|Federal Home Loan Bank of Cincinnati
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 7 jobs listed
+fluidra|1|Fluidra
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 105 jobs listed
+fozzy|1|Fozzy Group
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 177 jobs listed
+galeria|1|GALERIA
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 81 jobs listed
+groupe3f|1|Groupe 3F
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 41 jobs listed
+grupobimbo|1|Grupo Bimbo
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 33 jobs listed
+grupolamosa|1|Grupo Lamosa
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 36 jobs listed
+grupopuntoalto|1|Grupo Punto Alto
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 44 jobs listed
+hec|1|HEC Paris
+# Cornerstone OnDemand career sites (CornerstoneAPI.ts): tenant|careerSiteId|employer. More come from Common Crawl (*.csod.com).
+henkel|1|Henkel
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 58 jobs listed
+icfhabitat|1|ICF Habitat
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 8 jobs listed
+instem|1|Instem
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 24 jobs listed
+jacto|1|Jacto
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 19 jobs listed
+kiwibankpeople|1|Kiwibank
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 24 jobs listed
+laketrust|1|Lake Trust Credit Union
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 34 jobs listed
+louisiana|1|University of Louisiana at Lafayette
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 13 jobs listed
+mcap|1|MCAP
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 44 jobs listed
+mrv|1|MRV Engenharia
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 40 jobs listed
+mvcc|1|Mohawk Valley Community College
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 13 jobs listed
+mytalent|1|Ageas Portugal
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 10 jobs listed
+nlb|1|NLB Group
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 39 jobs listed
+nordam|1|NORDAM
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 5 jobs listed
+odfjelldrilling|1|Odfjell Drilling
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 22 jobs listed
+olympic|1|Olympic Entertainment Group
+ouc|6|Orlando Utilities Commission
+cod|4|College of DuPage
+chartway|8|Chartway Credit Union
+laerdal|4|Laerdal Medical
+cornerstone|2|Cornerstone OnDemand
+# Climate employers found from open data (Wikidata, SBIR.gov awards) by visiting their own sites, 2026-09-28.
+oebb|4|Austrian Federal Railways
+neospheres|101|Akiem
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 7 jobs listed
+portstephens|1|Port Stephens Council
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 43 jobs listed
+rbd|1|Restaurant Brands New Zealand
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 36 jobs listed
+reynaers|1|Reynaers Aluminium
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 10 jobs listed
+savoye-corporate|1|Savoye
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 5 jobs listed
+springfieldil|1|City of Springfield, Illinois
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 1 jobs listed
+stateofohio|1|State of Ohio
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 1 jobs listed
+superbockgroup|1|Super Bock Group
+tetratech|1|Tetra Tech
+rpsgroup|1|RPS Group
+hris-suez|10|SUEZ Recycling & Recovery France
+
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 33 jobs listed
+trademe|1|Trade Me
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 22 jobs listed
+transnettalentportal|1|Transnet
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 13 jobs listed
+unisson|1|Unisson Disability
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 72 jobs listed
+unither|1|Unither Pharmaceuticals
+# Added 2026-09-28: boards first held back because their landing or search page says noindex; their job pages don't (the page checks read each job page). Terms were checked first.
+upmc|5|Sports Surgery Clinic
+usask|14|University of Saskatchewan
+arizona|4|University of Arizona
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 24 jobs listed
+vasscompany|1|VASS
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 9 jobs listed
+vitronic|1|VITRONIC
+waynetalent|2|Wayne State University
+unm|18|University of New Mexico-Main Campus
+sanjac|3|San Jacinto Community College
+isu|5|Idaho State University
+bc|2|Boston College
+tri-c|10|Cuyahoga Community College District
+biola|1|Biola University
+unco|1|University of Northern Colorado
+nsuok|4|Northeastern State University
+swosu|6|Southwestern Oklahoma State University
+swosu|5|Southwestern Oklahoma State University
+swosu|4|Southwestern Oklahoma State University
+swosu|7|Southwestern Oklahoma State University
+seok|1|Southeastern Oklahoma State University
+northcarolina|4|Winston-Salem State University
+
+# From IRS Form 990 open data (US nonprofits with 100+ staff in health, education, social and community services, disability, veterans and environment), 2026-09-28: each board checked through its scraper's endpoint and preflighted. Names are the platform's own, or checked by hand against the platform (a nonprofit's site sometimes links another organisation's jobs); student, staff-only and test boards left out.
+umhealthwest|2|University of Michigan Health-West
+ontariotechu|4|Ontario Tech University
+deltacommunitycu|5|Delta Community Credit Union
+
+# From open data, 2026-09-28: US colleges (IPEDS), organisations in Wikidata (health, education, environment; more countries) and charities in England and Wales (£1M+ income): each board checked through its scraper's endpoint and preflighted. Names are the platform's own, or checked against the platform; staff-only, student and test boards left out.
+upmc|4|ISMETT
+hfar-portail-rh|1|Fondation Adolphe de Rothschild
+sommet-education|3|Sommet Education
+
+# From the Canada Revenue Agency's list of charities (impact categories, 10+ full-time staff) and the Scottish Charity Register (£100k+ income), 2026-09-28: each board checked through its scraper's endpoint and preflighted; names checked by hand; staff-only boards left out.
+lakelands|1|Peterborough Public Health
+
+# From HRSA's community health center sites (public domain), 2026-09-28: each board checked through its scraper's endpoint and preflighted; names checked by hand; staff-only portals left out.
+uic|2|UI Health
+
+# From Wikidata (CC0): international organisations, and NGOs, nonprofits and public bodies with 50+ staff, 2026-09-28: each board checked and preflighted; names checked by hand; boards we couldn't identify left out.
+trinityhouse|1|Trinity House
+
+# From Wikidata (CC0): organisations with 1,000+ employees and a website, 2026-09-28: each board checked through its scraper's endpoint and preflighted (employers whose terms forbid bots or reuse left out); names checked by hand against the platform; staff-only portals and sites that repeat a listed site left out.
+hella|3|Hella
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 10 jobs listed
+wcaa|1|Wayne County Airport Authority
+wienerberger|4|Wienerberger
+proximus|10|Proximus Group
+krka|17|Krka
+krka|19|Krka
+krka|16|Krka
+krka|14|Krka
+krka|13|Krka
+krka|21|Krka
+tdc|17|TDC Brands
+gmv|4|GMV Innovating Solutions
+career-ohb|4|OHB SE
+luxair|27|Luxair
+afd|5|Agence française de développement
+groupemutuel|4|Groupe Mutuel
+nammo|1|Nammo
+tdc|23|TDC NET
+permobil|5|Permobil
+nnit|1|NNIT
+atlantica|1|Atlantica
+puc|8|Anson's
+
+# From B Corp/EU register, IRS nonprofits, listed companies and colleges, 2026-09-28: each board checked and preflighted; names from the platform or checked (Oracle sites, ADP settings, Lever/Ashby/Greenhouse boards).
+tap-ag|1|Trans Adriatic Pipeline
+tereos|1|Tereos
+apollotyres|1|Apollo Tyres
+m-net|6|M-net
+groupeavril|2|Avril
+aak|2|AAK
+bethany|4|Bethany Christian Services
+uic|1|University of Illinois Chicago
+sseacademy|2|Spirax Group
+bwoffshore|1|BW Offshore
+costain|2|Costain Group
+entravision|1|Entravision Communications
+firstbankpr|3|First BanCorp
+tugroup|1|Thai Union Group
+mirvac|1|Mirvac
+interfor|7|International Forest Products
+travelcenters|1|TravelCenters of America
+macomtech|4|MACOM
+brevillesage|1|Breville Group
+hiltonfoods|1|Hilton Food Group
+
+# Hospitals with websites in Wikidata (CC0), 2026-09-29: each board checked and preflighted; names checked.
+doctorshosp|1|Doctors Hospital
+
+# Wikidata employers with 8-29 staff (CC0)
+agrial|7|Agrial
+
+# US city, county, state and tribal government sites from the CISA .gov domain list (public domain)
+kypersonnelcabinet|62|Kentucky Administrative Office of the Courts
+douglasco|5|Douglas County, Colorado
+meckcounty|1|Mecklenburg County, North Carolina
+ewaketalent|3|Wake County Government
+
+# Wikidata charities, co-ops, foundations and NGOs (CC0)
+bradesco|2|Fundação Bradesco
+
+# Research organisations from the Research Organization Registry (CC0), tier A
+jpshealthnet|4|JPS Health Network
+jpshealthnet|3|JPS Health Network
+orthotalent|1|OrthoIndy
+orthotalent|5|OrthoIndy
+santpau|5|Hospital de Sant Pau
+haleyaldrich|1|Haley & Aldrich
+belmont|10|Belmont University
+packard|1|David and Lucile Packard Foundation
+illinois|1|University of Illinois
+utdgohcm|4|State of Utah
+billingsclinic|1|Billings Clinic
+juniatalent|4|Junia
+msc|4|MSC Mediterranean Shipping Company
+lingnan|4|Lingnan University
+swosu|1|Southwestern Oklahoma State University
+cognitapeople|1|Cognita
+fwb|5|French Community of Belgium
+
+# Wikidata museums (CC0)
+spuerkeess|1|Spuerkeess
+
+# Wikidata nonprofits, research institutes, associations, unions, banks and transport companies (CC0)
+premiere-urgence|4|Première Urgence Internationale
+ubci|1|Union bancaire pour le commerce et l'industrie
+
+# Wikidata businesses with 2+ Wikipedia links and a website (CC0)
+freudeundgetraenke|6|Ottakringer Brauerei
+statsperformacademy|3|Stats Perform
+loacker|5|Loacker
+managem|4|Managem
+hps|1|Hightech Payment Systems
+tdc|14|Telmore
+three-ireland|5|Three Ireland
+three-ireland|12|Three Ireland
+three-ireland|9|Three Ireland
+three-ireland|10|Three Ireland
+three-ireland|11|Three Ireland
+axian-group|1|Axian Telecom
+smileymonroe|1|Smiley Monroe
+usxpressdevelopment|4|U.S. Xpress
+merlin|4|Legoland
+chopard|1|Chopard
+ebmpapst|4|ebm-papst
+freudeundgetraenke|4|Vöslauer
+teufelberger|4|Teufelberger
+theshyftgroup|4|Aebi Schmidt
+maersktankers|4|Maersk Tankers
+sseacademy|12|Chromalox
+justborn|1|Just Born
+savemart|27|Lucky Stores
+mathesongas|1|Matheson (Tri-Gas)
+mathesongas|8|Matheson (Tri-Gas)
+survitec|4|Survitec Group
+sierrapeople|1|Sonae Sierra
+sierrapeople|4|Sonae Sierra
+proximus|11|Bics
+gmv|6|Alén Space
+
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 39 jobs listed
+workatrochester|1|Rochester Electronics
+# Research organisations from the Research Organization Registry (CC0), tier B
+worldbankgroup|1|World Bank Group
+organicvalley|3|Organic Valley
+turnerconstruction|1|Turner Construction Company
+roullier|1|Centre Mondial de l'Innovation Roullier
+linear|1|Linear Clinical Research
+iata|1|International Air Transport Association
+
+# Wikidata public companies, companies and enterprises with a website (CC0), part 1
+sonaeim|1|Bright Pixel
+hsutx|3|Hardin-Simmons University
+mxns|5|Mérieux NutriSciences
+grammer-performance-management|1|Grammer Interior Components
+axens|1|Axens
+nne|4|NNE
+netgo|1|Netgo group
+
+# Wikidata government agencies and municipalities (CC0)
+fcgov|12|City of Fort Collins
+turnerconstruction|2|Turner Construction Company
+apexnc|1|Town of Apex
+artc|1|Australian Rail Track Corporation
+
+# Wikidata public companies, companies and enterprises with a website (CC0), part 2
+trench|1|Trench Group
+msc|7|MSC Air Cargo
+ferranti|1|Ferranti Computer Systems
+seequent|1|Seequent
+empire|4|Empire Beauty Schools
+
+# Research organisations from the Research Organization Registry (CC0), tier C
+sidelgroup|2|Sidel
+dentaid|5|Dentaid
+biosystems|1|BioSystems
+apextoolgroup|13|Apex Tool Group
+sacmi|6|Sacmi
+draxgroup|11|Drax
+hzpc|1|HZPC
+seacorp|5|Systems Engineering Associates Corporation
+
+# Wikidata businesses with a website (CC0), part 5
+msc|5|Terminal Investment Limited
+
+# Wikidata businesses with a website (CC0), part 3
+haverboecker|1|Haver & Boecker
+nintendoeurope|1|Nintendo of Europe
+kennardshire|1|Kennards Hire
+be-terna|5|BE-terna
+
+# Wikidata businesses with a website (CC0), part 4
+gruposamca|6|Grupo Samca
+gruposamca|11|Grupo Samca
+sgn|6|SGN
+
+# Wikidata construction, utility, energy, mining, manufacturing and transport companies (CC0)
+ouc|8|Orlando Utilities Commission
+ouc|9|Orlando Utilities Commission
+ouc|7|Orlando Utilities Commission
+
+# Wikidata pharma, tech, telecom, airline, retail, publishing and other company types (CC0)
+tvnz|1|TVNZ
+
+# Wikidata organisations, hospitals and clinics with a website (CC0)
+optorg|5|Optorg
+manuloc|1|Manuloc
+agrial|8|Agrial
+
+# Nonprofits, nursing homes, colleges and clean-energy contractors from city and state open-data directories
+concordiacollege|1|Concordia College at Moorhead
+
+# Certified businesses, contractors and service providers from city and state open-data directories (NYC, NY State, Texas, Washington and others)
+dacollins|1|D.A. Collins Construction Co.
+
+# English care providers from the CQC care directory (OGL v3.0)
+sciensus|4|Sciensus
+
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names read from each board's own postings, 36 jobs listed
+xella|1|Xella
+# ATS boards linked from job pages on employers' own careers sites (found by the employer-site discovery)
+ymcanyc|1|YMCA of Greater New York
+
+# Nonprofits with 10+ staff from IRS Form 990 filings (not in impact categories)
+fbfs|3|Farm Bureau Financial Services
+americares|1|Americares
+
+# ATS boards linked from job pages on employers' own careers sites (employer-site discovery)
+safehorizon|1|Safe Horizon
+
+# (2026-09-29) small US nonprofits from IRS 990 e-file data (chunk 2 of 3)
+wiltonre|1|Wilton Re
+quandel|1|Quandel
+rsu21|1|Regional School Unit 21 (Maine)
+
+# From open seed lists (Wikidata hospitals, NGOs and organisations; IRS Form 990 websites) not scanned before, 2026-10-02: links on each organisation's own site, validated through the scraper endpoint and preflighted (noindex, Content-Signal, employer terms).
+ros|1|Registers of Scotland
+manner|5|Josef Manner & Comp
+kypersonnelcabinet|50|Kentucky Department of Fish and Wildlife Resources
+# added 2026-10-10 by the agent: the Personnel Cabinet's state-jobs site, linked from careers.ky.gov (the tenant's other sites are listed, so added by hand); board read and job page checks passed, 225 jobs listed
+kypersonnelcabinet|49|Commonwealth of Kentucky

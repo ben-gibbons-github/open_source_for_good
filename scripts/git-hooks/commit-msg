@@ -1,0 +1,3 @@
+#!/bin/sh
+# Commit guard, part 2 (guardrails.md, "Git hooks"): the owner's approval line for protected paths, and the Claude co-author trailer.
+exec python3 "$(git rev-parse --show-toplevel)/scripts/git-hooks/commit_guard.py" commit-msg "$1"

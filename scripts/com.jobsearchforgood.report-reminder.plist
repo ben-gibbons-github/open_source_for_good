@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Pulls visitors' reports every morning (scripts/report_reminder.sh, agent/REPORTS.md). Install:
+       cp scripts/com.jobsearchforgood.report-reminder.plist ~/Library/LaunchAgents/ && launchctl load ~/Library/LaunchAgents/com.jobsearchforgood.report-reminder.plist
+     Remove: launchctl unload ~/Library/LaunchAgents/com.jobsearchforgood.report-reminder.plist && rm that file. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.jobsearchforgood.report-reminder</string>
+  <key>ProgramArguments</key>
+  <array><string>/bin/zsh</string><string>/Users/8s/Documents/code/web/job_finder_super/scripts/report_reminder.sh</string></array>
+  <key>StartCalendarInterval</key>
+  <dict><key>Hour</key><integer>8</integer><key>Minute</key><integer>53</integer></dict>
+  <key>StandardOutPath</key><string>/Users/8s/Documents/code/web/job_finder_super/python/data/reports/launchd.log</string>
+  <key>StandardErrorPath</key><string>/Users/8s/Documents/code/web/job_finder_super/python/data/reports/launchd.log</string>
+</dict>
+</plist>

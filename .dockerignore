@@ -1,0 +1,33 @@
+.git
+.gitignore
+**/node_modules
+**/dist
+**/.DS_Store
+**/*.log
+.venv/
+server/src/cache/
+server/pending_llm_requests/
+server/node_modules/
+
+# Local caches and large scraped artifacts
+server/build_output.txt
+server/cache/*
+
+# Local env files
+**/.env
+**/.env.local
+
+# The vibe grades database: for Claude sessions only, never for a server or an image (howToVibeGrade.md)
+python/vibe/
+
+# The search database (python/search_db/search_db.py): never in an image
+python/search_db/
+# The source page cache: for Claude sessions only, never for a server or an image
+python/lean/sourceDatabase.db*
+python/lean/audit_cache.sqlite*
+# go green audit memories (per-employer results; rebuilt when missing)
+python/lean/scan_cache/
+# go green speed memos (rebuilt when missing; hundreds of MB, never committed or shipped)
+python/lean/work/audit_results_memo.bin
+python/lean/work/chunk_timing.json
+python/lean/work/verdict_digests.json

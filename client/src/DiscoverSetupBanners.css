@@ -1,0 +1,227 @@
+/* ── Discover setup prompts (resume / location) ─────────────────────────────
+   Uses the :root tokens from redesign.css. */
+
+.setup-banners {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.setup-banner {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 52px 18px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+}
+
+.setup-banner--resume {
+  border-color: #bfe9d3;
+  background: linear-gradient(115deg, #eefaf4 0%, #ffffff 55%);
+}
+
+.setup-banner--location {
+  border-color: #cdd8f8;
+  background: #f1f5ff;
+}
+
+.setup-banner__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  color: var(--ink-2);
+  background: transparent;
+  cursor: pointer;
+}
+
+.setup-banner__close:hover {
+  background: rgba(19, 27, 46, 0.06);
+}
+
+.setup-banner__close .icon {
+  font-size: 18px;
+}
+
+.setup-banner__icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  place-items: center;
+  border-radius: 12px;
+}
+
+.setup-banner__icon .icon {
+  font-size: 22px;
+}
+
+.setup-banner--resume .setup-banner__icon {
+  color: var(--cat-green-fg);
+  background: var(--cat-green-bg);
+}
+
+.setup-banner--location .setup-banner__icon {
+  color: var(--cat-blue-fg);
+  border: 1px solid #d7e0fb;
+  background: var(--white);
+}
+
+.setup-banner__body {
+  min-width: 0;
+  flex: 1;
+}
+
+.setup-banner__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.setup-banner__title {
+  margin: 0;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.setup-banner__pill {
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.setup-banner--resume .setup-banner__pill {
+  color: var(--cat-green-fg);
+  background: var(--cat-green-bg);
+}
+
+.setup-banner--location .setup-banner__pill {
+  color: var(--cat-blue-fg);
+  background: var(--cat-blue-bg);
+}
+
+.setup-banner__desc {
+  margin: 0 0 8px;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.5;
+  max-width: 62ch;
+}
+
+.setup-banner__fine {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.setup-banner__fine .icon {
+  font-size: 14px;
+}
+
+.setup-banner--resume .setup-banner__fine {
+  color: var(--cat-green-fg);
+}
+
+.setup-banner--location .setup-banner__fine {
+  color: var(--cat-blue-fg);
+}
+
+.setup-banner__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 16px;
+  align-self: center;
+}
+
+.setup-banner__dismiss {
+  padding: 0;
+  border: 0;
+  color: var(--ink-2);
+  background: none;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.setup-banner__dismiss:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.setup-banner__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.setup-banner__cta .icon {
+  font-size: 18px;
+}
+
+.setup-banner--resume .setup-banner__cta {
+  background: var(--primary);
+}
+
+.setup-banner--resume .setup-banner__cta:hover {
+  background: #005a52;
+}
+
+.setup-banner--location .setup-banner__cta {
+  background: var(--ink);
+}
+
+.setup-banner--location .setup-banner__cta:hover {
+  background: #283044;
+}
+
+@media (max-width: 900px) {
+  .setup-banner {
+    flex-wrap: wrap;
+  }
+
+  .setup-banner__actions {
+    width: 100%;
+    padding-left: 60px;
+  }
+}
+
+@media (max-width: 560px) {
+  .setup-banner {
+    padding-right: 48px;
+  }
+
+  .setup-banner__actions {
+    padding-left: 0;
+  }
+
+  .setup-banner__cta span {
+    display: none;
+  }
+}

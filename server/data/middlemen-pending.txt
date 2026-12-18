@@ -1,0 +1,10 @@
+# Employers whose ads read like a staffing agency's ("on behalf of our client"), found by the batch runner's agency check
+# (python/employer_names.py flag_agencies) and held back from sending until a person reads them. Not read by the server.
+# One per line: Name | agency   # key: why
+#   python3 python/employer_names.py agencies                             list them
+#   python3 python/employer_names.py agency KEY [KEY ...]                 list them in middlemen.txt as agencies (or --all)
+#   python3 python/employer_names.py employer KEY [KEY ...] --note ""     keep them as employers, for good
+
+
+# ── Read and kept as employers (the check never flags these again) ──
+Advatix | employer   # advatix: a logistics and fulfilment firm with its own JazzHR board; its recruiting partner HRforGrowth writes some of its Jooble ads; the check had found 30% of 10 ads say it hires for a client ("on behalf of a client")

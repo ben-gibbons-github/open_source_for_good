@@ -1,0 +1,271 @@
+# Freshteam career sites (Freshworks): host|Name. Hosts from Common Crawl's host graph (Jul-Sep 2026); each /jobs page read
+# through the scraper's own parser on 2026-10-10 and kept when it listed openings (273 of 809; 256 with a name). Names from each site's title.
+# Left out: job-ad pools that post one role per place: abnhire (Jobconversion, LLC: 1,000 postings, 50 distinct titles),
+# simera-talent (Simera: one role per country code) and kalam (Future Group: interpretation vacancies per language and city).
+10times.freshteam.com|10times
+12min.freshteam.com|12min
+1uplogistics.freshteam.com|1UP Logistics
+6ixcitylogistics.freshteam.com|6ix City Logistics
+6sensehq.freshteam.com|6sense Technologies
+aasc.freshteam.com|Công ty TNHH Hãng Kiểm toán AASC
+aavalabs.freshteam.com|Nordic by Nature
+abcadvisorycompany.freshteam.com|Abc Advisory Company
+acceleratechangenetwork.freshteam.com|Accelerate Change
+acresoftware-1629290987543.freshteam.com|Acre Software
+advian.freshteam.com|Advian
+aerialbuz.freshteam.com|AerialBuz InfoSystems Ltd.
+aeserver.freshteam.com|AEserver
+affinity-talent.freshteam.com|Affinity Global Inc
+agglet.freshteam.com|Agglet Group Trinidad Limited
+airchathams.freshteam.com|Air Chathams
+akridata.freshteam.com|Akridata India Private Limited
+aliaddo.freshteam.com|Aliaddo
+allihoop.freshteam.com|Allihoop
+alterset-1642518237219.freshteam.com|Alterset
+alzionlabs.freshteam.com|Alzion Labs
+astrekinnovations.freshteam.com|Astrek Innovations
+atato.freshteam.com|Atato
+atdev.freshteam.com|ATDEV
+aurealisstudios.freshteam.com|Aurealis Studios
+aurochs.freshteam.com|Aurochs Software
+bcw.freshteam.com|BCW Group
+berlinerstagecompany.freshteam.com|Berliner Stage Company e.V.
+bforms.freshteam.com|BForms
+birdandbe.freshteam.com|The Bird and Be Co
+bito.freshteam.com|Bito
+bowsy.freshteam.com|Bowsy Limited
+braswellga.freshteam.com|Braswell Police
+breadfast-team.freshteam.com|Breadfast
+bridgeintel.freshteam.com|AssetIntel
+builtgh.freshteam.com|Built Financial Technologies
+campaign.freshteam.com|Campaign #ForABetterWorld
+carta-talent.freshteam.com|Carta Healthcare, Inc.
+cashflo-talent.freshteam.com|Cashflo
+ccare.freshteam.com|C-Care (Mauritius) Limited
+cellinsurance.freshteam.com|CELL INSURANCE GROUP
+chargezoom.freshteam.com|Chargezoom
+cimcor.freshteam.com|Cimcor, Inc.
+clarkinc.freshteam.com|Clark, Inc.
+cocaptain.freshteam.com|CoCaptain
+creditsaisonin-talent.freshteam.com|Credit Saison India
+cteleport-team.freshteam.com|C Teleport
+cynlr.freshteam.com|CynLr
+darumatic.freshteam.com|Darumatic
+definer.freshteam.com|DeFiner Inc
+deliverr.freshteam.com|Deliverr.ca
+deskfirst.freshteam.com|Deskfirst
+desty.freshteam.com|Desty
+digified.freshteam.com|Digified
+digitap.freshteam.com|Digitap.ai
+dot.freshteam.com|dot.LA
+doublecoconut.freshteam.com|Double Coconut
+duckietown.freshteam.com|Duckietown, Inc.
+ducom.freshteam.com|Ducom Instruments (Asia)
+dymockseducation.freshteam.com|Dymocks Education
+e360m.freshteam.com|Engage 360 Ministries
+econsor.freshteam.com|econsor GmbH
+ecsme.freshteam.com|ECS | Enterprise Change Specialists
+encoreschoolofmusic.freshteam.com|Encore! School of Music
+energybot.freshteam.com|EnergyBot
+engagedly.freshteam.com|Engagedly
+enosi.freshteam.com|Enosi
+ensemblehp-hr.freshteam.com|Ensemble Health Partners, India
+eventussoftware.freshteam.com|Eventjini
+everstage.freshteam.com|Everstage Inc.
+everymon.freshteam.com|Aloe Software Ltd
+farefix.freshteam.com|Farefix Solutions Private Limited
+fieldmaterials.freshteam.com|Field Materials
+finfolio.freshteam.com|FinFolio
+fintastic.freshteam.com|Fintastic
+flick2know.freshteam.com|FieldAssist
+flynote.freshteam.com|flynote
+focusacademy.freshteam.com|FACE
+foodmarkethub-talent.freshteam.com|FMH HOLDING PTE. LTD.
+foodsafetyworks.freshteam.com|NXG Food Safety Works India Pvt. Ltd.
+garageplug.freshteam.com|GaragePlug
+getambush-talent.freshteam.com|Ambush
+getepiphany.freshteam.com|Epiphany
+getflowpath.freshteam.com|FlowPath
+getinz-people.freshteam.com|Getinz Techno Services
+ginbits.freshteam.com|Ginbits
+gjirafa.freshteam.com|Gjirafa
+gonoise.freshteam.com|Noise
+gonuclei.freshteam.com|Nuclei
+hacktiv8.freshteam.com|Hacktiv8
+haptik.freshteam.com|Jio Haptik
+harvardgroup.freshteam.com|Parks and Associates LLC
+heartofwellness.freshteam.com|Heart of Wellness
+hermessi.freshteam.com|Hermessi LLC
+hinted.freshteam.com|Hinted Company
+hkmci-people.freshteam.com|Master Concept (Hong Kong) Limited
+hotelflow.freshteam.com|hotelflow
+hppyhour.freshteam.com|HPPY
+htccwa-talent.freshteam.com|HTCC
+iamneo.freshteam.com|iamneo.ai
+impact.freshteam.com|IMPACT Technology Group, Inc.
+inboarding.freshteam.com|Inboarding
+inchcapewind.freshteam.com|Inch Cape Offshore Limited
+interinnovacion-talent.freshteam.com|Interinnova
+intugine.freshteam.com|Intugine Technologies
+kaoun.freshteam.com|Kaoun
+kavsports.freshteam.com|KAV
+kegmil.freshteam.com|Kegmil
+kenomsec.freshteam.com|Kenome Security
+kirat.freshteam.com|Safety Circle and Kirat plastics
+klar.freshteam.com|Klar
+kmutt-ets.freshteam.com|KMUTT ETS
+kwtsteel.freshteam.com|Kuwait Steel
+lastcallmedia.freshteam.com|Last Call Media
+laudatosimovement-talent.freshteam.com|Laudato Si Movement
+leadsbridge.freshteam.com|Leadsbridge
+leaningtech.freshteam.com|Leaning Technologies
+littlelives-talent.freshteam.com|LittleLives
+livelike-hris.freshteam.com|LiveLike
+log9materials-talent.freshteam.com|Log 9 materials
+lowpixelstudios.freshteam.com|Lowpixel Studio
+magik.freshteam.com|Magi-K
+mase.freshteam.com|MASE
+mastrosoft.freshteam.com|Mastronardi Software
+mavenswood.freshteam.com|MavensWood Investments Ltd.
+mavisoft.freshteam.com|Mavisoft
+maxen.freshteam.com|Maxen Technology
+mazars-talent.freshteam.com|Forvis Mazars in Hong Kong
+meetlara.freshteam.com|Lara AI
+menta.freshteam.com|Menta
+meptalent.freshteam.com|Mise En Place Talent Limited
+mesh.freshteam.com|Mesh
+miso.freshteam.com|MISO DIGITAL
+modal.freshteam.com|MODAL Systems Ltd
+mokbpresents.freshteam.com|MOKB Presents / HI-FI / Easy Rider / Houselight Ventures
+moneythor.freshteam.com|Moneythor Pte Ltd
+monolithome.freshteam.com|Monolith Group
+moonback.freshteam.com|MoonBack
+moonlabor.freshteam.com|Moonlabor
+mydatasinc-talent.freshteam.com|MyDataSinc S.A.S.
+myrufarm.freshteam.com|Robic Rufarm India Pvt. Ltd.
+neokomtv.freshteam.com|neokom.tv Video- und E-Learning Agentur GmbH
+neovasolutions-team.freshteam.com|Neova Solutions
+nextbillion.freshteam.com|NextBillion.ai
+nfrederic.freshteam.com|comment-economiser.fr
+nline.freshteam.com|nLine
+noory.freshteam.com|Noory
+nudeeats.freshteam.com|Nude Eats by Chef Alexia
+nxtwave.freshteam.com|NxtWave Disruptive Technologies Private Limited
+nxwave.freshteam.com|NextWave Consulting Ltd
+ogibio.freshteam.com|Ogibiotec
+oml.freshteam.com|Only Much Louder
+onepointone.freshteam.com|OnePointOne, Inc.
+openhouse-talent.freshteam.com|Openhouse Technologies Pvt Ltd
+openinapp.freshteam.com|OpeninApp
+ordr.freshteam.com|ORDR, Inc.
+ourcodelab.freshteam.com|OurCodeLab LLP
+oursong-talent.freshteam.com|Our Happy Company
+outsidehire.freshteam.com|OutsideHire
+owens.freshteam.com|Owens OnLine LLC
+paxcom.freshteam.com|Paxcom India Pvt. Ltd
+payatu.freshteam.com|Payatu
+pluto7.freshteam.com|Pluto7
+pmbsoftware-talent.freshteam.com|PMB Software
+pointwest-community.freshteam.com|Pointwest
+poppyhealth.freshteam.com|Poppy
+ppmcoachers.freshteam.com|PPM Coachers
+premagic.freshteam.com|Premagic
+prometheaneditions.freshteam.com|Promethean Editions Ltd
+proweb.freshteam.com|ProWeb Ltd
+psgsonscharities.freshteam.com|PSG & Sons' Charities
+psudo.freshteam.com|psudo
+pulserisetechnologies.freshteam.com|PulseRise Technologies
+purpleuniforms.freshteam.com|Purple Uniforms
+pushapp.freshteam.com|Pushapp Lab
+qsstechnosoft.freshteam.com|QSS Technosoft Pvt. Ltd.
+quantela-team.freshteam.com|Quantela Inc.
+quantifisolutions.freshteam.com|Quantifi
+realschool-1635183780269.freshteam.com|REAL School Budapest
+realstake.freshteam.com|Infina.vn
+recoftc.freshteam.com|RECOFTC
+remotestar-team.freshteam.com|RemoteStar
+rhactitud.freshteam.com|RH Actitud
+riseof.freshteam.com|AI for Humans GmbH
+rochester-talent.freshteam.com|Rochester School
+sailssoftware.freshteam.com|Sails Software Inc
+salientpredictions.freshteam.com|salient predictions
+sarvm.freshteam.com|SarvM.AI
+sasmarketingllc.freshteam.com|TG Sales Agency
+sattva-talent.freshteam.com|Sattva Consulting
+scapia.freshteam.com|Scapia
+securedatatech.freshteam.com|Secure Data Technologies, Inc.
+sequoiaat.freshteam.com|Sequoia Applied Technologies Inc.
+sheleadsafrica-talent.freshteam.com|She Leads Africa
+shesharp.freshteam.com|SheSharp
+shikho.freshteam.com|Shikho Technologies Bangladesh Ltd
+shxwowhamel.freshteam.com|Shxwowhamel FIrst Nation
+siamseaplane.freshteam.com|Siam Seaplane
+soflotutors.freshteam.com|SoFlo SAT Tutoring
+softnotions-team.freshteam.com|Softnotions Technologies Pvt Ltd
+space5.freshteam.com|HBS
+spectrumone.freshteam.com|Spectrum One
+spire.freshteam.com|Spire Health
+stellium.freshteam.com|Stellium
+stickearn.freshteam.com|StickEarn
+stllr.freshteam.com|Stllr Network Inc.
+sunokitaab.freshteam.com|SunoKitaab
+sylverrain.freshteam.com|Sylver Rain Consulting
+sysintegra.freshteam.com|Sysintegra Pty Ltd
+tafaseel.freshteam.com|Tafaseel BPO
+talent360.freshteam.com|Talent 360
+tazapay.freshteam.com|Tazapay Pte Ltd
+teamfeepay.freshteam.com|TeamFeePay
+techamericas.freshteam.com|Tech Americas USA, Inc.
+thebdschool.freshteam.com|The BD School
+thebetterindia.freshteam.com|The Better India
+theoffix.freshteam.com|The Offix
+thetreedots.freshteam.com|TreeDots Group
+timely.freshteam.com|Timely
+toaster-talent.freshteam.com|Toaster
+translayte.freshteam.com|Translayte
+travclan.freshteam.com|Travclan
+turnhq.freshteam.com|Turn Technologies
+txlabs.freshteam.com|TX Labs
+udhyam.freshteam.com|Udhyam Learning Foundation
+ultrade.freshteam.com|Ultrade
+univers.freshteam.com|Univers
+univision.freshteam.com|Univision Srl
+uplabs.freshteam.com|UP.Labs
+upswing.freshteam.com|Upswing
+usiglobal.freshteam.com|USI INC
+vasl-talent.freshteam.com|VASL
+velocity.freshteam.com|Velocity
+vengreso.freshteam.com|Vengreso Inc
+vgrowup.freshteam.com|Growup Group
+vier.freshteam.com|VIERLIVE
+vintepila.freshteam.com|VintePila
+virion.freshteam.com|123 Group Pty Ltd
+visit-talent.freshteam.com|Visit.org
+vmedulife.freshteam.com|vmedulife Software
+wishforyellow.freshteam.com|Wish For Yellow
+woodmontcabinetry.freshteam.com|Woodmont & Grandview Cabinetry
+workhorseintegrations.freshteam.com|Work Horse Integrations
+xgrid.freshteam.com|Xgrid.co
+xtendify.freshteam.com|Xtendify
+yogabars.freshteam.com|Yogabar
+yubotrading-talent.freshteam.com|Yubo Trading
+yudrio-team.freshteam.com|Yudrio, Inc
+zaask.freshteam.com|Zaask
+zenlaw.freshteam.com|Zenlaw
+zessta.freshteam.com|Zessta Software Services Private Limited
+zetpy.freshteam.com|Zetpy
+zolve.freshteam.com|Zolve
+zuna.freshteam.com|Zuna
+# From Common Crawl's URL index (12 crawls, 2025-38..2026-34; hosts the host graph lacked), read through our crawler on 2026-10-10 and kept when they listed jobs.
+basani.freshteam.com|Basani Group SA
+echofin.freshteam.com|Echofin
+groove.freshteam.com|Competent Groove
+klaiya.freshteam.com|Klaiya
+nessie.freshteam.com|Nessie
+pathmonk-talent.freshteam.com|Pathmonk
+pixl8partners.freshteam.com|PIXL8
+quicksell.freshteam.com|Apport Software Solutions Private Limited
+sehmedia.freshteam.com|Lingua Leads
+upgrow.freshteam.com|Upgrow
+# added 2026-10-10 by the agent: Common Crawl URL index CC-MAIN-2026-39 (*.freshteam.com hosts), named from the site, 23 jobs listed
+ninjacart.freshteam.com|Ninjacart

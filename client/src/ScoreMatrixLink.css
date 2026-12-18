@@ -1,0 +1,40 @@
+/* An employer score that opens its scorecard tray (ScoreMatrixLink.tsx). */
+.score-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.score-link:focus-visible {
+  border-radius: 6px;
+  outline: 2px solid var(--bright);
+  outline-offset: 2px;
+}
+
+.score-link__hint {
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+
+.score-link:hover .score-link__hint {
+  color: var(--primary);
+}
+
+.score-link .jc-pill {
+  white-space: nowrap;
+}
+
+/* In a section heading the hint and score stay at the right; on a narrow screen they drop below the title. */
+.jd-section__head,
+.jc__employer-insight-head {
+  flex-wrap: wrap;
+}
+
+.jd-section__head > .score-link,
+.jc__employer-insight-head > .score-link {
+  margin-left: auto;
+}

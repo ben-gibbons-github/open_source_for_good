@@ -1,0 +1,146 @@
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 100 jobs listed
+career.lanxess.com|us/en|LANXESS
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 190 jobs listed
+careers.abskids.com|us/en|ABS Kids
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 166 jobs listed
+careers.aflglobal.com|us/en|AFL
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 218 jobs listed
+careers.akzonobel.com|gb/en|AkzoNobel
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 86 jobs listed
+careers.alliancetg.com|us/en|Alliance Technical Group
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 88 jobs listed
+careers.amerihealthcaritas.com|us/en|AmeriHealth Caritas
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 370 jobs listed
+careers.associaonline.com|us/en|Associa
+# added 2026-10-10 by the agent: Wikidata (CC0) businesses with 2,000+ staff in the US/UK/CA/AU/IE, links on each employer's own site (boards find), 2026-10-10, 262 jobs listed
+careers.atimaterials.com|us/en|ATI
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 97 jobs listed
+careers.birkenstock-group.com|de/de|Birkenstock
+# added 2026-10-04 by the agent: Phenom career site linked from Bon Secours Mercy Health hospitals' own websites (Wikidata US hospital seeds); its jobs apply through Workday (easyservice), whose robots.txt disallows the job pages, so this site, which allows them, is how they're read; 806 jobs listed
+careers.bonsecours.com|us/en|Bon Secours Mercy Health
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 146 jobs listed
+careers.butterball.com|us/en|Butterball
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 44 jobs listed
+careers.cargurus.com|us/en|CarGurus
+# added 2026-10-04 by the agent: Phenom career sites linked from US hospitals' own websites (Wikidata seeds, 2026-10-04), 108 jobs listed
+careers.cheyenneregional.org|us/en|Cheyenne Regional Medical Center
+# added 2026-10-05 by the agent: linked from the websites of nonprofits with 100+ staff (IRS Form 990 e-file data, public domain), 1125 jobs listed
+careers.deaconess.com|us/en|Deaconess Health System
+# added 2026-10-10 by the agent: employer's own site (largest-employer survey 2026-10-10; Dollar Tree's Phenom 'company' facet is Dollar Tree for all 15,265 jobs, no Family Dollar), 15265 jobs listed
+careers.dollartree.com|us/en|Dollar Tree
+# added 2026-10-04 by the agent: Phenom career sites linked from US hospitals' own websites (Wikidata seeds, 2026-10-04), 479 jobs listed
+careers.ecuhealth.org|us/en|ECU Health
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 146 jobs listed
+careers.flexjet.com|us/en|Flexjet
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 365 jobs listed
+careers.givaudan.com|global/en|Givaudan
+# added 2026-10-05 by the agent: linked from the websites of nonprofits with 100+ staff (IRS Form 990 e-file data, public domain), 187 jobs listed
+careers.goodwillcolorado.org|us/en|Goodwill of Colorado
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 28 jobs listed
+careers.gpreinc.com|us/en|Green Plains
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 415 jobs listed
+careers.heicocompanies.com|us/en|The Heico Companies
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 416 jobs listed
+careers.hellofresh.com|global/en|HelloFresh
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 83 jobs listed
+careers.high.net|us/en|High Companies
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 1324 jobs listed
+careers.idfcfirst.bank.in|in/en|IDFC FIRST Bank
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 175 jobs listed
+careers.innovativerenal.com|us/en|Innovative Renal Care
+# added 2026-10-05 by the agent: linked from the websites of nonprofits with 100+ staff (IRS Form 990 e-file data, public domain), 98 jobs listed
+careers.jaynolan.org|us/en|Jay Nolan Community Services
+# added 2026-10-05 by the agent: linked from the websites of nonprofits with 100+ staff (IRS Form 990 e-file data, public domain), 956 jobs listed
+careers.merakey.org|us/en|Merakey
+# added 2026-10-04 by the agent: Phenom career site linked from Bon Secours Mercy Health hospitals' own websites (Wikidata US hospital seeds); its jobs apply through Workday (easyservice), whose robots.txt disallows the job pages, so this site, which allows them, is how they're read; 1286 jobs listed
+careers.mercy.com|us/en|Bon Secours Mercy Health
+# added 2026-10-04 by the agent: Phenom career sites linked from US hospitals' own websites (Wikidata seeds, 2026-10-04), 432 jobs listed
+careers.muhealth.org|us/en|MU Health Care
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 370 jobs listed
+careers.opentext.com|us/en|OpenText
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 117 jobs listed
+careers.paysbig.com|us/en|Potawatomi Casino Hotel
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 115 jobs listed
+careers.primetals.com|global/en|Primetals Technologies
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 1828 jobs listed
+careers.quest-global.com|global/en|Quest Global
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 56 jobs listed
+careers.richards-supply.com|us/en|Richards Supply
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 364 jobs listed
+careers.snowflake.com|us/en|Snowflake
+# added 2026-10-04 by the agent: Phenom career sites linked from US hospitals' own websites (Wikidata seeds, 2026-10-04), 636 jobs listed
+careers.spartanburgregional.com|us/en|Spartanburg Regional Healthcare System
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 646 jobs listed
+careers.steris.com|us/en|STERIS
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 361 jobs listed
+careers.ucb.com|global/en|UCB
+# added 2026-10-04 by the agent: Phenom career sites linked from US hospitals' own websites (Wikidata seeds, 2026-10-04), 1522 jobs listed
+careers.umms.org|us/en|University of Maryland Medical System
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 119 jobs listed
+careers.viega.com|us/en|Viega
+# added 2026-10-05 by the agent: linked from the websites of nonprofits with 100+ staff (IRS Form 990 e-file data, public domain), 207 jobs listed
+careers.vivie.org|us/en|Vivie
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 142 jobs listed
+careers.welbehealth.com|us/en|WelbeHealth
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 423 jobs listed
+careers.zimmerbiomet.com|us/en|Zimmer Biomet
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 71 jobs listed
+jobs.adnoc.ae|us/en|ADNOC
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 200 jobs listed
+jobs.ardaghgroup.com|global/en|Ardagh Group
+# added 2026-10-10 by the agent: Wikidata (CC0) businesses with 2,000+ staff in the US/UK/CA/AU/IE, links on each employer's own site (boards find), 2026-10-10, 206 jobs listed
+jobs.arla.com|gb/en|Arla Foods
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 485 jobs listed
+jobs.corecivic.com|us/en|CoreCivic
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 35 jobs listed
+jobs.delhaize.be|be/nl|Delhaize
+# added 2026-10-04 by the agent: Cornell's Phenom career site, linked from cornell.edu (its main Workday site disallows job pages in robots.txt; this site allows them; Wikidata US seeds, 2026-10-04), 182 jobs listed
+jobs.hr.cornell.edu|us/en|Cornell University
+# Phenom career sites not backed by a Workday board we scrape: host|locale|name (PhenomAPI.ts).
+jobs.kwiktrip.com|us/en|Kwik Trip
+jobs.hanes.com|global/en|Hanesbrands
+careers.freddys.com|us/en|Freddy's
+jobs.jacksonhealth.org|us/en|Jackson Health System
+careers.browardhealth.org|us/en|Broward Health
+careers.uabmedicine.org|us/en|UAB Medicine
+jobs.froedtert.com|us/en|Froedtert ThedaCare Health
+jobs.bswhealth.com|us/en|Baylor Scott & White Health
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 73 jobs listed
+jobs.roush.com|us/en|Roush
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 130 jobs listed
+jobs.sendiks.com|us/en|Sendik's Food Market
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 187 jobs listed
+jobs.shamrockfoods.com|us/en|Shamrock Foods
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 459 jobs listed
+jobs.swagelok.com|us/en|Swagelok
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 345 jobs listed
+jobs.townpump.com|us/en|Town Pump
+# added 2026-10-05 by the agent: IPEDS college websites (boards find): the University of Virginia's own Phenom career site, 890 jobs listed
+jobs.virginia.edu|us/en|University of Virginia
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 118 jobs listed
+talents.hikma.com|us/en|Hikma
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 1351 jobs listed
+werkenbijdirk.nl|nl/nl|Dirk van den Broek
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 123 jobs listed
+www.airarabiagroupcareers.com|gb/en|Air Arabia Group
+www.hhccareers.org|us/en|Hartford HealthCare
+careers.pruitthealth.com|us/en|PruittHealth
+jobs.bnsf.com|us/en|BNSF Railway
+jobs.aerotek.com|us/en|Aerotek
+careers.molsoncoors.com|us/en|Molson Coors
+jobs.bechtel.com|us/en|Bechtel
+careers.conduent.com|us/en|Conduent
+careers.royalmailgroup.com|gb/en|Royal Mail
+careers.serco.com|gb/en|Serco
+jobs.bell.ca|ca/en|Bell
+careers.aircanada.com|ca/en|Air Canada
+jobs.aerotek.com|us/en|Aerotek
+careers.teksystems.com|us/en|TEKsystems
+careers.actalentservices.com|us/en|Actalent
+careers.astoncarter.com|us/en|Aston Carter
+# added 2026-10-10 by the agent: employer's own site (largest-employer survey 2026-10-10; Dollar Tree's Phenom 'company' facet is Dollar Tree for all 15,265 jobs, no Family Dollar), 2753 jobs listed
+www.jobs-ups.com|global/en|UPS
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 488 jobs listed
+www.werkenbijcsu.nl|nl/nl|CSU
+# added 2026-10-10 by the agent: Web Data Commons 2024-12 JobPosting domain list (webdatacommons.org), employers' own sites read with boards find, 429 jobs listed
+www.werkenbijtzorg.nl|nl/nl|Tzorg

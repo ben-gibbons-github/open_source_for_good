@@ -1,0 +1,357 @@
+# Employer names two organisations share: the smaller one's jobs are named apart, by the source they come from, so each gets
+# its own AI research and scores (server/src/scraping/core/EmployerRenames.ts). One per line:
+#
+#   Source|Name|New name   # why
+#
+# Source is the scraper component; Name matches ignoring case. Applied to jobs as they're saved and, once per change of this
+# file, to the jobs already stored (an AI answer researched from a moved job is dropped, to be asked again).
+
+# Hand-made
+Workable|Target|Target Group   # Target Group, a UK financial-services firm (targetgroup.com, part of Tech Mahindra), not Target Corporation
+WorkableSearch|Target|Target Group   # the same Target Group jobs from Workable's job search
+# Names fixed after the hand check of the top employers (2026-10-01): slugs, legal entities and brand qualifiers that sent
+# the AI research to the wrong organisation or entity. Their discovery-file lines carry the same names.
+OracleRecruiting|RSC|Brinker International   # Oracle tenant fa-etjg: sites Chili's, Maggiano's and RSC (Brinker's Restaurant Support Center); researched as an unrelated "RSC Hospitality Group"
+iCIMS|H&R Block Management, LLC|H&R Block   # a legal entity's name: research found a 5-person directory listing
+AdpMyJobs|Popeyes (Dhanani Group)|Dhanani Group   # the franchise operator, not the Popeyes chain
+AdpMyJobs|Burger King (Dhanani Group)|Dhanani Group
+Workday|Ngc|Northrop Grumman   # tenant slug
+Workday|Uhaul|U-Haul
+Workday|Cecentertainment|CEC Entertainment (Chuck E. Cheese)
+Workday|Advanceauto|Advance Auto Parts
+OracleRecruiting|AEO|American Eagle Outfitters
+Ashby|Bjakcareer|Bjak   # the board's own name (ashby.txt already says so)
+Workday|Levistraussandco|Levi Strauss & Co.   # tenant slug: research found one directory listing and said "over 20 years" (founded 1853)
+Workday|Uobgroup|UOB Group
+
+# ── Detected by python/name_clashes.py (rewritten when it runs) ──
+EURES|2Care|2Care (France)   # not the Teamtailor one (wording)
+Ashby|3E|3E (3eco.com)   # not the Workable:? one
+EURES|ABC|ABC (France)   # not the Paylocity:recruiting.paylocity.com one
+EURES|ABF|ABF (France and Germany)   # not the Recruitee one
+Ashby|Accord|Accord (inaccord.com)   # not the Workable:? one
+Teamtailor|Actual Talent|Actual Talent (Spain)   # not the EURES one (wording)
+EURES|Addi|Addi (France)   # not the Ashby one (wording)
+Greenhouse|Airship|Airship (airship.com)   # not the Teamtailor one
+EURES|Airtm|Airtm (Europe)   # not the Lever one
+WorkableSearch|AIS|AIS (Egypt)   # not the EURES one (wording)
+EURES|ALEA|ALEA GmbH (Vienna)   # not the Teamtailor one
+Ashby|ALEPH|ALEPH (FP&A Software)   # not the Lever one
+Greenhouse|Alliance|Alliance Corporation   # not the EURES one
+EURES|Allium|Allium (France)   # not the Ashby one (wording)
+Lever|Alloy|Alloy.ai (alloy.ai)   # not the Greenhouse one
+RemoteOK|Alloy|Alloy (Australia)   # not the Greenhouse one (wording)
+Ashby|Alma|Alma (business immigration)   # not the Greenhouse one
+EURES|Alma|Alma (France)   # not the Greenhouse one
+EURES|Altis|Altis (France)   # not the Ashby one
+WorkableSearch|ALTO|ALTO Software Group   # not the EURES one
+EURES|Alveole|Alveole (Annecy)   # not the Greenhouse one
+EURES|Amber|Amber vzw (Bierbeek)   # not the Ashby one
+EURES|Amico|Amico (France)   # not the OracleRecruiting:iaefup.fa.ocs.oraclecloud.com one (wording)
+EURES|AMPLITUDE|Groupe Amplitude   # not the Greenhouse one
+Lever|Anagram|Anagram (security landscape)   # not the Ashby one
+EURES|Ando|Ando (France)   # not the Ashby one
+Recruitee|Applus+|Applus+ (Netherlands)   # not the Workable:? one (wording)
+Recruitee|Arc|Arc (luxury tech brand)   # not the Teamtailor one
+Paylocity|Ardent|Ardent (Carrier Sales / Chicago, IL)   # not the Greenhouse one
+EURES|Armory|Armory (Avranches)   # not the Ashby one
+EURES|Aron|Aron (France)   # not the Ashby one
+EURES|Arrive|Arrive Maitre Coq (ldc.fr)   # not the Ashby one
+EURES|ARS|ARS (France)   # not the iCIMS one (wording)
+EURES|Artemis|Artemis (Association médico-sociale)   # not the Ashby one
+Teamtailor|ARVO|ARVO (Brazil)   # not the Workable:? one
+EURES|Ascent|Ascent (France)   # not the Paylocity:recruiting.paylocity.com one (wording)
+EURES|ASM|ASM Construction (France)   # not the Greenhouse one
+EURES|ATI|ATI (Paris)   # not the AdpMyJobs:myjobs.adp.com one
+WorkableSearch|ATI|Automated Tire (ATI)   # not the AdpMyJobs:myjobs.adp.com one
+EURES|Atlan|Atlan (Poix-de-Picardie)   # not the Ashby one
+EURES|Atlantis|Atlantis (Europe)   # not the OracleRecruiting:fa-exnk-saasfaprod1.fa.ocs.oraclecloud.com one
+EURES|Atlas|L'Atlas Restaurant (France)   # not the Paylocity:recruiting.paylocity.com one
+Greenhouse|Aura|Aura and Qoria   # not the EURES one
+EURES|Aurora|Le Groupe SARL AURORA   # not the Workable:? one
+Lever|AVIA|AVIA (aviahealth.com)   # not the EURES one
+WorkableSearch|Aviatrix|Aviatrix (Poland)   # not the Greenhouse one (wording)
+EURES|Axiom|Axiom (France)   # not the Ashby one
+EURES|AXIS|AXIS (France)   # not the ChileBNE one
+EURES|Axon|Axon Group   # not the Greenhouse one
+Teamtailor|Banner|Banner (U.K.)   # not the EURES one
+EURES|BCC|BCC (France)   # not the Greenhouse one
+Workable|Beam|Beam (Netherlands)   # not the Ashby one (wording)
+WorkableSearch|Beam|Beam (Netherlands)   # not the Ashby one (wording)
+WorkableSearch|Belong|Belong (rental homeownership)   # not the Workable:? one
+EURES|Best Value|Best Value (France)   # not the Workable:? one
+Greenhouse|Beyond|Beyond (beyondpricing.com)   # not the Workable:? one
+EURES|Bird|Bird (France)   # not the Greenhouse one (wording)
+EURES|Blast|Blast (rigoureux.se)   # not the Workable:? one
+EURES|Blend|Blend (Kontich)   # not the Greenhouse one
+EURES|BOLD|BOLD (Dardilly)   # not the Recruitee one
+Workable|Boost|Boost (New Zealand)   # not the Teamtailor one
+EURES|Boston|Boston (mesevenementsemploi.francetravail.fr)   # not the iCIMS one
+EURES|Bridger|Bridger (Belgium)   # not the Ashby one
+Recruitee|BSI|BSI (Germany)   # not the EURES one
+EURES|Cactus|Cactus (Champs sur Marne)   # not the Workable:? one
+EURES|Camber|Camber (Belgium)   # not the Ashby one
+EURES|Canopy|Canopy (canopy.fr)   # not the Greenhouse one
+Workable|Canopy|Canopy (Security Products)   # not the Greenhouse one
+WorkableSearch|Canopy|Canopy (Security Products)   # not the Greenhouse one
+EURES|Capacity|Capacity (Belgium)   # not the Workable:? one (wording)
+EURES|Capri|Capri (Nouan-Le-Fuzelier)   # not the Workday:capri.wd1.myworkdayjobs.com one
+Ashby|Caruso|Caruso (getcaruso.com)   # not the Lever one
+Greenhouse|CASA|CASA (bitcoin)   # not the Ashby one
+Recruitee|CCE|CCE (Austria)   # not the EURES one
+EURES|CCR|CCR - Couper, Coudre, Repasser   # not the Paylocity:recruiting.paylocity.com one
+Ashby|Cedar|Cedar (Home Affordability)   # not the Greenhouse one
+EURES|Certa|Certa (Centre Régional des Techniques Avancées)   # not the Ashby one
+Paylocity|Church|Christ Presbyterian Church   # not the OracleRecruiting:epej.fa.us2.oraclecloud.com one
+TeachingVacancies|Clarion|Clarion (United Kingdom)   # not the Ashby one (wording)
+EURES|Clubhouse|Clubhouse France   # not the Ashby one
+RemoteOK|Clutch|Clutch (clutch.ca)   # not the Ashby one
+EURES|Cobalt|Le Cobalt (Chartres)   # not the Greenhouse one
+EURES|Cocoon|Cocoon (Antwerpen)   # not the Greenhouse one
+Workable|Coefficient|Coefficient (Data Scientist)   # not the Greenhouse one
+WorkableSearch|Coefficient|Coefficient (United Kingdom)   # not the Greenhouse one (wording)
+EURES|Compass|Compass Group France   # not the Greenhouse one
+TeachingVacancies|Cornerstone School|Cornerstone School (United Kingdom)   # not the WorkableSearch:? one (wording)
+EURES|CPS|CPS (France)   # not the Workable:? one
+EURES|CSC|CSC - Centre Services du Centre   # not the OracleRecruiting:hczw.fa.us2.oraclecloud.com one
+WorkableSearch|Cube|Cube (Bangkok)   # not the Ashby one
+EURES|Decades|Decades (France)   # not the Teamtailor one
+Workable|DISCO|DISCO Music and Media   # not the Greenhouse one
+WorkableSearch|DISCO|DISCO Music and Media   # not the Greenhouse one
+EURES|DMS|Groupe DMA Dupasquier - DMS ambulances & taxis   # not the Workable:? one
+Greenhouse|DNA|DNA (Germany)   # not the Teamtailor one (wording)
+EURES|DOGA|DOGA (Maurepas)   # not the Teamtailor one
+EURES|Domino|Domino (Belgian showroom/interior business)   # not the Greenhouse one
+EURES|DSI|DSI (France)   # not the WorkableSearch:? one
+EURES|Ecosystem|Ecosystem (France)   # not the Lever one
+EURES|ECP|ECP (Vendargues)   # not the Workable:? one
+EURES|Edra|Edra (Reims)   # not the Ashby one
+EURES|Electra|Electra (France)   # not the Greenhouse one
+EURES|electrify|electrify (www.spl-tele.com)   # not the Teamtailor one
+Workable|Elevate|Elevate (www.oneelevate.com)   # not the WorkableSearch:? one
+Workable|Ember|Ember (ember-energy.org)   # not the Recruitee one
+EURES|Empower Brands|Empower Brands (www.trywellbe.de)   # not the Greenhouse one
+EURES|EPB|EPB (France)   # not the Symplr:epb.hcshiring.com one
+EURES|ERS|ERS (France)   # not the iCIMS one
+EURES|Esper|Esper (Cholet)   # not the Lever one
+WorkableSearch|Eva|Eva (Australia)   # not the EURES one
+Ashby|Extend|Extend (extend.app)   # not the Greenhouse one
+Lever|Fetch|Fetch Package Delivery (fetchpackage.com)   # not the Greenhouse one
+EURES|Fibra|Fibra (France)   # not the Workable:? one
+Ashby|Fiducial|Fiducial (Ukraine / Netherlands)   # not the EURES one
+Ashby|Fin|Fin (temporal.io)   # not the Greenhouse one
+EURES|FLASH|Centre de loisirs FLASH (Flers)   # not the Lever one
+Greenhouse|FLASH|FLASH (Parking + Charging)   # not the Lever one
+EURES|FMI|FMI (Sécurité en Hauteur)   # not the Personio one
+Ashby|Footprint|Footprint (Compliance Platform)   # not the Workable:? one
+EURES|Forus|Forus (Netherlands)   # not the Ashby one (wording)
+Greenhouse|Found|Found (weight care)   # not the Ashby one
+Ashby|Foundation|Foundation (buildwithfoundation.com)   # not the WorkableSearch:? one
+Ashby|Foundation Health|Foundation Health (AI operating system for pharmacy)   # not the iCIMS one
+EURES|Gamma|Gamma (Belgium)   # not the Ashby one
+WorkableSearch|GCC|GCC (United States)   # not the EURES one (wording)
+Workable|GHOST|GHOST (Sports Nutrition)   # not the Greenhouse one
+WorkableSearch|GHOST|GHOST Lifestyle (sports nutrition)   # not the Greenhouse one (wording)
+Ashby|GLIDE|GLIDE (fintech platform)   # not the Lever one
+Greenhouse|GLIDE|GLIDE (software developers)   # not the Lever one
+Greenhouse|Gravity|Gravity Ad-Tech   # not the Ashby one
+EURES|GT|GT (France)   # not the Ashby one
+EURES|HALA|Le centre Hala (Ma belle audition)   # not the Greenhouse one
+EURES|Halcyon|Halcyon (France)   # not the Greenhouse one
+OracleRecruiting|Halifax Regional Municipality|Halifax International Airport Authority (HIAA)   # not the BrassRing:sjobs.brassring.com one
+Ashby|HALO|HALO (haircare robotics)   # not the Paylocity:recruiting.paylocity.com one
+EURES|HALO|HALO (SAINT GILLES CROIX DE VIE)   # not the Paylocity:recruiting.paylocity.com one
+EURES|Hamelin|Hamelin (labonnealternance.apprentissage.beta.gouv.fr)   # not the Recruitee one
+EURES|Harmony|Harmony (Val d'Oise)   # not the Ashby one
+Lever|Harmony|Harmony (Blockchain)   # not the Ashby one
+Greenhouse|Hatch|Hatch (bill.com)   # not the Ashby one
+EURES|HDS|HDS GmbH (Austria)   # not the Greenhouse one
+EURES|Heim|Schlosserei Heim   # not the Recruitee one
+ChileBNE|HELP|HELP Rescate (Chile)   # not the EURES one
+EURES|Hera|Hera (St-Chamond)   # not the Ashby one
+RemoteOK|HIC|HIC (Italy)   # not the CareerPlug one (wording)
+Greenhouse|Hive|Hive (Europe)   # not the Lever one
+EURES|Homa|Homa - Maison de coiffeurs & Headspa (Biarritz)   # not the WorkableSearch:? one
+Ashby|Hook|Hook (sifted.eu)   # not the Greenhouse one
+EURES|Hook|Hook GmbH (Austria)   # not the Greenhouse one
+Workable|IMPACT|IMPACT (impactplus.com)   # not the EURES one
+Greenhouse|Indigo|Indigo (Healthcare MPL Insurance)   # not the EURES one
+WorkableSearch|Innovative Solutions|Innovative Solutions (Riyadh)   # not the Lever one
+EURES|Inova|Inova (France)   # not the OracleRecruiting:elar.fa.us2.oraclecloud.com one (wording)
+Ashby|Interface|Interface (getinterface.ai)   # not the Workable:? one
+EURES|IRIS|IRIS (mesevenementsemploi.francetravail.fr)   # not the Ashby one
+EURES|Isana|Isana Bourdaloue (France)   # not the EdJoin:www.edjoin.org one
+EURES|iT1|iT1 (Belgium)   # not the WorkableSearch:? one
+EURES|IWF|IWF (France)   # not the Greenhouse one
+RemoteOK|Jacobs|Jacobs (jacobs.com)   # not the EURES one
+Personio|Journey|Journey (journey.is)   # not the Greenhouse one
+Recruitee|Juno|Juno (Law Firm)   # not the Greenhouse one
+EURES|Kairos|Kairos (France)   # not the Ashby one
+EURES|Kano|Kano (Finland)   # not the Greenhouse one (wording)
+EURES|Karbon|Karbon (France)   # not the Greenhouse one
+EURES|Kernel|Kernel (France)   # not the Ashby one (wording)
+Ashby|Known|Known (matchmaker, San Francisco)   # not the Greenhouse one
+EURES|KSM|KSM Norway (Skien)   # not the Workable:? one
+Greenhouse|Ladder|Ladder Life Insurance   # not the Ashby one
+Ashby|Lago|Lago (mistral.ai)   # not the Workable:? one
+Teamtailor|Lead|Radar Reticence and LEAD ecosystem   # not the Ashby one
+EURES|Leap|Leap (France)   # not the Ashby one (wording)
+Paylocity|Leland|Leland Management   # not the Ashby one
+EURES|LIFT|LIFT (France)   # not the Greenhouse one (wording)
+Ashby|Lighthouse|Lighthouse Immigration   # not the Greenhouse one
+EURES|Linamar|Linamar (France)   # not the OracleRecruiting:fa-epmd-saasfaprod1.fa.ocs.oraclecloud.com one (wording)
+EURES|Lithos|Lithos (France)   # not the WorkableSearch:? one
+EURES|LIVIO|LIVIO (France)   # not the Recruitee one (wording)
+Teamtailor|Livit|Livit (Indonesia)   # not the Workday:swisslife.wd3.myworkdayjobs.com one
+Greenhouse|Lovable|Lovable (Italy)   # not the Ashby one
+EURES|Luminance|Luminance (France)   # not the Workable:? one (wording)
+Ashby|Lumos|Lumos (blog.lumos.com)   # not the Greenhouse one
+EURES|M3|M3 (www.youtube.com)   # not the Greenhouse one
+EURES|MACO|MACO (Belgium)   # not the Recruitee one
+EURES|Magnolia|Magnolia (Belgium)   # not the Greenhouse one (wording)
+Recruitee|Make|Make (letsmake.com)   # not the Greenhouse one
+EURES|MAP|MAP Auto-Moto-École (Annecy)   # not the Greenhouse one
+Lever|Maple|Maple (getmaple.ca)   # not the Ashby one
+EURES|Mari|Das MARI (Götzis)   # not the Workable:? one
+Personio|MARTA|MARTA (marta.de)   # not the OracleRecruiting:fa-evii-saasfaprod1.fa.ocs.oraclecloud.com one
+EURES|MATCH|MATCH Frais (Thillois)   # not the Teamtailor one
+Ashby|Maven|Maven (maven.com)   # not the Greenhouse one
+EURES|MCB|MCB (Paris)   # not the Recruitee one
+EURES|MCS|MCS (France)   # not the Workable:? one
+EURES|Medina|Medina (France)   # not the ChileBNE one
+EURES|Meister|Fa. Meister GmbH (Austria)   # not the Personio one
+Ashby|Merge|Merge (merge.dev)   # not the Greenhouse one
+Teamtailor|Metanet|Metanet (Switzerland)   # not the OracleRecruiting:fa-eozb-saasfaprod1.fa.ocs.oraclecloud.com one (wording)
+EURES|Milestone|Milestone (Chocolaterie)   # not the OracleRecruiting:fa-ewto-saasfaprod1.fa.ocs.oraclecloud.com one
+Paylocity|Milestone|Milestone (Logistics)   # not the OracleRecruiting:fa-ewto-saasfaprod1.fa.ocs.oraclecloud.com one
+EURES|Minerva|Minerva (France)   # not the Ashby one (wording)
+EURES|Minka|Minka (France)   # not the WorkableSearch:? one
+WorkableSearch|MIRA CONSTRUCTION L.L.C|MIRA CONSTRUCTION L.L.C (United States)   # not the Workable:? one (wording)
+Teamtailor|Moment|Moment (Sweden)   # not the Ashby one
+Ashby|Moonshot|Moonshot (DeFi app)   # not the WorkableSearch:? one
+Ashby|Mosaic|Mosaic (AI-driven deal modeling platform)   # not the AdpMyJobs:myjobs.adp.com one
+EURES|Moss|Moss Ministère des Armées   # not the Ashby one
+EURES|MPS|MPS (France)   # not the CareerPlug one
+EURES|MS|MS (France)   # not the OracleRecruiting:fa-eqid-saasfaprod1.fa.ocs.oraclecloud.com one (wording)
+EURES|mylo|mylo (Pérols)   # not the WorkableSearch:? one
+Teamtailor|NAPA|NAPA Design Solutions (napa.fi)   # not the EURES one
+EURES|Newton|La crèche Newton (Montigny-le-Bretonneux)   # not the Workable:? one
+EURES|Nissan|Nissan (France)   # not the Paylocity:recruiting.paylocity.com one (wording)
+Greenhouse|Nooks|Nooks (Classified-Infrastructure-as-a-Service)   # not the Ashby one
+WorkableSearch|NOVO|NOVO (Argentina)   # not the Ashby one (wording)
+Greenhouse|Numeral|Numeral (gonumeral.com)   # not the Ashby one
+EURES|Oh|Oh (France)   # not the Ashby one (wording)
+EURES|Olo|Olo-Rotonde   # not the Lever one
+Workable|ONSIDE|ONSIDE (Agriculture Software)   # not the WorkableSearch:? one
+EURES|Onyx|Onyx (Antwerp)   # not the Ashby one
+EURES|Open|Open (France)   # not the Workable:? one
+Personio|Open|&Open   # not the Workable:? one
+EURES|Openwork|Openwork (France)   # not the Greenhouse one (wording)
+EURES|Opus|Opus Menuiserie (opus-menuiserie.com)   # not the Recruitee one
+EURES|Orchestra|Orchestra (France)   # not the Greenhouse one (wording)
+Ashby|Origin|Origin (originhq.com)   # not the WorkableSearch:? one
+EURES|Oscar|Oscar (Saint-Lô)   # not the Greenhouse one
+Ashby|Outpost|Outpost (outpost.us)   # not the Greenhouse one
+Ashby|Paradigm|Paradigm (paradigm.xyz)   # not the Greenhouse one
+Ashby|Parallel|Parallel (Healthcare AI)   # not the Greenhouse one
+Lever|Patch|Patch (Hyperlocal News Network)   # not the Greenhouse one
+EURES|Peak Management|Peak Management (France)   # not the WorkableSearch:? one
+Ashby|Pearl|Pearl (helppearl.com)   # not the Workable:? one (wording)
+EURES|Pearl|Pearl Housekeeping (France)   # not the Workable:? one
+Greenhouse|Pearl|Pearl (AI for professional services)   # not the Workable:? one
+WorkableSearch|Pelago|Pelago (Singapore Airlines Group)   # not the Greenhouse one
+EURES|PEP|PEP (France)   # not the Greenhouse one
+EURES|Perspectief|Perspectief (Antwerpen)   # not the Recruitee one
+EURES|Phoenix|Phoenix (France)   # not the Ashby one
+EURES|PIC|Anne-Sophie Pic   # not the Workable:? one
+EURES|Picnic|Picnic (Finland)   # not the Greenhouse one
+EURES|Planet Fitness|Planet Fitness (France)   # not the iCIMS one (wording)
+EURES|PLS|PLS (France)   # not the Greenhouse one
+EURES|PMG|PMG (Austria)   # not the Greenhouse one (wording)
+Greenhouse|Point C|Point C (United States)   # not the EURES one (wording)
+WorkableSearch|Prevail|Prevail Partners (UK)   # not the Greenhouse one
+Workable|Prime|Prime Global   # not the iCIMS one
+WorkableSearch|Prime|Prime Global   # not the iCIMS one
+Greenhouse|Profound|Profound Therapeutics (profoundtx.com)   # not the Ashby one
+EURES|Propel|Propel (France)   # not the Ashby one
+Recruitee|Propel|Propel (Netherlands)   # not the Ashby one
+RemoteOK|Propel|Propel (propellondon.com)   # not the Ashby one
+EURES|Prosper|Le restaurant Prosper (Saint-Aubin)   # not the Lever one
+EURES|Proxima|Proxima GmbH (Austria)   # not the Ashby one
+EURES|PULSE|PULSE (cleaning services)   # not the Ashby one
+Greenhouse|RADAR|RADAR (retail)   # not the Ashby one
+Greenhouse|Range|Range Group   # not the Ashby one
+Lever|Ranger|Ranger (Software Testing)   # not the EURES one
+Greenhouse|Raven|Raven (RA Capital)   # not the WorkableSearch:? one
+Lever|Reach|Reach (Wireless Power)   # not the WorkableSearch:? one
+RemoteOK|Ready|Ready (mylaurelhealth.com)   # not the Ashby one
+EURES|Reel|Reel (France)   # not the Teamtailor one
+Lever|Relay|Relay (Web3 Messenger)   # not the Greenhouse one
+Personio|Remote|Remote (Poland)   # not the Greenhouse one (wording)
+Greenhouse|Revel|Revel Transit (www.cigna.com)   # not the Ashby one
+Ashby|Rewind|Rewind (rewind.com)   # not the EURES one
+EURES|Rubino Rekrytering Aktiebolag|Rubino Rekrytering Aktiebolag (Norway)   # not the Platsbanken one (wording)
+EURES|Sage|Sage (France)   # not the Greenhouse one
+Greenhouse|Sama|Sama (www.sama.com)   # not the Workable:? one
+EURES|SBC|SBC Interim (sbcinterim.fr)   # not the OracleRecruiting:egsd.fa.us2.oraclecloud.com one
+EURES|SCT|SCT (Switzerland)   # not the Greenhouse one
+EURES|Sequoia|Sequoia (Somloire)   # not the Ashby one
+EURES|SESAME|SESAME (France)   # not the Ashby one
+WorkableSearch|Shift|Shift (logistics marketplace UK)   # not the Ashby one
+EURES|SIGMA|SIGMA Transports / Bureau d'Études   # not the WorkableSearch:? one
+RemoteOK|SIGMA|SIGMA (sigmarecruitment.co.uk)   # not the WorkableSearch:? one
+EURES|SILEX|SILEX (France)   # not the Teamtailor one
+Greenhouse|Skylight|Skylight Digital   # not the WorkableSearch:? one
+EURES|SLB|SLB (France)   # not the RemoteOK one (wording)
+Greenhouse|Socket|Socket Labs   # not the Ashby one
+EURES|Sol|Sol (Argentat)   # not the Ashby one
+EURES|Solaris|Solaris (Austria)   # not the Greenhouse one (wording)
+EURES|SPAR|SPAR (France)   # not the Recruitee one
+EURES|SPP|SPP (France)   # not the Greenhouse one (wording)
+Recruitee|Spring|Spring (spring.com)   # not the EURES one
+Workable|Springboard|Springboard (Charitable Organization)   # not the Greenhouse one
+EURES|Sprinter|Sprinter (France)   # not the Greenhouse one
+Workable|Star|Star (Saudi Arabia)   # not the Paylocity:recruiting.paylocity.com one (wording)
+Greenhouse|Steer|Steer (Automotive Software)   # not the Workable:? one
+EURES|STIF|STIF (France)   # not the Teamtailor one (wording)
+Teamtailor|STIM|STIM (Sweden)   # not the EURES one
+EURES|STS|STS (BTP)   # not the Teamtailor one
+Ashby|Swan|Swan (sam.gov)   # not the OracleRecruiting:epin.fa.em2.oraclecloud.com one
+CareerPlug|Symphony Solutions|Symphony Solutions (United States)   # not the WorkableSearch:? one (wording)
+EURES|synergy|synergy SCOP (France)   # not the WorkableSearch:? one
+Ashby|Tactiq|Tactiq (Sydney)   # not the WorkableSearch:? one
+EURES|Talos|Talos (France)   # not the Ashby one (wording)
+EURES|Techne|Groupe TECHNE (H+VALVES)   # not the WorkableSearch:? one
+Ashby|Teleport|Teleport (goteleport.com)   # not the Workable:? one
+Greenhouse|Tempo|Tempo Energy (tempoenergy.com)   # not the Ashby one
+Ashby|Tenor|Tenor AI   # not the EURES one
+Workable|The Common Market|The Common Market (thecommonmarket.org)   # not the Paylocity:recruiting.paylocity.com one
+EURES|The Place|The Place Boutique & Design Hotel (myflachau.com)   # not the Paylocity:recruiting.paylocity.com one
+Workable|Thomas|Thomas (thomas.co)   # not the EURES one
+WorkableSearch|Thomas|Thomas International (UK)   # not the EURES one (wording)
+Greenhouse|Tint|Tint (embedded insurance)   # not the Workable:? one
+Lever|Toku|Toku (toku.inc)   # not the Ashby one
+EURES|Transwest|Transwest (France)   # not the Paylocity:recruiting.paylocity.com one
+EURES|Triumph|Triumph Motorcycles   # not the Ashby one
+ChileBNE|UCM|Unidad Coronaria Móvil (UCM) Chile   # not the OracleRecruiting:fa-etnf-saasfaprod1.fa.ocs.oraclecloud.com one
+Ashby|Unify|Unify (AI-native outbound platform)   # not the Lever one
+EURES|Universe|Universe (France)   # not the Ashby one
+EURES|Valtech|Valtech (Belgium)   # not the Greenhouse one (wording)
+EURES|Vega|Vega (France)   # not the Ashby one (wording)
+EURES|Velocity|Velocity (Belgium)   # not the Ashby one (wording)
+Greenhouse|Venn|Venn (Multifamily PropTech)   # not the Ashby one
+Teamtailor|Veo|Veo (veo.fi)   # not the Lever one
+EURES|VIC|VIC Transport (vic-transport.fr)   # not the Teamtailor one
+EURES|Vim|Vim (France)   # not the Greenhouse one
+Workable|Vulcan|Vulcan (Australasia)   # not the OracleRecruiting:vmcfa-prod-iccgjb.fa.ocs.oraclecloud.com one (wording)
+EURES|Wagner|Wagner GmbH HEIZUNG - BAD - KLIMA   # not the OracleRecruiting:fa-exad-saasfaprod1.fa.ocs.oraclecloud.com one
+Greenhouse|warp|warp (github.com)   # not the Ashby one
+WorkableSearch|Wave|Wave (Netherlands)   # not the Greenhouse one (wording)
+Greenhouse|Weave|Weave (drug development AI platform)   # not the Ashby one (wording)
+EURES|Welcome to the Jungle|Welcome to the Jungle (Paris)   # not the Greenhouse one
+EURES|Wesco|Groupe Wesco (wesco.fr)   # not the OracleRecruiting:eklm.fa.us2.oraclecloud.com one
+Ashby|WITHIN|WITHIN (app.rippling.com)   # not the Greenhouse one
+EURES|Workshop|Workshop (Austria)   # not the Greenhouse one
+EURES|XPENG|XPENG (France)   # not the Greenhouse one (wording)
+EURES|Zeta|Zeta (Austria)   # not the Lever one
+EURES|Zola|Zola (France)   # not the Greenhouse one

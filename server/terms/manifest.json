@@ -1,0 +1,536 @@
+{
+  "adp-legal": {
+    "url": "https://www.adp.com/legal.aspx",
+    "sha256": "2e2ccaa10dce95b95f2672306d12f7f85f80be38c57fdf4807bd8d9a48829482",
+    "chars": 8018,
+    "fetchedAt": "2026-10-01T00:44:48.047Z"
+  },
+  "adzuna-api-terms": {
+    "url": "https://developer.adzuna.com/docs/terms_of_service",
+    "sha256": "10d24ebee6b3ea67e7906cac38ca2fee7da5fb2034874ecd310894d78886f4f4",
+    "chars": 4515,
+    "fetchedAt": "2026-10-01T00:45:38.749Z"
+  },
+  "apec-legal": {
+    "url": "https://corporate.apec.fr/home/informations-legales-et-conditio.html",
+    "sha256": "6c0aed1b532bcaf701318bbb60137e8cb4f1df58789fea8b0da2eea302a027ff",
+    "chars": 13110,
+    "fetchedAt": "2026-10-01T00:46:11.420Z"
+  },
+  "arbeitnow-terms": {
+    "url": "https://www.arbeitnow.com/terms",
+    "sha256": "5d99e4a5a45d38651fb58b4f948e8d948858904541facbb75cbb0ed4e9f08301",
+    "chars": 7909,
+    "fetchedAt": "2026-10-01T00:46:07.002Z"
+  },
+  "arbeitsagentur-terms": {
+    "url": "https://www.arbeitsagentur.de/nutzungsbedingungen",
+    "sha256": "9e6a22cfb11b5d4ddb598c22e0dc5baf9fefe529096144f3cf9804e18211c9cd",
+    "chars": 24178,
+    "fetchedAt": "2026-10-01T00:46:09.040Z"
+  },
+  "ashby-posting-api": {
+    "url": "https://developers.ashbyhq.com/docs/public-job-posting-api",
+    "sha256": "26b828645a79d090ed2e04155b52015ad69591b2bc76baadd0f6a3d13bddaa48",
+    "chars": 6415,
+    "fetchedAt": "2026-10-01T00:44:10.535Z"
+  },
+  "ashby-terms": {
+    "url": "https://www.ashbyhq.com/resources/terms",
+    "sha256": "3af8c675fbc907015d933d1d601561c48036a05b2368b23ac276d9510b484057",
+    "chars": 31531,
+    "fetchedAt": "2026-10-01T00:44:11.107Z"
+  },
+  "avature-terms": {
+    "url": "https://www.avature.net/terms-of-use/",
+    "sha256": "40621f653a6946ddee1402777b026f12032290bfa387eb08321ea6ef92baa09a",
+    "chars": 10182,
+    "fetchedAt": "2026-10-01T00:44:50.408Z"
+  },
+  "bamboohr-terms": {
+    "url": "https://www.bamboohr.com/legal/terms-of-service",
+    "sha256": "6815234af4103b128e12e437b98b5a18080090a7ff1d73197aa7de54ec4139ff",
+    "chars": 68311,
+    "fetchedAt": "2026-10-01T00:44:11.775Z"
+  },
+  "calhr-conditions": {
+    "url": "https://www.calhr.ca.gov/conditions-of-use/",
+    "sha256": "43b28152de3e9ec65ba2f1eef88fe169d56d024d44d7a53383b2a8679c131417",
+    "chars": 14390,
+    "fetchedAt": "2026-10-01T00:45:06.721Z"
+  },
+  "careerjet-api": {
+    "url": "https://www.careerjet.com/partners/api/",
+    "sha256": "a6bc4a6f3933b3f07ca4f63954fbbfa559efb9146f952004a82a4c1699fb5d6d",
+    "chars": 3733,
+    "fetchedAt": "2026-10-01T00:46:15.028Z"
+  },
+  "careeronestop-job-details-api": {
+    "url": "https://www.careeronestop.org/Developers/WebAPI/Jobs/get-jobs-byid-v2.aspx",
+    "sha256": "74c0f8bf8bdc14e9fc7bfd8dde1213812ae3a8e1710304ab09fccdd2b559594f",
+    "chars": 12300,
+    "fetchedAt": "2026-10-01T00:45:37.716Z"
+  },
+  "careeronestop-jobs-api": {
+    "url": "https://www.careeronestop.org/Developers/WebAPI/jobs-api-updates.aspx",
+    "sha256": "f0ae5b7f300e13c2e4a7c6fd58cfbd8a9767257dc9ff68e8aa30dadff07db076",
+    "chars": 3397,
+    "fetchedAt": "2026-10-01T00:45:27.706Z"
+  },
+  "careeronestop-licence": {
+    "url": "https://www.careeronestop.org/Developers/WebAPI/registration.aspx",
+    "sha256": "0f389ea81163becc616459fa6be3ccf4f8550bc10145dfca874f50fff4453a72",
+    "chars": 6373,
+    "fetchedAt": "2026-10-01T00:45:17.810Z"
+  },
+  "careerplug-user-terms": {
+    "url": "https://www.careerplug.com/user-terms-of-service/",
+    "sha256": "21fc4a10663078896905da4bef5f692e214f0e358e33f6fff476e3bc016e0af7",
+    "chars": 10421,
+    "fetchedAt": "2026-10-01T00:44:49.005Z"
+  },
+  "clearcompany-terms": {
+    "url": "https://clearcompany.com/terms-conditions",
+    "sha256": "6684372673f2b98f06d5fb20aac1ebb1e071e96b7de93f878b26d3187cb86f8b",
+    "chars": 33784,
+    "fetchedAt": "2026-10-10T07:23:15.158Z"
+  },
+  "climatebase-terms": {
+    "url": "https://climatebase.org/terms-of-use",
+    "sha256": "59cdac1c7f1afae0d3aad3584ec6a98a29b06f17ff03b8175b2676e836786fdc",
+    "chars": 72643,
+    "fetchedAt": "2026-10-01T00:46:21.379Z"
+  },
+  "commoncrawl-index-api": {
+    "url": "https://index.commoncrawl.org/",
+    "sha256": "4bb0bb4909081ebbeb36697b25840d0aa9cd80552cc2d811c9ef074708322be8",
+    "chars": 968,
+    "fetchedAt": "2026-10-01T00:46:22.144Z"
+  },
+  "commoncrawl-terms": {
+    "url": "https://commoncrawl.org/terms-of-use",
+    "sha256": "d70e4726059b7531ba5a4137d89f470216862c529a4668b151b17be0094ec32a",
+    "chars": 29717,
+    "fetchedAt": "2026-10-01T00:46:21.900Z"
+  },
+  "cornerstone-terms": {
+    "url": "https://www.cornerstoneondemand.com/terms-of-use/",
+    "sha256": "dfc4422984cb1eb64e1c054ab96948ee291f9977da0bd9b2886958029a0c8d89",
+    "chars": 31213,
+    "fetchedAt": "2026-10-01T00:44:48.438Z"
+  },
+  "eightfold-aup": {
+    "url": "https://eightfold.ai/acceptable-use-policy/",
+    "sha256": "62525378f465e2d284e8887db3497e1b781683846cf65b777ccb124ac4a506f3",
+    "chars": 3165,
+    "fetchedAt": "2026-10-01T00:44:38.545Z"
+  },
+  "eures-legal": {
+    "url": "https://eures.europa.eu/eures-legal-notice_en",
+    "sha256": "2caa6895c44bb6ce6a254f2472fa23c5dbb9aae8fc106a4a1c3d7e0397c2351f",
+    "chars": 3595,
+    "fetchedAt": "2026-10-01T00:44:58.872Z"
+  },
+  "francetravail-cgu": {
+    "url": "https://www.francetravail.fr/informations/informations-legales-et-conditio/conditions-generales-dutilisatio.html",
+    "sha256": "b611109cd39e4713cd8b3b1d41ef2a4404bea918be03e2a4c3fd4b62e15ab616",
+    "chars": 23976,
+    "fetchedAt": "2026-10-01T00:45:09.215Z"
+  },
+  "freshworks-terms": {
+    "url": "https://www.freshworks.com/terms/",
+    "sha256": "261780a4612bb1e40015d6144ecf758fe6b1c1c8176a473da38a687351d0b93c",
+    "chars": 48099,
+    "fetchedAt": "2026-10-10T07:33:10.921Z"
+  },
+  "frontline-privacy": {
+    "url": "https://www.frontlineeducation.com/pages/privacy-policy/",
+    "sha256": "6c43108deedbaf07c6ba82f27d1f44fb280ae8b90357963b0da33ba42fcb05cf",
+    "chars": 28146,
+    "fetchedAt": "2026-10-10T06:45:45.185Z"
+  },
+  "getonboard-api-help": {
+    "url": "https://www.getonbrd.com/help/what-can-i-do-with-get-on-board-s-api",
+    "sha256": "f42ee01b0b9005f28bb7efb7f4b22edcaef7a29c528c42908ea608a05edb75af",
+    "chars": 4954,
+    "fetchedAt": "2026-10-01T00:46:07.407Z"
+  },
+  "getonboard-terms": {
+    "url": "https://www.getonbrd.com/pages/get-on-board-terms-and-conditions-agreement",
+    "sha256": "2f3a4be16e4a2f98bc68082bbd196b487e33cc145ca31ead460d2dfe23c532c7",
+    "chars": 52085,
+    "fetchedAt": "2026-10-01T00:46:07.620Z"
+  },
+  "greenhouse-job-board-api": {
+    "url": "https://docs.greenhouse.io/job-board.html",
+    "sha256": "f253c35bc4621feb753f2783fb77963c533ebc401792556041a9cbd1950551ec",
+    "chars": 38983,
+    "fetchedAt": "2026-10-01T00:44:09.499Z"
+  },
+  "greenhouse-legal": {
+    "url": "https://www.greenhouse.com/legal",
+    "sha256": "fbba0778f5a2fe1d6175f78c4f7855f804f4d3222c37b912ba13d2c827045519",
+    "chars": 3610,
+    "fetchedAt": "2026-10-01T00:44:09.700Z"
+  },
+  "greetinghr-user-policy": {
+    "url": "https://www.greetinghr.com/terms/user_policy",
+    "sha256": "ad15ea83629ef68758fe6a6134477100f107cbe4f24b42cf01319568fdd05bb8",
+    "chars": 21589,
+    "fetchedAt": "2026-10-10T06:43:16.688Z"
+  },
+  "hellowork-sitepolicy": {
+    "url": "https://www.hellowork.mhlw.go.jp/info/sitepolicy.html",
+    "sha256": "e47c1b3942ad0b58fd3fb9312c55a0baa5b847f95c2313307e1406abddb2c90d",
+    "chars": 4293,
+    "fetchedAt": "2026-10-01T00:44:59.801Z"
+  },
+  "himalayas-api": {
+    "url": "https://himalayas.app/api",
+    "sha256": "99b6523a18d450d78f534e934ec95ac27f945d55c0611bc5d37d017494112a89",
+    "chars": 8131,
+    "fetchedAt": "2026-10-01T00:46:04.240Z"
+  },
+  "himalayas-terms": {
+    "url": "https://himalayas.app/terms",
+    "sha256": "6a285c7a15692e46c87aa90d5d481a381019cbe7d52d1a78af832b939aa16657",
+    "chars": 45538,
+    "fetchedAt": "2026-10-01T00:46:04.300Z"
+  },
+  "hireology-terms": {
+    "url": "https://www.hireology.com/terms",
+    "sha256": "c9a6841ab99276e07befc8e446e0f37d400ab701f3ea48d7186f1eeae974c3f0",
+    "chars": 30257,
+    "fetchedAt": "2026-10-01T00:44:49.148Z"
+  },
+  "hiringthing-terms": {
+    "url": "https://hiringthing.com/terms-of-use",
+    "sha256": "b0694058b46cfafa8dbc27392fdd57b0f00fd519e29c9ba0d42c4c736130750b",
+    "chars": 30320,
+    "fetchedAt": "2026-10-10T14:17:31.684Z"
+  },
+  "hn-api": {
+    "url": "https://raw.githubusercontent.com/HackerNews/API/master/README.md",
+    "sha256": "1a16a77fc3fbb9cabec62bc9e64bad2bba9aa78b5b67a849f0a5d2cb6d2464ae",
+    "chars": 12692,
+    "fetchedAt": "2026-10-01T00:46:21.760Z"
+  },
+  "homerun-terms": {
+    "url": "https://www.homerun.co/terms-of-service",
+    "sha256": "6bf66daa0f33f40967d6f20257d99ffd0fdd6e370dee232dd47cdbbd4c529943",
+    "chars": 37762,
+    "fetchedAt": "2026-10-10T08:41:43.938Z"
+  },
+  "icims-terms": {
+    "url": "https://www.icims.com/legal/terms-of-use/",
+    "sha256": "187bf6351f2e2155b2d8061e6043366981c1744e7b791478ad43cfd79bba6a1e",
+    "chars": 31447,
+    "fetchedAt": "2026-10-01T00:44:38.709Z"
+  },
+  "idealist-terms": {
+    "url": "https://www.idealist.org/en/terms-of-service",
+    "sha256": "dcbd6ffdda20abdbee40b7834db2218ed4840e0f75c4f870e0ed8010b5c67c63",
+    "chars": 43306,
+    "fetchedAt": "2026-10-01T00:46:11.887Z"
+  },
+  "isolved-ta-terms": {
+    "url": "https://www.applicantpro.com/terms",
+    "sha256": "1d85a0ae42a38812e9d6735634b3d546cf9574bd5b9afc243829e8043a7a2e4b",
+    "chars": 204395,
+    "fetchedAt": "2026-10-01T00:44:49.768Z"
+  },
+  "jazzhr-terms": {
+    "url": "https://www.jazzhr.com/terms-of-service",
+    "sha256": "8c36873820118287cd2786037540723b5543cbb0016e6323bb6a64d76ef30b8e",
+    "chars": 34815,
+    "fetchedAt": "2026-10-01T00:44:48.825Z"
+  },
+  "jobbank-terms": {
+    "url": "https://www.jobbank.gc.ca/termsofuseemployer",
+    "sha256": "c7ca4935e75eb450c734d89cfb0c11c41e4c5cf7aadef339543ec1680936ed6c",
+    "chars": 16619,
+    "fetchedAt": "2026-10-01T00:46:09.941Z"
+  },
+  "jobicy-feed": {
+    "url": "https://jobicy.com/jobs-rss-feed",
+    "sha256": "c48083df2bf13271d6986ced0ff619b91347a2ec9588a8d51614b1cc271d1bf0",
+    "chars": 13313,
+    "fetchedAt": "2026-10-01T00:46:05.925Z"
+  },
+  "jobtech-openapi": {
+    "url": "https://jobsearch.api.jobtechdev.se/swagger.json",
+    "sha256": "b040038728a45c9501df3f3d082324b15d492f139c59696633b2c92310728831",
+    "chars": 883,
+    "fetchedAt": "2026-10-01T00:45:01.753Z"
+  },
+  "jobvite-terms": {
+    "url": "https://www.jobvite.com/terms-of-use/",
+    "sha256": "3dc8da9aac338dafb2e24096670b699bd70d09fff24a1857b7e128e77419bdfa",
+    "chars": 7805,
+    "fetchedAt": "2026-10-01T00:44:38.839Z"
+  },
+  "jooble-api": {
+    "url": "https://jooble.org/api/about",
+    "sha256": "b05fc9b08a8b57fe411d6bb1f61ae6281094779f50ea9c8941d65f8836c2b674",
+    "chars": 801,
+    "fetchedAt": "2026-10-01T00:45:47.636Z"
+  },
+  "jooble-terms": {
+    "url": "https://jooble.org/info/terms",
+    "sha256": "5b035827494ce09905aa37fe2896cee39f375dad19faa974566ff1d443ee75e5",
+    "chars": 16173,
+    "fetchedAt": "2026-10-01T00:46:02.750Z"
+  },
+  "k12jobspot-terms": {
+    "url": "https://www.k12jobspot.com/TermsOfUse",
+    "sha256": "7b51d52dd34dad342a4fa14415441110c189c097d0ecf3aaaddfd0a8f3466311",
+    "chars": 25208,
+    "fetchedAt": "2026-10-01T00:46:10.613Z"
+  },
+  "lever-postings-api": {
+    "url": "https://raw.githubusercontent.com/lever/postings-api/master/README.md",
+    "sha256": "86caf7cf860c58817eb60794c05acd20cdc2ffee763822d6294159f6d3415714",
+    "chars": 24365,
+    "fetchedAt": "2026-10-01T00:44:09.871Z"
+  },
+  "lever-terms": {
+    "url": "https://www.lever.co/legal/terms-of-service",
+    "sha256": "99234cdc8f07d09bef57c2e08ad3b59432b827316451e9407ca8fa0f545b51f8",
+    "chars": 36082,
+    "fetchedAt": "2026-10-01T00:44:10.390Z"
+  },
+  "nav-api-terms": {
+    "url": "https://arbeidsplassen.nav.no/vilkar-api",
+    "sha256": "281d70592cc084e13d178ca4377d04fe8872c7610cf3223d207065005b30075b",
+    "chars": 3165,
+    "fetchedAt": "2026-10-01T00:45:11.528Z"
+  },
+  "nav-feed-docs": {
+    "url": "https://navikt.github.io/pam-stilling-feed/",
+    "sha256": "3e7262d7048998ce79dcf3ac0bcce8ba399e63184e372ce88bfc39e3a32bb792",
+    "chars": 8926,
+    "fetchedAt": "2026-10-01T00:45:11.633Z"
+  },
+  "nav-site-terms": {
+    "url": "https://arbeidsplassen.nav.no/vilkar-og-retningslinjer",
+    "sha256": "071e9fa4e7ace6f4221b721176447a27669a870e4f338d76913606fe3e776b69",
+    "chars": 3004,
+    "fetchedAt": "2026-10-01T00:45:12.348Z"
+  },
+  "nhsjobs-terms": {
+    "url": "https://www.jobs.nhs.uk/candidate/acceptable-use",
+    "sha256": "a9d4ef8c76f0266289c1c6a9e0254f4259c4f29b2a2a5962d87250f2cc51bb56",
+    "chars": 12663,
+    "fetchedAt": "2026-10-01T00:46:12.679Z"
+  },
+  "nlx-data-request": {
+    "url": "https://nlxresearchhub.org/request-nlx-data",
+    "sha256": "311fc021c56c288f36c92bdcf48b2ad4dcd5b5ed930f72b8639ce30d3f8c27ae",
+    "chars": 6285,
+    "fetchedAt": "2026-10-01T00:45:38.261Z"
+  },
+  "nyc-terms-of-use": {
+    "url": "https://www.nyc.gov/main/terms-of-use",
+    "sha256": "c8c8f5123dbf381b17578069658001f0b114df9ac72b2479b69bee9619e40c28",
+    "chars": 25253,
+    "fetchedAt": "2026-10-01T00:45:05.457Z"
+  },
+  "ogl-v3": {
+    "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "sha256": "6564538f0bba107e734ca662f4f37229f4c4c1315aa7d666594b606936ec3643",
+    "chars": 6243,
+    "fetchedAt": "2026-10-01T00:45:04.912Z"
+  },
+  "oracle-terms": {
+    "url": "https://www.oracle.com/legal/terms/",
+    "sha256": "c2e85b6a580d6e9143dbc5a508530451efe2309ffa138fd220508f79e0a6f9af",
+    "chars": 22616,
+    "fetchedAt": "2026-10-01T00:44:27.361Z"
+  },
+  "paylocity-api-terms": {
+    "url": "https://www.paylocity.com/terms-and-conditions/",
+    "sha256": "a1846661a73a534be39c408400c143b8b54d30880b3f0e15c38218be66363b45",
+    "chars": 118842,
+    "fetchedAt": "2026-10-01T00:44:47.592Z"
+  },
+  "personio-terms": {
+    "url": "https://www.personio.com/terms/",
+    "sha256": "9621b4169379ad908bb9bf95b9d2ddf071d5aaa176ed432521395fc98d133373",
+    "chars": 108886,
+    "fetchedAt": "2026-10-01T00:44:17.467Z"
+  },
+  "personio-xml-feed": {
+    "url": "https://support.personio.de/hc/en-us/articles/207576365-Integrate-jobs-from-Personio-into-your-website-via-XML",
+    "sha256": "9a36e0de164ec79c74e9c96d65a560e766ce6535e3af7e1d17a2e789bf24f572",
+    "chars": 2817,
+    "fetchedAt": "2026-10-01T00:44:17.596Z"
+  },
+  "phenom-terms": {
+    "url": "https://www.phenom.com/terms--conditions",
+    "sha256": "8a601004229d9c9f37e906c9c5519b6b475d97b31b97ef3bd6fb8eb4ccbe76b4",
+    "chars": 15723,
+    "fetchedAt": "2026-10-01T00:44:38.077Z"
+  },
+  "pinpoint-aup": {
+    "url": "https://www.pinpointhq.com/security-privacy/acceptable-use-policy",
+    "sha256": "8c46e6d045c891ef336a462a0f53ca2efce34d36f1b4609a135b154f89f9e580",
+    "chars": 12090,
+    "fetchedAt": "2026-10-01T00:44:57.946Z"
+  },
+  "recruitee-terms": {
+    "url": "https://recruitee.com/terms",
+    "sha256": "d1647347a8b0b45f649338d7031029a234c058c2641023e92aa0edb9c904d7b4",
+    "chars": 109488,
+    "fetchedAt": "2026-10-01T00:44:11.983Z"
+  },
+  "reed-jobseeker-api": {
+    "url": "https://www.reed.co.uk/developers/jobseeker",
+    "sha256": "9ad6d68d2b496c131b49fa8c65e6592127fe77850a275df1169b10c06f36ed95",
+    "chars": 3351,
+    "fetchedAt": "2026-10-01T00:46:03.207Z"
+  },
+  "reed-policies": {
+    "url": "https://www.reed.co.uk/policies",
+    "sha256": "83c64cb71e5b435adb4382e2746e4884975f6d927017033f535f5fcea3414f4c",
+    "chars": 78240,
+    "fetchedAt": "2026-10-01T00:46:03.884Z"
+  },
+  "remoteok-api": {
+    "url": "https://remoteok.com/api",
+    "sha256": "5c2a77a1194e9bbef3268db8e8833e095acb25392d983f0de0766082b2573a68",
+    "chars": 357,
+    "fetchedAt": "2026-10-01T00:46:05.284Z"
+  },
+  "remoteok-legal": {
+    "url": "https://remoteok.com/legal",
+    "sha256": "b5315b70f5e20fd20cc165d42dbf2a50b76464327df942e5cb77982c38fee3bb",
+    "chars": 22637,
+    "fetchedAt": "2026-10-01T00:46:05.737Z"
+  },
+  "remotive-api": {
+    "url": "https://raw.githubusercontent.com/remotive-io/remote-jobs-api/master/README.md",
+    "sha256": "ced4132b338ade2a839acd11db6579b44537705ebf0b8e5d03f948f5a7d11197",
+    "chars": 4550,
+    "fetchedAt": "2026-10-01T00:46:04.349Z"
+  },
+  "rippling-terms": {
+    "url": "https://static-assets.ripplingcdn.com/legal/en-US/user_terms_of_service.html",
+    "sha256": "1526c4d85d30f7df45e926584c7c06cc1dd5d8a28caea635ff747699308a1217",
+    "chars": 57100,
+    "fetchedAt": "2026-10-01T00:44:18.196Z"
+  },
+  "sap-terms": {
+    "url": "https://www.sap.com/about/legal/terms-of-use.html",
+    "sha256": "1e673bcbdeb16da2bfb8695dae5763d85253a241cec60524102ed9ef68689ff7",
+    "chars": 48534,
+    "fetchedAt": "2026-10-01T00:44:37.360Z"
+  },
+  "smartrecruiters-candidate-terms": {
+    "url": "https://www.smartrecruiters.com/legal/terms-of-use/",
+    "sha256": "2c9ba05b98ad321790ce11c7af085132cbab77032c93950b5f87131a116dc48b",
+    "chars": 10178,
+    "fetchedAt": "2026-10-01T00:44:19.186Z"
+  },
+  "softgarden-legal": {
+    "url": "https://softgarden.com/en/legal/",
+    "sha256": "300dfa0d08a9725caf46b3c86f4a5aec13d4af3b05dbc39fde2764037fbdae20",
+    "chars": 2336,
+    "fetchedAt": "2026-10-10T22:38:25.499Z"
+  },
+  "softgarden-terms": {
+    "url": "https://softgarden.com/en/terms/",
+    "sha256": "2a2c24efc226e2acc96c834d1a55930dfe9139fe77e91bfe77ca259bfe2cf90a",
+    "chars": 96737,
+    "fetchedAt": "2026-10-10T22:38:25.002Z"
+  },
+  "swipeclock-terms": {
+    "url": "https://www3.swipeclock.com/terms-of-use/",
+    "sha256": "3c06d0bdb0709e89a8de691b05e6adce308dc40f7f5abba2303a91be67d7a7b9",
+    "chars": 71059,
+    "fetchedAt": "2026-10-10T07:52:20.836Z"
+  },
+  "symplr-legal": {
+    "url": "https://www.symplr.com/privacy-policy",
+    "sha256": "fd415e5a44ae7c24da5d6bb9e00ede9c458afe1b130824803e0f9950fca7ef7d",
+    "chars": 11868,
+    "fetchedAt": "2026-10-01T00:44:58.364Z"
+  },
+  "taiwan-dataset": {
+    "url": "https://data.gov.tw/api/v2/rest/dataset/44062",
+    "sha256": "d85977b9726a74adb2c45504c1f0e985d5fa01fdb44b71449775015f769ebe53",
+    "chars": 646,
+    "fetchedAt": "2026-10-01T00:45:02.468Z"
+  },
+  "taiwan-ogdl": {
+    "url": "https://data.gov.tw/license",
+    "sha256": "b3bc1b259e0bac961b325d38d721dc6377f64e6456aab78735d41815b879efc3",
+    "chars": 8543,
+    "fetchedAt": "2026-10-01T00:45:03.260Z"
+  },
+  "teachingvacancies-terms": {
+    "url": "https://teaching-vacancies.service.gov.uk/pages/terms-and-conditions",
+    "sha256": "769130a64d7070a54569727ed293ff4e3487af84a8b71fee20e66551206b1c97",
+    "chars": 12947,
+    "fetchedAt": "2026-10-01T00:45:04.197Z"
+  },
+  "teamtailor-terms": {
+    "url": "https://www.teamtailor.com/en/terms-and-conditions/",
+    "sha256": "aaee7b062256d812adf50dcbdc2b464f9b7ad30ece12f41b5853e6058b99206e",
+    "chars": 43316,
+    "fetchedAt": "2026-10-01T00:44:17.923Z"
+  },
+  "themuse-api-terms": {
+    "url": "https://www.themuse.com/developers/api/v2/terms",
+    "sha256": "7243e9407368a76c0ab435cd8dbaaafeccffbb09399227710910323b46041ca0",
+    "chars": 16849,
+    "fetchedAt": "2026-10-01T00:46:15.535Z"
+  },
+  "usajobs-terms-of-use": {
+    "url": "https://developer.usajobs.gov/guides/terms-of-use",
+    "sha256": "b7e16dba143501e78e9b5ac46122b27f5153df7035ce14a58d347968a5013987",
+    "chars": 1045,
+    "fetchedAt": "2026-10-01T00:45:07.389Z"
+  },
+  "wikimedia-terms": {
+    "url": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use",
+    "sha256": "0b65f51a1c21e028a2958089f415a516a9f841a82c08806e4269c75d2084bacc",
+    "chars": 51331,
+    "fetchedAt": "2026-10-01T00:46:22.270Z"
+  },
+  "wikimedia-user-agent-policy": {
+    "url": "https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy",
+    "sha256": "7fb8e24e8d08bb33ba01eba7da73cf66755278cbee68cae62dc7f4748716569e",
+    "chars": 9115,
+    "fetchedAt": "2026-10-01T00:46:22.286Z"
+  },
+  "workable-terms": {
+    "url": "https://www.workable.com/terms",
+    "sha256": "73ec9536932f6a6db363c9ac144c142b69eac2e1d368c402aab2da34a9d7f3e9",
+    "chars": 39325,
+    "fetchedAt": "2026-10-01T00:44:11.630Z"
+  },
+  "workday-site-terms": {
+    "url": "https://www.workday.com/en-us/legal/site-terms.html",
+    "sha256": "f1810a9955bb669e6dc8d3ef2df599c5b6f7cbc6d72581f588abb3d4253fd225",
+    "chars": 61219,
+    "fetchedAt": "2026-10-01T00:44:19.403Z"
+  },
+  "workingnomads-terms": {
+    "url": "https://www.workingnomads.com/terms-and-conditions",
+    "sha256": "462954e733fcee4e14d0894fb542dad6e1d9a64610ee12515398679b2abc9f44",
+    "chars": 25871,
+    "fetchedAt": "2026-10-01T00:46:16.079Z"
+  },
+  "workswiss-legal": {
+    "url": "https://www.arbeit.swiss/en/legal-information",
+    "sha256": "19a1854d502535d8ec3fdb73866700bc643904a186c5f16ad1d0dd9ac83d23a1",
+    "chars": 6303,
+    "fetchedAt": "2026-10-01T00:46:13.970Z"
+  },
+  "yc-legal": {
+    "url": "https://www.ycombinator.com/legal",
+    "sha256": "850f0607c904c8bf174e2c8e5c969cf10947f074485471e113f8e95ee253c9a7",
+    "chars": 67951,
+    "fetchedAt": "2026-10-01T00:46:21.700Z"
+  }
+}

@@ -1,0 +1,203 @@
+/* Round 12 (2026-12-11): picking an impact category shifts the site's colour scheme to that category's colour (App.tsx sets
+   data-category-tone on <html>: green, teal, blue or amber, the tone of the category's chip). What takes the colour: the job title and
+   its subtext (the open job card), the Save Role and Apply Now buttons, the search bar and its outline, the resume buttons and the left
+   sidebar. What never does: the score chips, posting-age text, location text, the employer more-info dialog and the base text of the
+   job tiles. With no category picked every variable below is the site's usual colour. */
+:root {
+  --theme: var(--primary);
+  --theme-tint: #eef8f5;
+  --theme-ink: var(--ink);
+  --theme-ink-2: var(--ink-2);
+  --theme-btn: #283044;
+  --theme-btn-soft: #e2e7ff;
+  --theme-btn-soft-ink: var(--ink);
+  --theme-nav: var(--teal);
+  --theme-search-border: #e8ebfd;
+  --theme-search-bg: #f4f5ff;
+  --theme-ring: #6ee7b7;
+}
+:root[data-category-tone='green'] { --theme: var(--cat-green-fg); --theme-tint: var(--cat-green-bg); }
+:root[data-category-tone='teal'] { --theme: var(--cat-teal-fg); --theme-tint: var(--cat-teal-bg); }
+:root[data-category-tone='blue'] { --theme: var(--cat-blue-fg); --theme-tint: var(--cat-blue-bg); }
+:root[data-category-tone='amber'] { --theme: var(--cat-amber-fg); --theme-tint: var(--cat-amber-bg); }
+:root[data-category-tone] {
+  --theme-ink: color-mix(in srgb, var(--theme) 60%, #0b1220);
+  --theme-ink-2: color-mix(in srgb, var(--theme) 75%, #3a4450);
+  --theme-btn: var(--theme);
+  --theme-btn-soft: var(--theme-tint);
+  --theme-btn-soft-ink: color-mix(in srgb, var(--theme) 85%, black);
+  --theme-nav: var(--theme);
+  --theme-search-border: color-mix(in srgb, var(--theme) 35%, white);
+  --theme-search-bg: color-mix(in srgb, var(--theme-tint) 55%, white);
+  --theme-ring: color-mix(in srgb, var(--theme) 45%, white);
+}
+
+/* The open job card's title and subtext (the base tiles keep their text colours; the location line keeps its own). */
+.jc--hero .jc__title { color: var(--theme-ink); }
+.jc--hero .jc__company { color: var(--theme-ink-2); }
+.jc--hero .jc__company strong { color: var(--theme-ink); }
+.jc--hero .jc__company .jc__employer-location { color: var(--ink-2); }
+
+/* The Save Role and Apply Now buttons. */
+.jc__hero-actions .jc-btn { color: var(--theme-btn-soft-ink); background: var(--theme-btn-soft); }
+.jc__hero-actions .jc-btn--primary { color: #fff; background: var(--theme-btn); }
+
+/* The search bar and its outline (resting, focused and the empty-search highlight). */
+.topbar__search { border-color: var(--theme-search-border); background: var(--theme-search-bg); }
+.topbar__search:focus-within { border-color: var(--theme); box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme) 18%, transparent); }
+.topbar__search--highlight { border-color: var(--theme-ring); }
+.search-button:hover { color: var(--theme); }
+.search-combo-panel { border-color: var(--theme-search-border); }
+
+/* The resume buttons (the topbar popover's and the sidebar's: choose a file, preview, recalculate). Only while a category is picked. */
+:root[data-category-tone] .tp-drop:hover, :root[data-category-tone] .tp-drop--active { border-color: var(--theme); background: var(--theme-tint); }
+:root[data-category-tone] .tp-drop .icon, :root[data-category-tone] .tp-drop strong { color: var(--theme); }
+:root[data-category-tone] .tp-recalc:not(:disabled) { background: var(--theme); color: #fff; }
+:root[data-category-tone] .tp-resume__preview-btn { color: var(--theme-btn-soft-ink); background: var(--theme-btn-soft); }
+:root[data-category-tone] .tp-resume__file-icon { color: var(--theme); background: var(--theme-tint); }
+
+/* The left sidebar: the active row, the brand mark, the section icons and counts, the cause list and the Prioritize bubbles. */
+.sf-nav__link--active { background: var(--theme-nav); }
+.sf-brand__mark { background: var(--theme); }
+:root[data-category-tone] .sf-accordion__icon, :root[data-category-tone] .sf-accordion__trigger .icon { color: var(--theme); }
+:root[data-category-tone] .sf-cause__title, :root[data-category-tone] .sf-cause__title .icon { color: var(--theme); }
+:root[data-category-tone] .sf-nav__count { color: var(--theme-btn-soft-ink); background: var(--theme-btn-soft); }
+:root[data-category-tone] .sf-sidebar .priority-bubble { border-color: var(--theme); color: var(--theme); }
+:root[data-category-tone] .sf-sidebar .priority-bubble--on { background: var(--theme); color: #fff; }
+:root[data-category-tone] .sf-sidebar .priority-bubble:hover:not(.priority-bubble--on) { background: var(--theme-tint); }
+
+/* The picked category's name under the banner text (Sidebar.tsx). */
+.sf-brand__text { display: flex; min-width: 0; flex-direction: column; justify-content: center; }
+.sf-brand__category { margin-top: 1px; overflow: hidden; color: var(--theme); font-size: 11.5px; font-weight: 600; line-height: 14px; text-overflow: ellipsis; white-space: nowrap; }
+
+/* More of the left bar (a category is picked): badges, check boxes, the location search and its text, hover and open rows. */
+:root[data-category-tone] .sf-sidebar .sf-badge, :root[data-category-tone] .sf-sidebar .sf-badge--mint { color: var(--theme-btn-soft-ink); background: var(--theme-btn-soft); }
+:root[data-category-tone] .sf-sidebar .sf-badge-dot--mint { background: var(--theme); }
+:root[data-category-tone] .sf-sidebar input[type='checkbox'], :root[data-category-tone] .sf-sidebar input[type='radio'] { accent-color: var(--theme); }
+:root[data-category-tone] .sf-cause__row[aria-checked='true'] .sf-cause__box { border-color: var(--theme); background: var(--theme); }
+:root[data-category-tone] .sf-loc__search:focus-within { border-color: var(--theme); }
+:root[data-category-tone] .sf-loc__search .icon, :root[data-category-tone] .sf-loc__detect, :root[data-category-tone] .sf-loc__detect .icon, :root[data-category-tone] .sf-loc__credit a { color: var(--theme); }
+:root[data-category-tone] .sf-loc__detail { color: var(--theme-ink-2); }
+:root[data-category-tone] .sf-nav__link:hover:not(:disabled):not(.sf-nav__link--active), :root[data-category-tone] .sf-accordion__trigger:hover, :root[data-category-tone] .sf-cause__row:hover { background: var(--theme-tint); }
+:root[data-category-tone] .sf-cause__clear { color: var(--theme); }
+
+/* The upper right resume button (the top bar's Match Resume): resting, hover, open and its Active label. */
+:root[data-category-tone] .tp-trigger--resume:not(:disabled) { border-color: color-mix(in srgb, var(--theme) 30%, white); color: var(--theme); background: var(--theme-tint); }
+:root[data-category-tone] .tp-trigger--resume:not(:disabled):hover { border-color: color-mix(in srgb, var(--theme) 50%, white); background: color-mix(in srgb, var(--theme-tint) 80%, var(--theme)); }
+:root[data-category-tone] .tp-trigger--resume.tp-trigger--open { border-color: var(--theme); color: #fff; background: var(--theme); }
+:root[data-category-tone] .tp-status--active { background: var(--theme); }
+:root[data-category-tone] .tp-trigger--open .tp-status--active { color: var(--theme); background: var(--theme-tint); }
+
+/* All the search colours (a category is picked): the resting bar, focus ring and glow, the empty-search highlight and its pulse, the clear
+   button, the refine hint, the panel and the results pop-up. */
+:root[data-category-tone] .topbar__search:focus-within,
+:root[data-category-tone] .topbar__search--highlight {
+  border-color: var(--theme-ring);
+  background: var(--white);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme) 18%, transparent);
+}
+:root[data-category-tone] .topbar__search:focus-within { border-color: var(--theme); }
+:root[data-category-tone] .topbar__search--highlight { animation-name: category-search-pulse; }
+:root[data-category-tone] .topbar__search--highlight:focus-within { animation: none; }
+@keyframes category-search-pulse {
+  0%, 100% {
+    border-color: var(--theme-ring);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme) 18%, transparent), 0 0 0 0 transparent;
+  }
+  50% {
+    border-color: var(--theme);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme) 28%, transparent), 0 0 18px 2px color-mix(in srgb, var(--theme) 22%, transparent);
+  }
+}
+:root[data-category-tone] .search-input-clear:hover { color: var(--theme); background: var(--theme-tint); }
+:root[data-category-tone] .topbar-refine-hint__dismiss:hover { color: var(--theme); background: var(--theme-tint); }
+:root[data-category-tone] .topbar-refine-hint { border-color: var(--theme-search-border); }
+:root[data-category-tone] .search-combo-panel__heading > .icon, :root[data-category-tone] .search-combo-panel__heading strong { color: var(--theme); }
+
+/* The page background: a grey with a hint of the category's colour (a picked category). */
+:root[data-category-tone] { --bg: color-mix(in srgb, var(--theme) 7%, #eceef1); }
+
+/* The match score bubbles (Resume, Impact, QoL, Org Health, the total) and the total's percentage text take the category's palette, from a
+   soft tint to the full colour as the score rises; Climate keeps the site's own score colours. The bands are scoreColors.ts's (top, high,
+   good, mid, low, none); the lowest two stay grey. */
+:root[data-category-tone]:not([data-category='climate_energy_animal_welfare']) {
+  --score-top-bg: color-mix(in srgb, var(--theme) 16%, white);
+  --score-top-border: var(--theme);
+  --score-top-fg: color-mix(in srgb, var(--theme) 70%, black);
+  --score-top-shadow: 0 0 6px color-mix(in srgb, var(--theme) 30%, transparent);
+  --score-high-bg: color-mix(in srgb, var(--theme) 11%, white);
+  --score-high-border: color-mix(in srgb, var(--theme) 70%, white);
+  --score-high-fg: color-mix(in srgb, var(--theme) 80%, black);
+  --score-good-bg: color-mix(in srgb, var(--theme) 7%, white);
+  --score-good-border: color-mix(in srgb, var(--theme) 55%, white);
+  --score-good-fg: var(--theme);
+  --score-mid-bg: color-mix(in srgb, var(--theme) 5%, white);
+  --score-mid-border: color-mix(in srgb, var(--theme) 35%, white);
+  --score-mid-fg: color-mix(in srgb, var(--theme) 85%, #6b7280);
+  --score-low-border: color-mix(in srgb, var(--theme) 25%, white);
+}
+
+/* The Total percentage text (Climate keeps its own green). */
+:root[data-category-tone]:not([data-category='climate_energy_animal_welfare']) .jc__total strong { color: var(--score-high-fg); }
+
+/* The resume banner above the jobs (its icon, label, note and Upload Resume button): a resume button colour. */
+:root[data-category-tone] .setup-banner--resume { border-color: color-mix(in srgb, var(--theme) 30%, white); background: linear-gradient(115deg, var(--theme-tint) 0%, #ffffff 55%); }
+:root[data-category-tone] .setup-banner--resume .setup-banner__icon, :root[data-category-tone] .setup-banner--resume .setup-banner__pill { color: var(--theme); background: var(--theme-tint); }
+:root[data-category-tone] .setup-banner--resume .setup-banner__fine { color: var(--theme); }
+:root[data-category-tone] .setup-banner--resume .setup-banner__cta { background: var(--theme); }
+:root[data-category-tone] .setup-banner--resume .setup-banner__cta:hover { background: color-mix(in srgb, var(--theme) 85%, black); }
+
+/* Score chip text in the category's colour (Climate keeps its own). */
+:root[data-category-tone]:not([data-category='climate_energy_animal_welfare']) {
+  --score-top-fg: var(--theme);
+  --score-high-fg: var(--theme);
+  --score-good-fg: var(--theme);
+  --score-mid-fg: var(--theme);
+}
+
+/* The highest match score: its heading and the featured top job card stand out in the category's colour. */
+:root[data-category-tone] .content__title { color: var(--theme); }
+:root[data-category-tone] .jc--hero { border-color: var(--theme); box-shadow: 0 0 0 1px var(--theme), 0 8px 24px color-mix(in srgb, var(--theme) 16%, transparent); }
+
+/* Veterans, Human Rights & Global Aid only (the owner, 2026-12-11): its own palette. #b4540a is the category's main colour; #b85b23, #4f150b and
+   #6e0e04 support it (titles, subtext, buttons, bars, score bubbles, the Total); #2e0d06 is the contrast colour (page headings, section headings,
+   key hints); the page is a lighter, muted grey of #2e0d06. These sit after every rule above and beat them by specificity, so no other category moves. */
+:root[data-category-tone][data-category='veterans_human_rights_global_aid'] {
+  --theme: #b4540a;
+  --theme-tint: color-mix(in srgb, #b85b23 14%, white);
+  --theme-contrast: #2e0d06;
+  --theme-ink: #4f150b;
+  --theme-ink-2: #6e0e04;
+  --theme-btn: #b4540a;
+  --theme-btn-soft: color-mix(in srgb, #b85b23 20%, white);
+  --theme-btn-soft-ink: #4f150b;
+  --theme-nav: #b4540a;
+  --theme-search-border: color-mix(in srgb, #b85b23 45%, white);
+  --theme-search-bg: color-mix(in srgb, #b85b23 7%, white);
+  --theme-ring: #b85b23;
+  --bg: color-mix(in srgb, #2e0d06 18%, white);
+  --score-top-bg: color-mix(in srgb, #b85b23 22%, white);
+  --score-top-border: #b4540a;
+  --score-top-fg: #2e0d06;
+  --score-top-shadow: 0 0 6px color-mix(in srgb, #b4540a 30%, transparent);
+  --score-high-bg: color-mix(in srgb, #b85b23 14%, white);
+  --score-high-border: #b85b23;
+  --score-high-fg: #2e0d06;
+  --score-good-bg: color-mix(in srgb, #b85b23 9%, white);
+  --score-good-border: color-mix(in srgb, #b85b23 60%, white);
+  --score-good-fg: #2e0d06;
+  --score-mid-bg: color-mix(in srgb, #b85b23 6%, white);
+  --score-mid-border: color-mix(in srgb, #b85b23 45%, white);
+  --score-mid-fg: #2e0d06;
+  --score-low-border: color-mix(in srgb, #b85b23 45%, white);
+}
+:root[data-category='veterans_human_rights_global_aid'] .content__title,
+:root[data-category='veterans_human_rights_global_aid'] .sf-cause__title,
+:root[data-category='veterans_human_rights_global_aid'] .sf-cause__title .icon,
+:root[data-category='veterans_human_rights_global_aid'] .sf-brand__name { color: #2e0d06; }
+:root[data-category='veterans_human_rights_global_aid'] .jc--hero .jc__title,
+:root[data-category='veterans_human_rights_global_aid'] .jc--hero .jc__company strong { color: #4f150b; }
+:root[data-category='veterans_human_rights_global_aid'] .jc--hero .jc__company { color: #6e0e04; }
+:root[data-category='veterans_human_rights_global_aid'] .jc__total strong { color: #2e0d06; }
+:root[data-category='veterans_human_rights_global_aid'] .jc__hero-actions .jc-btn--primary { background: #b4540a; }
+:root[data-category='veterans_human_rights_global_aid'] .jc--hero { border-color: #b4540a; box-shadow: 0 0 0 1px #b4540a, 0 8px 24px color-mix(in srgb, #4f150b 16%, transparent); }

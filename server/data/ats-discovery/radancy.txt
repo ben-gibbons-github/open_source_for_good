@@ -1,0 +1,13 @@
+# Radancy (TalentBrew) career sites, read by RadancyAPI.ts: host|name. Large employers' own job sites whose robots.txt
+# disallows only /search-jobs/ and whose sitemap.xml lists every job page (JobPosting markup on each).
+# Checked 2026-10-10 by the agent: robots.txt, sitemap and a job page through scraperFetch; the job pages link no terms.
+# Not added: jobs.chipotle.com (its job pages link chipotle.com/terms-of-use: "solely for your personal, noncommercial
+# use; ... you will not copy or distribute any part of the Services in any medium without Chipotle's prior written
+# authorization"). careers.unitedhealthgroup.com applies through Taleo (uhg.taleo.net), whose search redirects here;
+# jobs.spectrum.com applies through careers-charter.icims.com, which robots.txt closes to all crawlers.
+careers.unitedhealthgroup.com|UnitedHealth Group
+jobs.spectrum.com|Charter Communications
+# Not added either (2026-10-10): www.commonspirit.careers (iCIMS reads the same jobs from careers-commonspirit's sitemap),
+# jobs.tenethealth.com (its terms page answers our crawler 403, so unread); Citi, Capital One, Mayo Clinic and Molina,
+# already read in full from Workday or Oracle; www.kaiserpermanentejobs.org (3.1k job pages; its terms allow the site's material
+# "solely for your personal, noncommercial use"), and kp.avature.net disallows every crawler.

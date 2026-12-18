@@ -1,0 +1,469 @@
+# Jobvite career sites (JobviteAPI.ts): slug or slug|name. Found in Common Crawl 2026-09-28; preview, internal and duplicate-language boards left out.
+firstcash-holdings-inc|FirstCash
+savers
+fprs|Footprint Solutions
+nuvance
+angelsofcare
+torrid
+vail-resorts
+ideapublicschools-english
+medvet
+bigbrandtire
+pathways
+jbs
+sumitomo-electric
+pilgrims
+martinmarietta
+evergreenhealth
+nutanix
+innio
+kaltire
+von
+pt-holdings
+gatewaycasinos
+cjlogisticsamerica
+ayrwellness
+vetpartners
+medspeed
+aspirepublicschools
+theimagroup
+daytonymca
+actionet
+rkmi
+zones|Zones
+dynacare
+parkland
+salsa
+blackbear
+resgroup
+monarchinvestment
+palomarhealth
+petparadiseresort
+tylertech
+gainescareers
+childserve
+weisiger
+ainsworth
+ovt
+lordco
+hoar
+trinity-pm
+ninjaone
+mothersmarket
+torrancememorialjobs
+securityfinance
+alverno-laboratories
+uniqloca
+double-negative-visual-effects
+willsgroup
+meltwater
+swifttrans
+enphase-energy
+kippnorcal
+laborie
+redalpha
+mattamyhomes
+pragmaticplay
+neogenomics
+pioneerhumanservices
+sikichcareers
+kitsapmentalhealth
+northbridgecompanies
+reedfamilycompanies
+iowaclinic
+visiongroup
+amba
+biomarin
+dashin
+amberstudiocareers
+edgeautonomy-careers
+longos
+avidbio
+primary-caresolutions
+webmd
+cascade
+hackbarthdelivery
+glidewelldental
+biofiredx
+oneco|Oneco
+ziffdavis
+baart-programs
+internetbrands
+weston
+gtangible-corporation
+nashvillegeneralhospital
+ciconix
+drillinginfo
+nbbj
+washingtonhospital
+deximaging
+parts-town
+altamiracorps
+gvwgroup
+mini-circuits
+leantechio
+gsisg
+power-integrations
+xceleratesolutions
+physician-careers-qhs
+visionist
+barracuda-networks-inc
+buckman|Buckman
+firstbank
+maplesandcalder
+skyservice
+mcn
+src-inc
+cristaministries
+ecc
+windsorcommunities
+amerisavecareers
+fingerpaint
+lhhcareers
+venterra
+goodwilldallas
+iboss
+tasekomines
+loandepot
+cyberbatinc
+demontrond
+center-for-elders-independence
+concordiawireless
+copahealth
+rightpoint
+abhs
+asus
+jacksonfamilywines
+sharpreesstealy
+egnyte
+cmimedia
+consumerscu
+dumas
+imagine-learning
+lincolnindustries
+ookla
+isoftstone
+jetlinx
+traffictech
+arc
+nybg
+odawacasinoresort
+phc
+progress
+thehavasgroup
+aarete
+caryloncareers
+ccu
+northwest-center
+funko
+pentabuildinggroup
+riverstone
+brinkshome
+optimas
+forescout
+hachette-book-group
+knight
+leopardo
+mahealthcare
+maynepharma
+newpig
+panynj
+ardelyx
+kd-factory-service
+torexgold
+attindas
+ccsfundraising
+incog
+yeoandyeo
+zoomcare
+absolute
+carfax
+clearviewfcu
+dwt
+excel
+legalzoom
+liferay
+myhrpartnerinc
+brahma
+laserfiche
+multivac
+turbocam
+vmdsystems
+absolutedental
+autocar
+gigamon
+leadventure
+macapartments
+nirvc
+provisur
+affinitypetcare
+coe22
+ness
+worldfirst
+compunetix
+cosettepharma
+dewolff-boberg-associates
+insighthousing
+notredame
+sequoialiving
+shiftdigital
+denova
+ipmcinc
+sitecore
+tivo|TiVo
+ventus-solutions
+castlemetals
+csmgroup
+vaniamgroup
+abt
+affcareers
+cronosgroup
+dominionenterprises|Dominion Enterprises
+healing-partners
+mercycorps
+morrisonkids
+pps
+sysnetgs
+veson
+ashcompanies
+epcor
+stelumar-advanced-manufacturing
+bigassfans
+marinecu
+paintnite
+travis-credit-union
+uplight
+arc-aspicio
+cmgfi
+dallaszoo
+evolus
+healthmapsolutions
+heitman
+kymanox
+mmgyglobal-careers
+pinnaclegroves
+premiertrailers-careers
+resolver
+saama
+safecu
+snainternational
+cheetah-ad-platform
+ezra
+matatransit
+nmbtc
+playground-games
+valorchristian
+barrymoreseniorliving
+evolvconsulting
+guidingeyes
+heifer
+liquid-robotics-inc
+ornge
+pagcareers
+trianz
+earthjustice
+newyork-public-radio
+reveal
+rushwood-senior-living
+splashin
+ago
+closets-by-design
+fcdallas
+invue
+methanexgeismar
+nyrr
+pointofrental
+starwoodcapitalgroup
+themergermarketgroup
+vitalia-active-adult-community-at-north-royalton
+wellingtonseniorliving
+braviumconsulting
+calnet
+dotdash
+medicushcs
+midwayusa
+nychdc
+sakura
+universityliving
+anthology
+aryaka
+ayla-networks
+benchmark
+civicplus
+patelgreene
+pulsepoint
+relatient
+tuuci
+valorcollegiate
+acepipe
+alivecor
+antfinancial
+autocar-parts-llc
+camsyscareers
+cpfd
+feedingamerica
+george-reed
+havas
+scfederal
+spiceworks
+accounting-department
+aculocity
+ajmn
+bowl
+consumer-tech
+eis
+goodwaygroup
+insulectro
+jobs-gigait
+kymetacorp
+marelli
+mavenlink
+probablymonsters
+rsi
+spyglass-corporate-services
+sutrobio
+teameip
+vinlux
+acpm|CMPA
+addendacapital-fr|Addenda Capital
+arrowseniorlivingohio|Arrow Senior Living
+ascentresources
+ashoka
+bmacareers
+exabeam
+helsinntherapeuticsus
+inogen
+kaip
+mallardpointseniorliving
+meridianit
+riskspan
+vitalsource
+windward
+alger
+arrowseniorliving|Arrow Senior Living
+everyday-health-consumer
+everyday-health-professional
+gs1us
+inrix
+oakwood-systems-group-inc
+parkwayseniorliving
+spartan
+spok
+triton-digital
+voices
+waldenplaceseniorliving
+addendacapital
+amerigocareers
+arcusbiosciencescareers
+arrow-rental-and-supply
+aurobindousa
+azoffmusiccompany
+bai
+brg
+capcomusa
+cityscapeschools
+crownworlddental|Crown World Dental
+tribalco
+vipre-security-group
+ziff-davis-shopping
+auraseniorliving
+bradleyconcrete
+co-careers
+crossroadsanimalhospital
+curtiscreek
+hylant
+ign
+lvddslab
+pureindustrial
+quantum-health
+record360
+schneidergeospatial
+sermo
+studiographene-careers
+winplususa
+
+# Added 2026-09-28: boards from Common Crawl and from UK charities' own websites (Charity Commission register, OGL), each read through the scraper's endpoint and checked for noindex, Content-Signal and the employer's terms first; internal and preview boards left out.
+act-on-software|Act-On Software
+adeptgroup|Adept Group
+apcera|Apcera
+barcodesinc|Levata
+boulevardseniorliving|The Boulevard Senior Living
+buckman-por|Buckman
+cmpa|CMPA/ACPM
+copehealthcareconsulting|COPE Health Solutions
+cpg|Church Pension Group
+dealerspike|Dealer Spike
+deepsouthind|Deep South Industrial Services
+dynacare-fr|Dynacare
+groups360|Groups360
+hollidayfarmsseniorliving|Holliday Farms Senior Living
+hti|Hinton Transportation Investments
+inl|International Iberian Nanotechnology Laboratory
+innio-de|INNIO
+iqgroup|IQ Group Australia
+itechag|iTech AG
+lhhcareers-fr|LHH
+renovateamerica|Renovate America
+revenuemanage|Revenue Management Solutions
+robinsonpipecleaning|Robinson Pipe Cleaning
+samtec|Samtec, Inc
+skyservice-english|Skyservice Business Aviation
+spectrum-science-communications|Spectrum Science
+thegardensatarkanshire|The Gardens at Arkanshire
+theopusgroup|The Opus Group
+usana|USANA Health Sciences
+viking-cloud|VikingCloud
+vistahigherlearning-careers|Vista Higher Learning
+windward-consulting|Windward Consulting
+xlconstruction|XL Construction Corp.
+xperi|Xperi (TiVo)
+ziff-davis|Ziff Davis
+
+# Added 2026-09-28: boards first held back because their landing or search page says noindex; their job pages don't (the page checks read each job page). Terms were checked first.
+agscareer|AGS
+attindas-de|Attindas Hygiene Partners
+attindas-se|Attindas Hygiene Partners
+attindas-sp|Attindas Hygiene Partners
+blackboard|Blackboard
+buckman-fr|Buckman
+logrhythm|Exabeam
+provisur-de|Provisur Technologies
+provisur-fr|Provisur Technologies
+pureindustrial-fr|Pure Industrial
+thepashagroup|The Pasha Group
+visiongroup-fr|Vision Group
+
+# From IRS Form 990 open data (US nonprofits with 100+ staff in health, education, social and community services, disability, veterans and environment), 2026-09-28: each board checked through its scraper's endpoint and preflighted. Names are the platform's own, or checked by hand against the platform (a nonprofit's site sometimes links another organisation's jobs); student, staff-only and test boards left out.
+lifenethealth
+pih
+
+# From B Corp/EU register, IRS nonprofits, listed companies and colleges, 2026-09-28: each board checked and preflighted; names from the platform or checked (Oracle sites, ADP settings, Lever/Ashby/Greenhouse boards).
+cushingterrell|Cushing Terrell
+nuscale-power|NuScale
+nrchealth|National Research Corporation
+
+# Wikidata businesses with 2+ Wikipedia links and a website (CC0)
+fcr|First Capital REIT
+
+# Wikidata public companies, companies and enterprises with a website (CC0), part 1
+ip-infusion|IP Infusion
+
+# Research organisations from the Research Organization Registry (CC0), tier C
+buckman-chi|Buckman Laboratories
+buckman-sp|Buckman Laboratories
+shutterfly|Shutterfly
+
+# Wikidata businesses with a website (CC0), part 5
+genpactexperience|Rightpoint
+
+# Nonprofits with 10+ staff from IRS Form 990 filings (not in impact categories)
+baymark|BayMark Health Services
+
+# Nonprofits with 10+ staff from IRS Form 990 filings (not in impact categories), part 2
+hunterdouglas|Hunter Douglas
+
+# (2026-09-29) small US nonprofits from IRS 990 e-file data (chunk 3 of 3)
+rideuta|Utah Transit Authority
+
+# From open seed lists (Wikidata hospitals, NGOs and organisations; IRS Form 990 websites) not scanned before, 2026-10-02: links on each organisation's own site, validated through the scraper endpoint and preflighted (noindex, Content-Signal, employer terms).
+ncarb|National Council of Architectural Registration Boards

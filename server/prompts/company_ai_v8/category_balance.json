@@ -1,0 +1,347 @@
+{"weightsVersion": "1.9.0", 
+ "about": "The category balance (python/category_balance.py; ScoreLayer.CategoryBalance): Impact points per organisation type of the impact categories, and per category for the impact businesses its purpose rules let in, the same for every employer of it; never below 0 in Climate.",
+ "pipelineVersion": "9.129.0",
+ "target": 65.91,
+ "k": 10.0,
+ "n": 12726,
+ "onTop": {
+  "fields": [
+   "early_stage_climate_technology"
+  ],
+  "sources": [
+   "climate step 9.104.0"
+  ]
+ },
+ "neverLower": [
+  "Climate, Energy & Animal Welfare"
+ ],
+ "types": {
+  "childcare_or_early_education": {
+   "points": 1.08,
+   "n": 206,
+   "median": 64.78,
+   "categories": [
+    "Education, Skills & Opportunity"
+   ]
+  },
+  "childrens_hospital": {
+   "points": -4.3,
+   "n": 83,
+   "median": 70.73,
+   "categories": [
+    "Health, MedTech & Mental Care"
+   ]
+  },
+  "climate_or_clean_energy": {
+   "points": 0.0,
+   "n": 207,
+   "median": 76.96,
+   "categories": [
+    "Climate, Energy & Animal Welfare"
+   ]
+  },
+  "community_finance": {
+   "points": 1.33,
+   "n": 8,
+   "median": 62.91,
+   "categories": [
+    "Impact Finance & Economic Inclusion"
+   ]
+  },
+  "community_health_or_clinic": {
+   "points": -3.45,
+   "n": 891,
+   "median": 69.4,
+   "categories": [
+    "Health, MedTech & Mental Care"
+   ]
+  },
+  "conservation_or_animal_welfare": {
+   "points": 0.0,
+   "n": 204,
+   "median": 74.81,
+   "categories": [
+    "Climate, Energy & Animal Welfare"
+   ]
+  },
+  "education_services": {
+   "points": 6.61,
+   "n": 116,
+   "median": 58.73,
+   "categories": [
+    "Education, Skills & Opportunity"
+   ]
+  },
+  "emergency_medical_or_rescue_services": {
+   "points": -3.75,
+   "n": 44,
+   "median": 70.51,
+   "categories": [
+    "Health, MedTech & Mental Care"
+   ]
+  },
+  "fundraising_or_giving_platform": {
+   "points": 2.03,
+   "n": 24,
+   "median": 63.03,
+   "categories": [
+    "Impact Finance & Economic Inclusion"
+   ]
+  },
+  "government_or_public_agency": {
+   "points": 0.05,
+   "n": 1361,
+   "median": 65.86,
+   "categories": [
+    "Social Safety, Housing & Community"
+   ]
+  },
+  "health_tech_or_services": {
+   "points": 3.09,
+   "n": 198,
+   "median": 62.66,
+   "categories": [
+    "Health, MedTech & Mental Care"
+   ]
+  },
+  "home_or_disability_care": {
+   "points": 5.21,
+   "n": 782,
+   "median": 60.63,
+   "categories": [
+    "Disability & Accessibility",
+    "Health, MedTech & Mental Care"
+   ]
+  },
+  "hospital_or_health_system": {
+   "points": 1.61,
+   "n": 1626,
+   "median": 64.29,
+   "categories": [
+    "Health, MedTech & Mental Care"
+   ]
+  },
+  "human_services_nonprofit": {
+   "points": -4.91,
+   "n": 2093,
+   "median": 70.84,
+   "categories": [
+    "Social Safety, Housing & Community"
+   ]
+  },
+  "international_aid_or_human_rights": {
+   "points": -13.26,
+   "n": 210,
+   "median": 79.8,
+   "categories": [
+    "Veterans, Human Rights & Global Aid"
+   ]
+  },
+  "medical_devices": {
+   "points": -1.37,
+   "n": 59,
+   "median": 67.51,
+   "categories": [
+    "Health, MedTech & Mental Care"
+   ]
+  },
+  "mental_health_services": {
+   "points": 1.19,
+   "n": 769,
+   "median": 64.7,
+   "categories": [
+    "Health, MedTech & Mental Care"
+   ]
+  },
+  "museum_library_or_heritage": {
+   "points": 3.21,
+   "n": 95,
+   "median": 62.36,
+   "categories": [
+    "Education, Skills & Opportunity"
+   ]
+  },
+  "pharma_or_biotech": {
+   "points": -5.12,
+   "n": 58,
+   "median": 71.91,
+   "categories": [
+    "Health, MedTech & Mental Care"
+   ]
+  },
+  "research_institute": {
+   "points": -1.54,
+   "n": 210,
+   "median": 67.52,
+   "categories": [
+    "Education, Skills & Opportunity"
+   ]
+  },
+  "school_or_district": {
+   "points": 1.43,
+   "n": 1584,
+   "median": 64.47,
+   "categories": [
+    "Education, Skills & Opportunity"
+   ]
+  },
+  "senior_or_long_term_care": {
+   "points": 2.78,
+   "n": 481,
+   "median": 63.07,
+   "categories": [
+    "Health, MedTech & Mental Care"
+   ]
+  },
+  "university_or_college": {
+   "points": 4.17,
+   "n": 1212,
+   "median": 61.71,
+   "categories": [
+    "Education, Skills & Opportunity"
+   ]
+  }
+ },
+ "purposeRules": [
+  {
+   "type": "manufacturing_or_industrial",
+   "field": "clean_or_health_kind",
+   "levels": [
+    "health_or_life_science"
+   ],
+   "category": "Health, MedTech & Mental Care"
+  },
+  {
+   "type": "manufacturing_or_industrial",
+   "field": "clean_or_health_kind",
+   "levels": [
+    "clean_energy_or_efficiency"
+   ],
+   "category": "Climate, Energy & Animal Welfare"
+  },
+  {
+   "type": "manufacturing_or_industrial",
+   "field": "manufacturing_product_line",
+   "levels": [
+    "efficiency_or_electrification",
+    "recycled_or_circular_materials"
+   ],
+   "category": "Climate, Energy & Animal Welfare"
+  },
+  {
+   "type": "manufacturing_or_industrial",
+   "field": "clean_or_health_kind",
+   "levels": [
+    "safety"
+   ],
+   "category": null
+  },
+  {
+   "type": "manufacturing_or_industrial",
+   "field": "purpose_manufacturing_or_industrial",
+   "levels": [
+    "clean_or_health_products"
+   ],
+   "category": "Climate, Energy & Animal Welfare"
+  },
+  {
+   "type": "utility",
+   "field": "purpose_utility",
+   "levels": [
+    "water_or_public_power"
+   ],
+   "category": "Climate, Energy & Animal Welfare",
+   "climate": "required"
+  },
+  {
+   "type": "software_or_internet",
+   "field": "product_purpose",
+   "levels": [
+    "serves_public_good",
+    "saves_lives_or_prevents_grave_harm"
+   ],
+   "category": "Tech, AI & Media for good"
+  },
+  {
+   "type": "media_or_entertainment",
+   "field": "purpose_media_or_entertainment",
+   "levels": [
+    "news_or_public_interest"
+   ],
+   "category": "Tech, AI & Media for good"
+  },
+  {
+   "type": "construction_or_real_estate",
+   "field": "purpose_construction_or_real_estate",
+   "levels": [
+    "green_affordable_or_public"
+   ],
+   "category": "Social Safety, Housing & Community",
+   "climate": "moves"
+  },
+  {
+   "type": "health_insurer_or_benefits",
+   "field": "purpose_health_insurer_or_benefits",
+   "levels": [
+    "public_programme_or_nonprofit_plan"
+   ],
+   "category": "Health, MedTech & Mental Care"
+  }
+ ],
+ "purposeCategories": {
+  "Climate, Energy & Animal Welfare": {
+   "points": 2.91,
+   "n": 78,
+   "median": 62.63
+  },
+  "Health, MedTech & Mental Care": {
+   "points": 6.37,
+   "n": 32,
+   "median": 57.55
+  },
+  "Social Safety, Housing & Community": {
+   "points": 2.88,
+   "n": 16,
+   "median": 61.23
+  },
+  "Tech, AI & Media for good": {
+   "points": -1.93,
+   "n": 79,
+   "median": 68.08
+  }
+ },
+ "expected": {
+  "Climate, Energy & Animal Welfare": {
+   "n": 489,
+   "median": 75.21
+  },
+  "Disability & Accessibility": {
+   "n": 782,
+   "median": 65.84
+  },
+  "Education, Skills & Opportunity": {
+   "n": 3423,
+   "median": 65.87
+  },
+  "Health, MedTech & Mental Care": {
+   "n": 5023,
+   "median": 65.92
+  },
+  "Impact Finance & Economic Inclusion": {
+   "n": 32,
+   "median": 64.49
+  },
+  "Social Safety, Housing & Community": {
+   "n": 3470,
+   "median": 65.91
+  },
+  "Tech, AI & Media for good": {
+   "n": 79,
+   "median": 66.15
+  },
+  "Veterans, Human Rights & Global Aid": {
+   "n": 210,
+   "median": 66.54
+  }
+ }
+}

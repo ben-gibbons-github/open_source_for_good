@@ -1,0 +1,638 @@
+# Homerun career sites ({slug}.homerun.co; Dutch and Belgian employers): slug|Name. Each site's Atom job feed
+# (feed.homerun.co/{slug}) is read. Slugs from Common Crawl's host graph (Jul-Sep 2026; see the weekly file's open question
+# about data.commoncrawl.org), each feed read through our crawler on 2026-10-10 and kept when it listed jobs (620 of 1,047;
+# 2,787 jobs). Names from each feed's title, wrappers such as "Werken bij" and "Vacatures" removed; Vacature Via left out.
+013-poppodium|013 Poppodium
+10uur|10uur
+2manydots|2manydots
+51north|51north
+a-insights|Valona Intelligence
+academievandestad|Academie van de Stad
+acato|Acato
+ace|ACE
+adam-six-senses|BOB A'DAM Six Senses
+adamtoren|A'DAM Six Senses
+adapta|Adapta
+afix|Afix
+agencyleroy|Agency Leroy
+agency|High Air
+agradi|Agradi
+ahamvastgoed|AHAM Vastgoed
+ahsf|Abdul Hameed Shoman Foundation
+aiqos|AIQOS
+airtrade-holland-bv|Airtrade Holland B.V.
+alfred|Alfred
+alisqi|AlisQI
+alius|Alius
+amare|Amare
+amsterdamboats|Amsterdam Boats
+anna-nina|Anna + Nina
+annonu|AnnoNu
+answrd|ANSWRD
+apc|Woolsocks
+applicaagency|Applica
+appsignal|AppSignal
+ara|ARA Groep B.V.
+argonandconetherlands|Argon & Co Netherlands
+artis|ARTIS
+ask-phill|Ask Phill
+assist-digital|Assist Digital Netherlands
+atender4|Atender
+athenaschool|Athena
+autokan|Autokan
+avy|Avy
+awake|(A)WAKE
+baas-amsterdam|OONA/BAAS
+bakker-en-bosch-hr-diensten|Bakker & Bosch HR Diensten
+bali-estate-group|Bali Estate Group
+bambelo1|Bambelo
+barkas|Barkas
+bbeng|BBENG
+beerwulf|Beerwulf
+beerze-bulten|Beerze Bulten
+belsimpel|Belsimpel
+bencomgroup|Bencom Group
+benthem-crouwel-architects|Benthem Crouwel Architects
+bielkeyang|Bielke&Yang
+bigbrands|BigBrands - Part of Holmris B8
+billy-grace|Billy Grace
+bitonic|Bitonic
+bizzcon|BizzCon
+blendincom|Blendin.com
+blokes-it|BLOKES IT
+blonk-consultants|Mérieux NutriSciences / Blonk
+blue-sky-roofing|Blue Sky Roofing
+bluegem-bv|BlueGem B.V.
+boat-bike-tours|Boat Bike Tours
+boerschappen|Boerschappen
+boijmans|Museum Boijmans Van Beuningen
+boldking|Boldking
+bom-holding-bv|Brabantse Ontwikkelings Maatschappij
+bonana|BONANA
+boosterseo|Booster SEO
+bossard-bv|Bossard Nederland BV
+bottega52|Bottega52
+boxr|BOXR
+brain-research-center|Progress Clinical Research
+brammibals-donuts-gmbh|Brammibal's Donuts
+brandpotential|Brand Potential
+bravilor|Bravilor Bonamat
+breeze|Breeze
+brisker-group|Brisker Group
+bsn|The British School in the Netherlands
+bsteuern-gmbh|bsteuern GmbH
+btrust|Btrust
+buck|BUCK
+buutvrij-for-life|Buutvrij for life
+cadmes|Cadmes
+camping-zeeburg|Camping Zeeburg
+camping|Camping TV
+capital-c-amsterdam|Capital C Amsterdam
+celest|Celest
+certegroep|Certe Groep
+chordify|Chordify
+chun-cafe|Chun Café
+cityhub|CityHub
+civilla|Civilla
+clave|Clave
+clearbio|Clear.bio
+cleverfranke|CLEVER°FRANKE
+cleverland|Cleverland
+cocoroco|Cocoroco.com
+code24|CODE24 BV
+conferencecompass|Conference Compass
+craftworks|Craftworks
+crocodile-agency|Crocodile Agency
+crowdtech|Crowdtech
+curacao|Blue Bay Curaçao Golf & Beach Resort
+cutr|Cutr
+cyberfusion|Cyberfusion
+dataprovider-com|Dataprovider.com
+datatribes|Data Tribes Inc.
+daymakers|Daymakers
+dcd-technology|DCD Technology
+de-facultatieve|de Facultatieve
+de-haardstee|De Haardstee
+de-internet-jongens|DIJ - Dedicated Digital Development Teams
+de-nieuwe-norm|De Nieuwe Norm
+de-tulp|De Tulp
+decorrespondent|De Correspondent
+deftpower|Deftpower
+dekoffiejongens|De Koffiejongens
+delft-metal|Delft Metal
+denham|DENHAM the Jeanmaker
+dentsucreative|Dentsu Creative Amsterdam
+deponti-bv|Deponti
+desch-plantpak|Desch
+designfiles|DesignFiles
+digidentity|Digidentity
+digital-growth-agency|Digital Growth Agency
+digital-natives|Digital Natives
+dignio|Dignio
+disc-boulevard|DISC Boulevard
+ditt-officemakers|Ditt Officemakers
+ditto|Ditto
+diversion|Diversion
+docfield|Docfield
+domeynmilieuadviesgroep|MILON-Milab-De Roever
+dons-opvang|DONS Opvang
+dopper|Dopper
+dorstenlesser|Dorst & Lesser
+dotcontrol|DotControl
+douglas-cosmetics-belgium|Douglas BE
+douglas|Douglas NL
+douwe-egberts-cafe-groningen|Douwe Egberts Cafés
+dpw|DPW
+drippys|DRIPPY'S
+duckwise|Duckwise
+duijvestijn-tomaten|Duijvestijn Tomaten
+duke-of-tokyo|Duke of Tokyo
+duo-penotti|Duo Penotti
+dutchband|Dutchband BV
+dutchdigital|Dutch Digital Design
+effectgroep|effectgroep*
+elia|ELIA
+enlimit-group|EnLimit Group
+ennovate|Ennovate
+enrise|Enrise
+enshore-bv|Enshore B.V.
+enviu|Enviu
+epnl|TTEP
+epp-ggz|epp GGZ
+equalture1|Equalture
+esperantoxl|EsperantoXL
+essense|Essense
+etpa|Etpa
+eurekon|Eurékon
+euro-mit-staal|Euro Mit Staal
+eusebius|Stichting Eusebius Arnhem
+everox|everox
+everyman-health|Everyman Health
+evos|Evos
+excellent-finance|Excellent Finance
+fabrique|Fabrique
+fabriq|fabriq
+fairy-inc|Fairy Inc
+fashion-for-good|Fashion for Good
+fatboy|Fatboy the original
+felixx|Felixx Landscape Architects & Planners
+fers|Fers
+figopet|Figo
+finnerz|Finnerz
+finstitute|F.INSTITUTE
+firm24|Firm24
+flatland|Maak impact met Flatland
+fleur-de-lies-bv|Fleur de Lies BV
+flitsmeister|Flitsmeister
+florensis|Florensis
+follow-the-money|Follow the Money
+fonds-voor-cultuurparticipatie|Fonds voor Cultuurparticipatie
+foodcase-international|Foodcase International
+for-you-agency|For You Agency
+forcit|Forcit tribe
+forpeople|forpeople
+frame-offices|Frame Offices BV
+frankenergie|Frank Energie
+frascati|Frascati
+freekids|Freekids Kinderopvang
+freshheads|Freshheads
+fronteer|Fronteer
+full-force-digital-bv|Full Force Digital
+future-house-music|Future House Music B.V.
+future-leaders-global1|Future Leaders Global
+fxagency|Daymakers
+g2k|G2K
+gammabenelux|Gamma Communications
+gangnamchicken|Gangnam Chicken
+gbi-van-dijk-bouw-en-techniek|GBI van Dijk Bouw en Techniek
+gearbox-innovations|Gearbox
+gehl|Gehl
+gendx|GenDx
+ghost|Ghost
+giant-ant|Giant Ant
+goed-geschud|Goed geschud
+gogla|GOGLA
+good-tape|Good Tape
+gradium|Gradium
+grasveld-techniek-bv|Grasveld Techniek BV
+great-yellow|Great Yellow
+greenpeace|Greenpeace Nederland
+grey-men|Grey Men
+groeienbijyonego|Yonego
+ground-truth-solutions|Ground Truth Solutions
+gynzy|Gynzy
+h2l-robotics|H2L Robotics
+hadrian|Hadrian
+hans-boodt-mannequins|Hans Boodt Mannequins
+harborn|Harborn Digital
+havas-media|Havas Media
+hedsor-house|Hedsor House
+hemmink|Hanzestrohm
+het-abc-company|Het ABC
+het-marketinglab|Het Marketing Lab B.V.
+het-pr-bureau|HPB
+het-scheepvaartmuseum|Het Scheepvaartmuseum
+highberg|Highberg
+home|Home
+hoppinger|Hoppinger
+hotel-arena|Hotel Arena
+hotel-casa-amsterdam1|Hotel Casa Amsterdam
+hoteliers|Smarthotel
+houseoftickets|House of Tickets
+hrm101|HLB WVDB SALARIS- EN HRM ADVIES BV
+huispedia|Work at Huispedia.
+humanoids|Humanoids
+human|HUMAN
+hurennl|Huren.nl
+hush-hush|HUSH HUSH
+hybridheroes|Hybrid Heroes
+ibood|iBOOD
+idfa1|IDFA
+il-biosystems-benelux-bv|I&L Biosystems
+imagi|imagi Education, Inc.
+in-lite-design-bv|in-lite Design B.V.
+indiebi|IndieBI
+infi|Infi
+influentials|Influentials
+innonic|Shoprenter.hu Kft.
+innovactory|Gaiyo
+innovationquarter|InnovationQuarter
+international-justice-mission|International Justice Mission
+intire1|Intire
+intire|Intire
+involve|involve
+iolla|IOLLA
+ita|Internationaal Theater Amsterdam
+its-nice-that-graduates-2018|BOB It's Nice That
+ja-rebranding-agency|Bunch - Creative boutique agency
+jan-zandbergen-group|Jan Zandbergen Group
+jans-huisartsen|Jans Huisartsen
+job-post-templates|Job post templates
+jobs-kickstartai|KickstartAI
+jobs-valsplat|Valsplat
+jongehonden|Jonge Honden
+kaliber|Kaliber Interactive
+katanox|Katanox
+keerdiabetes2om|Keer Diabetes2 Om
+keesdeboekhouder|Kees de Boekhouder
+kiesvoorklasse|Stichting Klasse / Openbaar onderwijs
+kinder-donations-jobs|Kinder
+kinderopvang-de-geheime-tuin|Kinderopvang De Geheime Tuin
+kinderopvang-zien|Kinderopvang Zien B.V.
+kleinalkmaar|Klein Alkmaar
+klemko|Klemko Techniek B.V.
+kneppelhout|Kneppelhout
+knltb|KNLTB
+knrb|Koninklijke Nederlandse Roeibond (KNRB)
+knwu|Koninklijke Nederlandsche Wielren Unie
+kollektfm|kollekt.fm
+kometen-brood|Kometen Brood
+komori|Komori International (Europe)
+koos|Koos
+kro-ncrv|KRO-NCRV
+kubix-media|Kubix Media
+kunstmuseum|Kunstmuseum Den Haag
+kyutai|Kyutai
+labd|Lab Digital
+lagro|La Gro
+landgoed-heerlijkheid-marienwaerdt|Landgoed Heerlijkheid Mariënwaerdt
+learnbeat|Learnbeat
+leerdamcrisalglass|Leerdam Crisal Glass
+lenderspender|Lender & Spender
+leramatcha|LERA Matcha
+levisburgersjobs|Levi's Burgers
+libbey|Leerdam Crisal Glass
+lightyear|Lightyear
+linc-naar-zorg|Linc naar Zorg
+loods-51|Loods 5
+loop-biotech|Loop Biotech
+lotech|LO:TECH
+ludus|Ludus
+lyceo|Lyceo
+m3consultancy|Argon & Co Netherlands
+maandag|Maandag
+machinesight|MachineSight
+magic-story|Magic Story
+mandogroup|Mando Group
+mcs-jobs|MCS Rental Software Ltd
+mecanoo|Mecanoo
+media-group|AndAgencyAmsterdam
+meili|Meili
+melkweg|Melkweg
+mercurius-college|Mercurius College
+mergerocks|Merge Rocks
+methylium|Methylium
+microsure|Microsure
+mikuta|Mikuta Fashion GmbH
+milestonechurch|Milestone Church
+milieudefensie|Milieudefensie
+minddistrict|Minddistrict
+mizuno-emea|Mizuno Corporation EMEA
+mkcmoto|MKC Moto
+mla|MLA+
+moderna|Moderna - part of Elis
+momentum|Momentum
+moneybird|Moneybird
+moneymonk|MoneyMonk
+monoz|Monoz
+monterosa|Monterosa
+mosameat|Mosa Meat
+mozaik|Mozaik
+mulier-instituut|Mulier Instituut
+munro|Munro Tailoring
+museum-voorlinden|Voorlinden
+myne-circular-metals-bv|Myne Circular Metals B.V.
+nasec-bv|Nasec B.V.
+naturehouse|Natuurhuisje
+nederlands-filmfestival|Nederlands Film Festival
+neople|Neople
+netherlands-escience-center1|Netherlands eScience Center
+netvlies|Netvlies
+newett-homes|Newett Homes
+niek-roos|Niek Roos
+nissewijs|Nissewijs
+njr|NJR
+nlmtd|nlmtd
+no-waste-army|No Waste Army
+nocnsf|NOC*NSF
+nodots-bv|no.dots B.V.
+noise|NOISE
+nomod|Nomod
+nonspace|Nonspace
+nonstopdogwear|Non-stop dogwear AS
+nopalm-ingredients|NoPalm Ingredients
+nordkapp|Nordkapp
+nos|NOS
+nxt-museum-bv|Nxt Museum B.V.
+oaklins|Oaklins
+oficina|Oficina
+oliezo|Olie&zo
+olifantmedia|Olifant Media
+onadailybasis|ON A DAILY BASIS (ODB)
+online-department|Online Department
+ooada|Openbaar Onderwijs aan de Amstel
+oonabaasagency|OONA/BAAS
+oonabaas|OONA/BAAS
+openred|OPENRED
+opnaarnul|Op Naar Nul B.V.
+opposuits|Oppo Merchandise Group
+opswerks|OpsWerks
+orderchamp|Orderchamp
+oscar-circulair|Oscar Circulair
+oss-ventures|OSS Ventures
+outsmart-recruitment|OutSmart
+oyster-heaven|Oyster Heaven
+paagman|Paagman
+paard|PAARD
+pasreform|Pas Reform
+pathan|Pathan
+pay-for-people|Pay for People
+pcbo-amersfoort|PCBO Amersfoort
+peaks|Peaks
+physee|PHYSEE
+piekfijn|Piekfijn
+pixelpillow|Pixelpillow
+plango-rijschoolsoftware|PlanGo rijschoolsoftware
+planners|Proud to be a planner
+playadoptme|Uplift Games
+plein|Plein.nl
+plieger|Plieger Groep
+pop-vriend-seeds|KWS Vegetables
+powerhouse-company|Powerhouse Company
+premium-inc|Premium inc.
+preston-palace|Preston Palace
+printdeal|Drukwerkdeal
+programa|Programa
+prometeus|Prometeus
+propely|Propely Technologies AS
+proud-nerds-bv|Proud Nerds BV
+prowarehouse|Pro Warehouse
+prowise|Prowise B.V.
+public-cinema|Public Cinema
+punchthrough|Punch Through Design LLC
+pxr|PXR Media
+pzem|EP NL
+q-data-solutions|Q Data Solutions
+q42|Q42 / A happy place for nerds
+qarry|Qarry
+quanza|Quanza
+quby|Quby
+quin|Quin
+ray-care|Ray Care BV
+ready-for-change|Ready for Change
+recreatiepark-terspegelt|Recreatiepark TerSpegelt
+red-online-marketing|Red Online Marketing
+reefy|Reefy
+rehoboth|Rehoboth Onderwijs  en zorg
+rent-company|The Rent Company
+resn|Resn
+rijnboutt|Rijnboutt
+rijnmond-dokters|Rijnmond Dokters
+rivoir-capital|Rivoir Capital
+rivo|Rivo
+rna|R.N.A
+rob-peetoom-management-bv|Rob Peetoom
+robim-technologies-inc|RoBIM Technologies Inc.
+rom-utrecht-region|ROM Utrecht Region
+rominwest|ROM InWest BV
+root-sustainability|root-sustainability
+root3|Root3
+rox|ROX Digital Agency
+royal-dahlman|Royal Dahlman
+rsc-bv|Kragten
+rutgers|Rutgers
+saintjean|SAINT-JEAN
+salmari|Salmari
+saoirse-domestic-violence-service|Saoirse Domestic Violence Service
+sapph|Sapph
+satelligence|Satelligence
+saul|SAUL
+savills|Savills
+schavemaker-logistics-transport|Schavemaker Logistics & Transport
+scisure|SciSure
+scooperz|Scooperz
+seepje|Seepje
+sense-company|Sense Company
+sentoo|Sentoo
+sharkgamingsystems|Shark Gaming Systems A/S
+shg-groep|SHG Groep
+shoprenter|Shoprenter Kft.
+sibipro|Sibi
+sijthoff-media1|Sijthoff
+sitedish|Sitedish
+sizzer-amsterdam|Sizzer
+skill-nation|Skill Nation
+sloepdelen|Sloepdelen BV
+smg|Store Management Group
+socialreblz|SocialReblz
+softcery|Softcery
+solliciteren-sportief-besteed-groep|Sportief Besteed Groep
+solvedex|Solvedex
+solvimon|Solvimon
+somention|Somention - The fan creating social agency
+sos-kinderdorpen|SOS Kinderdorpen
+spl|Persoonlijk. Veilig. SPL
+spoony|Spoony
+sportbedrijfrotterdam|Sportbedrijf Rotterdam
+sportvibes|SportVibes
+stager|Stager
+standard-fasel|Standard Fasel
+state-of-tomorrow|State of Tomorrow
+stekz|Stekz
+ster|Ster reclame
+steward1|Steward
+stichting-doen|Stichting DOEN
+stichting-nob1|Stichting NOB
+stichting-paradiso-amsterdam|Stichting Paradiso Amsterdam
+stitch-3d|Stitch
+stone-projects|Stone Projects
+strategiq|StrategiQ
+stroom-mediacommunicatie|Mediabureau STROOM
+stubbe-logistiek|Stubbe Logistiek
+studio-henk|Studio HENK
+stwt|STWT
+suitit|SuitIT
+sumedia|Sumedia
+sustainer|Sustainer
+svco|SV.CO
+sweav|sweav
+swis|SWIS
+syntilio|Syntilio b.v.
+systek|Systek
+tag-beheer-bv|T.A.G. BEHEER B.V.
+take-take-take|Take Take Take
+takkenkamp-groep|Takkenkamp Groep
+talent-primair|Talent Primair
+taqa|TAQA
+tcc-the-computer-company|TCC smart IT solutions
+team-netherlands|TEAM Nederland
+techleap|Techleap.nl - Join the team
+tencaterealestate|Ten Cate Vastgoedbeheer
+tentoo|Tentoo
+terra-economics-analytics-lab|Teal India
+that-work-s|That Work-S
+the-anthony|The Anthony
+the-furniture-practice|The Furniture Practice
+the-maker-store|The Maker Store
+the-terrace|The Terrace
+the-wheel|The Wheel
+theater-bellevue|Theater Bellevue
+thecoffeeshops|The Coffeeshops
+thecosmos|Cosmos
+theek5|Theek 5
+theeydenberg|THE EYDEN BERG
+thefactore|theFactor.e
+thefullybookers|The Fully Bookers
+thephonelab|ThePhoneLab
+thermaflex|Thermaflex
+thingsilikethingsilove|Things I Like Things I Love
+thoughtly|Thoughtly
+tigevents|TIG Sports & Events
+tigsports|TIG Sports & Events
+tinker-imagineers-bv|Tinker imagineers
+tiqets|Tiqets
+tomorrowmen|Tomorrowmen
+tool|To Øl
+top-notch-noahs-ark|Top Notch / Noah's Ark
+totaldesign|Total Design
+totalmayhemgames|Total Mayhem Games
+toyotavanekris|Van Ekris
+track-record|Track Record
+trait|Trait
+transitiepartners|TransitiePartners
+travis-road-services2|TRAVIS Road Services
+treehouse|TreeHouse
+tres-internet|TRES internet
+trifork|Trifork
+trippernl|Tripper.nl
+trompenburg|Trompenburg Tuinen en Arboretum
+trustoo|Trustoo
+try|TRY
+ttep|TTEP
+tworby|Tworby
+universalmusic|Universal International Music B.V.
+unseenstudio|Unseen Studio
+upperbloom|Upperbloom
+upscopecom|Upscope
+userintelligence|User Intelligence
+usmedia|usmedia
+ustwo-games|ustwo games
+uvnl|Universiteit van Nederland
+vadobag-europe|Vadobag Europe B.V.
+vakantiediscounter|dé VakantieDiscounter
+valonaintelligence|Valona Intelligence
+van-aetsveld|Lagant Verander- en Projectmanagement B.V.
+van-der-ende-group|Van der Ende Group
+van-der-spek|Van der Spek
+vandejong-creative-agency|Vandejong Creative Agency
+vanmokum|VANMOKUM
+varo|VAROPreem
+vartion|Vartion
+vc4africa|VC4A
+veiligheidnl|VeiligheidNL
+verandertgewoon|Verandert Gewoon.
+verify|Verify
+verveagency|Verve
+viisi|Viisi
+vilosa|Vilosa
+vinteum|Vinteum
+visoid|Visoid
+vitaal-zorggroep|Vitaal Zorggroep
+vng-international|VNG International
+voja|Voja
+volkshotel|Volkshotel
+volta-energy|Volta Energy
+voxdale|Voxdale
+voyssa|Voys Telecom SA (Pty) Ltd
+voys|Voys
+vvd|VVD
+waag|Waag Futurelab
+waaltje|Bar & Kitchen 't Waaltje
+wauw-digital-marketing|WAUW Creative Digital Agency
+we-enable|We Enable
+we-say-so|We Say So
+wearejh|JH
+wearesubvisual|Subvisual
+webs|Webs
+wenneker-amsterdam|Wenneker Amsterdam
+werken-bij-acrisure|Acrisure Netherlands
+werken-bij|That Work-S
+werkenbijanker|Anker Insurance Company
+werkenbijbosveld|Bosveld Incasso en Gerechtsdeurwaarders
+werkenbijcandidgroup|Candid
+werkenbijcode|Code, part of Domaine
+werkenbijonb|ONB Bezorgdienst
+werkenbijpantar|Pantar
+werkenbijprobo|Probo
+west-tech-shipping|West Tech Shipping
+winchdesign|Winch Design
+winkelstraatnl|Winkelstraat.nl
+withthegrid|Withthegrid
+woonpartners-midden-holland|Woonpartners Midden-Holland
+woonveste|Woonveste
+wunderland-kalkar|Wunderland Kalkar
+xpendy|Xpendy
+yarado|Yarado
+yeppe|Yeppe
+youngmavericks|Aurai
+zaptec|Zaptec
+zeewaardig|Zeewaardig
+zelesta|Zelesta
+zeo|Zeo
+zonhub|Zonhub
+ztorm|Ztorm
+# From Common Crawl's URL index (12 crawls, 2025-38..2026-34; hosts the host graph lacked), read through our crawler on 2026-10-10 and kept when they listed jobs.
+aknostic|Aknostic
+article25|Article25
+atni|Access to Nutrition Initiative
+bash-bv|BASH
+converz|Converz Analytics
+holland-festival|Holland Festival
+jobs|Homerun
+kallan-co|Kallan&Co
+qala|Btrust Builders
+scenic-biotech|Scenic Biotech
+sonum-international|Keyrus
+the-valley|The Valley Assist Digital
+werkenbijamstelius|Amstelius B.V.
+yescf|YES Corporate Finance

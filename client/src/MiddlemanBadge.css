@@ -1,0 +1,20 @@
+/* MiddlemanBadge.tsx: "Staffing agency" or "Job board" beside an employer that passed on another organisation's job. */
+.middleman-badge {
+  display: inline-block;
+  padding: 0 6px;
+  border: 1px solid var(--card-border);
+  border-radius: 99px;
+  color: var(--ink-2);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: 15px;
+  text-transform: none;
+  white-space: nowrap;
+  cursor: help;
+}
+
+.middleman-badge:focus-visible {
+  outline: 2px solid var(--bright);
+  outline-offset: 1px;
+}

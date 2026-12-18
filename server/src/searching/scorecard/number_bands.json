@@ -1,0 +1,83 @@
+{
+ "about": "Written by python/number_levels.py export (9.92.0, numbers first): the bands that turn a stored number into its level, for the tray's number facts (NumberFacts.ts). The review bands are scorecard.json's own (sentimentBands, reviewBands). Never edit by hand.",
+ "pay": {
+  "bands": [
+   [
+    1.5,
+    "way_above_market"
+   ],
+   [
+    1.2,
+    "above_market"
+   ],
+   [
+    0.85,
+    "at_market"
+   ],
+   [
+    0.0,
+    "below_market"
+   ]
+  ],
+  "section": "Pay data (measured by this site from the employer's own job ads)",
+  "statedPattern": "the median ad pays (?:the same as|(\\d+)% (above|below)) the market pay"
+ },
+ "size": {
+  "bands": [
+   [
+    1000,
+    "large_1000_plus"
+   ],
+   [
+    100,
+    "medium_100_to_999"
+   ],
+   [
+    10,
+    "small_10_to_99"
+   ],
+   [
+    0,
+    "micro_under_10"
+   ]
+  ],
+  "words": {
+   "large_1000_plus": "large: 1,000 staff or more",
+   "medium_100_to_999": "medium: 100 to 999 staff",
+   "small_10_to_99": "small: 10 to 99 staff",
+   "micro_under_10": "micro: under 10 staff"
+  }
+ },
+ "reach": {
+  "floors": [
+   [
+    "titanium",
+    1000000
+   ],
+   [
+    "platinum",
+    100000
+   ],
+   [
+    "gold",
+    10000
+   ],
+   [
+    "silver",
+    1000
+   ],
+   [
+    "bronze",
+    100
+   ]
+  ]
+ },
+ "subRatings": [
+  "rating_work_life_balance",
+  "rating_pay_benefits",
+  "rating_job_security",
+  "rating_management",
+  "rating_culture",
+  "rating_career"
+ ]
+}

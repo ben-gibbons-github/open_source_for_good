@@ -1,0 +1,8 @@
+{
+"title": "JobSearch",
+"description": "## An API for searching current job ads from the Swedish Public Employment Service\n**Useful links:**\n- [Getting Started](https://gitlab.com/arbetsformedlingen/job-ads/jobsearch-apis/-/blob/main/docs/GettingStartedJobSearchEN.md)\n- [Ad fields](https://gitlab.com/arbetsformedlingen/job-ads/jobsearch/jobsearch-api/-/blob/main/docs/AdFields.md)\n- [Code examples](https://gitlab.com/arbetsformedlingen/job-ads/getting-started-code-examples/code-examples-start-here)\n- [Taxonomy Getting Started](https://arbetsformedlingen.gitlab.io/taxonomy-dev/projects/jobtech-taxonomy/overview.html)\n- [Taxonomy Atlas](https://atlas.jobtechdev.se)\n- [More open data from Arbetsförmedlingen](https://data.arbetsformedlingen.se/)\n",
+"license": {
+"name": "Ads are licensed under CC0",
+"url": "https://creativecommons.org/publicdomain/zero/1.0/deed.sv"
+}
+}

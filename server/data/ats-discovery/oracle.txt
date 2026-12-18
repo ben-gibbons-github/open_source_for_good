@@ -1,0 +1,1175 @@
+airborneo-iacatj|ocs|CX_1001
+bankbtn-hcis-iaadnf|ocs|CX_2001|Bank BTN
+bcps-ibohjb|ocs|CX_1
+bun|em2|CX_1005
+cargolux-iajigs|ocs|CX_2
+cbct|em2|gallifordtrycareers
+cbdt|us2|CX
+cbha|us2|CX_1|Ricoh
+champlain-ibumjb|ocs|CX_1
+cva|us1|CX_3
+dfa|us1|CX
+eabw|us2|CX
+ebcs|em2|CX
+ebct|us2|CX_3002
+ebez|us2|CX_1|CBIZ
+ebfi|em2|CX_1001
+ebfr|us2|jobs
+ebgj|us2|Pella
+ebhz|us2|Onity
+ebpm|us2|CX_1|Treasury Wine Estates
+ebpy|em2|CX_1
+ebqb|us2|CX|BDO USA
+ebtg|us2|Career|Mountaire Farms
+ebtw|us2|CX_4
+ebud|us2|CX
+ebuu|ap1|CX
+ebuz|em2|CX
+ebwb|us2|CX|Hologic
+ebwg|us2|CX|ACI Worldwide
+ebwh|us2|CX
+ebwv|us2|CX_1
+ebxr|us2|CX_1|DTCC
+ebxs|us2|CX_2
+ebyf|us2|CX|Pittsburg State University
+ebza|em2|CX
+ecau|em2|CX|Employer not named
+ecer|em2|CX_1
+ecge|us2|CX
+echs|us2|PresbyterianMedicalServices|Presbyterian Medical Services
+eckb|us2|CX_1001
+eckx|em2|MHRACareers
+ecnf|us2|CX|Tradeweb
+ecqf|em2|CX
+ecsr|us2|CX
+ectf|us2|CX_1
+ecum|em2|CX_2|London Borough of Camden
+ecvu|us2|SunflowerCareers
+ecvz|us2|CX
+ecwl|us2|CX
+ecwr|us2|work4estes
+ecyq|em2|CX_1|DNV
+eczd|us2|CX_1
+eczy|us2|CX|Acosta
+edbz|us2|CX
+edel|us2|CX|Fortinet
+ediu|em2|CX|Apparel Group
+edix|us2|CX_1
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names fixed by hand, 47 jobs listed
+edjd|us2|CX|Peloton Consulting Group
+edmn|us2|CX_1
+edox|ap1|CX_3001|SBI Card
+edqv|us2|CX|GCI (Alaska)
+edss|ap1|CX_1001|Pepper Money
+edsv|us2|CX|McDermott International
+edte|em2|CX_1
+eduu|us2|CX_1|ICU Medical
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names fixed by hand, 109 jobs listed
+edym|us2|CX_1|Solistica
+edyo|us2|CX|Pike Corporation
+edyy|us2|CX
+eeho|us2|CX
+eeik|us2|CX|University of Wyoming
+eeim|us2|CMEM
+eeof|us6|King
+eetz|us6|CX_2001|GP Strategies
+eeug|us6|CX
+eevd|us6|CX
+eewl|us6|CX|Sundt Construction
+eexs|us2|CX|Life Care Services
+efet|us2|CX_1
+efff|us6|CX_1|St. Croix County, Wisconsin
+effy|us6|CX|Fred Hutchinson Cancer Center
+efhc|ca2|CX_1
+# efpv-dev10|ocs|CX_1  (not a live board: Oracle demo/development tenant, skipped by the scraper)
+efpv|us6|CX_1|Infoblox
+efqq|us6|CX_1008
+efsp|us6|CX
+efuq|us6|CX
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names fixed by hand, 9 jobs listed
+efva|em3|CX_1|AL Gihaz Holding
+efyb|us6|CX|PMA Companies
+efzu|em2|CX_1|Technical University of Denmark (DTU)
+egay|us6|CX_1
+egcu|us6|CX
+egjd|us6|CX|Safaricom
+egjl|us6|CX_1001
+egln|us2|CX
+eglz|us2|CX
+egmh|us6|CX_1
+egmk|us6|CX
+egmn|us2|CX_1
+egnx|us2|CX|Children's Nebraska
+egoh|us2|CX_1001
+egpy|us2|CX_1
+egqw|us2|CX_13
+egsd|us2|CX
+egua|us2|CX_1
+egud|us2|CX
+egug|us2|CX
+egup|us2|CX
+eguq|us2|CX_3001
+egvv|us6|CX|Office Depot
+ehac|us6|CX_1
+ehap|us2|CX
+ehff|em2|CX_2001
+ehgv|em2|CX_1|Cornwall Council
+ehif|em2|CX
+ehjc|em2|CX_17|Gowling WLG
+ehjd|em2|fabCareers|First Abu Dhabi Bank
+ehkf|em2|CX_3003
+ehkn|ca2|CX_1001
+ehle|em2|CX|MTN Group
+ehlj|us6|CX_3001
+ehnn|us2|CX_1
+ehpv|em2|CX
+ehtc|ca2|CX_1|Metrolinx
+ehth|em2|CX
+ehtl|us6|CX
+ehtv|em2|CX_1|Mycronic
+ehuk|us2|CX
+ehwy|us2|CX
+ehxr|us2|CX_1|City of Atlanta
+ehzq|us2|CX_1
+eibd|em2|CX_1|Adani Group
+eiby|em2|CX_1
+eieb|us6|CX_1001|Lucas County, Ohio
+eigx|us6|CX|Sally Beauty Holdings
+eihe|ca2|CX_1|City of Fredericton
+eiht|em2|CX_1
+eihu|us8|CX
+eimy|us6|CX_1
+eiox|em2|CX_1|Sumitomo SHI FW
+eipb|em2|CX_5|Aspetar
+eipn|us2|CX_1
+eipp|us6|PMHCareers
+eiqg|us2|CX
+eism|em2|CX
+eizj|em2|CX|Mondadori Group
+eizm|em2|CX_2
+ejbi|us2|CX
+ejcu|us6|CX_1033|Con Edison
+ejee|us6|CX|Work Services Corporation
+ejfg|us6|CX_2001
+ejfh|us6|Durango
+ejgk|em2|CX
+ejgl|ap1|CX_1
+ejgo|em2|CX_4
+ejhp|us6|CX_2
+ejia|us6|CX|S&C Electric Company
+ejif|us6|CX_1
+ejis|us6|CX|Mount Sinai Health System
+ejjc|us6|CX
+ejko|us2|CX_2|Emergent Holdings
+ejlj|us2|Badger
+ejnh|em2|CX_1
+ejnv|em2|CX_1
+ejof|us2|CX|Baylor University
+ejov|ca2|CX|GHD
+ejox|ap1|CX_10
+ejpi|em2|CX|Misk Foundation
+ejqe|em2|CX_1
+ejql|us6|CX
+ejrd|us6|CX_4|Missouri PSRS/PEERS
+ejrz|us2|CX_5001
+ejta|us6|CX|Fortive
+ejuu|em2|CX_1
+ejvp|us2|CX_1
+ejwe|em2|CX_1
+# ejwl-dev7|us2|CX  (not a live board: Oracle demo/development tenant, skipped by the scraper)
+ejwl|us2|CX|Marriott International
+ejwt|em2|CX|Employer not named
+ejxf|ap2|CX_1
+ejye|ap1|CX_1
+ekaw|us2|CX
+ekcf|us6|CX|Powell Industries
+ekcm|us6|CX|Indiana University Health
+ekeq|em2|CX
+ekez|em2|CX|Employer not named
+ekfu|ap1|CX_1001|Inland Revenue (New Zealand)
+ekgn|us6|CX_2001
+ekgz|us6|DarlingII
+ekiz|em2|CX
+ekjx|em2|CX_1
+ekkf|em2|CX
+ekkh|us2|CX
+ekkk|us6|CX_1
+ekkt|us2|CX_1
+ekkz|em2|CX_5001
+eklm|us2|CX
+eklv|ca3|CX_2001
+ekqz|em2|CX_1001
+ektz|us6|CX
+ekug|us6|CX_1001
+ekum|em2|CX_1001|Norwegian Refugee Council (NRC)
+ekxm|ap1|CX|Cotton On Group
+ekze|us2|CX_1001
+ekzo|em2|CX
+elar|us2|CX
+elcn|us2|CX
+elcq|us2|CX_2001|Employer not named
+elgl|ap1|CX
+elhs|ap1|CX|University of Waikato
+elij|em2|CX|Spire Healthcare
+eljs|us2|CX
+elrj|us2|CX_1001
+eluq-dev19|us2|CX_2001
+eluq|us2|CX_2001
+elus|em2|CX_1001
+elvh|em2|CX_2001
+elvk|ca3|CX_1001
+elvp|us2|CX_1001
+elyb|us2|CX_1001
+elyx|em2|careers
+emcm-test|us2|WMCareers
+emcm|us2|CX
+emdm|ap1|CX_4001|Hayleys Fentons
+emdz|us2|CX_1001|Rice University
+emgi|ca3|CX_1001|Government of New Brunswick
+emhm-test|em2|CX_1001
+emhm|em2|CX_1001
+emit|ca3|CX
+emje|us6|CX_1001
+emmr|us2|CX|City of Hendersonville, North Carolina
+emor|us2|CX_2001
+empq|ap2|CX_1001
+emqk|ca3|CX
+emqm|us6|grupoarcorgl
+emqz|us2|CX_1|Wayne County, Michigan
+emsq|us2|CX_1001
+emvo|us2|CX
+eney|us2|CX_1001
+enlc|ap1|CX_1001
+enmv|us2|CX_2001|Cherry Creek School District
+enpf|ap1|CX
+enuf|us2|CX_8001
+eobe|em2|CX_1001
+eobs|us2|CX_1001|Gaston County Schools
+eoct|em2|CX_2005|Savencia
+eodq|us6|CX|Skidmore College
+eodr|us2|CX
+eoee|us6|CX|North Carolina General Assembly
+eofd-test|us6|CX_1001
+eofd|us6|CX
+eofe|us2|CX
+eofh|em2|CX
+eohh|us2|CX|Texas Children's Hospital
+eohm|us2|CX_1001
+eoiq|ap1|CX|Delegat
+eoje|us2|CX_1001|Black Box
+eoko|us2|CX_1001
+eolj|us2|CX_2001
+eord|us2|CX_1001
+eour|us2|CX|Sensient Technologies
+eozs|us6|CX_1001
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names fixed by hand, 9 jobs listed
+epdm|la1|CX_3001|PicPay
+epej|us2|CX_1001
+ephv|ap2|CX_1001
+epih|em2|CX_1
+epiw|la1|CX_1|Braskem
+epvw|us6|CX_1
+epyc|us2|CLH|Clean Harbors
+epyz|us2|CX_1
+eqtm|us2|CX|FMOL Health
+erhk|us2|CX_1
+ernh|us2|CX_1
+erou|us2|CX_1
+erqh|us2|CX_1001|Atlantic Health System
+ertd|us2|CX_1001|DeKalb County, Georgia
+ertr|us2|CX_3001
+erym|us6|CX
+erzb|us2|CX_1|LHC Group
+estm|em2|CX_1
+eswt|us6|CX|UC Health
+etgi|us8|CX_4005
+# eubt|us6|CX  (not a live board: Oracle demo/development tenant, skipped by the scraper)
+evac|us2|CX
+evqk|us8|CX_1|Virginia Local Departments of Social Services
+evth|ocs|savvy|Savvy Games Group
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names fixed by hand, 143 jobs listed
+ewal|us8|CX_1|Texas Woman's University
+ewvl|us8|CX_1
+exzj|us8|CX
+fa-ekwr-saasfaprod1|ocs|CX_1001
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names fixed by hand, 9 jobs listed
+fa-elfu-saasfaprod1|ocs|CX|Organik Kimya
+fa-elhu-saasfaprod1|ocs|CX|MAPEI
+fa-elpm-saasfaprod1|ocs|CX|Patterson-UTI
+fa-elxu-saasfaprod1|ocs|CX_1001|SVKM's NMIMS
+fa-elzs-saasfaprod1|ocs|CX
+fa-emad-saasfaprod1|ocs|CX_6001|Majesco
+fa-emfh-saasfaprod1|ocs|CX_1007|AzerConnect
+fa-emmq-saasfaprod1|ocs|CX
+fa-emoz-saasfaprod1|ocs|CX_1001
+fa-emqf-saasfaprod1|ocs|CX_1004
+fa-emqh-saasfaprod1|ocs|CX_1001|Kent (kentplc.com)
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names fixed by hand, 17 jobs listed
+fa-emxf-saasfaprod1|ocs|CX|Tauck
+fa-emza-saasfaprod1|ocs|CX_1001|Poste Italiane
+fa-eneh-saasfaprod1|ocs|HarperCollege
+fa-enfw-saasfaprod1|ocs|CX_4001
+fa-enhf-saasfaprod1|ocs|CX
+fa-enlf-saasfaprod1|ocs|CX
+fa-enor-saasfaprod1|ocs|CX
+fa-enru-saasfaprod1|ocs|CX|Walker Industries
+fa-eocc-saasfaprod1|ocs|CX|Hutchinson SA
+fa-eoic-saasfaprod1|ocs|CX|Hermès
+fa-eolw-saasfaprod1|ocs|CX
+fa-eomf-saasfaprod1|ocs|CX_1002
+fa-eoob-saasfaprod1|ocs|CX|Al Tamimi & Company
+fa-eoqj-saasfaprod1|ocs|Juilliard|The Juilliard School
+fa-eosa-saasfaprod1|ocs|CX_1013
+fa-eosd-saasfaprod1|ocs|CX_1001|University of Southern Denmark (SDU)
+fa-eotc-saasfaprod1|ocs|CX_1001
+fa-eowa-saasfaprod1|ocs|CSXCareers
+fa-eozb-saasfaprod1|ocs|CX_5001|Metanet
+fa-epcb-saasfaprod1|ocs|CX
+fa-epmd-saasfaprod1|ocs|CX_2001|Linamar
+fa-epod-saasfaprod1|ocs|CX|Employer not named
+fa-epop-saasfaprod1|ocs|CX_1|Aurora Public Schools
+fa-epqq-saasfaprod1|ocs|CX_1
+fa-eptm-saasfaprod1|ocs|CX_3001|Uganda Airlines
+fa-epvs-saasfaprod1|ocs|CX_1
+fa-epwu-saasfaprod1|ocs|CX_1
+fa-epxe-saasfaprod1|ocs|CX_1
+fa-epxn-saasfaprod1|ocs|CX_1|Sidra Medicine
+fa-epzg-saasfaprod1|ocs|CX_1
+fa-eqai-saasfaprod1|ocs|CX_1001
+fa-eqbh-saasfaprod1|ocs|CX_7001
+fa-eqbv-saasfaprod1|ocs|CX_1
+fa-eqcd-saasfaprod1|ocs|CX_1
+fa-eqdg-saasfaprod1|ocs|CX_1001
+fa-eqec-saasfaprod1|ocs|CX_2
+fa-eqfz-saasfaprod1|ocs|CX_4008
+fa-eqgc-saasfaprod1|ocs|CX_2
+fa-eqgp-saasfaprod1|ocs|CX_1001
+fa-eqhm-saasfaprod1|ocs|CX_2
+fa-eqid-saasfaprod1|ocs|CX_1
+fa-eqie-saasfaprod1|ocs|CX_1
+fa-eqlf-saasfaprod1|ocs|CX_1
+fa-eqnr-saasfaprod1|ocs|CX_1020
+fa-eqsg-saasfaprod1|ocs|CX_1|Hillsborough County, Florida
+fa-eqto-saasfaprod1|ocs|CX_1001
+fa-equm-saasfaprod1|ocs|CX_1001|Omega Healthcare Management Services
+fa-eqva-saasfaprod1|ocs|FidelityCareerSite|Fidelity Bank Ghana
+fa-eqvg-saasfaprod1|ocs|CX_1
+fa-eqzh-saasfaprod1|ocs|CX_1
+fa-erav-saasfaprod1|ocs|SEW
+fa-erbb-saasfaprod1|ocs|CX_10|Al Qana
+fa-ercy-saasfaprod1|ocs|CX_2001
+fa-erjf-saasfaprod1|ocs|CX_1
+fa-erjt-saasfaprod1|ocs|CX_3001
+fa-ermg-saasfaprod1|ocs|CX_1|Fortis Healthcare
+fa-erno-saasfaprod1|ocs|CX_1
+fa-eron-saasfaprod1|ocs|CX_1|AirAsia India
+fa-erqb-saasfaprod1|ocs|CX
+fa-erqf-saasfaprod1|ocs|CX_1|Artech
+fa-erql-saasfaprod1|ocs|CX_2001
+fa-erqw-saasfaprod1|ocs|D360BankCareerPage
+fa-errt-saasfaprod1|ocs|CX_2001
+fa-ertb-saasfaprod1|ocs|CX_2|Photon Infotech
+fa-esaq-saasfaprod1|ocs|CX|Orion Corporation
+fa-esau-saasfaprod1|ocs|crawco
+fa-esbv-saasfaprod1|ocs|CX
+fa-esco-saasfaprod1|ocs|CX_1
+fa-escq-saasfaprod1|ocs|CX_1001|Nayara Energy
+fa-esfc-saasfaprod1|ocs|CX_1|Federated Co-operatives
+fa-esfy-saasfaprod1|ocs|dexa
+fa-esgu-saasfaprod1|ocs|CX_1|Mortenson
+fa-eshb-saasfaprod1|ocs|CX_1003
+fa-esiu-saasfaprod1|ocs|CX_1001
+fa-esjf-saasfaprod1|ocs|CX_1
+fa-eslq-saasfaprod1|ocs|CX_1|Australian Country Choice
+fa-esms-saasfaukgovprod1|ocs|CX_1|Lancashire County Council
+fa-esmz-saasfaprod1|ocs|CX_1001|Silver Fern Farms
+fa-esow-saasfaprod1|ocs|CX_1|AMP (Australia)
+fa-espx-saasfaprod1|ocs|CX
+fa-essf-saasfaprod1|ocs|CX_1|Berkshire Hathaway Energy
+fa-esst-saasfaprod1|ocs|CX_1
+fa-esta-saasfaprod1|ocs|CX_1001|Hoya Vision Care
+fa-esth-saasfaprod1|ocs|CX_1
+fa-esti-saasfaprod1|ocs|CX_1
+fa-esvb-saasfaprod1|ocs|CX_1
+fa-esyi-saasfaprod1|ocs|CX_1|Civeo
+fa-etbm-saasfaprod1|ocs|CX_1|IBS Software
+fa-etbx-saasfaprod1|ocs|CX_1001
+fa-ethm-saasfaprod1|ocs|CX_1
+fa-etiv-saasfaprod1|ocs|CX_2001|Employer not named
+fa-etjb-saasfaprod1|ocs|CX_1|BIP (Business Integration Partners)
+fa-etjd-saasfaprod1|ocs|FirstEnergyCareers|FirstEnergy
+fa-etjg-saasfaprod1|ocs|CX|Brinker International
+fa-etna-saasfaprod1|ocs|CX_1|WorkplaceNL
+fa-etnf-saasfaprod1|ocs|CX
+fa-etnv-saasfaprod1|ocs|healthpartners
+fa-etol-saasfaprod1|ocs|CX_1|daa (Dublin Airport)
+fa-etqd-saasfaprod1|ocs|CX_1
+fa-etrb-saasfaprod1|ocs|CX_3001|Weber County, Utah
+fa-etrr-saasfaprod1|ocs|CX_1
+fa-etsa-saasfaprod1|ocs|CX|Thurston County, Washington
+fa-etsl-saasfaprod1|ocs|CX_1|Cellectis
+fa-etum-saasfaprod1|ocs|CX_1
+fa-etus-saasfaprod1|ocs|CX_1001
+fa-etuy-saasfaeuraprod1|ocs|CX_1
+fa-etvc-saasfaprod1|ocs|CX
+fa-etvl-saasfaprod1|ocs|CX_1
+fa-etwa-saasfaprod1|ocs|CX_1001
+fa-etwq-saasfaprod1|ocs|CX_1|Associated Wholesale Grocers
+fa-etxt-saasfaprod1|ocs|CX_5
+fa-etxx-saasfaprod1|ocs|CX_1
+fa-etyi-saasfaprod1|ocs|CX_1001|Mr Price Group
+fa-etyr-saasfaprod1|ocs|CX_2|City of Oklahoma City
+fa-etzd-saasfaprod1|ocs|CX_1001
+# added 2026-10-10 by the agent: job-finder-super-37's Common Crawl host-graph check (2026-10-09), each host also in the exempted CDX index (ats-discovery/ccindex-2026-10-10); names fixed by hand from each board's job titles by job-finder-super-49 [15a740], 34 jobs listed
+fa-eubm-saasfaprod1|ocs|CX_1|Group AMANA
+fa-eufk-saasfaprod1|ocs|CX_1
+# added 2026-10-05 by the agent: linked from the websites of nonprofits with 100+ staff (IRS Form 990 e-file data, public domain), 113 jobs listed
+fa-eufr-saasfaprod1|ocs|CX_1|Family Healthcare Network
+fa-eugp-saasfaprod1|ocs|career|SYNLAB
+fa-eugq-saasfaprod1|ocs|CX_1
+fa-eugs-saasfaprod1|ocs|CX_2002|Sahara Group
+fa-euhj-saasfaukgovprod1|ocs|CX_1
+fa-euii-saasfaprod1|ocs|careers
+fa-eujk-saasfaprod1|ocs|CX_1
+fa-eukk-saasfaprod1|ocs|CX_1|Abu Dhabi Global Market (ADGM)
+fa-eukq-saasfaprod1|ocs|CX_1|Wheaton College (Illinois)
+fa-eulx-saasfaprod1|ocs|CX_1|City of Parramatta
+# added 2026-10-10 by the agent: job-finder-super-37's Common Crawl host-graph check (2026-10-09), each host also in the exempted CDX index (ats-discovery/ccindex-2026-10-10); names fixed by hand from each board's job titles by job-finder-super-49 [15a740], 2 jobs listed
+fa-euok-saasfaprod1|ocs|CX_1|The Helicopter Company
+fa-eups-saasfaprod1|ocs|CX_1|UL Solutions
+fa-eupt-saasfaprod1|ocs|CX_1|Emids
+fa-euqk-saasfaprod1|ocs|CX_1|Network International
+fa-euqw-saasfaprod1|ocs|CX_2001|INWIT
+fa-euri-saasfaprod1|ocs|CX_1
+fa-eurt-saasfaprod1|ocs|CX_2004|Heirs Energies
+fa-euru-saasfaprod1|ocs|CX_1
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names fixed by hand, 9 jobs listed
+fa-eurv-saasfaprod1|ocs|CX_1|Etihad Engineering
+fa-eutm-saasfaprod1|ocs|CX_1
+fa-eutv-saasfaprod1|ocs|CX_1
+fa-euuc-saasfaprod1|ocs|CX_2|South Lanarkshire Leisure and Culture
+fa-euud-saasfaprod1|ocs|CX_1001
+fa-euum-saasfaprod1|ocs|CX_1|Rochester City School District
+fa-euup-saasfaprod1|ocs|CX|ITV
+fa-euwp-saasfaprod1|ocs|CX_1|Mayo Clinic
+fa-euwx-saasfaprod1|ocs|CX_1
+fa-euxc-saasfaprod1|ocs|CX
+# added 2026-10-10 by the agent: job-finder-super-37's Common Crawl host-graph check (2026-10-09), each host also in the exempted CDX index (ats-discovery/ccindex-2026-10-10); names fixed by hand from each board's job titles by job-finder-super-49 [15a740], 7 jobs listed
+fa-euxd-saasfaprod1|ocs|CX_1|Fremantle Ports
+fa-euxi-saasfaukgovprod1|ocs|CX_1001|Wiltshire Council
+fa-euxw-saasfaprod1|ocs|CX_1
+fa-euxy-saasfaprod1|ocs|CX_1|Guardian Media Group
+fa-euyk-saasfaprod1|ocs|CX_1|Penske Truck Leasing
+fa-euyo-saasfaprod1|ocs|CX_4|Moonee Valley City Council
+fa-euyq-saasfaprod1|ocs|CX_1
+fa-euzb-saasfaprod1|ocs|CX|UVA Community Health
+fa-euzi-saasfaprod1|ocs|CX_1
+fa-euzu-test-saasfaprod1|ocs|CX_1001
+fa-evav-saasfaprod1|ocs|connecticutchildrenscareers
+fa-evax-saasfaprod1|ocs|CX|IHG Hotels & Resorts
+fa-evcg-saasfaprod1|ocs|CX|BGIS
+fa-evcm-saasfaprod1|ocs|CX_1
+fa-evdi-saasfaprod1|ocs|WarbyParkerCareers
+fa-evdq-saasfaprod1|ocs|CX_2001
+fa-evei-saasfaprod1|ocs|CX_1001|Whitehorse City Council
+fa-evem-saasfaprod1|ocs|CX_1
+fa-eveq-saasfaprod1|ocs|CX_1|Catawba Valley Health System
+fa-evfm-saasfaprod1|ocs|CX
+fa-evfp-saasfaprod1|ocs|CX_2
+fa-evft-saasfaprod1|ocs|CX_1001|NMDC Group
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names fixed by hand, 46 jobs listed
+fa-evgk-saasfaprod1|ocs|CX_1001|Bonnell Aluminum
+fa-evii-saasfaprod1|ocs|CX_1|MARTA
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names fixed by hand, 5 jobs listed
+fa-evjf-saasfaprod1|ocs|CX_1|WA Primary Health Alliance
+fa-evkm-saasfaprod1|ocs|CX_1004
+fa-evkz-saasfaprod1|ocs|CX_3001
+fa-evlb-saasfaprod1|ocs|CX_1|Hurley Medical Center
+fa-evld-saasfaprod1|ocs|CX_3
+fa-evlf-saasfaprod1|ocs|CX_1
+fa-evlj-saasfaprod1|ocs|CX_1001
+fa-evlo-saasfaprod1|ocs|CX_1
+fa-evlp-saasfaprod1|ocs|CX_1|Southwest Mississippi Regional Medical Center
+fa-evly-saasfaprod1|ocs|CX
+fa-evmb-saasfaprod1|ocs|CX_1|Sydney Opera House
+# added 2026-10-10 by the agent: job-finder-super-37's Common Crawl host-graph check (2026-10-09), each host also in the exempted CDX index (ats-discovery/ccindex-2026-10-10); names fixed by hand from each board's job titles by job-finder-super-49 [15a740], 4 jobs listed
+fa-ewci-saasfaprod1|ocs|CX_1|Gruppo Magis
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names fixed by hand, 3 jobs listed
+fa-ewfo-saasfaprod1|ocs|CX_1|AlburyCity Council
+# added 2026-10-10 by the agent: job-finder-super-37's Common Crawl host-graph check (2026-10-09), each host also in the exempted CDX index (ats-discovery/ccindex-2026-10-10); names fixed by hand from each board's job titles by job-finder-super-49 [15a740], 6 jobs listed
+fa-ewik-saasfaprod1|ocs|CX_1|Chicago Housing Authority
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names fixed by hand, 44 jobs listed
+fa-ewoz-saasfaprod1|ocs|CX_2001|Electrolux Professional
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names fixed by hand, 32 jobs listed
+fa-ewrl-saasfaprod1|ocs|CX_1001|Fond du Lac Band of Lake Superior Chippewa
+fa-ewwx-saasfaprod1|ocs|CX_1|Nexi
+fa-ewxl-saasfaprod1|ocs|CX_1001|Savola Group
+fa-ewye-saasfaprod1|ocs|AkosomboHotelsLtd
+fa-ewzx-saasfaprod1|ocs|CX_1|AD Ports Group
+fa-exad-saasfaprod1|ocs|CX_1
+fa-exby-saasfaprod1|ocs|CX_1013|BC Pension Corporation
+fa-exci-saasfaprod1|ocs|CX_2
+fa-exco-saasfaprod1|ocs|MinnesotaJudicialBranch|Minnesota Judicial Branch
+fa-exdf-saasfaprod1|ocs|CX_1001
+fa-exdu-saasfaprod1|ocs|CX_1
+fa-exer-saasfaprod1|ocs|CX_1|Butler University
+fa-exew-saasfaprod1|ocs|CX_1
+fa-exfj-saasfaprod1|ocs|CX_1
+fa-exfs-saasfaprod1|ocs|CX
+fa-exhh-saasfaprod1|ocs|CX_1
+fa-exhj-saasfaprod1|ocs|CX_1|Virtuos
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names fixed by hand, 2 jobs listed
+fa-exjh-saasfaprod1|ocs|CX_1|Emirates Health Services
+fa-exjq-saasfaprod1|ocs|SHEIN
+fa-exki-saasfaprod1|ocs|CX_1
+fa-exkk-saasfaprod1|ocs|CX_1
+fa-exmi-saasfaprod1|ocs|CX_1
+fa-exna-saasfaprod1|ocs|CX_1
+fa-exnj-saasfaprod1|ocs|TLC
+fa-exnq-saasfaprod1|ocs|CX_1
+fa-exnu-saasfaprod1|ocs|CX|London Borough of Barnet
+fa-exox-saasfaprod1|ocs|CX_1001
+fa-expc-saasfaprod1|ocs|CX_1|TFG (The Foschini Group)
+fa-expf-saasfaeuraprod1|ocs|CX_1001
+fa-expo-saasfaprod1|ocs|CX_1|Emarat
+fa-exqb-saasfaprod1|ocs|CX_1003
+fa-exru-saasfaukgovprod1|ocs|CX_1
+fa-extu-saasfaprod1|ocs|CX|Akamai Technologies
+fa-exty-saasfaprod1|ocs|CX_1
+fa-exuc-saasfaprod1|ocs|CX_1001
+fa-exuf-saasfaprod1|ocs|Stanford
+fa-exvn-saasfaprod1|ocs|CX_1
+fa-exvu-saasfaprod1|ocs|CX_1
+fa-exvv-saasfaprod1|ocs|HUDSONHOMES
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names fixed by hand, 8 jobs listed
+fa-exwc-saasfaprod1|ocs|CX_1|Fluidmaster
+fa-exxd-saasfaprod1|ocs|CX_3
+fa-exxm-saasfaprod1|ocs|CX_1|Protegis Fire & Security
+fa-exxn-saasfaprod1|ocs|CX_1001|Employer not named
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names fixed by hand, 4 jobs listed
+fa-eyas-saasfaprod1|ocs|CX_7|Bocconi University
+fa-eyau-saasfaprod1|ocs|CX_1
+fa-eycl-saasfaeuraprod1|ocs|CX_4025
+fa-eyem-saasfaprod1|ocs|CX|Nabors Industries
+fa-eygi-saasfaprod1|ocs|CX_1|Tennessee Tech University
+fa-eygo-saasfaprod1|ocs|CX_2001
+fa-eyip-saasfaprod1|ocs|CX_4001
+fa-eyjj-saasfaprod1|ocs|CX_1
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names fixed by hand, 159 jobs listed
+fa-eyjr-saasfaeuraprod1|ocs|CX_1|HUK-COBURG
+fa-eylc-saasfaeuraprod1|ocs|CX_1|E.ON
+# added 2026-10-10 by the agent: Common Crawl host graph (data.commoncrawl.org, read by job-finder-super-37 2026-10-09; owner asked whether that host may be used: remove these if not); names fixed by hand, 28 jobs listed
+faulkner-iccjjb|ocs|CX_1|Faulkner University
+fda|us1|CX_1|Manitowoc
+geduglobal-iabmbn|ocs|CX_1|GEDU Global Education
+gka|us1|CX|Eastern Bank
+hbap|us1|CX_1
+hbbq|us2|CX_1|American Bureau of Shipping
+hbcp|us2|CX_2
+hcal|us2|CX_1001
+hcas|us1|CX
+hcdtgccprod-iayeqy|ocs|CX
+hcdt|us2|CX
+hcex|us2|Robotics|Telamon
+hcfa|us2|CX
+hcgn|us2|CX_1|Employer not named
+hcib|us2|CX_1001
+hcjy|us2|CX_1
+hckd|us2|CX_1
+hckg|us2|CX_1|HAPO Community Credit Union
+hckz|us2|CX_1
+hcml|us2|CX_2
+hcmn|ap1|CX_1001
+hcnh|us2|CX_4001
+hcnz|us2|CX_1001
+hcor|us2|CX_1
+hcpd|ca2|CX
+hcps|us2|CX_1
+hcqq|us2|CX|RH (rh.com)
+hcrb|us2|CX
+hcre|us2|CX_3001|Employer not named
+hcrw|us2|CX|Chartwell Retirement Residences
+hctz|us2|CX_1001
+hcug|us2|CX_2001
+hcut|ap2|CX_1|APL Logistics
+hcwp|us2|CX
+hcwt|us2|CX
+hcwx|us2|CX_1
+hcxs|us2|CX
+hczw|us2|CX_1001
+hdcs|ap1|CX_12001
+hdep|us2|CX
+hdhf|us6|CX_2001
+hdhl|us6|CX
+hdiy|us2|CX|At Home (athome.com)
+hdjm|ca2|CX_2
+hdjq|us2|CX_1|Emerson
+hdkk|us6|CX_2001
+hdks|ca2|CX
+hdmm|us6|CX
+hdnn|us6|CX
+hdow|us6|CX_1001
+hdox|us6|CX|Quest Diagnostics
+hdpc|us2|CX_1
+hdpn|us6|CX_1
+hdrc|ca3|CX_1
+hdsn|us6|CX_1
+houstonisd-ibffqy|ocs|CX_1
+huf|us1|CX_1001
+iaaley|ocs|CX_1
+iaamcp|ocs|CSB|CSB Bank
+iaaqbn|ocs|CX_1
+iaaras|ocs|CX_1
+iaartj|ocs|BNMSCHOLAR|Bank Negara Malaysia
+iaavas|ocs|CX_4001
+iaavey|ocs|CX_1
+iaaviz|ocs|Jobs
+iaaxey|ocs|CX_1
+iaaxzv|ocs|bc|BC Energy Regulator
+iaayou|ocs|CX_1001|Green Climate Fund
+iaayzv|ocs|SIGA
+iabbkf|ocs|CX_1001|King's College Hospital Jeddah
+iabdgs|ocs|Finland
+iabeey|ocs|CX_1001|Ajman University
+iaboey|ocs|CX_2
+iabuas|ocs|CX_1
+iabvey|ocs|CX_1005|Ellington Properties
+iabwey|ocs|CX_3
+iabxas|ocs|CX_1
+iaccgs|ocs|CX_1|Airports Company South Africa
+iacqey|ocs|CX_1|RAKBANK
+iacrgs|ocs|CX_1
+iacsey|ocs|CX_1|Emirates Flight Catering
+iadugs|ocs|CX
+iadygs|ocs|CX_1
+iadyup|ocs|CX_4001
+iaeegs|ocs|CX_1|Napco National
+iaehup|ocs|CX_3001
+iaejup|ocs|UOA|University of Alberta
+iaemup|ocs|CAMH
+iaetme|ocs|Standard|London Metropolitan University
+iaghme|ocs|CX_1
+iagime|ocs|CX|Virgin Atlantic
+iagjme|ocs|CX_1005
+iagvme|ocs|CITBCareers|CITB
+iahgme|ocs|CX_3001
+iahime|ocs|CX_1
+iahvgs|ocs|CX_1
+iahxgs|ocs|CX_1
+iaings|ocs|CX
+ialime|ocs|jobsattatasteeluk
+ialmme|ocs|ciklum
+iaoxqy|ocs|unitedregionalcareers|United Regional Health Care System
+iapiqy|ocs|CX_1
+iascqy|ocs|CX_1
+iaucqy|ocs|CX
+iawmqy|ocs|CX
+iaxmqy|ocs|CX|Wingstop
+iayzqy|ocs|CX_1
+iazbqy|ocs|CX_1|International Paper
+iazcqy|ocs|CX_1
+iaziqy|ocs|UberCareers
+iazuqy|ocs|CX_1|University of California, San Francisco
+ibcjqy|ocs|CX_2
+ibdyqy|ocs|CX_1|Presbyterian Manors of Mid-America
+ibedqy|ocs|ONEGas|ONE Gas
+iblyjb|ocs|cytel
+ibmdjb|ocs|CX_1
+ibmqjb|ocs|CX_1
+ibmwjb|ocs|CX_1
+ibnjjb|ocs|CX_1
+ibnqjb|ocs|CX_1
+ibpwjb|ocs|CX_1
+ibqajb|ocs|CX_1
+ibqbjb-dev1|ocs|Honeywell
+ibqbjb|ocs|CX_1
+ibqhjb|ocs|MNPS
+ibqmjb|ocs|Monro
+ibqzjb|ocs|CX_1001|Austin Peay State University
+ibsjjb|ocs|CX_1|City of Key West
+ibtcjb|ocs|careers
+ibwsjb|ocs|CX|Encompass Health
+ibwujb|ocs|CX
+ibywjb|ocs|CX_1
+icbpjb|ocs|LazardProfessionalCareers
+icczjb|ocs|CX_1|MN8 Energy
+icfcjb|ocs|CX
+icfljb|ocs|BoarsHeadCareers|Boar's Head
+medusind-ibzajb|ocs|MedusindCareers|Medusind
+messiah-ibvrjb|ocs|CX_1
+multiconsult-group-iacabn|ocs|Multiconsult
+omicron-iadzgs|ocs|OmicronCareers
+rbkc-iagrme|ocs|CX_1|Royal Borough of Kensington and Chelsea
+# added 2026-10-05 by the agent: IPEDS college websites (boards find): Rose State College's own Oracle career sites, 13 jobs listed
+rose-state-iccljb|ocs|CX_1|Rose State College
+setonhill-ibtwjb|ocs|CX_2
+stmichaels-ibukjb|ocs|CX_2
+trincore-ibvxjb|ocs|CX_1
+tulane-ibqejb|ocs|CX_1
+ublcloud-iaanbv|ocs|UBL
+utulsa-ibvjjb|ocs|CX_1
+wam-iabkey|ocs|CX_2
+wearememorial-ibrkjb|ocs|Careers
+cbcz|us2|CX_1|OPEX Corporation
+cbhm|us2|CX_1
+ccyj|us6|CX
+cgs|ap2|CX_2
+don|em2|CX_1
+ebrf|us2|CX_1
+ebwi|us2|careers
+eccs|em2|werkenbij
+eclo|em2|CX_1
+eclu|us2|CX
+eclz|us2|Notifiedjobs
+ecwz|em3|WMP
+edfl|em2|CX_1001
+edns|em2|CX_1
+edqo|us2|CX_3001|ITC Holdings
+edtq|ap1|CX_1
+edva|us2|CX_1|Archrock
+edxn|us2|CX
+edzt|em4|CX
+edzz|em3|CX_6001
+eeab|us2|CItizensCareers
+eedu|em3|CX_1003|WTW (Willis Towers Watson)
+eeih|us2|CX_6
+eeik-dev2|us2|CX_1
+eeji|em3|CX_1
+eese|us8|CentrusEnergyCareers|Centrus Energy
+eexh|em3|CX_1
+eezy|ca2|CX
+efan|em3|CX_1
+efcs|em3|CX_1
+efds|em5|CX|Ford Motor Company
+effb|em3|KingsCareerPortal|King's College Hospital Dubai
+effe|em3|CX_1001|Lambeth Council
+effx|ca2|CX_1
+efhi|em3|CX_1
+efjm|ca2|CX
+efpb|em3|CX_1003
+efsm|us6|CX_1
+eftr|em2|CX
+eftx|us6|CX_1007
+efuf|em2|CX
+efuy|em3|CX_1|Lewisham Council
+egdd|us6|CX
+eghj|em2|CX_3001
+egky|us6|CX_5001
+ehaa|ca2|CNRL|Canadian Natural Resources
+ehpy|em5|CX_1001
+ehtl-test|us6|CX
+eicl|em5|CX
+eidg|us6|CX_2
+eifl|us6|CX_1|IMMI
+eifn|us6|ExternalCareerSite|Datavail
+eify|us6|CX_1001
+eijc|em2|CX|Employer not named
+einj|us6|CX_1|Allegheny Intermediate Unit
+eipv|us6|CX_2001
+eixy|us6|CX_2002
+eiyi|ap1|CX|IKS Health
+ejbe|ap1|CX_1|QIC
+ejep|us2|CX_1
+ejid|us6|CX
+ejig|em2|CX_1
+ejjl|ap1|CX
+ejkm|ap1|CX_1|APRA
+ejlu|us2|HilltopHoldingsAllJobs
+ejom|us6|CX
+ejqa|em2|CX_4
+ejql-dev2|us6|CX
+ejvf|em2|CX
+ejvr|us6|CX_2|Nissha Medical Technologies
+ejzg|us6|CX_1|Travelport
+ekac|ap1|CX_1001|I-MED Radiology Network
+ekbd|em2|CX|MCB Group
+ekbq|em2|CX_1001
+ekhw|em3|CX_2001
+ekjd|em2|CX|AGRA
+ekmu|em3|CX|Fife Council
+ekov|em3|CX_2001
+ekvx|ap1|CX|Synlait
+ekzl|us2|CX_2001|Brazos County, Texas
+elfw|us2|CX|The Guthrie Clinic
+elfy|em3|CX|London Borough of Havering
+elhr|us2|CX_1001|Boscov's
+elje|us2|CX
+elon|em8|CX_1001
+elty|ca3|CX_2001
+elxb|us2|CX|DC Water
+elxw|em3|CX_1001
+elzw|em8|CX_1001
+emag|em8|CX_1001
+emfg|em4|CX_1001|ArcelorMittal
+emis|us2|CX
+emsl|us2|CX
+emyz|em3|CX
+encd|em3|CX|Heathrow Airport
+enno|ap1|CX_1001
+enpk|em8|CX_1001
+enqn|us2|CX_1002|Community Mental Health Authority of Clinton, Eaton, and Ingham Counties
+enre|em3|CX_3001|Birmingham City Council
+enxp|us6|CX|Charles County Public Schools
+enyy|us2|CX
+enzj|em3|CX
+eocd|em2|CX_1001
+eofb|em3|CX_4001
+eoil|us2|CX
+eoin|em3|CX_2002
+eoiv|ap1|CX_2001
+eoix|ap1|CX_1001
+eoja|ap1|CX|Employer not named
+eoro|em8|CX_1001
+epdj|ap1|CX
+epgr|us6|CX_1002
+epgv|em3|CX_2001
+epix|us2|CX_1
+eppr|us2|CX|Northwell Health
+epuc|ap1|CX_1
+erey|em3|CX|Airtel Africa
+esbe|em8|CX_1
+esgj|us2|CX|Denver Public Schools
+etud|us8|CX
+etvy|ap2|CX_2001
+ewij|us8|CX_2
+eybw|us8|DEQJobs
+fa-eugx-saasfaprod1|ocs|CX_1001
+fa-euha-saasfaprod1|ocs|CX_1|BBB Industries
+fa-eujo-saasfaprod1|ocs|CX
+fa-eunv-saasfaprod1|ocs|CX_1|Caesars Southern Indiana
+fa-eurk-saasfaprod1|ocs|CX_2
+fa-eute-saasfaprod1|ocs|CX_1
+fa-euyb-saasfaprod1|ocs|CX_1001
+fa-evad-saasfaprod1|ocs|CX
+fa-evfg-saasfaprod1|ocs|CX_1
+fa-evge-saasfaprod1|ocs|CX_1
+fa-evjm-saasfaprod1|ocs|CX_1003|Ali & Sons
+fa-evjy-saasfaprod1|ocs|CX_1
+fa-evmr-saasfaprod1|ocs|CX
+fa-evng-saasfaprod1|ocs|LBWF|London Borough of Waltham Forest
+fa-evnp-saasfaprod1|ocs|CX_3001
+fa-evpg-saasfaeuraprod1|ocs|CX_1001
+fa-evqv-saasfaprod1|ocs|CX_1
+fa-evra-saasfaprod1|ocs|SARB
+fa-evrg-saasfaprod1|ocs|CX_1
+fa-evtx-saasfaprod1|ocs|CX_1
+fa-evue-saasfaprod1|ocs|CX_1
+fa-evwo-saasfaprod1|ocs|CX_1
+fa-evxn-saasfaukgovprod1|ocs|CX_1
+fa-evxo-saasfaprod1|ocs|CX_1|Community Health Systems
+fa-evxv-saasfaprod1|ocs|CX_2001|APCO Worldwide
+fa-evyu-saasfaprod1|ocs|CX_1|East Tennessee State University
+fa-evzn-saasfaukgovprod1|ocs|CX
+fa-ewbi-saasfaprod1|ocs|CX
+fa-ewbu-saasfaprod1|ocs|CX_1
+fa-ewca-saasfaprod1|ocs|CX
+fa-ewcd-saasfaprod1|ocs|JGCGroup
+fa-ewcy-saasfaprod1|ocs|CX_1
+fa-ewde-saasfaprod1|ocs|CX_1
+fa-ewdf-saasfaprod1|ocs|CX_1001|Catholic Children's Aid Society of Hamilton
+fa-ewdg-saasfaprod1|ocs|CynclyJobs|Cyncly
+fa-ewdp-saasfaprod1|ocs|Portal
+fa-eweh-saasfaprod1|ocs|CX_2001
+fa-ewfb-saasfaprod1|ocs|GEMSNursing
+fa-ewfi-saasfaprod1|ocs|CX_1
+fa-ewfm-saasfaprod1|ocs|klepierre
+fa-ewfq-saasfaprod1|ocs|CX_1
+fa-ewgu-saasfaprod1|ocs|CX_2001
+hcbt|em2|CX|Kotak Mahindra Bank
+hccz|em3|CX|Pearson
+hcgi|us2|CX_2|Cheniere Energy
+hchx|em2|CX_1|Al Tayer Group
+hciq|em2|CX_1|Abu Dhabi Islamic Bank
+hcjm|us2|CX
+hcjq|ap1|CX_1
+hcld|em2|CX_1|Mashreq
+hcnq|em2|CX|The Co-operative Group (Co-op)
+hcog|em2|CX_2
+hcop|us2|CX
+hcpo|ap1|CX_2001
+hcqr|em2|CX_2005
+hcrg|em2|CX_1
+hcri|em2|CX_1|Save the Children International
+hcsb|us2|CX|Wells Enterprises
+hctq|us2|CX_1|Cozen O'Connor
+hcts|em2|CX_1
+hcvk|em2|CX_16|Ria Money Transfer
+hcxg|em2|CX_1|Technip Energies
+hcyc|us2|CX_1|Foundation Medicine
+hcyt|ap1|CX|People First Bank
+hdat|us2|CX|Hub Group
+hdbc|em2|CX|Employer not named
+hdbg|us2|CX_1
+hddl|us2|CX
+hdeh|em3|CX_1
+hdfg|em3|CX
+hdhe|em3|CX|Sainsbury's
+hdhy|em3|AperamCareerSite|Aperam
+hdid|us2|CX_1
+hdin|em3|CX_9001
+hdix|em3|CX_1|Unipol Group
+ibzdjb|ocs|SolsticeAdvancedMaterials
+icbajb|ocs|CX_1
+mcgtn-ibndjb|ocs|Careers
+mnh-ibosjb|ocs|MountNittanyHealthCareers
+vmcfa-prod-iccgjb|ocs|careers
+ibxwjb|ocs|CX_1|Dollar General
+fa-ewwt-saasfaprod1|ocs|CX_6001|Americold
+fa-eqwz-saasfaprod1|ocs|CX_3001|Grupo Coppel
+fa-ewjt-saasfaprod1|ocs|CX_2|EXL
+fa-erar-saasfaprod1|ocs|CX_9|Watsons Malaysia
+iaceiz|ocs|CX_1|Digitide
+fa-evuf-saasfaprod1|ocs|CX_1|Startek
+fa-ewpe-saasfaprod1|ocs|CX_1|Baptist Memorial Health Care
+fa-evzu-saasfaprod1|ocs|CX_1|WellSpan Health
+fa-epss-saasfaprod1|ocs|CX_1|Raley's
+iabgcp|ocs|CX_1|Havells
+fa-ewji-saasfaprod1|ocs|CX_1|eClerx
+fa-ewlq-saasfaprod1|ocs|CX_1|University of Tennessee
+fa-exph-saasfaprod1|ocs|CX_2005|Jubilant
+fa-exrr-saasfaprod1|ocs|CX_1|STO Building Group
+ekjy|em2|CX_3007|Essar
+eenp|em3|CX_1|Tamer Group
+fa-evvx-saasfaprod1|ocs|CX_1|The Redpath Group
+enpu|us2|CX_1001|CarolinaEast
+fa-ewkd-saasfaprod1|ocs|CX_1|University of South Florida
+fa-etgw-saasfaprod1|ocs|CX_1|TriNet
+iaagiz|ocs|CX_1|Bristlecone
+ibqujb|ocs|CX_1|SUNY Downstate
+hcbo|us2|CX_1|Cohu
+eoce|em3|CX_1004|Suffolk County Council
+fa-ewqy-saasfaprod1|ocs|CX_1|Kingman Regional Medical Center
+ibmljb|ocs|CX_1005|Syracuse City School District
+fa-ewxu-saasfaprod1|ocs|CX_1|Arlington Public Schools
+fa-ewqq-saasfaprod1|ocs|CX_1|Hong Kong Baptist University
+fa-eonj-saasfaprod1|ocs|CX_1001|Brembo
+usgi-iacoiz|ocs|CX_1|USGI
+fa-epmr-saasfaprod1|ocs|CX_1|Sodiaal
+fa-ewmy-saasfaprod1|ocs|CX_1|Verisk
+fa-exea-saasfaprod1|ocs|CX_1001|Harford County Public Schools
+ibfhqy|ocs|CX_1|First Hawaiian Bank
+eehb|us2|CX_3001|Rockland Trust
+iaotqy|ocs|CX_2|Ursinus College
+fa-ewur-saasfaprod1|ocs|CX_3|St. Olaf College
+iamjgs|ocs|CX_3|neuwerk
+fa-exgl-saasfaprod1|ocs|CX_1|Good Samaritan
+iabiiz|ocs|CX_1|Berger Paints
+fa-exux-saasfaprod1|ocs|CX_5|Government of Nunavut
+ebhu|us2|CX|Cetera Financial Group
+fa-eyhb-saasfaprod1|ocs|CX_1|Malomatia
+rjcorphcm-iacbiz|ocs|CX_1|Varun Beverages
+fa-exdv-saasfaprod1|ocs|CX_1|Westfield
+fa-enmi-saasfaprod1|ocs|CX_3001|Portsmouth City Council
+hdga|em3|CX_1|Lucy Group
+iahbme|ocs|CX_1|Ocado Logistics
+fa-eomj-saasfaprod1|ocs|CX_1001|First West Credit Union
+ibaeqy|ocs|CX_1|Alabama Institute for Deaf and Blind
+iaymqy|ocs|CX_1|Pace Suburban Bus
+ebdt|us2|CX_9003|Apps Associates
+ekpl|us6|CX_3001|Glaukos
+fa-emkq-saasfaprod1|ocs|CX|Ascot Group
+fa-ewnb-saasfaprod1|ocs|CX_3001|Banco Guayaquil
+fa-eqpz-saasfaprod1|ocs|CX_1|Polk County Board of County Commissioners
+egeg|em3|CX_1|The Phoenix Mills
+fa-emlm-saasfaprod1|ocs|CX|Bank Street College of Education
+fa-evew-saasfaprod1|ocs|CX_1|Suncorp
+iaajtj|ocs|CX_1|Khon Kaen University
+iabhtj|ocs|CX_1|CLP Group
+fa-exnk-saasfaprod1|ocs|CX_1|Atlantis
+iaantz|ocs|CX_1|Tamaki Health
+iabcbn|ocs|CX_1|DLL Group
+emrb|em3|CX_2001|Asharq
+egpa|em3|CX_1001|London Borough of Croydon
+fa-evup-saasfaprod1|ocs|CX_1|Howden
+iaefup|ocs|CX_1|Amico
+iawfqy|ocs|CX_1|Valley-Wide Health Systems
+eqay|ocs|CX_1|The Riverside Group
+fa-ewje-saasfaprod1|ocs|CX_1001|Health Care District of Palm Beach County
+fa-eqnk-saasfaprod1|ocs|CX_6001|bolttech
+fa-etrw-saasfaprod1|ocs|CX_1|Stirling Council
+hcqt|em2|CX_1|Reale Group
+alleghenycollege-ibwwjb|ocs|CX_2|Allegheny College
+ibtsjb|ocs|CX_2|Moravian University
+iboijb|ocs|CX_1003|ANI Pharmaceuticals
+ejti|em3|CX_1|Walsall Council
+fa-ewqm-saasfaprod1|ocs|CX_1001|Innergex
+fa-exbd-saasfaprod1|ocs|CX_1|Tri-State Generation and Transmission Association
+iaasbk|ocs|CX_1|Hayat National Hospital
+fa-evhj-saasfaprod1|ocs|CX_1|McAllister Towing
+iaauas|ocs|CX_1|Eagle Hills
+iabigs|ocs|CX_1001|Kirey
+iavhqy|ocs|CX_1|ACBS
+ebet|em3|CX_1|Compare the Market
+eihb|em3|CX_1|National Pen
+iacpey|ocs|CX_1|AW Rostamani
+elyq|em3|CX|London Borough of Newham
+iaaemj|ocs|CX_1001|Kerakoll
+fa-eygk-saasfaprod1|ocs|CX_1|CADRail
+hczf|em2|CX_1|Credem
+fa-ernw-saasfaprod1|ocs|CX_2001|ACC New Zealand
+fa-evib-saasfaprod1|ocs|CX_1|Laureate
+fa-ewto-saasfaprod1|ocs|CX_1001|Milestone
+ibjzqy|ocs|CX_1|Golden State Lumber
+fa-ewmu-saasfaprod1|ocs|CX_1001|Tajín
+fa-etlq-saasfaprod1|ocs|CX_1|Events DC
+fa-eugn-saasfaprod1|ocs|CX_1|UniSuper
+fa-eufa-saasfaprod1|ocs|CX_3001|AGS Health
+fa-ewlx-saasfaprod1|ocs|CX_1|TPG Telecom
+iaaktz|ocs|CX_2|Telstra Health
+epin|em2|CX_1|Swan
+ibqcjb|ocs|CX_1|Graceland University
+egst|em3|CX|Thurrock Council
+eknh|em2|CX_6001|Al-Othman Holding Company
+iabzbn|ocs|CX_1|eThekwini Municipality
+iabqiz|ocs|CX_3001|VSL
+ejst|em3|CX_1|International Baccalaureate
+iablcp|ocs|CX_1|Tejas Networks
+fa-etuc-saasfaprod1|ocs|CX_1|PwC
+fa-eykz-saasfaprod1|ocs|CX_1|Seadrill
+fa-ewic-saasfaprod1|ocs|CX_1|Batten University
+fa-ewnx-saasfaprod1|ocs|CX_1001|du
+iaazkf|ocs|CX_1|Saudi Pro League
+elat|em2|CX|Vodafone Qatar
+fa-exrw-saasfaprod1|ocs|CX_1|EDL
+ialjqy|ocs|CX_1|Grupo Pasqui
+iaarey|ocs|CX_1001|Khazna Data Centers
+ibcrqy|ocs|CX_1|Long Beach Transit
+ibrojb|ocs|CX_1|Louisville Water
+enhi|em3|CX_1001|National Church Institutions of the Church of England
+fa-eqhn-saasfaprod1|ocs|CX_2|SKYGEN
+fa-exdl-saasfaprod1|ocs|CX_2|Veikkaus
+iaafnf|ocs|CX_1001|Helping Hand Aged Care
+wsib-iaepup|ocs|CX_1001|WSIB
+ibpbjb|ocs|CX_2011|WMATA
+fa-eoxa-saasfaprod1|ocs|CX_9001|COOPENAE
+fa-eqar-saasfaprod1|ocs|CX_1001|Shoura Chemicals
+fa-eqqg-saasfaprod1|ocs|CX_2001|National Emergency Management Agency
+fa-esxc-saasfaprod1|ocs|CX_2003|KX
+iaahnf|ocs|CX_1|Air Niugini
+iaaunf|ocs|CX_1|Gippsland Water
+iagxme|ocs|CX_1|Port of Dover
+etihadrail-iaalbv|ocs|CX_1|Etihad Rail
+fa-ertg-saasfaprod1|ocs|CX_1|West Midlands Fire Service
+fa-ewqb-saasfaprod1|ocs|CX_1|Gulf Bank
+iaclgs|ocs|CX_1001|OMNES Education
+ejki|em3|CX|NatureScot
+fa-epmn-saasfaprod1|ocs|CX_1|Santa Clarita Valley Water Agency
+fa-eqzr-saasfaprod1|ocs|CX_2001|Scott Bader
+gpi-iacriz|ocs|CX_1|Godfrey Phillips India
+ibbyqy|ocs|CX_1|City of Knoxville
+erel|em8|CX_1001|Daman
+fa-epec-saasfaprod1|ocs|CX_1001|Halifax Regional Municipality
+fa-esgr-saasfaprod1|ocs|CX_1|Qatar Investment Authority
+fa-esmc-saasfaprod1|ocs|CX_1|GNZS
+fa-esqe-saasfaprod1|ocs|CX_3001|KFH Bahrain
+fa-exow-saasfaprod1|ocs|CX_1|Sharjah Maritime Academy
+fa-exyq-saasfaprod1|ocs|CX_1|Ville de Montréal
+hen|em2|CX|SALIC
+iaaxhs|ocs|CX_1001|Convergint
+iacfey|ocs|CX_1|RAK IDO
+fa-ewmp-saasfaprod1|ocs|CX_1001|Cleveland Clinic Abu Dhabi
+fusion-iaeikf|ocs|CX_1|Saudi Cement
+iaacnf|ocs|CX_1|VMIA
+iaaonf|ocs|CX_1|Port of Townsville
+iafkkf|ocs|CX_1001|Neoleap
+
+# Added 2026-09-28: boards from Common Crawl, each read through the scraper's own endpoint (robots.txt, our crawler) and checked for noindex, Content-Signal and the employer's terms first.
+emcw|em8|CX_4001|Employer not named
+erqv|em8|CX_1001
+fa-epeq-saasfaprod1|ocs|CX_2002
+fa-ewnp-saasfaprod1|ocs|CX_1001
+hza|us1|CX_2024|Inoapps
+iaarkf|ocs|CX_1|AICC (Saudi Arabia)
+ibanqy|ocs|CX_4
+
+# Added 2026-09-28: boards found on employers' own websites (US colleges from IPEDS; impact-sector organisations from Wikidata), read through the scraper's endpoint and checked for noindex, Content-Signal and the employer's terms first.
+ibmxjb|ocs|CX_2|Dordt University
+
+# From IRS Form 990 open data (US nonprofits with 100+ staff in health, education, social and community services, disability, veterans and environment), 2026-09-28: each board checked through its scraper's endpoint and preflighted. Names are the platform's own, or checked by hand against the platform (a nonprofit's site sometimes links another organisation's jobs); student, staff-only and test boards left out.
+ibpcjb|ocs|CX_1004|Ascension
+parkview-ibyyjb|ocs|CX_1|Parkview Health
+edvy|us2|CX_1|Sun River Health
+eiqu|us6|CX_1|Shore Medical Center
+fa-ewag-saasfaprod1|ocs|CX_1|On Lok
+
+# From open data, 2026-09-28: US colleges (IPEDS), organisations in Wikidata (health, education, environment; more countries) and charities in England and Wales (£1M+ income): each board checked through its scraper's endpoint and preflighted. Names are the platform's own, or checked against the platform; staff-only, student and test boards left out.
+emer|em3|CX_2001|Universidade Europeia
+
+# From the Canada Revenue Agency's list of charities (impact categories, 10+ full-time staff) and the Scottish Charity Register (£100k+ income), 2026-09-28: each board checked through its scraper's endpoint and preflighted; names checked by hand; staff-only boards left out.
+emqk|ca3|CX_1001|Saskatchewan Health Authority
+fa-epeq-saasfaprod1|ocs|CX_1001|Catholic Children's Aid Society of Toronto
+
+# From HRSA's community health center sites (public domain), 2026-09-28: each board checked through its scraper's endpoint and preflighted; names checked by hand; staff-only portals left out.
+eeik|us2|CX_1|University of Wyoming
+
+# From Wikidata (CC0): organisations with 1,000+ employees and a website, 2026-09-28: each board checked through its scraper's endpoint and preflighted (employers whose terms forbid bots or reuse left out); names checked by hand against the platform; staff-only portals and sites that repeat a listed site left out.
+ehpv|em2|CX_1|DP World
+emfg|em4|CX_4001|ArcelorMittal Poland
+fa-ewlx-saasfaprod1|ocs|CX_2|TPG Telecom
+ekbq|em2|CX_2|Schroders
+iadugs|ocs|CX_1001|BTicino
+ebza|em2|CX_1001|Telenet group
+fa-ewrh-saasfaprod1|ocs|RayaCareers|Raya
+
+# From B Corp/EU register, IRS nonprofits, listed companies and colleges, 2026-09-28: each board checked and preflighted; names from the platform or checked (Oracle sites, ADP settings, Lever/Ashby/Greenhouse boards).
+ehik|em3|CX|Arqiva
+fa-ewub-saasfaprod1|ocs|CX_26|Duracell International
+fa-evyj-saasfaprod1|ocs|CX_1|Yanbu Cement
+fa-elwc-saasfaprod1|ocs|CX|TPI Composites
+
+# US city, county, state and tribal government sites from the CISA .gov domain list (public domain)
+ibphjb|ocs|gwinnett|Gwinnett County
+iazjqy|ocs|CityofFortMyersCareers|City of Fort Myers
+
+# Research organisations from the Research Organization Registry (CC0), tier A
+icjdjb|ocs|CX_1|UConn Health
+
+# (2026-09-29 evening) Oracle sites held from earlier batches, preflighted slowly (tenants we already scrape left out)
+fa-eumz-saasfaprod1|ocs|CX_1|Quess Corp
+ibvcjb|ocs|CX_2002|Federación Patronal Seguros
+iaanbn|ocs|CX_1|Belchim
+fa-ewtd-saasfaprod1|ocs|CX_1001|Emaar Misr for Development
+fa-eqgo-saasfaprod1|ocs|CX_1|Nippon Life India Mutual Fund
+fa-evmm-saasfaprod1|ocs|CX_1001|Tata Teleservices
+hcun|us2|CX_1|Metalsa
+edwa|us2|CX_2|KIK Custom Products
+ibyrjb|ocs|ACCJobs|American College of Cardiology
+fa-ewtx-saasfaprod1|ocs|CX_1|Austin Transit Partnership
+iabibv|ocs|CX_1|Abu Dhabi Fund for Development
+iajmgs|ocs|CX_2|Air Mauritius
+fa-epph-saasfaprod1|ocs|CX_1|Roshn
+fa-ewnv-saasfaprod1|ocs|BIBANCA|Bibanca
+hcvl|em2|CX|Nynas
+egny|ap1|KUCareers|KU Children's Services
+# Same batch: more sites of tenants whose listed site is one brand or unit only (RPM's Stonhard; Knoxville's and Cherokee Nation Businesses' first sites list a handful of jobs)
+hcwx|us2|CX_12|Carboline
+hcwx|us2|CX_13|Day-Glo Color
+hcwx|us2|CX_15|Rust-Oleum
+hcwx|us2|CX_20|DAP
+ibbyqy|ocs|CX_2|City of Knoxville
+ibbyqy|ocs|CX_3|City of Knoxville
+ibbyqy|ocs|CX_4|City of Knoxville
+ejvp|us2|CX_1001|Cherokee Nation Businesses
+ejvp|us2|CX_4001|Cherokee Nation Businesses
+ejvp|us2|CX_7001|Cherokee Nation Businesses
+# New tenants from Common Crawl's URL index (*.oraclecloud.com, newest 4 crawls), 2026-10-03: each tenant's real sites read from
+# recruitingCESites, one site per employer (a tenant's sites mostly return the same requisitions), named from the site; test, dev and
+# demo tenants (Ford's efds-test, Marriott's ejwl-dev7, eubt's demo data) and unnamed sites left out; preflighted.
+egvc|ap1|CX_1001|Findex
+egvc|ap1|CX_2001|Crowe Australasia
+ekjk|em2|CX_1|Budimex
+elzx|em2|CX_2001|Zamil Industrial
+ennq|ap1|CX_1|PLUS Malaysia
+enyj|em3|CX_1001|Swansea Council
+etyy|ap2|CX_1|K&S Corporation
+fa-eozc-saasfaprod1|ocs|CX_1001|D.B. Group
+fa-epje-saasfaprod1|ocs|CX_2001|Banque Saudi Fransi
+fa-etqo-saasfaprod1|ocs|CX_1|Hexaware Technologies
+fa-ewab-saasfaprod1|ocs|CX_1|Qatar Steel
+fa-ewle-saasfaprod1|ocs|CX_1|WCB Saskatchewan
+fa-ewph-saasfaprod1|ocs|CX_1001|Sépaq
+fa-ewzu-saasfaprod1|ocs|CX_1|Grupo Moura
+hdbj|em2|CX_1|Gruppo Hera
+hdbs|em2|CX_1|illycaffè
+hdex|em3|CX_1|ARaymond
+hdra|em5|CX_1|WEPA

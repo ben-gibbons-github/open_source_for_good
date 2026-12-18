@@ -1,0 +1,7 @@
+{
+"title": "台灣就業通網站職缺清單",
+"description": "勞動部勞動力發展署【台灣就業通-找工作（https://gov.tw/j2u）】網站刊登中職缺清單，系統介接程式。",
+"license": "1",
+"cost": "free",
+"notes": "為維護台灣就業通網站資料庫穩定性，本系統每次查詢，最多提供1000筆資料 另本API亦提供匯出職缺數(參數為count)、郵遞區號查詢(參數為zipno)及通俗職業代碼別(參數為jobno)查詢 範例如下： https://free.taiwanjobs.gov.tw/webservice_taipei/Webservice.ashx?jobno=050313&zipno=104&count=10 郵遞區號請以3碼郵遞區號為準，通俗職業代碼則請上JOBOOKS工作百科網站「職業訊息查詢」區塊查詢 另提供XML說明文件：https://free.taiwanjobs.gov.tw/webservice_taipei/A17000000J-030144-Taiwanjobs-OpenData.pdf。勞動部OAS標準之API說明文件：https://apiservice.mol.gov.tw/OdService/doc/v3.json。 勞動部開放資料Open API 頁面：https://apiservice.mol.gov.tw/OdService/openapi/OAS.html。"
+}

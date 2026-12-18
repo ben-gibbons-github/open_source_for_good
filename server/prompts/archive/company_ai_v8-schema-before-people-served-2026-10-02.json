@@ -1,0 +1,1106 @@
+{
+ "type": "OBJECT",
+ "properties": {
+  "identified": {
+   "type": "BOOLEAN"
+  },
+  "location_fallback": {
+   "type": "STRING"
+  },
+  "audit": {
+   "type": "OBJECT",
+   "properties": {
+    "summary": {
+     "type": "STRING"
+    }
+   },
+   "required": [
+    "summary"
+   ],
+   "propertyOrdering": [
+    "summary"
+   ]
+  },
+  "impact": {
+   "type": "OBJECT",
+   "properties": {
+    "impactSummary": {
+     "type": "STRING"
+    }
+   },
+   "required": [
+    "impactSummary"
+   ],
+   "propertyOrdering": [
+    "impactSummary"
+   ]
+  },
+  "qualityOfLife": {
+   "type": "OBJECT",
+   "properties": {
+    "employeeQualityOfLifeSummary": {
+     "type": "STRING"
+    }
+   },
+   "required": [
+    "employeeQualityOfLifeSummary"
+   ],
+   "propertyOrdering": [
+    "employeeQualityOfLifeSummary"
+   ]
+  },
+  "rubric": {
+   "type": "OBJECT",
+   "properties": {
+    "audit": {
+     "type": "OBJECT",
+     "properties": {
+      "identity": {
+       "type": "STRING",
+       "enum": [
+        "verified",
+        "consistent",
+        "thin",
+        "doubtful"
+       ]
+      },
+      "identity_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "operating_history": {
+       "type": "STRING",
+       "enum": [
+        "over_20_years",
+        "5_to_20_years",
+        "2_to_5_years",
+        "under_2_years",
+        "unknown"
+       ]
+      },
+      "organisation_size": {
+       "type": "STRING",
+       "enum": [
+        "large_1000_plus",
+        "medium_100_to_999",
+        "small_10_to_99",
+        "micro_under_10",
+        "unknown"
+       ]
+      },
+      "financial_health": {
+       "type": "STRING",
+       "enum": [
+        "strong",
+        "stable",
+        "uncertain",
+        "distressed",
+        "closing",
+        "unknown"
+       ]
+      },
+      "financial_health_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "third_party_auditing": {
+       "type": "STRING",
+       "enum": [
+        "strong",
+        "some",
+        "none_found"
+       ]
+      },
+      "third_party_auditing_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "product_service_health": {
+       "type": "STRING",
+       "enum": [
+        "strong_reputation",
+        "normal",
+        "some_problems",
+        "serious_problems"
+       ]
+      },
+      "product_service_health_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "layoffs": {
+       "type": "STRING",
+       "enum": [
+        "none_found",
+        "small",
+        "significant",
+        "repeated_or_mass"
+       ]
+      },
+      "layoffs_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "legal_severity": {
+       "type": "STRING",
+       "enum": [
+        "none_found",
+        "minor",
+        "moderate",
+        "serious",
+        "severe"
+       ]
+      },
+      "legal_severity_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "legal_status": {
+       "type": "STRING",
+       "enum": [
+        "no_issue",
+        "alleged_or_pending",
+        "settled",
+        "ruled_against_or_penalised",
+        "criminal_conviction"
+       ]
+      },
+      "legal_pattern": {
+       "type": "STRING",
+       "enum": [
+        "none",
+        "isolated",
+        "several",
+        "recurring"
+       ]
+      },
+      "issue_recency": {
+       "type": "STRING",
+       "enum": [
+        "no_issue",
+        "over_5_years_ago",
+        "2_to_5_years_ago",
+        "recent_or_ongoing"
+       ]
+      },
+      "worker_protection": {
+       "type": "STRING",
+       "enum": [
+        "none_found",
+        "minor",
+        "notable",
+        "serious"
+       ]
+      },
+      "worker_protection_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "posting_legitimacy": {
+       "type": "STRING",
+       "enum": [
+        "consistent",
+        "minor_doubts",
+        "likely_ghost_or_stale",
+        "likely_scam"
+       ]
+      },
+      "posting_legitimacy_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "transparency": {
+       "type": "STRING",
+       "enum": [
+        "high",
+        "moderate",
+        "low",
+        "opaque",
+        "unknown"
+       ]
+      },
+      "leadership": {
+       "type": "STRING",
+       "enum": [
+        "steady",
+        "some_concerns",
+        "serious_concerns",
+        "unknown"
+       ]
+      },
+      "leadership_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "regulatory_enforcement": {
+       "type": "STRING",
+       "enum": [
+        "none_found",
+        "minor",
+        "significant",
+        "severe"
+       ]
+      },
+      "regulatory_enforcement_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "public_controversies": {
+       "type": "STRING",
+       "enum": [
+        "none_found",
+        "minor",
+        "major"
+       ]
+      },
+      "public_controversies_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "data_breaches": {
+       "type": "STRING",
+       "enum": [
+        "none_found",
+        "minor",
+        "major"
+       ]
+      },
+      "data_breaches_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "ownership_changes": {
+       "type": "STRING",
+       "enum": [
+        "stable",
+        "acquired_or_merged",
+        "private_equity_rollup",
+        "unknown"
+       ]
+      },
+      "ownership_changes_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "hiring_model": {
+       "type": "STRING",
+       "enum": [
+        "normal",
+        "some_red_flags",
+        "mlm_or_pay_to_work"
+       ]
+      },
+      "hiring_model_source": {
+       "type": "INTEGER",
+       "nullable": true
+      }
+     },
+     "required": [
+      "identity",
+      "identity_source",
+      "operating_history",
+      "organisation_size",
+      "financial_health",
+      "financial_health_source",
+      "third_party_auditing",
+      "third_party_auditing_source",
+      "product_service_health",
+      "product_service_health_source",
+      "layoffs",
+      "layoffs_source",
+      "legal_severity",
+      "legal_severity_source",
+      "legal_status",
+      "legal_pattern",
+      "issue_recency",
+      "worker_protection",
+      "worker_protection_source",
+      "posting_legitimacy",
+      "posting_legitimacy_source",
+      "transparency",
+      "leadership",
+      "leadership_source",
+      "regulatory_enforcement",
+      "regulatory_enforcement_source",
+      "public_controversies",
+      "public_controversies_source",
+      "data_breaches",
+      "data_breaches_source",
+      "ownership_changes",
+      "ownership_changes_source",
+      "hiring_model",
+      "hiring_model_source"
+     ],
+     "propertyOrdering": [
+      "identity",
+      "identity_source",
+      "operating_history",
+      "organisation_size",
+      "financial_health",
+      "financial_health_source",
+      "third_party_auditing",
+      "third_party_auditing_source",
+      "product_service_health",
+      "product_service_health_source",
+      "layoffs",
+      "layoffs_source",
+      "legal_severity",
+      "legal_severity_source",
+      "legal_status",
+      "legal_pattern",
+      "issue_recency",
+      "worker_protection",
+      "worker_protection_source",
+      "posting_legitimacy",
+      "posting_legitimacy_source",
+      "transparency",
+      "leadership",
+      "leadership_source",
+      "regulatory_enforcement",
+      "regulatory_enforcement_source",
+      "public_controversies",
+      "public_controversies_source",
+      "data_breaches",
+      "data_breaches_source",
+      "ownership_changes",
+      "ownership_changes_source",
+      "hiring_model",
+      "hiring_model_source"
+     ]
+    },
+    "qualityOfLife": {
+     "type": "OBJECT",
+     "properties": {
+      "review_rating": {
+       "type": "NUMBER",
+       "nullable": true
+      },
+      "rating_work_life_balance": {
+       "type": "NUMBER",
+       "nullable": true
+      },
+      "rating_pay_benefits": {
+       "type": "NUMBER",
+       "nullable": true
+      },
+      "rating_job_security": {
+       "type": "NUMBER",
+       "nullable": true
+      },
+      "rating_management": {
+       "type": "NUMBER",
+       "nullable": true
+      },
+      "rating_culture": {
+       "type": "NUMBER",
+       "nullable": true
+      },
+      "rating_career": {
+       "type": "NUMBER",
+       "nullable": true
+      },
+      "recommend_pct": {
+       "type": "NUMBER",
+       "nullable": true
+      },
+      "ceo_approval_pct": {
+       "type": "NUMBER",
+       "nullable": true
+      },
+      "review_numbers_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "overall_sentiment": {
+       "type": "STRING",
+       "enum": [
+        "very_positive",
+        "positive",
+        "mixed",
+        "negative",
+        "very_negative",
+        "unknown"
+       ]
+      },
+      "overall_sentiment_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "compensation": {
+       "type": "STRING",
+       "enum": [
+        "way_above_market",
+        "above_market",
+        "at_market",
+        "below_market",
+        "exploitative",
+        "unknown"
+       ]
+      },
+      "compensation_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "compensation_transparency": {
+       "type": "STRING",
+       "enum": [
+        "ranges_published",
+        "some",
+        "hidden",
+        "unknown"
+       ]
+      },
+      "compensation_transparency_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "benefits": {
+       "type": "STRING",
+       "enum": [
+        "generous",
+        "standard",
+        "minimal",
+        "unknown"
+       ]
+      },
+      "benefits_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "work_life_balance": {
+       "type": "STRING",
+       "enum": [
+        "sustainable",
+        "busy",
+        "heavy",
+        "burnout",
+        "unknown"
+       ]
+      },
+      "work_life_balance_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "schedule_flexibility": {
+       "type": "STRING",
+       "enum": [
+        "high",
+        "some",
+        "rigid",
+        "unknown"
+       ]
+      },
+      "schedule_flexibility_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "creative_agency": {
+       "type": "STRING",
+       "enum": [
+        "very_high",
+        "high",
+        "some",
+        "low",
+        "unknown"
+       ]
+      },
+      "creative_agency_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "leadership_opportunity": {
+       "type": "STRING",
+       "enum": [
+        "strong",
+        "some",
+        "limited",
+        "unknown"
+       ]
+      },
+      "leadership_opportunity_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "growth_and_training": {
+       "type": "STRING",
+       "enum": [
+        "very_strong",
+        "strong",
+        "some",
+        "limited",
+        "unknown"
+       ]
+      },
+      "growth_and_training_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "management": {
+       "type": "STRING",
+       "enum": [
+        "exceptional",
+        "supportive",
+        "mixed",
+        "poor",
+        "abusive",
+        "unknown"
+       ]
+      },
+      "management_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "culture": {
+       "type": "STRING",
+       "enum": [
+        "very_respectful",
+        "respectful",
+        "mixed",
+        "toxic",
+        "harassment_or_discrimination",
+        "unknown"
+       ]
+      },
+      "culture_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "job_security": {
+       "type": "STRING",
+       "enum": [
+        "secure",
+        "some_risk",
+        "precarious",
+        "unknown"
+       ]
+      },
+      "job_security_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "physical_safety": {
+       "type": "STRING",
+       "enum": [
+        "low_risk",
+        "some_concerns",
+        "serious_concerns",
+        "unknown"
+       ]
+      },
+      "physical_safety_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "employment_duration": {
+       "type": "STRING",
+       "enum": [
+        "long_tenure",
+        "normal",
+        "high_turnover",
+        "constant_churn",
+        "unknown"
+       ]
+      },
+      "employment_duration_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "rating_trend": {
+       "type": "STRING",
+       "enum": [
+        "improving",
+        "stable",
+        "declining",
+        "unknown"
+       ]
+      },
+      "rating_trend_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "interview_experience": {
+       "type": "STRING",
+       "enum": [
+        "exceptional",
+        "positive",
+        "mixed",
+        "poor",
+        "unknown"
+       ]
+      },
+      "interview_experience_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "complaint_themes": {
+       "type": "ARRAY",
+       "items": {
+        "type": "OBJECT",
+        "properties": {
+         "item": {
+          "type": "STRING",
+          "enum": [
+           "understaffing",
+           "low_pay",
+           "unpaid_overtime",
+           "long_hours",
+           "poor_management",
+           "favouritism",
+           "harassment_or_discrimination",
+           "retaliation",
+           "unsafe_conditions",
+           "high_pressure_targets",
+           "poor_training",
+           "disorganisation",
+           "job_insecurity",
+           "poor_communication"
+          ]
+         },
+         "source": {
+          "type": "INTEGER",
+          "nullable": true
+         }
+        },
+        "required": [
+         "item",
+         "source"
+        ],
+        "propertyOrdering": [
+         "item",
+         "source"
+        ]
+       }
+      },
+      "praise_themes": {
+       "type": "ARRAY",
+       "items": {
+        "type": "OBJECT",
+        "properties": {
+         "item": {
+          "type": "STRING",
+          "enum": [
+           "supportive_team",
+           "good_pay",
+           "good_benefits",
+           "flexibility",
+           "meaningful_work",
+           "training_and_growth",
+           "work_life_balance",
+           "good_management",
+           "job_security",
+           "inclusive_culture"
+          ]
+         },
+         "source": {
+          "type": "INTEGER",
+          "nullable": true
+         }
+        },
+        "required": [
+         "item",
+         "source"
+        ],
+        "propertyOrdering": [
+         "item",
+         "source"
+        ]
+       }
+      }
+     },
+     "required": [
+      "review_rating",
+      "rating_work_life_balance",
+      "rating_pay_benefits",
+      "rating_job_security",
+      "rating_management",
+      "rating_culture",
+      "rating_career",
+      "recommend_pct",
+      "ceo_approval_pct",
+      "review_numbers_source",
+      "overall_sentiment",
+      "overall_sentiment_source",
+      "compensation",
+      "compensation_source",
+      "compensation_transparency",
+      "compensation_transparency_source",
+      "benefits",
+      "benefits_source",
+      "work_life_balance",
+      "work_life_balance_source",
+      "schedule_flexibility",
+      "schedule_flexibility_source",
+      "creative_agency",
+      "creative_agency_source",
+      "leadership_opportunity",
+      "leadership_opportunity_source",
+      "growth_and_training",
+      "growth_and_training_source",
+      "management",
+      "management_source",
+      "culture",
+      "culture_source",
+      "job_security",
+      "job_security_source",
+      "physical_safety",
+      "physical_safety_source",
+      "employment_duration",
+      "employment_duration_source",
+      "rating_trend",
+      "rating_trend_source",
+      "interview_experience",
+      "interview_experience_source",
+      "complaint_themes",
+      "praise_themes"
+     ],
+     "propertyOrdering": [
+      "review_rating",
+      "rating_work_life_balance",
+      "rating_pay_benefits",
+      "rating_job_security",
+      "rating_management",
+      "rating_culture",
+      "rating_career",
+      "recommend_pct",
+      "ceo_approval_pct",
+      "review_numbers_source",
+      "overall_sentiment",
+      "overall_sentiment_source",
+      "compensation",
+      "compensation_source",
+      "compensation_transparency",
+      "compensation_transparency_source",
+      "benefits",
+      "benefits_source",
+      "work_life_balance",
+      "work_life_balance_source",
+      "schedule_flexibility",
+      "schedule_flexibility_source",
+      "creative_agency",
+      "creative_agency_source",
+      "leadership_opportunity",
+      "leadership_opportunity_source",
+      "growth_and_training",
+      "growth_and_training_source",
+      "management",
+      "management_source",
+      "culture",
+      "culture_source",
+      "job_security",
+      "job_security_source",
+      "physical_safety",
+      "physical_safety_source",
+      "employment_duration",
+      "employment_duration_source",
+      "rating_trend",
+      "rating_trend_source",
+      "interview_experience",
+      "interview_experience_source",
+      "complaint_themes",
+      "praise_themes"
+     ]
+    },
+    "impact": {
+     "type": "OBJECT",
+     "properties": {
+      "impact_area": {
+       "type": "STRING",
+       "enum": [
+        "community_support",
+        "social_justice",
+        "education",
+        "mental_health",
+        "health_and_medical",
+        "climate_and_environment",
+        "disability_and_accessibility",
+        "child_protection",
+        "other_social_good",
+        "ordinary_commercial",
+        "harmful_industry"
+       ]
+      },
+      "impact_area_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "cause_legitimacy": {
+       "type": "STRING",
+       "enum": [
+        "established_need",
+        "plausible",
+        "no_social_cause",
+        "questionable"
+       ]
+      },
+      "mission_centrality": {
+       "type": "STRING",
+       "enum": [
+        "core_mission",
+        "major_part",
+        "side_program",
+        "incidental",
+        "none"
+       ]
+      },
+      "immediacy": {
+       "type": "STRING",
+       "enum": [
+        "delivering_now",
+        "early_results",
+        "future_hypothetical",
+        "none"
+       ]
+      },
+      "scale_of_reach": {
+       "type": "STRING",
+       "enum": [
+        "very_large",
+        "large",
+        "local",
+        "small",
+        "none",
+        "unknown"
+       ]
+      },
+      "depth_of_need": {
+       "type": "STRING",
+       "enum": [
+        "critical",
+        "high",
+        "moderate",
+        "low",
+        "none"
+       ]
+      },
+      "life_changing": {
+       "type": "STRING",
+       "enum": [
+        "transformative",
+        "substantial",
+        "moderate",
+        "slight",
+        "none"
+       ]
+      },
+      "systemic_change": {
+       "type": "STRING",
+       "enum": [
+        "transformative",
+        "significant",
+        "modest",
+        "none"
+       ]
+      },
+      "systemic_change_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "quantified_impact": {
+       "type": "STRING",
+       "enum": [
+        "independently_evaluated",
+        "publishes_metrics",
+        "claims_only",
+        "none"
+       ]
+      },
+      "quantified_impact_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "impact_legacy": {
+       "type": "STRING",
+       "enum": [
+        "over_10_years",
+        "3_to_10_years",
+        "under_3_years",
+        "none"
+       ]
+      },
+      "impact_washing": {
+       "type": "STRING",
+       "enum": [
+        "none",
+        "mild",
+        "significant",
+        "deceptive"
+       ]
+      },
+      "impact_washing_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "potential_payoff": {
+       "type": "STRING",
+       "enum": [
+        "transformative",
+        "significant",
+        "modest",
+        "negligible",
+        "unknown"
+       ]
+      },
+      "potential_payoff_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "innovation": {
+       "type": "STRING",
+       "enum": [
+        "breakthrough",
+        "improved",
+        "established",
+        "none"
+       ]
+      },
+      "harm": {
+       "type": "STRING",
+       "enum": [
+        "none",
+        "minor",
+        "significant",
+        "severe"
+       ]
+      },
+      "harm_source": {
+       "type": "INTEGER",
+       "nullable": true
+      },
+      "mission_first": {
+       "type": "STRING",
+       "enum": [
+        "mission_first",
+        "balanced",
+        "ordinary_business",
+        "profit_heavy",
+        "exploitative"
+       ]
+      },
+      "mission_first_source": {
+       "type": "INTEGER",
+       "nullable": true
+      }
+     },
+     "required": [
+      "impact_area",
+      "impact_area_source",
+      "cause_legitimacy",
+      "mission_centrality",
+      "immediacy",
+      "scale_of_reach",
+      "depth_of_need",
+      "life_changing",
+      "systemic_change",
+      "systemic_change_source",
+      "quantified_impact",
+      "quantified_impact_source",
+      "impact_legacy",
+      "impact_washing",
+      "impact_washing_source",
+      "potential_payoff",
+      "potential_payoff_source",
+      "innovation",
+      "harm",
+      "harm_source",
+      "mission_first",
+      "mission_first_source"
+     ],
+     "propertyOrdering": [
+      "impact_area",
+      "impact_area_source",
+      "cause_legitimacy",
+      "mission_centrality",
+      "immediacy",
+      "scale_of_reach",
+      "depth_of_need",
+      "life_changing",
+      "systemic_change",
+      "systemic_change_source",
+      "quantified_impact",
+      "quantified_impact_source",
+      "impact_legacy",
+      "impact_washing",
+      "impact_washing_source",
+      "potential_payoff",
+      "potential_payoff_source",
+      "innovation",
+      "harm",
+      "harm_source",
+      "mission_first",
+      "mission_first_source"
+     ]
+    },
+    "tags": {
+     "type": "ARRAY",
+     "items": {
+      "type": "OBJECT",
+      "properties": {
+       "tag": {
+        "type": "STRING",
+        "enum": [
+         "b_corp",
+         "employee_owned",
+         "women_owned",
+         "minority_owned",
+         "veteran_owned",
+         "indigenous_owned",
+         "unionised",
+         "living_wage_accredited",
+         "four_day_week",
+         "flexible_hours",
+         "nonprofit",
+         "public_benefit_corp",
+         "great_place_to_work",
+         "osha_vpp_star",
+         "carbon_neutral",
+         "one_percent_for_the_planet",
+         "fair_trade"
+        ]
+       },
+       "source": {
+        "type": "INTEGER",
+        "nullable": true
+       }
+      },
+      "required": [
+       "tag",
+       "source"
+      ],
+      "propertyOrdering": [
+       "tag",
+       "source"
+      ]
+     }
+    }
+   },
+   "required": [
+    "audit",
+    "qualityOfLife",
+    "impact",
+    "tags"
+   ],
+   "propertyOrdering": [
+    "audit",
+    "qualityOfLife",
+    "impact",
+    "tags"
+   ]
+  }
+ },
+ "required": [
+  "identified",
+  "location_fallback",
+  "audit",
+  "impact",
+  "qualityOfLife",
+  "rubric"
+ ],
+ "propertyOrdering": [
+  "identified",
+  "rubric",
+  "location_fallback",
+  "audit",
+  "impact",
+  "qualityOfLife"
+ ]
+}

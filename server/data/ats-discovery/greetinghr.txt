@@ -1,0 +1,104 @@
+# ON HOLD 2026-10-10: GreetingHR's Cloudflare answers our crawler with a challenge page (403, cf-mitigated: challenge) since
+# our survey read ~600 pages four at a time. We never get around bot checks (ScrapingPolicy.md rule 7), so every site below is
+# commented out; uncomment them if a plain request with our User-Agent gets the career page again (curl -A 'JobSearchForGoodBot/1.0').
+# The scraper and HOST_PACING_RULES (one request a second across *.greetinghr.com) are in place for that day.
+# GreetingHR career sites (Korea): host|Name. The scraper starts at https://{host}/ and follows redirects (custom domains).
+# 2026-10-10: from GreetingHR's own customer gallery (www.greetinghr.com/customer-stories/career-page/*, robots allows),
+# each checked through the scraper's own page read: 96 sites with open postings (2,129 at the time). Names read from each
+# site's page data, legal-form markers and "채용"/"Careers" labels removed; clashing short names made distinct.
+# careers.hybecorp.com|HYBE
+# recruit.ajd.co.kr|아정네트웍스
+# www.musinsacareers.com|무신사
+# www.iiccareers.com|아이아이컴바인드
+# cesco.career.greetinghr.com|세스코
+# dentium.career.greetinghr.com|덴티움
+# deep-dive.career.greetinghr.com|딥다이브
+# kurly.career.greetinghr.com|컬리
+# recruit.zeniel.co.kr|제니엘
+# bcave.career.greetinghr.com|비케이브
+# interxlab.career.greetinghr.com|인터엑스
+# careers.upstage.ai|Upstage
+# career.hyundai-autoever.com|현대오토에버
+# jype1.career.greetinghr.com|JYP엔터테인먼트
+# shinwon.career.greetinghr.com|신원
+# rebellions.career.greetinghr.com|Rebellions
+# designhosp.career.greetinghr.com|대자인병원
+# stradvision.career.greetinghr.com|StradVision
+# kakaopay.career.greetinghr.com|카카오페이
+# kstd-lezhin.career.greetinghr.com|키다리/레진
+# wrtn.career.greetinghr.com|뤼튼테크놀로지스
+# career.spartacodingclub.kr|팀스파르타
+# estfamily.career.greetinghr.com|ESTfamily
+# bat.career.greetinghr.com|BAT Korea
+# supercent.career.greetinghr.com|슈퍼센트
+# dalba.career.greetinghr.com|달바글로벌
+# gccompany.career.greetinghr.com|여기어때
+# ak.career.greetinghr.com|애경산업
+# pradakr.career.greetinghr.com|Prada Korea
+# mediquitous.career.greetinghr.com|메디쿼터스
+# oci.career.greetinghr.com|OCI (Korea)
+# nx3games.career.greetinghr.com|엔엑스쓰리게임즈
+# kakaomobility.career.greetinghr.com|카카오모빌리티
+# 111percent.career.greetinghr.com|111퍼센트
+# career.bagelcode.com|베이글코드
+# careers.thesmc.co.kr|더에스엠씨
+# ex-em.career.greetinghr.com|엑셈
+# kongstudios.career.greetinghr.com|콩스튜디오코리아
+# bigfiregames.career.greetinghr.com|빅파이어게임즈
+# dongsung.career.greetinghr.com|동성그룹
+# neubility.career.greetinghr.com|Neubility
+# career.spoonlabs.com|스푼랩스
+# megastudyedu.career.greetinghr.com|메가스터디교육
+# buzzvil.career.greetinghr.com|Buzzvil
+# echomarketing.career.greetinghr.com|에코마케팅
+# job.wadiz.kr|와디즈
+# nice.career.greetinghr.com|NICE그룹
+# yypharm.career.greetinghr.com|유영제약
+# recruit.nstage.io|NSTAGE
+# lf.career.greetinghr.com|LF Corp
+# daangnservice.career.greetinghr.com|당근서비스
+# hyundaipharm.career.greetinghr.com|현대약품
+# career.dohands.com|두핸즈
+# travel-wallet.career.greetinghr.com|트래블월렛
+# autonics.career.greetinghr.com|오토닉스
+# duksangroup.career.greetinghr.com|덕산그룹
+# hlb-group.career.greetinghr.com|HLB Group
+# sampyo.career.greetinghr.com|삼표그룹
+# career.nrise.net|엔라이즈
+# careers.multicampus.com|멀티캠퍼스
+# hiconsy.career.greetinghr.com|하이컨시
+# career.thepinkfong.com|더핑크퐁컴퍼니
+# descentekorea.career.greetinghr.com|데상트코리아
+# dongkuk.career.greetinghr.com|동국제강그룹
+# medipixel.career.greetinghr.com|메디픽셀
+# olixpharma.career.greetinghr.com|올릭스
+# recruit.smentertainment.com|SM엔터테인먼트
+# alvogenkorea.career.greetinghr.com|알보젠코리아
+# flitto.career.greetinghr.com|플리토
+# logispot.career.greetinghr.com|로지스팟
+# nepa.career.greetinghr.com|네파
+# recruit.kakaogames.com|카카오게임즈
+# recruit.modusign.co.kr|모두싸인
+# spaceadd.career.greetinghr.com|spaceAdd
+# amwaykorea.career.greetinghr.com|한국암웨이
+# axa.career.greetinghr.com|AXA손해보험
+# ckdhc.career.greetinghr.com|종근당건강
+# deepnoid.career.greetinghr.com|DEEPNOID
+# korgc.career.greetinghr.com|그린케미칼
+# ssg.career.greetinghr.com|SSG.COM
+# 11st.career.greetinghr.com|11번가
+# career.lotteshopping.com|롯데백화점
+# eo.career.greetinghr.com|EO STUDIO
+# evezary.career.greetinghr.com|이브자리 그룹사
+# lsmaterials-recruit.career.greetinghr.com|LS머트리얼즈
+# recruit.mujikorea.co.kr|무인양품
+# rxc.career.greetinghr.com|RXC (Korea)
+# teo.career.greetinghr.com|테오 (TEO)
+# yanadoo.career.greetinghr.com|야나두
+# careers.bnkfn.co.kr|BNK투자증권
+# fnco.career.greetinghr.com|F&CO
+# inveni.career.greetinghr.com|인베니
+# kyobotrust.career.greetinghr.com|교보자산신탁
+# linakorea.career.greetinghr.com|라이나생명보험
+# mitsubishielevator.career.greetinghr.com|한국미쓰비시엘리베이터
+# thinkbig.career.greetinghr.com|웅진씽크빅

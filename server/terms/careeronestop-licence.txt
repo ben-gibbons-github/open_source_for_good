@@ -1,0 +1,145 @@
+Skip to content
+your source for career exploration, training & jobs
+Sponsored by the U.S. Department of Labor.
+A proud partner of the network.
+Menu
+Login
+My Profile Saved Pages Suggested Resources Subscriptions Logout
+Español
+Search by Keyword
+Data requests
+email this page
+Saved
+Babel
+Tell us where to send a link to this page.
+Email the page
+To
+Email addresses, use comma to separate addresses
+From
+Your email address
+close to finish
+Sending...
+Your email has been sent.
+DEED CareerOneStop Data ("COS Data") Sharing and Use/Display Click License Agreement
+COS Data Sharing Request to Access Web APIs
+This COS Data Sharing and Use/Display Click License Agreement permits the licensee to use the COS Data only for the purposes identified by the licensee below, and is subject to all the terms and conditions herein.
+Web API Registration
+Contact
+webservices@careeronestop.org
+to change any of your contact information.
+Please provide the information required below:
+An asterisk(*) indicates a required field.
+*
+Type of Request:
+Type of Request
+New Request
+Renewal
+*
+Current User ID:
+*
+Organization Name:
+*
+Organization URL:
+*
+First Name:
+*
+Last Name:
+*
+Address Line 1:
+Address Line 2:
+*
+City:
+*
+State:
+*
+Zip Code:
+*
+Phone Number:
+Phone EXT:
+Fax:
+*
+Email:
+*
+Where and how will data be used or displayed?
+This license to use and/or display COS Data that is being shared with licensee IS EXPRESSLY SUBJECT TO ALL OF THE FOLLOWING CONDITIONS:
+• Use of Data. COS Data may be used and displayed only for the specific purpose(s) identified by the licensee above and in the manner described herein;
+• No Modification of Data. COS data will not be modified or altered in any manner;
+• No Spoofing. COS data will not be used or displayed by licensee for purposes of spoofing;
+• No Pornography. COS data will not be used or displayed on pornographic or sexually explicit web sites or pages, or linked thereto;
+• Your Use Must Comply with Law. COS data will not be used and/or displayed in any manner that violates federal, state or local laws or regulations;
+• You Must Acknowledge Source of Data. All use and/or display of COS data must include, on each web page where COS data appears, appropriate attribution wording giving acknowledgement to both the United States Department of Labor Employment and Training Administration ("DOLETA") and the Minnesota Department of Employment & Economic Development ("DEED");
+• Use Must Not Infringe. COS data will not be used and/or displayed in any manner that infringes upon the copyright, trademark or intellectual property rights of DOLETA, DEED or any other person;
+• You Have No Ownership Rights. The license to use and/or display data does NOT expressly or impliedly grant any ownership interest or any other rights in the COS Data to the licensee;
+• No Assignments. The license to use and/or display COS Data is not assignable or transferable by licensee to any other person;
+• Changes to Your Information. The licensee agrees to promptly notify DEED if any of the information provided on this application changes or is no longer correct. DEED may be notified of any changes at the following address: webservices@careeronestop.org
+• Cost. The license granted by this Agreement is royalty-free;
+• Duration. The license granted by this Agreement will expire 36 months from the date you submit your application.
+• CareerOneStop Geocoding is provided through a license agreement with Microsoft. Your use of the data is subject to the Microsoft Bing Maps Terms of Service.
+https://www.microsoft.com/en-us/maps/product
+You may use the Geocodes locally in your applications. But, Geocodes cannot be stored, copied or shared. Please refer to the Microsoft Bing Terms of Use.
+DEED EXPRESSLY RESERVES THE RIGHT TO UNILATERALLY TERMINATE THIS LICENSE AGREEMENT, IF LICENSEE DOES NOT COMPLY WITH ANY OF THE CONDITIONS ABOVE. DEED's NOTICE OF TERMINATION WILL BE VALID IF SENT BY U.S.MAILTO THE LAST KNOWN ADDRESS LISTED BY LICENSE APPLICANT IN THIS APPLICATI ON.
+THE LICENSE TERMS, AND FEATURES, PARAMETERS, AND INTERFACES PROVIDED UNDER THE TERMS OF THIS LICENSE, MAY BE CHANGED AT ANYTI ME, WITHOUT NOTICE TO THE LICENSEE. LICENSEE ACCEPTS THE DATA AND SERVICES PROVIDED HEREIN "AS-IS."
+By clicking the "I accept" box below, the license applicant verifies that all information submitted above is true and correct; the license applicant understands and accepts all these condition listed above and in the CareerOneStop Web Services Agreement Summary; and the license applicant verifies the person accepting the license is duly authorized to do so, if the license applicant is an entity and not a natural person.
+Applicant acknowledges that the license contemplated herein is not granted by submission of this application, but shall be granted subject to the terms herein upon notification from licensor (CareerOneStop).
+*
+I Accept
+To continue your registration, you must indicate that you accept the DEED CareerOneStop Data (“COS Data”) Sharing and Use/Display Click License Agreement.
+Print
+CareerOneStop License Agreement
+*
+I have read, understand, and agree to the CareerOneStop terms and conditions
+To continue your registration, you must indicate you have read, understand, and agree to the CareerOneStop Web Services Terms and Conditions.
+Explore & Find
+• Explore Careers
+• Find Training
+• Job Search
+• Find Local Help
+• Toolkit
+• Resources For ...
+• Video Library
+• How-to Guides
+Our Sites
+• CareerOneStop
+• Business Center
+• Competency Model Clearinghouse
+• GetMyFuture
+• Justice-Impacted
+• mySkills myFuture
+• Veterans
+Help
+• FAQs
+• Data Sources
+• Cite this Website
+• Need to Register?
+For Developers
+• Link to Us
+• Data Downloads
+• Web API
+• Widgets and Logos
+News Center
+• Blog
+• Outreach Materials
+• CareerOneStop News
+User Accounts
+• About User Accounts
+• Login
+Connect
+•
+•
+•
+•
+•
+For information about jobs, training, career resources, or unemployment benefits call:
+1-877-US2-JOBS
+(1-877-872-5627)
+or TTY
+1-877-889-5627
+For help using the CareerOneStop website:
+info@careeronestop.org
+CareerOneStop is sponsored by the U.S. Department of Labor, Employment and Training Administration
+A proud partner of the network.
+About Us Site Map Contact Us Site Privacy Accessibility Partner Sites
+Copyright © 2025 State of Minnesota
+/JS/5e7d01b1.js?v=09302025
+6LdDIyAcAAAAAC94osFjA_jAWGJ-Wdhvy8ndlDMb
+2UQyDFRaMdgr5QgNTnUKThNiKQB3xPeTfrNhDgBZ1UA=

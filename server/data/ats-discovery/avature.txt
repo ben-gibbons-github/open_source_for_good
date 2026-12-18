@@ -1,0 +1,73 @@
+# Avature career sites (AvatureAPI.ts): host|portal|name. Found in Common Crawl 2026-09-28; checked against robots.txt by the scraper.
+uclahealth.avature.net|careers|UCLA Health
+radpartners.avature.net|careersmarketplace|Radiology Partners
+premisehealth2.avature.net|externalcareers|Premise Health
+bloomberg.avature.net|careers|Bloomberg
+mhcta.avature.net|careers|Murphy-Hoffman Company
+tmf.avature.net|careersmarketplace|TMF Group
+forvis.avature.net|experiencedcareers|Forvis Mazars
+forvis.avature.net|campuscareers|Forvis Mazars
+cdcn.avature.net|careers|Consumer Direct Care Network
+bradyplus.avature.net|careersmarketplace|BradyPLUS
+laplanduk.avature.net|careersmarketplace|Lapland UK
+cyclecarriage.avature.net|careers|Cycle & Carriage
+onecall.avature.net|careers|One Call
+
+# Added 2026-09-28: boards first held back because their landing or search page says noindex; their job pages don't (the page checks read each job page). Terms were checked first.
+amswh.avature.net|careers|William Hill
+
+# Avature career portals linked from employers' own sites (open-data seed lists); portals read from the employers' links, preflighted
+virginmediao2.avature.net|careersmarketplace|Virgin Media O2
+dfiretailgroup.avature.net|careers|DFI Retail Group
+transcom.avature.net|careers|Transcom
+delta.avature.net|careers|Delta Air Lines
+mantech.avature.net|careers|ManTech
+insperity.avature.net|careers|Insperity
+xerox.avature.net|careers|Xerox
+workmyway.avature.net|Karriere|Bankpower
+intercaretherapy.avature.net|careers|Intercare Therapy
+ciusss.avature.net|careers|Santé Québec
+advocateaurorahealth.avature.net|careers|Advocate Health
+kienbaum.avature.net|Hiring|Kienbaum
+gensler.avature.net|careersmarketplace|Gensler
+broadinstitute.avature.net|careers|Broad Institute
+pomerleau.avature.net|Jobs|Pomerleau
+# Common Crawl host graph 2026-10-10: one job page of each read for noindex and the terms it links (nothing against our use, or none linked).
+# Left out: noindex (aesc, cicor, ea, encompasshealth, lenovo, vanoord); terms against reproduction or for personal use only
+# (a2milkkf, deloittecm, ecb, fmlogistic, fonterrakf, jrg, koch, rohdeschwarz, santos); terms against bots (harmanglobal: the
+# HARMAN Terms of Use bar "any robot, spider or other automatic device ... to access the Services for any purpose"; harman.com's
+# copy answers 403 and its archived copy is empty, so read on polkaudio.com, a Harman brand's copy of the same terms, 2026-10-10);
+# terms unreadable to us (tesco, tescoinsuranceandmoneyservices: no archived copy either); already read elsewhere (stjude:
+# Workday); a test copy (qakoch).
+astellasjapan.avature.net|careers|Astellas Pharma
+auspost.avature.net|careers|Australia Post
+deloittece.avature.net|careers|Deloitte Central Europe
+ino.avature.net|careers|In-N-Out Burger
+justicejobs.avature.net|careers|Ministry of Justice (UK)
+manpowergroupco.avature.net|careers|ManpowerGroup Colombia
+mclaren.avature.net|careers|McLaren
+monadelphous.avature.net|careers|Monadelphous
+paybackgroup.avature.net|careers|PAYBACK Group
+primero.avature.net|careers|Primero Group
+rhg.avature.net|careers|Rosewood Hotel Group
+sparknz.avature.net|careers|Spark New Zealand
+unifi.avature.net|careers|Unifi Aviation
+zungfu.avature.net|careers|Zung Fu
+# added 2026-10-10 by f5: Common Crawl URL index CC-MAIN-2026-39 (*.avature.net portals' SearchJobs/JobDetail links), first page read with
+# AvatureAPI's own parser (portals it can't read, staffing/RPO firms, sandbox/UAT portals and the MoJ's internal one left out)
+deloittecm.avature.net|careers|Deloitte Central Mediterranean
+dhcareers.avature.net|jumeirahmarketplace|Jumeirah Group
+dhcareers.avature.net|newcareersmarketplace|Dubai Holding
+mercadona.avature.net|Careers|Mercadona
+leonardcheshire.avature.net|careersmarketplace|Leonard Cheshire
+cicor.avature.net|careers|Cicor
+koch.avature.net|careers|Koch Industries
+koch.avature.net|CollegeRecruiting|Koch Industries
+dfiretailgroup.avature.net|careersikea|DFI Retail Group
+tescoinsuranceandmoneyservices.avature.net|careers|Tesco Bank
+unifi.avature.net|ukcareersmarketplace|UNIFI
+unifi.avature.net|irecareersmarketplace|UNIFI
+# added 2026-10-10 by f5: portals AvatureAPI reads once job links may carry a query string and results may be list items
+synopsys.avature.net|careers|Synopsys
+deloittebe.avature.net|careers|Deloitte Belgium
+regis.avature.net|careers|Regis Healthcare

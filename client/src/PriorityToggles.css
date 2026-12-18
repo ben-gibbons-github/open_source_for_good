@@ -1,0 +1,189 @@
+/* "What are you prioritizing", in the main search box's popover (PriorityToggles.tsx, SearchTextEntry.tsx): bubbles like
+   the cause pills below them, each with a small on/off switch. */
+.priority-toggles { display: flex; flex-direction: column; gap: 6px; padding: 10px 14px 10px; }
+.priority-toggles__title { font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; color: var(--muted); }
+.priority-toggles__grid { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 6px; }
+.priority-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 5px 10px 5px 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-2);
+  text-align: left;
+  background: var(--soft);
+  cursor: pointer;
+}
+.priority-toggle:hover { border-color: #c9d0ea; background: #eceefc; }
+.priority-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+.priority-toggle__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.priority-toggle__switch {
+  position: relative;
+  width: 22px;
+  height: 13px;
+  flex: none;
+  border-radius: 999px;
+  background: #c9cfdc;
+  transition: background 0.15s ease;
+}
+.priority-toggle__knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+  transition: transform 0.15s ease;
+}
+/* On: a quiet tint, the small switch carrying the colour (the owner, 2026-10-15: less intense). */
+.priority-toggle--on { border-color: #cfd8e6; color: var(--ink); background: var(--white); }
+@media (max-width: 760px) {
+  .priority-toggles__grid { grid-template-columns: repeat(2, auto); }
+}
+
+/* The search popover, a touch smaller (the owner, 2026-10-15). */
+.search-combo-panel { border-radius: 12px; }
+.search-combo-panel .search-combo-panel__pills { gap: 6px; padding: 10px 14px 0; }
+.search-combo-panel .search-cause-pill { padding: 5px 10px; font-size: 12px; }
+.search-combo-panel .search-combo-panel__footer { margin-top: 10px; padding: 8px 14px; font-size: 11px; }
+
+/* The employer view's back button, in the fixed top bar (App.tsx). */
+.topbar__back { flex: none; margin-right: 8px; }
+@media (max-width: 760px) {
+  .topbar__back-label { display: none; }
+}
+
+/* A flipped "Prioritize" switch as a search bar tag: the same small switch before its label (SearchTextEntry.tsx). */
+.search-tag__switch { margin-right: 2px; }
+.search-tag__switch--on { background: var(--primary); }
+.search-tag__switch--on .priority-toggle__knob { transform: translateX(9px); }
+.search-tag__switch--half { background: color-mix(in srgb, var(--primary) 45%, #c9cfdc); }
+.search-tag__switch--half .priority-toggle__knob { transform: translateX(4.5px); }
+.search-tag__multiple {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 14px;
+  padding: 0 3px;
+  margin-right: 2px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--white);
+  background: var(--primary);
+}
+.search-tag__multiple--off { color: var(--muted); background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+
+/* Bubble compression in the search bar (SearchTextEntry.tsx, 2026-10-15): past two tags, each shows only its marker; hover
+   or keyboard focus opens its label and remove button. */
+.search-modifiers--compressed { gap: 4px; }
+.search-modifiers--compressed .search-tag--modifier { gap: 0; padding: 4px 6px; transition: padding 0.12s ease; }
+.search-modifiers--compressed .search-tag--modifier .search-tag__label,
+.search-modifiers--compressed .search-tag--modifier .search-tag__remove {
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  white-space: nowrap;
+  transition: max-width 0.15s ease, opacity 0.12s ease;
+}
+.search-modifiers--compressed .search-tag--modifier:hover,
+.search-modifiers--compressed .search-tag--modifier:focus-within { gap: 6px; padding: 4px 6px 4px 8px; }
+.search-modifiers--compressed .search-tag--modifier:hover .search-tag__label,
+.search-modifiers--compressed .search-tag--modifier:focus-within .search-tag__label { max-width: 200px; opacity: 1; }
+.search-modifiers--compressed .search-tag--modifier:hover .search-tag__remove,
+.search-modifiers--compressed .search-tag--modifier:focus-within .search-tag__remove { max-width: 24px; opacity: 1; }
+.search-modifiers--compressed .search-tag--modifier:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+/* The cause chip compresses with the other tags (the owner, 2026-10-15). */
+.search-tag--compressed { gap: 0; padding: 4px 6px; transition: padding 0.12s ease; }
+.search-tag--compressed .search-tag__label,
+.search-tag--compressed .search-tag__remove { max-width: 0; overflow: hidden; opacity: 0; white-space: nowrap; transition: max-width 0.15s ease, opacity 0.12s ease; }
+.search-tag--compressed:hover,
+.search-tag--compressed:focus-within { gap: 6px; padding: 4px 6px 4px 8px; }
+.search-tag--compressed:hover .search-tag__label,
+.search-tag--compressed:focus-within .search-tag__label { max-width: 200px; opacity: 1; }
+.search-tag--compressed:hover .search-tag__remove,
+.search-tag--compressed:focus-within .search-tag__remove { max-width: 24px; opacity: 1; }
+.search-tag--compressed:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+/* The Prioritize sliders (PriorityToggles.tsx, 2026-10-17; made compact the same day): one row each, label, a thin
+   filled track and the level in words; "More" at the bottom right shows the rest. */
+.priority-sliders {
+  display: grid;
+  grid-template-columns: 7.2em minmax(80px, 1fr) minmax(5.6em, max-content);
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 2px;
+  padding: 8px 14px 6px;
+}
+.priority-sliders > .priority-toggles__title { grid-column: 1 / -1; margin-bottom: 2px; }
+.priority-slider { display: contents; }
+.priority-slider__label { font-size: 12px; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+.priority-slider__value { font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--primary); text-align: right; white-space: nowrap; }
+.priority-slider--off .priority-slider__value { font-weight: 500; color: var(--muted); }
+.priority-slider__input {
+  --fill: 0%;
+  width: 100%;
+  height: 14px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.priority-slider__input:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 4px; }
+.priority-slider__input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--primary) var(--fill), #d5dae6 var(--fill));
+}
+.priority-slider__input::-moz-range-track { height: 4px; border-radius: 999px; background: #d5dae6; }
+.priority-slider__input::-moz-range-progress { height: 4px; border-radius: 999px; background: var(--primary); }
+.priority-slider__input::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  appearance: none;
+  -webkit-appearance: none;
+}
+.priority-slider__input::-moz-range-thumb {
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+.priority-sliders__more {
+  grid-column: 1 / -1;
+  justify-self: end;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: var(--white);
+  cursor: pointer;
+}
+.priority-sliders__more:hover { border-color: #c9d0ea; background: #eceefc; }
+.priority-sliders__more:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+/* The same sliders in the sidebar's Score weights and Salary sections (WeightSlider.tsx): no popover padding, a note row
+   under a slider when it has one. */
+.priority-sliders--panel { padding: 0; row-gap: 6px; }
+.priority-slider__note { grid-column: 1 / -1; margin-top: -4px; font-size: 11px; line-height: 1.35; color: var(--muted); }
+.priority-slider--blocked .priority-slider__input { opacity: 0.55; }
